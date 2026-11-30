@@ -1299,6 +1299,24 @@
     ]
   },
   {
+    "slug": "abanico-que-cae",
+    "title": "Abanico que cae",
+    "category": "Galería",
+    "description": "Escalera amplia de portadas ladeadas en abanico: la de enfrente cae girando y cada tarjeta se endereza al llegar al frente.",
+    "preview_video_url": "https://wearemiiles.com/studio/componentes/abanico-que-cae.mp4",
+    "poster_url": "https://wearemiiles.com/studio/componentes/abanico-que-cae.jpg",
+    "code_url": "https://wearemiiles.com/studio/componentes/pila-de-tarjetas.tsx.txt",
+    "code_filename": "CardStack.tsx",
+    "stack": "Remotion + React, 1080×1920 a 30 fps",
+    "instruction": "Si no tengo un proyecto de Remotion, créalo; registra la composición en 1080×1920 a 30 fps con variant: \"05\" y usa cardStackDuration(props) como duración. Pon mis fotos en public/ y cámbialas en exampleItems. Sigue el bloque «Cómo usar este componente» del código para personalizarla.",
+    "customize": [
+      "Cambia las portadas en items",
+      "tilt: cuánto se ladean las tarjetas de atrás",
+      "step: cuánto se asoma cada capa",
+      "front: dónde queda la tarjeta de enfrente"
+    ]
+  },
+  {
     "slug": "pila-con-barrido",
     "title": "Pila con barrido",
     "category": "Galería",
