@@ -436,7 +436,7 @@ export default function Dashboard() {
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
         {/* Texto como en la portada: píldora y palabra arriba-izquierda, cursiva abajo-derecha */}
-        <div className="absolute top-[11%] left-[1.5%] flex flex-col items-start gap-1">
+        <div className="absolute top-[9%] left-[5%] flex flex-col items-start gap-1">
           <span className="inline-flex items-center bg-white text-black text-[10px] md:text-sm font-normal px-3 md:px-4 py-0.5 md:py-1 rounded-full">
             {dt("dashboard.text39")}
           </span>
@@ -445,7 +445,7 @@ export default function Dashboard() {
           </p>
         </div>
         <p
-          className="absolute bottom-[17%] right-[4%] text-white"
+          className="absolute bottom-[12%] right-[6%] text-white"
           style={{ fontFamily: "'WelthCatritz', serif", fontSize: "clamp(34px, 7.5vw, 84px)", fontStyle: "italic", fontWeight: 400, lineHeight: 1 }}
         >
           {dt("dashboard.text41")}
