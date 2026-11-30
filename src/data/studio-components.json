@@ -1245,6 +1245,114 @@
     ]
   },
   {
+    "slug": "pila-que-cae",
+    "title": "Pila que cae",
+    "category": "Galería",
+    "description": "Una pila de portadas en escalera: la de enfrente cae girando y las demás suben un lugar, en bucle.",
+    "preview_video_url": "https://wearemiiles.com/studio/componentes/pila-que-cae.mp4",
+    "poster_url": "https://wearemiiles.com/studio/componentes/pila-que-cae.jpg",
+    "code_url": "https://wearemiiles.com/studio/componentes/pila-de-tarjetas.tsx.txt",
+    "code_filename": "CardStack.tsx",
+    "stack": "Remotion + React, 1080×1920 a 30 fps",
+    "instruction": "Si no tengo un proyecto de Remotion, créalo; registra la composición en 1080×1920 a 30 fps con variant: \"02\" y usa cardStackDuration(props) como duración. Pon mis fotos en public/ y cámbialas en exampleItems. Sigue el bloque «Cómo usar este componente» del código para personalizarla.",
+    "customize": [
+      "Cambia las portadas en items",
+      "cycle: segundos por tarjeta; hold: cuánto se queda quieta",
+      "step: cuánto se asoma cada capa (x, y en px)",
+      "cardWidth: tamaño de las portadas"
+    ]
+  },
+  {
+    "slug": "pila-que-se-eleva",
+    "title": "Pila que se eleva",
+    "category": "Galería",
+    "description": "La pila baja como escalera; la portada de enfrente sube con un leve zoom y se va, y las demás avanzan.",
+    "preview_video_url": "https://wearemiiles.com/studio/componentes/pila-que-se-eleva.mp4",
+    "poster_url": "https://wearemiiles.com/studio/componentes/pila-que-se-eleva.jpg",
+    "code_url": "https://wearemiiles.com/studio/componentes/pila-de-tarjetas.tsx.txt",
+    "code_filename": "CardStack.tsx",
+    "stack": "Remotion + React, 1080×1920 a 30 fps",
+    "instruction": "Si no tengo un proyecto de Remotion, créalo; registra la composición en 1080×1920 a 30 fps con variant: \"03\" y usa cardStackDuration(props) como duración. Pon mis fotos en public/ y cámbialas en exampleItems. Sigue el bloque «Cómo usar este componente» del código para personalizarla.",
+    "customize": [
+      "Cambia las portadas en items",
+      "cycle: segundos por tarjeta; hold: cuánto se queda quieta",
+      "step: cuánto se asoma cada capa (x, y en px)",
+      "cardWidth: tamaño de las portadas"
+    ]
+  },
+  {
+    "slug": "pila-compacta",
+    "title": "Pila compacta",
+    "category": "Galería",
+    "description": "Escalera corta de portadas; la de enfrente sube con un leve zoom y la pila avanza un lugar.",
+    "preview_video_url": "https://wearemiiles.com/studio/componentes/pila-compacta.mp4",
+    "poster_url": "https://wearemiiles.com/studio/componentes/pila-compacta.jpg",
+    "code_url": "https://wearemiiles.com/studio/componentes/pila-de-tarjetas.tsx.txt",
+    "code_filename": "CardStack.tsx",
+    "stack": "Remotion + React, 1080×1920 a 30 fps",
+    "instruction": "Si no tengo un proyecto de Remotion, créalo; registra la composición en 1080×1920 a 30 fps con variant: \"04\" y usa cardStackDuration(props) como duración. Pon mis fotos en public/ y cámbialas en exampleItems. Sigue el bloque «Cómo usar este componente» del código para personalizarla.",
+    "customize": [
+      "Cambia las portadas en items",
+      "cycle: segundos por tarjeta; hold: cuánto se queda quieta",
+      "step: cuánto se asoma cada capa (x, y en px)",
+      "cardWidth: tamaño de las portadas"
+    ]
+  },
+  {
+    "slug": "pila-con-barrido",
+    "title": "Pila con barrido",
+    "category": "Galería",
+    "description": "Ritmo rápido: la portada de enfrente sale de lado casi sin pausa y la pila avanza.",
+    "preview_video_url": "https://wearemiiles.com/studio/componentes/pila-con-barrido.mp4",
+    "poster_url": "https://wearemiiles.com/studio/componentes/pila-con-barrido.jpg",
+    "code_url": "https://wearemiiles.com/studio/componentes/pila-de-tarjetas.tsx.txt",
+    "code_filename": "CardStack.tsx",
+    "stack": "Remotion + React, 1080×1920 a 30 fps",
+    "instruction": "Si no tengo un proyecto de Remotion, créalo; registra la composición en 1080×1920 a 30 fps con variant: \"07\" y usa cardStackDuration(props) como duración. Pon mis fotos en public/ y cámbialas en exampleItems. Sigue el bloque «Cómo usar este componente» del código para personalizarla.",
+    "customize": [
+      "Cambia las portadas en items",
+      "cycle: segundos por tarjeta; hold: cuánto se queda quieta",
+      "step: cuánto se asoma cada capa (x, y en px)",
+      "cardWidth: tamaño de las portadas"
+    ]
+  },
+  {
+    "slug": "pila-en-diagonal",
+    "title": "Pila en diagonal",
+    "category": "Galería",
+    "description": "Escalera en diagonal: la portada de enfrente sale hacia abajo a la derecha y las demás avanzan.",
+    "preview_video_url": "https://wearemiiles.com/studio/componentes/pila-en-diagonal.mp4",
+    "poster_url": "https://wearemiiles.com/studio/componentes/pila-en-diagonal.jpg",
+    "code_url": "https://wearemiiles.com/studio/componentes/pila-de-tarjetas.tsx.txt",
+    "code_filename": "CardStack.tsx",
+    "stack": "Remotion + React, 1080×1920 a 30 fps",
+    "instruction": "Si no tengo un proyecto de Remotion, créalo; registra la composición en 1080×1920 a 30 fps con variant: \"14\" y usa cardStackDuration(props) como duración. Pon mis fotos en public/ y cámbialas en exampleItems. Sigue el bloque «Cómo usar este componente» del código para personalizarla.",
+    "customize": [
+      "Cambia las portadas en items",
+      "cycle: segundos por tarjeta; hold: cuánto se queda quieta",
+      "step: cuánto se asoma cada capa (x, y en px)",
+      "cardWidth: tamaño de las portadas"
+    ]
+  },
+  {
+    "slug": "fila-de-portadas",
+    "title": "Fila de portadas",
+    "category": "Galería",
+    "description": "Fila horizontal: la portada de enfrente se desliza a la izquierda y la fila avanza un lugar.",
+    "preview_video_url": "https://wearemiiles.com/studio/componentes/fila-de-portadas.mp4",
+    "poster_url": "https://wearemiiles.com/studio/componentes/fila-de-portadas.jpg",
+    "code_url": "https://wearemiiles.com/studio/componentes/pila-de-tarjetas.tsx.txt",
+    "code_filename": "CardStack.tsx",
+    "stack": "Remotion + React, 1080×1920 a 30 fps",
+    "instruction": "Si no tengo un proyecto de Remotion, créalo; registra la composición en 1080×1920 a 30 fps con variant: \"15\" y usa cardStackDuration(props) como duración. Pon mis fotos en public/ y cámbialas en exampleItems. Sigue el bloque «Cómo usar este componente» del código para personalizarla.",
+    "customize": [
+      "Cambia las portadas en items",
+      "cycle: segundos por tarjeta; hold: cuánto se queda quieta",
+      "step: cuánto se asoma cada capa (x, y en px)",
+      "cardWidth: tamaño de las portadas"
+    ]
+  },
+  {
     "slug": "busqueda",
     "title": "Búsqueda",
     "category": "Elemento",
