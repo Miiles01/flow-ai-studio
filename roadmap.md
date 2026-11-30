@@ -34,3 +34,5 @@
 - [ ] Activar creación, edición y publicación de páginas propias (Free: una; Pro: ilimitadas); falta conectar un servicio de publicación autorizado para wearemiiles.com.
 
 - [x] Cambiar el regalo Pro para creadores a un año; pruebas existentes ampliadas y acceso real verificado hasta 27/11/2027.
+
+- [x] Reemplazar el fondo de «Novedades ¿Qué podemos crear?» por la imagen de Portada: sin capa oscura y a su ancho original (sin recorte).

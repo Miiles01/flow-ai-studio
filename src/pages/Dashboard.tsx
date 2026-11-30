@@ -18,6 +18,7 @@ import { toast } from "sonner";
 import TutorialModal from "@/components/TutorialModal";
 import { UpgradeProDialog } from "@/components/UpgradeProDialog";
 import { NOTIFS_CHANGED } from "@/components/NotificationsBell";
+import bannerQuePodemos from "@/assets/dashboard-que-podemos-crear.webp.asset.json";
 
 type Notification = {
   id: string;
@@ -426,22 +427,19 @@ export default function Dashboard() {
         onClick={() => setTutorialTrigger((n) => n + 1)}
         whileHover={{ y: -4, transition: { duration: 0.2 } }}
         className="group relative block w-full overflow-hidden rounded-[20px] md:rounded-[24px] text-left shadow-md ring-1 ring-black/5"
-        style={{ height: "clamp(260px, 38vw, 380px)" }}
+        style={{ aspectRatio: "1920 / 1072" }}
       >
         <img
-          src="/dashboard-que-podemos-crear.webp"
+          src={bannerQuePodemos.url}
           alt={dt("dashboard.text38")}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-          style={{ objectPosition: "50% 38%" }}
         />
-        {/* degradado suave desde abajo para que el texto (abajo a la izquierda) se lea */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
         {/* Texto flotante — abajo a la izquierda */}
         <div className="absolute bottom-[8%] left-[5%] flex flex-col gap-2 md:gap-3 items-start max-w-[70%] md:max-w-[38%]">
           <span className="inline-flex items-center bg-white text-black text-[10px] md:text-[11px] font-normal px-3 md:px-4 py-1 md:py-1.5 rounded-full">
              {dt("dashboard.text39")} </span>
-          <div>
+          <div style={{ textShadow: "0 2px 22px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.4)" }}>
             <p className="text-white font-normal leading-[1.15]" style={{ fontSize: "clamp(18px, 3.2vw, 44px)" }}>
                {dt("dashboard.text40")} </p>
             <p
