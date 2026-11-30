@@ -435,26 +435,21 @@ export default function Dashboard() {
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        {/* Texto flotante — abajo a la izquierda */}
-        <div className="absolute bottom-[8%] left-[5%] flex flex-col gap-2 md:gap-3 items-start max-w-[70%] md:max-w-[38%]">
-          <span className="inline-flex items-center bg-white text-black text-[10px] md:text-[11px] font-normal px-3 md:px-4 py-1 md:py-1.5 rounded-full">
-             {dt("dashboard.text39")} </span>
-          <div style={{ textShadow: "0 2px 22px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.4)" }}>
-            <p className="text-white font-normal leading-[1.15]" style={{ fontSize: "clamp(18px, 3.2vw, 44px)" }}>
-               {dt("dashboard.text40")} </p>
-            <p
-              className="text-white"
-              style={{
-                fontFamily: "'WelthCatritz', serif",
-                fontSize: "clamp(18px, 3.2vw, 44px)",
-                fontStyle: "italic",
-                fontWeight: 400,
-                lineHeight: 1.05,
-              }}
-            >
-               {dt("dashboard.text41")} </p>
-          </div>
+        {/* Texto como en la portada: píldora y palabra arriba-izquierda, cursiva abajo-derecha */}
+        <div className="absolute top-[11%] left-[1.5%] flex flex-col items-start gap-1">
+          <span className="inline-flex items-center bg-white text-black text-[10px] md:text-sm font-normal px-3 md:px-4 py-0.5 md:py-1 rounded-full">
+            {dt("dashboard.text39")}
+          </span>
+          <p className="text-white font-light leading-none tracking-tight" style={{ fontSize: "clamp(34px, 7.5vw, 84px)" }}>
+            {dt("dashboard.text40")}
+          </p>
         </div>
+        <p
+          className="absolute bottom-[17%] right-[4%] text-white"
+          style={{ fontFamily: "'WelthCatritz', serif", fontSize: "clamp(34px, 7.5vw, 84px)", fontStyle: "italic", fontWeight: 400, lineHeight: 1 }}
+        >
+          {dt("dashboard.text41")}
+        </p>
       </motion.button>
 
       {/* Boards Carousel */}
