@@ -19,15 +19,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { getFlowSession } from "@/lib/userFlow";
 import logoImg from "@/assets/logo.webp";
 import creadoresHeroImg from "@/assets/creadores-hero-grupo.jpg";
-import brand1 from "@/assets/miiles/brands/brand1.svg";
-import brand2 from "@/assets/miiles/brands/brand2.svg";
-import brand3 from "@/assets/miiles/brands/brand3.svg";
-import brand4 from "@/assets/miiles/brands/brand4.svg";
-import brand5 from "@/assets/miiles/brands/brand5.svg";
-import brand6 from "@/assets/miiles/brands/brand6.svg";
+import { brandLogos } from "@/lib/brandLogos";
 import { MousePointer, Hand, Square, Type, ListTodo, Image as ImageIcon, SquareDashed, ArrowLeft, Settings2, Share2, Undo2, Redo2, PanelRight, Plus, Minus, Gift, Link2, Percent, Users, Check } from "lucide-react";
-
-const brandLogos = [brand1, brand2, brand3, brand4, brand5, brand6];
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText, CustomEase, MorphSVGPlugin);
 if (!CustomEase.get("osmo-ease")) {

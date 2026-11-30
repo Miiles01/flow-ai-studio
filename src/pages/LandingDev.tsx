@@ -8,12 +8,7 @@ import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { SplitText } from "gsap/SplitText";
 import { CustomEase } from "gsap/CustomEase";
 import { InertiaPlugin } from "gsap/InertiaPlugin";
-import brand1 from "@/assets/miiles/brands/brand1.svg";
-import brand2 from "@/assets/miiles/brands/brand2.svg";
-import brand3 from "@/assets/miiles/brands/brand3.svg";
-import brand4 from "@/assets/miiles/brands/brand4.svg";
-import brand5 from "@/assets/miiles/brands/brand5.svg";
-import brand6 from "@/assets/miiles/brands/brand6.svg";
+import { brandLogos } from "@/lib/brandLogos";
 
 import MorphNavbar from "@/components/MorphNavbar";
 import LandingFooter from "@/components/LandingFooter";
@@ -21,8 +16,6 @@ import HeroPrompt from "@/components/landing/HeroPrompt";
 import HomeSections from "@/components/landing/HomeSections";
 import { usePageSeo } from "@/hooks/usePageSeo";
 // Graphic assets copied from Downloads
-
-const brandLogos = [brand1, brand2, brand3, brand4, brand5, brand6];
 
 const swirlImages = [
   "/bonito/1.png",
