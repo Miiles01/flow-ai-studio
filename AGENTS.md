@@ -1,4 +1,5 @@
 # Architecture rules
+- Component detail workspaces share the existing static catalogue and code cache; slug-keyed previews reset media, while library filters stay local across selection. This preserves downloads and isolates navigation from playback state.
 - Admin user-flow geometry and locale keys live in one typed catalogue; visits use an allowlisted write-only RPC and aggregate reads require the existing server-verified admin token, so anonymous tracking never exposes customer events.
 
 - Published page visits are stored as owner-scoped UTC daily totals; dashboard aggregation uses the shared 30-day series helper and must not turn failed reads into zero visits.
