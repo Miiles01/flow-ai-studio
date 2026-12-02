@@ -10,15 +10,21 @@ const ProTrialCodeForm = ({ onValid }: { onValid: (code: string) => void }) => {
   const [code, setCode] = useState("");
   const [checking, setChecking] = useState(false);
   const [invalid, setInvalid] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!code.trim()) return;
     setChecking(true);
     setInvalid(false);
-    const ok = await checkProTrialCode(code);
+    setFailed(false);
+    const status = await checkProTrialCode(code);
     setChecking(false);
-    if (!ok) {
+    if (status === "error") {
+      setFailed(true);
+      return;
+    }
+    if (status === "invalid") {
       setInvalid(true);
       return;
     }
@@ -37,12 +43,13 @@ const ProTrialCodeForm = ({ onValid }: { onValid: (code: string) => void }) => {
           aria-label={t("protrial.codeLabel")}
           placeholder={t("protrial.codePlaceholder")}
           value={code}
-          onChange={(e) => { setCode(e.target.value); setInvalid(false); }}
+          onChange={(e) => { setCode(e.target.value); setInvalid(false); setFailed(false); }}
           className="pl-12 h-14 bg-transparent border-border rounded-full uppercase tracking-widest placeholder:normal-case placeholder:tracking-normal"
           required
         />
       </div>
       {invalid && <p role="alert" className="text-center text-sm text-red-500 font-light">{t("protrial.codeInvalid")}</p>}
+      {failed && <p role="alert" className="text-center text-sm text-red-500 font-light">{t("protrial.codeCheckFailed")}</p>}
       <div className="flex justify-center pt-2">
         <button
           type="submit"

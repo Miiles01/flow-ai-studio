@@ -27,5 +27,6 @@
   "codeContinue": "Continuar",
   "codeInvalid": "Ese código no es válido. Revísalo e intenta de nuevo.",
   "changeCode": "Usar otro código",
-  "invalidCode": "Tu código ya no es válido. Escríbelo de nuevo."
+  "invalidCode": "Tu código ya no es válido. Escríbelo de nuevo.",
+  "codeCheckFailed": "No pudimos revisar tu código por un problema de conexión. Intenta de nuevo en un momento."
 }
