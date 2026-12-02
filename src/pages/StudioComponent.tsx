@@ -95,7 +95,7 @@ export default function StudioComponentPage() {
       </div>
       <Button variant="secondary" onClick={() => setLibraryOpen(true)} className="shrink-0 hover:translate-y-0 lg:hidden"><Library />{label("explore")}</Button>
     </header>
-    <main className="relative z-10 grid flex-1 gap-5 px-4 pb-5 md:px-6 lg:min-h-0 lg:grid-cols-[240px_minmax(0,1fr)_300px] xl:grid-cols-[260px_minmax(0,1fr)_330px]">
+    <main className="relative z-10 grid flex-1 gap-5 px-4 pb-5 md:px-6 lg:min-h-0 lg:grid-cols-[300px_minmax(0,1fr)_300px] xl:grid-cols-[340px_minmax(0,1fr)_330px]">
       <aside className="studio-component-panel hidden min-h-0 overflow-hidden rounded-lg bg-card/95 lg:block"><ComponentLibrary {...libraryProps} /></aside>
       <ComponentPreview key={c.slug} component={c} />
       <aside ref={detailsRef} className="studio-component-panel panel-scrollbar min-w-0 space-y-6 rounded-lg bg-card/95 p-5 lg:min-h-0 lg:overflow-y-auto xl:p-6">
