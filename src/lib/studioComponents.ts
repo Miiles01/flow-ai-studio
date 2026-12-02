@@ -50,7 +50,15 @@ export function fetchComponentCode(c: StudioComponent): Promise<string> {
 }
 
 /** Copia texto al portapapeles; si el navegador lo bloquea (p. ej. dentro de un iframe), usa un textarea. */
-export async function copyText(text: string): Promise<void> {
+export async function copyText(input: string | Promise<string>): Promise<void> {
+  // ClipboardItem with a pending promise keeps the click's permission while the code loads (Safari, iframes).
+  if (typeof input !== "string" && typeof ClipboardItem !== "undefined" && navigator.clipboard?.write) {
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ "text/plain": input.then((t) => new Blob([t], { type: "text/plain" })) })]);
+      return;
+    } catch { /* fall through */ }
+  }
+  const text = await input;
   try {
     await navigator.clipboard.writeText(text);
     return;

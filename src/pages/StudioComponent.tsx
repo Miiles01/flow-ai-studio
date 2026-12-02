@@ -54,8 +54,8 @@ export default function StudioComponentPage() {
     if (!c || busy) return;
     setBusy("copy");
     try {
-      const code = await fetchComponentCode(c);
-      await copyText(buildComponentPrompt(c, code));
+      const comp = c;
+      await copyText(fetchComponentCode(comp).then((code) => buildComponentPrompt(comp, code)));
       setCopiedSlug(c.slug);
       toast.success(label("copied"));
       clearTimeout(copiedTimer.current);
