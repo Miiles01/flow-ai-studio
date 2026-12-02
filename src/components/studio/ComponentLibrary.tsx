@@ -44,7 +44,7 @@ export function ComponentLibrary({ selectedSlug, query, filter, onQuery, onFilte
       </div>
     </div>
     <div ref={list} className="panel-scrollbar relative min-h-0 flex-1 overflow-y-auto px-2 pb-3">
-      <p className="px-2 pb-3 pt-1 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">{filters.find(f => f.id === filter)?.name}</p>
+      <p className="px-2 pb-3 pt-1 text-[11px] text-muted-foreground">{filters.find(f => f.id === filter)?.name}</p>
       {items.length ? <div className="grid grid-cols-2 gap-2.5 px-1">{items.map(c => <button key={c.slug} type="button" onClick={() => onSelect(c.slug)} aria-current={selectedSlug === c.slug ? "true" : undefined} className={`group rounded-[18px] border p-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${selectedSlug === c.slug ? "border-foreground/70 bg-muted" : "border-border hover:bg-muted/60"}`}>
         <span className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-xl bg-muted text-muted-foreground">
           <Film className="absolute h-5 w-5" />
