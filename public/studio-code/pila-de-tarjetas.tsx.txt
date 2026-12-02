@@ -1,0 +1,162 @@
+/* ============================================================================
+   CÓMO USAR ESTE COMPONENTE (instrucciones para tu asistente de IA:
+   Claude, Codex, Gemini, Cursor, Antigravity o cualquier otro)
+   ----------------------------------------------------------------------------
+   - Componente de Remotion (React) para video vertical 1080×1920 a 30 fps.
+     Si el proyecto no tiene Remotion, créalo (npx create-video@latest), copia este
+     archivo en src/ y registra una <Composition> de cardStackDuration(props) cuadros.
+   - Pila de tarjetas: un mazo de portadas verticales (3:4, esquinas redondeadas, sin sombra,
+     fondo blanco) apiladas como escalera: se ven 4 tarjetas a la vez. La de enfrente va completa; cada una detrás se corre
+     un paso, es un poco más chica y más oscura. Cada ciclo la de enfrente sale, las demás
+     avanzan un lugar (posición, tamaño y brillo juntos) y la que salió vuelve al fondo
+     apareciendo poco a poco: el bucle es perfecto (dura tarjetas × ciclo).
+   - "items": portadas (src) o tarjetas de color con ícono.
+   - "variant": "01" … "15" (presets de dirección, ritmo y salida; ver VARIANTES) o usa
+     las props sueltas para armar la tuya: count, cycle (s), hold (0-1 del ciclo quieta),
+     step ({x, y} px por capa), shrink y darken (por capa), cardWidth, exit, continuous.
+   - Para renderizar: npx remotion render src/index.ts Stack-15 out/video.mp4
+   ========================================================================== */
+// Pila de tarjetas (Remotion) · Miiles Estudio · 15 variantes de mazo en bucle
+import React from "react";
+import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig, Img, staticFile } from "remotion";
+
+// Archivos: si la ruta empieza con http se usa tal cual (los ejemplos viven en wearemiiles.com y funcionan sin copiar nada);
+// si es una ruta local (p. ej. "fotos/mia.jpg"), se busca en la carpeta public/ de tu proyecto.
+const archivo = (p: string) => (/^https?:\/\//.test(p) ? p : staticFile(p));
+
+
+// ---- Tarjetas (foto, o color con ícono SVG) ----
+export type Card = { src?: string; color?: string; icon?: string; iconColor?: string };
+
+/** Contenido de una tarjeta: foto, o color sólido con un ícono SVG de una tinta. */
+export const CardFace: React.FC<{ item: Card; iconSize?: string }> = ({ item, iconSize = "40%" }) => (
+  <>
+    {item.src && <Img src={item.src.startsWith("http") ? item.src : archivo(item.src)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}
+    {item.icon && (
+      <div
+        style={{
+          position: "absolute", left: "50%", top: "50%", width: iconSize, aspectRatio: "1 / 1",
+          transform: "translate(-50%, -50%)", background: item.iconColor ?? "#fff",
+          WebkitMaskImage: `url(${archivo(item.icon)})`, maskImage: `url(${archivo(item.icon)})`,
+          WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat",
+          WebkitMaskPosition: "center", maskPosition: "center",
+        }}
+      />
+    )}
+  </>
+);
+
+export const exampleItems: Card[] = [
+  { src: "https://wearemiiles.com/studio/componentes/assets/foto.jpg" },
+  { color: "#4059F1", icon: "https://wearemiiles.com/studio/componentes/assets/estrella.svg", iconColor: "#FCB5B9" },
+  { src: "https://wearemiiles.com/studio/componentes/assets/rosa.jpg" },
+  { color: "#FCB5B9", icon: "https://wearemiiles.com/studio/componentes/assets/flor.svg", iconColor: "#4059F1" },
+  { src: "https://wearemiiles.com/studio/componentes/assets/azul.jpg" },
+  { color: "#1C1E2A", icon: "https://wearemiiles.com/studio/componentes/assets/miiles.svg", iconColor: "#FCB5B9" },
+  { color: "#4059F1", icon: "https://wearemiiles.com/studio/componentes/assets/flor.svg", iconColor: "#FFFFFF" },
+  { src: "https://wearemiiles.com/studio/componentes/assets/gorra.jpg" },
+  { color: "#FCB5B9", icon: "https://wearemiiles.com/studio/componentes/assets/estrella.svg", iconColor: "#1C1E2A" },
+  { src: "https://wearemiiles.com/studio/componentes/assets/azul.jpg" },
+];
+
+
+type Salida = "baja" | "sube-escala" | "cae" | "corte" | "sube" | "deriva" | "diagonal" | "izquierda" | "fade";
+export type StackVariant = "01" | "02" | "03" | "04" | "05" | "06" | "07" | "08" | "09" | "10" | "11" | "12" | "13" | "14" | "15";
+type Config = {
+  count: number; cycle: number; hold: number; step: { x: number; y: number }; shrink: number; darken: number;
+  cardWidth: number; exit: Salida; continuous?: boolean; front?: { x: number; y: number }; tilt?: number;
+};
+
+// Nombres en la galería: 02 Pila que cae · 03 Pila que se eleva · 04 Pila compacta · 05 Abanico que cae ·
+// 07 Pila con barrido · 14 Pila en diagonal · 15 Fila de portadas.
+// Presets (tarjetas, segundos por ciclo, hacia dónde sube la escalera y cómo sale la de enfrente).
+// Lógica Miiles: la escalera se ve (4-5 tarjetas a la vista), fondo blanco, esquinas redondeadas,
+// curva con carácter (como Stack slider) y salidas amplias con un poco de giro.
+export const VARIANTES: Record<StackVariant, Config> = {
+  "01": { count: 6, cycle: 1.8, hold: 0.35, step: { x: 0, y: -70 }, shrink: 0.07, darken: 0.03, cardWidth: 480, exit: "baja" },
+  "02": { count: 6, cycle: 1.8, hold: 0.35, step: { x: 0, y: -80 }, shrink: 0.07, darken: 0.03, cardWidth: 640, exit: "baja" },
+  "03": { count: 6, cycle: 1.4, hold: 0.3, step: { x: 0, y: 70 }, shrink: 0.07, darken: 0.03, cardWidth: 600, exit: "sube-escala" },
+  "04": { count: 6, cycle: 1.4, hold: 0.3, step: { x: 0, y: -48 }, shrink: 0.06, darken: 0.03, cardWidth: 600, exit: "sube-escala" },
+  "05": { count: 6, cycle: 2.2, hold: 0.35, step: { x: 0, y: -120 }, shrink: 0.07, darken: 0.03, cardWidth: 600, exit: "cae", tilt: 3, front: { x: 0, y: 50 } },   // la de enfrente casi al centro (la escalera sube por arriba)
+  "06": { count: 6, cycle: 2.2, hold: 0.35, step: { x: 0, y: -100 }, shrink: 0.07, darken: 0.03, cardWidth: 460, exit: "cae" },
+  "07": { count: 6, cycle: 1.0, hold: 0.15, step: { x: 0, y: -64 }, shrink: 0.07, darken: 0.03, cardWidth: 600, exit: "corte" },
+  "08": { count: 8, cycle: 1.2, hold: 0.15, step: { x: 0, y: -46 }, shrink: 0.05, darken: 0.025, cardWidth: 600, exit: "corte" },
+  "09": { count: 6, cycle: 1.0, hold: 0.2, step: { x: 0, y: 66 }, shrink: 0.07, darken: 0.03, cardWidth: 600, exit: "sube" },
+  "10": { count: 6, cycle: 3.5, hold: 0, step: { x: 0, y: 70 }, shrink: 0.07, darken: 0.03, cardWidth: 480, exit: "deriva", continuous: true },
+  "11": { count: 6, cycle: 8 / 6, hold: 0, step: { x: 0, y: 52 }, shrink: 0.06, darken: 0.03, cardWidth: 600, exit: "deriva", continuous: true },
+  "12": { count: 6, cycle: 1.5, hold: 0, step: { x: 0, y: -52 }, shrink: 0.06, darken: 0.03, cardWidth: 600, exit: "sube", continuous: true },
+  "13": { count: 6, cycle: 1.6, hold: 0.35, step: { x: -44, y: -44 }, shrink: 0.05, darken: 0.03, cardWidth: 600, exit: "fade" },
+  "14": { count: 6, cycle: 1.2, hold: 0.3, step: { x: -70, y: -70 }, shrink: 0.06, darken: 0.03, cardWidth: 560, exit: "diagonal" },
+  "15": { count: 6, cycle: 2.0, hold: 0.4, step: { x: 92, y: 0 }, shrink: 0.07, darken: 0.03, cardWidth: 560, exit: "izquierda" },
+};
+
+export type CardStackProps = { items: Card[]; variant?: StackVariant; background?: string } & Partial<Config>;
+
+const CUBIC = Easing.bezier(0.83, 0, 0.17, 1);   // misma curva que Stack slider: arranca y frena con carácter
+const cfgDe = (p: CardStackProps): Config => ({ ...VARIANTES[p.variant ?? "15"], ...Object.fromEntries(Object.entries(p).filter(([k, v]) => v !== undefined && k in VARIANTES["01"])) } as Config);
+
+export function cardStackDuration(p: CardStackProps) {
+  const c = cfgDe(p);
+  return Math.round(c.count * c.cycle * 30);
+}
+
+export const CardStack: React.FC<CardStackProps> = (props) => {
+  const { items, background = "#FFFFFF" } = props;
+  const c = cfgDe(props);
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const n = c.count;
+  const ciclo = c.cycle * fps;
+  const paso = Math.floor(frame / ciclo);
+  const t = (frame - paso * ciclo) / ciclo;                       // 0-1 dentro del ciclo
+  const mov = c.continuous ? t : CUBIC(Math.max(0, Math.min(1, (t - c.hold) / (1 - c.hold))));
+  const p = paso + mov;                                            // posición del mazo (cuántas han salido)
+  const w = c.cardWidth, h = (w * 4) / 3;
+  // la escalera completa (≈4 capas a la vista) queda centrada en el cuadro
+  const VISIBLES = 4;
+  const cx = width / 2 + (c.front?.x ?? -c.step.x * (VISIBLES - 1) / 2), cy = height / 2 + (c.front?.y ?? -c.step.y * (VISIBLES - 1) / 2);
+
+  const fichas = Array.from({ length: n }, (_, i) => {
+    let d = ((i - p) % n + n) % n;                                 // lugar en el mazo (0 = enfrente)
+    let sale = 0;                                                  // 0-1: la de enfrente saliendo
+    if (d > n - 1) { sale = n - d; d = 0; }                        // acaba de dejar el frente
+    // al volver al fondo aparece poco a poco (último lugar = invisible)
+    const entra = Math.max(0, Math.min(1, n - 1 - d));
+    // capas más allá de las visibles se desvanecen (la escalera se lee limpia)
+    const lejos = Math.max(0, Math.min(1, VISIBLES + 0.5 - d));
+    let x = c.step.x * d, y = c.step.y * d, escala = 1 - c.shrink * d, brillo = 1 - c.darken * d, op = (d > n - 2 ? entra : 1) * lejos, giro = (c.tilt ?? 0) * d * (i % 2 === 0 ? 1 : -1);   // abanico: cada tarjeta se ladea siempre hacia su mismo lado y se endereza al llegar al frente
+    if (sale > 0) {
+      const s = sale;
+      switch (c.exit) {
+        case "baja": y += 760 * Easing.in(Easing.cubic)(s); giro = 8 * s; op = 1 - s * s; break;
+        case "sube-escala": y -= 520 * s; escala *= 1 + 0.12 * s; giro = -4 * s; op = 1 - s; break;
+        case "cae": y += 1900 * Easing.in(Easing.quad)(s); giro = 14 * s; break;
+        case "corte": x -= 1300 * Easing.in(Easing.cubic)(s); giro = -8 * s; break;
+        case "sube": y -= 980 * Easing.in(Easing.cubic)(s); giro = -7 * s; op = 1 - s * s; break;
+        case "deriva": y += 560 * s; giro = 5 * s; op = 1 - s; break;
+        case "diagonal": x += 760 * Easing.in(Easing.cubic)(s); y += 760 * Easing.in(Easing.cubic)(s); giro = 10 * s; break;
+        case "izquierda": x -= w * 1.15 * Easing.in(Easing.cubic)(s); giro = -6 * s; op = 1 - s * s; break;
+        case "fade": op = 1 - s; escala *= 1 + 0.1 * s; break;
+      }
+    }
+    return { i, d: sale > 0 ? -sale : d, x, y, escala, brillo, op, giro };
+  }).sort((a, b) => b.d - a.d);                                     // las de atrás primero
+
+  return (
+    <AbsoluteFill style={{ background, overflow: "hidden" }}>
+      {fichas.map((f) => {
+        const item = items[f.i % items.length];
+        return (
+          <div key={f.i} style={{
+            position: "absolute", left: cx - w / 2, top: cy - h / 2, width: w, height: h, overflow: "hidden", borderRadius: 28,
+            background: item.color ?? "#EEEFF2", opacity: f.op,
+            transform: `translate(${f.x}px, ${f.y}px) scale(${f.escala}) rotate(${f.giro}deg)`,
+            filter: f.brillo < 0.999 ? `brightness(${Math.max(0, f.brillo)})` : undefined,
+          }}>
+            <CardFace item={item} />
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
