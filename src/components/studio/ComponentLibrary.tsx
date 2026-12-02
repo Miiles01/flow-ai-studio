@@ -33,7 +33,7 @@ export function ComponentLibrary({ selectedSlug, query, filter, onQuery, onFilte
   ];
   return <div className="flex h-full min-h-0 flex-col text-foreground">
     <div className="shrink-0 space-y-4 px-4 pb-4 pt-5">
-      <div className="flex items-baseline gap-2.5"><h2 className="text-3xl font-normal leading-none text-foreground" style={{ fontFamily: "'WelthCatritz', serif" }}>{label("library")}</h2><span className="text-xs tabular-nums tracking-wider text-muted-foreground">{items.length}</span></div>
+      <div className="flex items-baseline gap-2.5"><h2 className="text-3xl font-normal leading-none text-foreground" style={{ fontFamily: "'WelthCatritz', serif" }}>{label("library")}</h2></div>
       <div className="relative">
         <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
         <Input value={query} onChange={e => onQuery(e.target.value)} placeholder={label("search")} aria-label={label("search")} className="h-10 rounded-md bg-muted pl-9 pr-9 text-sm text-foreground focus-visible:ring-1 focus-visible:ring-ring" />
