@@ -52,7 +52,7 @@ export function ComponentLibrary({ selectedSlug, query, filter, onQuery, onFilte
         </span>
         <span className="block px-1 pt-2 text-sm font-normal leading-tight text-foreground line-clamp-2">{c.title}</span>
         <span className="block px-1 pb-0.5 pt-0.5 text-[11px] font-light text-muted-foreground">{label(componentKind(c))}</span>
-      </button>)}</div>) : <div className="py-10 text-center"><p className="text-sm text-muted-foreground">{label("empty")}</p><Button variant="link" onClick={() => { onQuery(""); onFilter("all"); }}>{label("clear")}</Button></div>}
+      </button>)}</div> : <div className="py-10 text-center"><p className="text-sm text-muted-foreground">{label("empty")}</p><Button variant="link" onClick={() => { onQuery(""); onFilter("all"); }}>{label("clear")}</Button></div>}
     </div>
   </div>;
 }
