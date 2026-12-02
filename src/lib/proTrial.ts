@@ -47,10 +47,12 @@ export async function checkProTrialCode(code: string): Promise<"valid" | "invali
 
 /** Grants the free Pro trial to the signed-in user (valid code, once per account — decided by the server). */
 export async function claimProTrial(code: string): Promise<ProTrialResult | null> {
-  const { data, error } = await supabase.rpc("claim_pro_trial", { p_code: normalizeCode(code) });
-  if (error) {
+  const p_code = normalizeCode(code);
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const { data, error } = await supabase.rpc("claim_pro_trial", { p_code });
+    if (!error) return data as unknown as ProTrialResult;
     console.error("claim_pro_trial error:", error);
-    return null;
+    await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
   }
-  return data as unknown as ProTrialResult;
+  return null;
 }

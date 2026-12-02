@@ -42,10 +42,14 @@ const ProTrial = () => {
         toast.error(t("protrial.invalidCode"));
         return;
       }
-      clearProTrialCode();
       if (!result) {
+        // Connection problem: keep the code so reloading this page tries again.
+        claiming.current = false;
         toast.error(t("protrial.error"));
-      } else if (result.granted) {
+        return;
+      }
+      clearProTrialCode();
+      if (result.granted) {
         const until = result.expires_at
           ? new Date(result.expires_at).toLocaleDateString(LOCALE_OF[langOf(i18n.language)], { day: "numeric", month: "long" })
           : "";
