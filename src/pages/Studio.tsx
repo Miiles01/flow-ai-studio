@@ -12,6 +12,7 @@ import MyPages from "@/components/studio/MyPages";
 import StudioComponentCard from "@/components/studio/StudioComponentCard";
 import { ScenesBanner } from "@/components/studio/ScenesBanner";
 import { COMPONENT_CATEGORIES, STUDIO_COMPONENTS, type StudioComponent } from "@/lib/studioComponents";
+import { isScene } from "@/lib/studioComponentLibrary";
 import i18n, { pickLang } from "@/i18n";
 
 
@@ -139,9 +140,9 @@ export default function Studio() {
     };
   }, [hash, loading]);
   const list = templates;
-  // Escenas (partes de un Reel) van en su propia sección, antes de Componentes
-  const escenas = STUDIO_COMPONENTS.filter((c) => c.category === "Escena");
-  const componentes = STUDIO_COMPONENTS.filter((c) => c.category !== "Escena");
+  // Escenas (partes de un Reel) van en su propia sección, antes de Componentes. No es una categoría: se reconocen por su slug.
+  const escenas = STUDIO_COMPONENTS.filter(isScene);
+  const componentes = STUDIO_COMPONENTS.filter((c) => !isScene(c));
 
   return (
     <div className="p-8 md:px-12 md:pb-12 md:pt-24 max-w-5xl mx-auto space-y-12">
@@ -164,7 +165,7 @@ export default function Studio() {
         <div className="space-y-8">
           {/* Arriba, el banner con el título y el video; abajo, las escenas con la misma estructura que Componentes */}
           <ScenesBanner />
-          <SeccionAnimaciones items={escenas} categorias={COMPONENT_CATEGORIES.filter((cat) => cat.id === "Escena")} />
+          <SeccionAnimaciones items={escenas} categorias={[]} />
         </div>
       )}
 
@@ -172,7 +173,7 @@ export default function Studio() {
       <div id="componentes" className="scroll-mt-24">
       <SeccionAnimaciones
         items={componentes}
-        categorias={COMPONENT_CATEGORIES.filter((cat) => cat.id !== "Escena")}
+        categorias={COMPONENT_CATEGORIES}
         titulo={{ es: "Componentes", en: "Components", pt: "Componentes", fr: "Composants" }}
         subtitulo={{ es: "Animaciones de video listas para copiar y pegar en tu asistente de IA", en: "Video animations ready to copy and paste into your AI assistant", pt: "Animações de vídeo prontas para copiar e colar no seu assistente de IA", fr: "Des animations vidéo prêtes à copier-coller dans votre assistant IA" }}
       />

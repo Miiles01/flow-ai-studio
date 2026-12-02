@@ -6,7 +6,7 @@ import i18n from "@/i18n";
 export type StudioComponent = {
   slug: string;
   title: string;
-  category: string; // uno de COMPONENT_CATEGORIES (Carrusel, Galería, Texto, Elemento, Transición, Escena)
+  category: string; // uno de COMPONENT_CATEGORIES (Carrusel, Galería, Texto, Elemento, Transición)
   description: string;
   preview_video_url: string; // formato vertical 9:16
   poster_url?: string | null;
@@ -27,7 +27,6 @@ export const COMPONENT_CATEGORIES: { id: string; es: string; en: string; pt: str
   { id: "Texto", es: "Texto", en: "Text", pt: "Texto", fr: "Texte" },
   { id: "Elemento", es: "Elementos", en: "Elements", pt: "Elementos", fr: "Éléments" },
   { id: "Transición", es: "Transiciones", en: "Transitions", pt: "Transições", fr: "Transitions" },
-  { id: "Escena", es: "Escenas", en: "Scenes", pt: "Cenas", fr: "Scènes" },
 ];
 
 /**
