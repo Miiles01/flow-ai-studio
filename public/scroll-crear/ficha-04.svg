@@ -1,0 +1,11 @@
+<svg width="500" height="500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500"><rect width="500" height="500" fill="#1C1E2A"/>
+<text x="46" y="96" font-family="Inter,Helvetica,Arial,sans-serif" font-size="38" font-weight="500" fill="#fff">Lista de tareas</text>
+<circle cx="68" cy="180" r="17" fill="#FCB5B9"/>
+<path d="M60 180l6 6 12-13" stroke="#1C1E2A" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="102" y="172" width="320" height="7" rx="3.5" fill="#FCB5B9" opacity=".85"/>
+<circle cx="68" cy="248" r="17" fill="none" stroke="#575C6B" stroke-width="4"/>
+<rect x="102" y="240" width="250" height="7" rx="3.5" fill="#575C6B"/>
+<circle cx="68" cy="316" r="17" fill="none" stroke="#575C6B" stroke-width="4"/>
+<rect x="102" y="308" width="300" height="7" rx="3.5" fill="#575C6B"/>
+<circle cx="68" cy="384" r="17" fill="none" stroke="#575C6B" stroke-width="4"/>
+<rect x="102" y="376" width="200" height="7" rx="3.5" fill="#575C6B"/></svg>

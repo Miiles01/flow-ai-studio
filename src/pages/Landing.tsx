@@ -10,7 +10,7 @@ import { brandLogos } from "@/lib/brandLogos";
 
 import LandingNavbar from "@/components/LandingNavbar";
 import LandingFooter from "@/components/LandingFooter";
-import TemplateCarousel from "@/components/landing/TemplateCarousel";
+import CrearScrollSection from "@/components/landing/CrearScrollSection";
 // HeroPrompt (el campo de la portada) se conserva en src/components/landing/HeroPrompt.tsx — oculto por decisión del usuario.
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -258,9 +258,7 @@ const Landing = () => {
                 </Button>
               </div>
 
-              <div className="mt-10 md:mt-14 w-screen max-w-none">
-                <TemplateCarousel />
-              </div>
+              {/* El carrusel de plantillas (TemplateCarousel) se quitó: ahora manda la animación «Crear» de abajo */}
 
               {/* BRAND CAROUSEL (Moved into Hero) */}
               <div className="w-full pt-12 md:pt-16 pb-6">
@@ -280,6 +278,9 @@ const Landing = () => {
 
             </div>
           </section>
+
+          {/* «CREAR»: fichas girando alrededor de la chica, atado al scroll (debajo de «Elegido por») */}
+          <CrearScrollSection />
 
           {/* QUÉ VAS A CREAR · PLANES · PREGUNTAS FRECUENTES */}
           <HomeSections
