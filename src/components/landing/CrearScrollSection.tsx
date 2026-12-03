@@ -195,7 +195,33 @@ const CrearScrollSection = () => {
       return () => { window.removeEventListener("resize", onResize); stop(); };
     }
 
-    /* ---------- Scroll ---------- */
+    /* ---------- Celular: corre sola, como un video ----------
+       En celular el scroll atado al pin se trababa: aquí la imagen se queda
+       quieta a tamaño completo y, al entrar a la sección, se escribe la palabra
+       y el carrusel pasa una vez solo. Al salir se reinicia y vuelve a correr
+       la próxima vez que se llegue. */
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      const DURACION = 9000; // ms del recorrido completo del tren
+      comp.style.setProperty("--card-scale", "1");
+      let raf = 0, t0 = 0;
+      const startRp = RP_ANTES, endRp = RP_EXTREMO;
+      render(startRp);
+      const frame = (now: number) => {
+        if (!t0) t0 = now;
+        const u = Math.min(1, (now - t0) / DURACION);
+        render(startRp + u * (endRp - startRp));
+        if (u < 1) raf = requestAnimationFrame(frame);
+      };
+      const play = () => { cancelAnimationFrame(raf); t0 = 0; raf = requestAnimationFrame(frame); playType(); };
+      const reset = () => { cancelAnimationFrame(raf); render(startRp); playReverse(); };
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) play(); else reset(); });
+      }, { threshold: 0.45 });
+      io.observe(comp);
+      return () => { io.disconnect(); cancelAnimationFrame(raf); stop(); };
+    }
+
+    /* ---------- Scroll (compu y tablet) ---------- */
     const clamp = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
     const update = () => {
       const vh = window.innerHeight, rect = root.getBoundingClientRect();
@@ -230,9 +256,15 @@ const CrearScrollSection = () => {
   }, [word, lang]);
 
   return (
-    <div ref={rootRef} className="crear-scroll relative z-10 w-full bg-white" style={{ height: "360svh", overflowX: "clip" }}>
+    <div ref={rootRef} className="crear-scroll relative z-10 w-full bg-white" style={{ overflowX: "clip" }}>
       <style>{`
+        .crear-scroll{height:360svh}
         .crear-scroll .crear-stage{height:100svh;display:grid;place-items:center;overflow:visible}
+        @media (max-width:767px){
+          .crear-scroll{height:auto}
+          .crear-scroll .crear-stage{height:auto;padding:10vh 0}
+          .crear-scroll .crear-comp{--card-scale:1}
+        }
         .crear-scroll .crear-comp{position:relative;width:min(88vw,60svh);aspect-ratio:3/4;overflow:visible;background:#0a4d8f;container-type:size;--card-scale:.72;transform:scale(var(--card-scale));will-change:transform}
         .crear-scroll .capa{position:absolute;inset:0}
         .crear-scroll .capa img{width:100%;height:100%;object-fit:cover;display:block}
