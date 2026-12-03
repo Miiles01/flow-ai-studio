@@ -1594,5 +1594,41 @@
       "TILT: cuánto se inclina; RADIO: qué tan ancha es",
       "LENTO: qué tan lento pasa por enfrente; VUELTAS siempre en número entero"
     ]
+  },
+  {
+    "slug": "texto-repetido",
+    "title": "Texto repetido",
+    "category": "Texto",
+    "description": "El logo aparece grande y se encoge; detrás, los renglones de una frase entran de lado, alternando izquierda y derecha, mientras todo se aleja hasta formar un mosaico.",
+    "preview_video_url": "https://wearemiiles.com/studio/componentes/texto-repetido.mp4",
+    "poster_url": "https://wearemiiles.com/studio/componentes/texto-repetido.jpg",
+    "code_url": "https://wearemiiles.com/studio/componentes/texto-repetido.tsx.txt",
+    "code_filename": "TextoRepetido.tsx",
+    "stack": "Remotion + React, 1080×1920 a 30 fps",
+    "instruction": "Si no tengo un proyecto de Remotion, créalo; registra la composición en 1080×1920 a 30 fps y usa textoRepetidoDuration como duración. Cambia line1 y line2 por mi frase. Sigue el bloque «Cómo usar este componente» del código para personalizarla.",
+    "customize": [
+      "line1 y line2: las dos líneas de la frase",
+      "color: color del texto",
+      "logo, logoColor y logoBg: tu logo y su cuadro",
+      "background: color de fondo"
+    ]
+  },
+  {
+    "slug": "columna-de-imagenes",
+    "title": "Columna de imágenes",
+    "category": "Galería",
+    "description": "Seis fotos en 16:9 salen del centro por pares y crecen hasta formar una escalera; en medio aparece el logo con dos palabras, todo con un zoom lento, y al final una foto completa empuja la columna.",
+    "preview_video_url": "https://wearemiiles.com/studio/componentes/columna-de-imagenes.mp4",
+    "poster_url": "https://wearemiiles.com/studio/componentes/columna-de-imagenes.jpg",
+    "code_url": "https://wearemiiles.com/studio/componentes/columna-de-imagenes.tsx.txt",
+    "code_filename": "ColumnaImagenes.tsx",
+    "stack": "Remotion + React, 1080×1920 a 30 fps",
+    "instruction": "Si no tengo un proyecto de Remotion, créalo; registra la composición en 1080×1920 a 30 fps y usa columnaImagenesDuration como duración. Pon mis fotos en public/ y cámbialas en images y final. Sigue el bloque «Cómo usar este componente» del código para personalizarla.",
+    "customize": [
+      "images: las 6 fotos (o colores con ícono)",
+      "final: la foto que queda a pantalla completa",
+      "left y right: las dos palabras junto al logo",
+      "logo, logoColor y logoBg: tu logo y su cuadro"
+    ]
   }
 ]
