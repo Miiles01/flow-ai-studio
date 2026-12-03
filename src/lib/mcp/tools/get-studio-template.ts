@@ -7,7 +7,7 @@ export default defineTool({
   title: "Obtener una plantilla de Estudio",
   description: "Obtiene información y enlaces de una plantilla del catálogo; no crea ni publica páginas de usuario.",
   inputSchema: { slug: z.string().min(1).max(120).describe("Identificador de una plantilla devuelto por list_studio_templates.") },
-  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   handler: ({ slug }) => {
     const template = templates.find((item) => item.slug === slug);
     if (!template) throw new ToolError("No encontramos esa plantilla en Estudio.");

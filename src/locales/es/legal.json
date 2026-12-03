@@ -32,7 +32,7 @@
     "text6": "6. Información de Contacto",
     "text7": "Privacidad y Seguridad",
     "text8": "Política de privacidad",
-    "text9": "Última actualización: 10 de junio de 2026. Tu privacidad es de vital importancia para nosotros. Entérate de cómo recopilamos y tratamos tus datos personales.",
+    "text9": "Última actualización: 3 de diciembre de 2026. Tu privacidad es de vital importancia para nosotros. Entérate de cómo recopilamos y tratamos tus datos personales.",
     "text10": "Índice",
     "text11": "Recopilamos información personal cuando la proporcionas directamente al registrarte en Miiles, como tu nombre, dirección de correo electrónico, y datos de perfil profesional o comercial.",
     "text12": "También recopilamos información de manera automática a través del uso de la Plataforma. Esto incluye datos técnicos de tu dispositivo, tu dirección IP, el tipo de navegador que utilizas, e información detallada de tu interacción con el lienzo y nuestras herramientas interactivas de IA.",
@@ -45,6 +45,8 @@
     "text19": "Dependiendo de tu ubicación geográfica, puedes contar con ciertos derechos sobre tus datos personales conforme a normativas de protección de datos (como el RGPD o leyes equivalentes). Estos derechos incluyen solicitar acceso a tus datos personales, la corrección de errores, o la eliminación total de tus registros en nuestra base de datos.",
     "text20": "Si deseas ejercitar cualquiera de tus derechos o solicitar la baja de tu cuenta y la remoción completa de tus datos personales, puedes gestionarlo directamente en la sección de perfil de tu cuenta o contactarnos mediante nuestro correo de soporte legal.",
     "text21": "Si tienes dudas, sugerencias o comentarios acerca de esta Política de Privacidad o la forma en que tratamos tus datos personales en la plataforma, no dudes en escribirnos a nuestro correo de contacto o soporte:",
-    "text22": "Soporte legal: legal@miiles.app"
+    "text22": "Soporte legal: legal@miiles.app",
+    "text23": "Si conectas Miiles con un asistente de IA (como ChatGPT de OpenAI o Claude), el asistente nos envía, con tu permiso y solo con tu sesión, lo necesario para cada acción: las plantillas que consultas y los archivos de las páginas que guardas o publicas. No recibimos tus conversaciones completas. Lo que escribes en el asistente lo trata su proveedor según su propia política de privacidad. Puedes desconectar el acceso cuando quieras desde el asistente.",
+    "text24": "Conservamos tus datos mientras tu cuenta esté activa. Las páginas que despublicas se guardan como borrador hasta que las borres. Si eliminas tu cuenta, borramos tus datos personales y tus archivos en un plazo máximo de 30 días, salvo lo que la ley nos obligue a conservar (por ejemplo, datos de facturación). Los registros técnicos se conservan como máximo 90 días."
   }
 }

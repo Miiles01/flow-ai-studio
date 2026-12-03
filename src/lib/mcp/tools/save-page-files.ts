@@ -17,7 +17,7 @@ export default defineTool({
       encoding: z.enum(["utf8", "base64"]).optional().describe("utf8 (por defecto) o base64."),
     })).min(1).max(MAX_FILES_PER_SAVE).describe("Archivos a guardar o reemplazar (máx. 50 por llamada, 3 MB cada uno)."),
   },
-  annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: true },
   handler: async ({ page_slug, title, template_slug, files }, ctx) => {
     const rows = files.map((f) => {
       const encoding = f.encoding ?? "utf8";

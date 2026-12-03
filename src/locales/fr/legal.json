@@ -32,7 +32,7 @@
     "text6": "6. Coordonnées",
     "text7": "Confidentialité et sécurité",
     "text8": "Politique de confidentialité",
-    "text9": "Dernière mise à jour : 10 juin 2026. Votre vie privée est essentielle pour nous. Découvrez comment nous collectons et traitons vos données personnelles.",
+    "text9": "Dernière mise à jour : 3 décembre 2026. Votre vie privée est essentielle pour nous. Découvrez comment nous collectons et traitons vos données personnelles.",
     "text10": "Sommaire",
     "text11": "Nous collectons les informations personnelles que vous fournissez directement lors de votre inscription sur Miiles, comme votre nom, votre adresse e-mail et les détails de votre profil professionnel ou d'entreprise.",
     "text12": "Nous collectons aussi des informations automatiquement lorsque vous utilisez la Plateforme. Cela inclut des données techniques sur votre appareil, votre adresse IP, le type de navigateur utilisé et des informations détaillées sur vos interactions avec le tableau et nos outils d'IA interactifs.",
@@ -45,6 +45,8 @@
     "text19": "Selon votre situation géographique, vous pouvez disposer de certains droits sur vos données personnelles en vertu des réglementations sur la protection des données (comme le RGPD ou des lois équivalentes). Ces droits comprennent la demande d'accès à vos données, la correction d'erreurs ou la suppression complète de vos informations de notre base de données.",
     "text20": "Si vous souhaitez exercer l'un de vos droits ou demander la fermeture de votre compte et la suppression complète de vos données personnelles, vous pouvez le faire directement dans la section profil de votre compte ou nous contacter à notre adresse e-mail juridique.",
     "text21": "Si vous avez des questions, suggestions ou commentaires sur cette Politique de confidentialité ou sur la manière dont nous traitons vos données personnelles sur la plateforme, écrivez-nous à notre adresse de contact ou d'assistance :",
-    "text22": "Assistance juridique : legal@miiles.app"
+    "text22": "Assistance juridique : legal@miiles.app",
+    "text23": "Si vous connectez Miiles à un assistant d'IA (comme ChatGPT d'OpenAI ou Claude), l'assistant nous envoie, avec votre autorisation et uniquement avec votre compte, ce dont chaque action a besoin : les modèles que vous consultez et les fichiers des pages que vous enregistrez ou publiez. Nous ne recevons pas vos conversations complètes. Ce que vous écrivez dans l'assistant est traité par son fournisseur selon sa propre politique de confidentialité. Vous pouvez déconnecter l'accès depuis l'assistant à tout moment.",
+    "text24": "Nous conservons vos données tant que votre compte est actif. Les pages que vous dépubliez restent enregistrées comme brouillons jusqu'à ce que vous les supprimiez. Si vous supprimez votre compte, nous supprimons vos données personnelles et vos fichiers dans un délai maximal de 30 jours, sauf ce que la loi nous oblige à conserver (par exemple, les données de facturation). Les journaux techniques sont conservés 90 jours au maximum."
   }
 }

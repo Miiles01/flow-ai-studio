@@ -32,7 +32,7 @@
     "text6": "6. Informações de Contato",
     "text7": "Privacidade e segurança",
     "text8": "Política de privacidade",
-    "text9": "Última atualização: 10 de junho de 2026. Sua privacidade é muito importante para nós. Saiba como coletamos e tratamos seus dados pessoais.",
+    "text9": "Última atualização: 3 de dezembro de 2026. Sua privacidade é muito importante para nós. Saiba como coletamos e tratamos seus dados pessoais.",
     "text10": "Índice",
     "text11": "Coletamos as informações pessoais que você fornece diretamente ao se cadastrar na Miiles, como nome, endereço de e-mail e dados do perfil profissional ou comercial.",
     "text12": "Também coletamos informações automaticamente durante o uso da Plataforma. Isso inclui dados técnicos do seu dispositivo, seu endereço IP, o tipo de navegador que você usa e informações detalhadas sobre sua interação com o canvas e nossas ferramentas interativas de IA.",
@@ -45,6 +45,8 @@
     "text19": "Dependendo da sua localização geográfica, você pode ter determinados direitos sobre seus dados pessoais de acordo com as normas de proteção de dados (como o RGPD ou leis equivalentes). Esses direitos incluem solicitar acesso aos seus dados pessoais, a correção de erros ou a exclusão completa dos seus registros do nosso banco de dados.",
     "text20": "Se quiser exercer qualquer um dos seus direitos ou solicitar o encerramento da sua conta e a remoção completa dos seus dados pessoais, você pode fazer isso diretamente na seção de perfil da sua conta ou entrar em contato pelo nosso e-mail de suporte jurídico.",
     "text21": "Se tiver dúvidas, sugestões ou comentários sobre esta Política de Privacidade ou sobre como tratamos seus dados pessoais na plataforma, escreva para nosso e-mail de contato ou suporte:",
-    "text22": "Suporte jurídico: legal@miiles.app"
+    "text22": "Suporte jurídico: legal@miiles.app",
+    "text23": "Se você conectar o Miiles a um assistente de IA (como o ChatGPT da OpenAI ou o Claude), o assistente nos envia, com sua permissão e apenas com a sua conta, o necessário para cada ação: os modelos que você consulta e os arquivos das páginas que você salva ou publica. Não recebemos suas conversas completas. O que você escreve no assistente é tratado pelo provedor dele, conforme a própria política de privacidade. Você pode desconectar o acesso pelo assistente quando quiser.",
+    "text24": "Guardamos seus dados enquanto sua conta estiver ativa. As páginas que você despublica ficam salvas como rascunho até você apagá-las. Se você excluir sua conta, apagamos seus dados pessoais e arquivos em até 30 dias, exceto o que a lei nos obrigar a manter (por exemplo, dados de faturamento). Os registros técnicos são mantidos por no máximo 90 dias."
   }
 }

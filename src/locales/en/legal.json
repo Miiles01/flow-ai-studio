@@ -32,7 +32,7 @@
     "text6": "6. Contact Information",
     "text7": "Privacy and Security",
     "text8": "Privacy policy",
-    "text9": "Last updated: June 10, 2026. Your privacy is vitally important to us. Learn how we collect and process your personal data.",
+    "text9": "Last updated: December 3, 2026. Your privacy is vitally important to us. Learn how we collect and process your personal data.",
     "text10": "Contents",
     "text11": "We collect personal information that you provide directly when registering with Miiles, such as your name, email address, and professional or business profile details.",
     "text12": "We also collect information automatically through your use of the Platform. This includes technical data about your device, your IP address, the type of browser you use, and detailed information about your interactions with the canvas and our interactive AI tools.",
@@ -45,6 +45,8 @@
     "text19": "Depending on your geographical location, you may have certain rights over your personal data under data protection regulations (such as the GDPR or equivalent laws). These rights include requesting access to your personal data, correction of errors, or complete deletion of your records from our database.",
     "text20": "If you wish to exercise any of your rights or request account closure and complete removal of your personal data, you can do so directly in your account's profile section or contact us at our legal support email address.",
     "text21": "If you have questions, suggestions, or comments about this Privacy Policy or how we process your personal data on the platform, please write to our contact or support email address:",
-    "text22": "Legal support: legal@miiles.app"
+    "text22": "Legal support: legal@miiles.app",
+    "text23": "If you connect Miiles to an AI assistant (such as OpenAI's ChatGPT or Claude), the assistant sends us, with your permission and only under your account, what each action needs: the templates you browse and the files of the pages you save or publish. We do not receive your full conversations. What you write in the assistant is handled by its provider under its own privacy policy. You can disconnect access from the assistant at any time.",
+    "text24": "We keep your data while your account is active. Pages you unpublish stay saved as drafts until you delete them. If you delete your account, we delete your personal data and files within 30 days, except what the law requires us to keep (for example, billing records). Technical logs are kept for at most 90 days."
   }
 }

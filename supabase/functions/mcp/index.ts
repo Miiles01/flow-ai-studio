@@ -271,7 +271,7 @@ var list_studio_templates_default = defineTool({
   title: "Consultar plantillas de Estudio",
   description: "Lista las plantillas disponibles en Miiles Estudio con su identificador y enlaces de vista previa.",
   inputSchema: {},
-  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   handler: () => ({ content: [{ type: "text", text: JSON.stringify(studio_templates_default.map(({ template_number, slug, title, kind, description, preview_url }) => ({ template_number, slug, title, kind, description, preview_url }))) }] })
 });
 
@@ -283,7 +283,7 @@ var get_studio_template_default = defineTool2({
   title: "Obtener una plantilla de Estudio",
   description: "Obtiene informaci\xF3n y enlaces de una plantilla del cat\xE1logo; no crea ni publica p\xE1ginas de usuario.",
   inputSchema: { slug: z.string().min(1).max(120).describe("Identificador de una plantilla devuelto por list_studio_templates.") },
-  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   handler: ({ slug }) => {
     const template = studio_templates_default.find((item) => item.slug === slug);
     if (!template) throw new ToolError("No encontramos esa plantilla en Estudio.");
@@ -423,7 +423,7 @@ var list_my_pages_default = defineTool3({
   title: "Ver mis p\xE1ginas",
   description: "Lista las p\xE1ginas del usuario conectado en Miiles, con su estado (borrador o publicada) y su enlace en wearemiiles.com.",
   inputSchema: {},
-  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   handler: async (_args, ctx) => {
     const { userId, sb } = requireUser(ctx);
     const { data, error } = await sb.from("user_sites").select("id, title, page_slug, path, status, template_slug, published_at").eq("owner_id", userId).order("created_at");
@@ -450,7 +450,7 @@ var save_page_files_default = defineTool4({
       encoding: z2.enum(["utf8", "base64"]).optional().describe("utf8 (por defecto) o base64.")
     })).min(1).max(MAX_FILES_PER_SAVE).describe("Archivos a guardar o reemplazar (m\xE1x. 50 por llamada, 3 MB cada uno).")
   },
-  annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: true },
   handler: async ({ page_slug, title, template_slug, files }, ctx) => {
     const rows = files.map((f) => {
       const encoding = f.encoding ?? "utf8";

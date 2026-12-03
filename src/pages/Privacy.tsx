@@ -175,6 +175,7 @@ const Privacy = () => {
                   <div className="h-[1px] w-12 bg-miiles-blue mb-4" />
                   <p className="text-md font-light text-neutral-600 leading-relaxed">{t("legal.privacy.text15")}</p>
                   <p className="text-md font-light text-neutral-600 leading-relaxed">{t("legal.privacy.text16")}</p>
+                  <p className="text-md font-light text-neutral-600 leading-relaxed">{t("legal.privacy.text23")}</p>
                 </div>
 
                 <div id="seguridad" className="scroll-mt-32 space-y-4">
@@ -182,6 +183,7 @@ const Privacy = () => {
                   <div className="h-[1px] w-12 bg-miiles-blue mb-4" />
                   <p className="text-md font-light text-neutral-600 leading-relaxed">{t("legal.privacy.text17")}</p>
                   <p className="text-md font-light text-neutral-600 leading-relaxed">{t("legal.privacy.text18")}</p>
+                  <p className="text-md font-light text-neutral-600 leading-relaxed">{t("legal.privacy.text24")}</p>
                 </div>
 
                 <div id="derechos" className="scroll-mt-32 space-y-4">

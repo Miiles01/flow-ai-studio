@@ -6,7 +6,7 @@ export default defineTool({
   title: "Ver mis páginas",
   description: "Lista las páginas del usuario conectado en Miiles, con su estado (borrador o publicada) y su enlace en wearemiiles.com.",
   inputSchema: {},
-  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   handler: async (_args, ctx) => {
     const { userId, sb } = requireUser(ctx);
     const { data, error } = await sb.from("user_sites").select("id, title, page_slug, path, status, template_slug, published_at").eq("owner_id", userId).order("created_at");
