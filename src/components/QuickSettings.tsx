@@ -3,7 +3,8 @@ import dashboardI18n from "@/i18n";
 const dt = (key: string, options?: Record<string, unknown>): string => dashboardI18n.t(key, options) as string;
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Settings, Sun, Moon, Laptop, User, ArrowRight, Download, Languages, LogOut } from "lucide-react";
+import { Settings, Sun, Moon, Laptop, User, ArrowRight, Download, Languages, LogOut, MessageSquareWarning } from "lucide-react";
+import ReportProblemDialog from "@/components/ReportProblemDialog";
 import { useAuth } from "@/contexts/AuthContext";
 import { LanguageDropdown } from "@/components/LanguagePicker";
 import { useTheme } from "@/contexts/ThemeContext";
@@ -21,6 +22,7 @@ export function QuickSettings({ children }: { children?: React.ReactNode }) {
   const navigate = useNavigate();
   const { signOut } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
 
   const showInstall = !isStandalone;
 
@@ -55,6 +57,7 @@ export function QuickSettings({ children }: { children?: React.ReactNode }) {
   const isPremium = plan?.toLowerCase() !== "free";
 
   return (
+    <>
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger asChild>
         {children || (
@@ -220,6 +223,20 @@ export function QuickSettings({ children }: { children?: React.ReactNode }) {
               </div>
             </button>
 
+            <button
+              type="button"
+              onClick={() => {
+                setIsOpen(false);
+                setReportOpen(true);
+              }}
+              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition-all duration-200 group hover:bg-white/5"
+            >
+              <div className="flex items-center gap-2.5">
+                <MessageSquareWarning size={16} strokeWidth={1.5} className="opacity-70" />
+                <span className="text-[13px] font-light">{dt("dashboard.reportProblem.title")}</span>
+              </div>
+            </button>
+
             {/* Install app row (temporarily hidden per user request) */}
             {/*
             {showInstall && (
@@ -251,5 +268,11 @@ export function QuickSettings({ children }: { children?: React.ReactNode }) {
         </div>
       </PopoverContent>
     </Popover>
+    <ReportProblemDialog
+      open={reportOpen}
+      onOpenChange={setReportOpen}
+      pagePath={window.location.pathname}
+    />
+    </>
   );
 }

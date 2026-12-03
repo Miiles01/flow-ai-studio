@@ -295,5 +295,17 @@
   "statVisitsShort": "Visites",
   "statNoPage": "Publiez votre page dans Studio pour voir ses visites.",
   "statComponents": "Animations vidéo",
-  "statPortfolio": "Créez une page"
+  "statPortfolio": "Créez une page",
+  "reportProblem": {
+    "title": "Signaler un problème",
+    "description": "Dites-nous ce qui s'est mal passé. Nous recevrons votre message avec la page où cela s'est produit.",
+    "label": "Que s'est-il passé ?",
+    "placeholder": "Décrivez le problème et ce que vous essayiez de faire…",
+    "send": "Envoyer le signalement",
+    "sending": "Envoi…",
+    "cancel": "Annuler",
+    "success": "Merci. Nous avons reçu votre signalement.",
+    "error": "Impossible d'envoyer votre signalement. Réessayez.",
+    "signIn": "Connectez-vous pour envoyer un signalement"
+  }
 }

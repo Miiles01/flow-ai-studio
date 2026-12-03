@@ -295,5 +295,17 @@
   "statVisitsShort": "Visits",
   "statNoPage": "Publish your page in Studio to see its visits.",
   "statComponents": "Video animations",
-  "statPortfolio": "Create a page"
+  "statPortfolio": "Create a page",
+  "reportProblem": {
+    "title": "Report a problem",
+    "description": "Tell us what went wrong. We'll receive your message along with the page where it happened.",
+    "label": "What happened?",
+    "placeholder": "Describe the problem and what you were trying to do…",
+    "send": "Send report",
+    "sending": "Sending…",
+    "cancel": "Cancel",
+    "success": "Thanks. We received your report.",
+    "error": "Your report couldn't be sent. Please try again.",
+    "signIn": "Sign in to send a report"
+  }
 }

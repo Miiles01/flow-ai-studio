@@ -9,7 +9,8 @@ import InstructionsTab from "@/components/admin/InstructionsTab";
 import CouponsTab from "@/components/admin/CouponsTab";
 import StudioTab from "@/components/admin/StudioTab";
 import SuggestionsTab from "@/components/admin/SuggestionsTab";
-import { LogOut, FileCode, Loader2, Briefcase, Brain, Ticket, Lightbulb, Palette, Users, Sun, Moon } from "lucide-react";
+import IssueReportsTab from "@/components/admin/IssueReportsTab";
+import { LogOut, FileCode, Loader2, Briefcase, Brain, Ticket, Lightbulb, Palette, Users, Sun, Moon, MessageSquareWarning } from "lucide-react";
 import CustomersTab from "@/components/admin/CustomersTab";
 
 export default function Admin() {
@@ -68,6 +69,9 @@ export default function Admin() {
             <TabsTrigger value="suggestions" className="data-[state=active]:bg-white data-[state=active]:text-black">
               <Lightbulb className="h-4 w-4" /> Sugerencias
             </TabsTrigger>
+            <TabsTrigger value="issue-reports" className="data-[state=active]:bg-white data-[state=active]:text-black">
+              <MessageSquareWarning className="h-4 w-4" /> Problemas
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="customers" className="mt-6">
@@ -90,6 +94,9 @@ export default function Admin() {
           </TabsContent>
           <TabsContent value="suggestions" className="mt-6">
             <SuggestionsTab />
+          </TabsContent>
+          <TabsContent value="issue-reports" className="mt-6">
+            <IssueReportsTab />
           </TabsContent>
         </Tabs>
       </main>
