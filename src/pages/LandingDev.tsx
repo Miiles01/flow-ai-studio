@@ -8,10 +8,10 @@ import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { SplitText } from "gsap/SplitText";
 import { CustomEase } from "gsap/CustomEase";
 import { InertiaPlugin } from "gsap/InertiaPlugin";
-import { brandLogos } from "@/lib/brandLogos";
 
 import MorphNavbar from "@/components/MorphNavbar";
 import LandingFooter from "@/components/LandingFooter";
+import LogosRotativos from "@/components/LogosRotativos";
 import HeroPrompt from "@/components/landing/HeroPrompt";
 import HomeSections from "@/components/landing/HomeSections";
 import { usePageSeo } from "@/hooks/usePageSeo";
@@ -263,14 +263,9 @@ const LandingDev = () => {
                 <p className="text-center text-xs font-light text-black/60 mb-8 tracking-widest transition-colors duration-300">
                   {t("landing.trusted_by")}
                 </p>
-                <div className="px-[10%] md:px-[20%]">
-                  <div className="relative w-full overflow-hidden" style={{ maskImage: "linear-gradient(to right, transparent, black 15%, black 85%, transparent)", WebkitMaskImage: "linear-gradient(to right, transparent, black 15%, black 85%, transparent)" }}>
-                    <div className="flex w-max animate-marquee gap-20 items-center">
-                      {[...brandLogos, ...brandLogos].map((logo, i) => (
-                        <img key={i} src={logo} alt="" className="h-6 md:h-7 w-auto shrink-0 transition-all duration-300" />
-                      ))}
-                    </div>
-                  </div>
+                {/* 3 logos que cambian a los 3 siguientes (antes era un carrusel que se trababa) */}
+                <div className="px-[8%] md:px-[22%]">
+                  <LogosRotativos />
                 </div>
               </div>
 

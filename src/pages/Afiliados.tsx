@@ -19,7 +19,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { getFlowSession } from "@/lib/userFlow";
 import logoImg from "@/assets/logo.webp";
 import creadoresHeroImg from "@/assets/creadores-hero-grupo.jpg";
-import { brandLogos } from "@/lib/brandLogos";
+import LogosRotativos from "@/components/LogosRotativos";
 import { MousePointer, Hand, Square, Type, ListTodo, Image as ImageIcon, SquareDashed, ArrowLeft, Settings2, Share2, Undo2, Redo2, PanelRight, Plus, Minus, Gift, Link2, Percent, Users, Check } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText, CustomEase, MorphSVGPlugin);
@@ -993,14 +993,9 @@ const Afiliados = () => {
               <h4 className="text-center text-xs font-light text-black/80 mb-8 tracking-widest">
                 {t("affiliates.trustedBy")}
               </h4>
-              <div className="px-[5%] md:px-[20%] max-w-7xl mx-auto">
-                <div className="relative w-full" style={{ maskImage: "linear-gradient(to right, transparent, black 15%, black 85%, transparent)", WebkitMaskImage: "linear-gradient(to right, transparent, black 15%, black 85%, transparent)" }}>
-                  <div className="flex w-max animate-marquee gap-14 md:gap-20 items-center">
-                    {[...brandLogos, ...brandLogos, ...brandLogos, ...brandLogos].map((logo, i) => (
-                      <img key={i} src={logo} alt="" className="h-5 md:h-7 w-auto shrink-0 opacity-60" />
-                    ))}
-                  </div>
-                </div>
+              {/* 3 logos que cambian a los 3 siguientes (antes era un carrusel que se trababa) */}
+              <div className="px-[8%] md:px-[22%] max-w-7xl mx-auto">
+                <LogosRotativos imgClassName="opacity-60" />
               </div>
             </div>
 
