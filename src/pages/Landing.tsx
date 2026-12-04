@@ -233,6 +233,26 @@ const Landing = () => {
     };
   }, []);
 
+  // «Portafolio» llena exactamente el ancho de la pantalla (se mide la tinta real)
+  const palabraRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const el = palabraRef.current;
+    if (!el) return;
+    const ajustar = () => {
+      el.style.fontSize = "100px";
+      const r = document.createRange();
+      r.selectNodeContents(el);
+      const ancho = r.getBoundingClientRect().width;
+      const disponible = el.clientWidth - parseFloat(getComputedStyle(el).paddingLeft) * 2;
+      // 98 %: un respiro mínimo para que la última letra nunca toque el borde
+      if (ancho > 0) el.style.fontSize = `${(98 * disponible) / ancho}px`;
+    };
+    ajustar();
+    document.fonts?.ready.then(() => { ajustar(); ScrollTrigger.refresh(); });
+    window.addEventListener("resize", ajustar);
+    return () => window.removeEventListener("resize", ajustar);
+  }, []);
+
   // «Sobre mí» sube ENCIMA de la portada (como Pauta sobre Trabajos y las secciones de la V25):
   // la portada baja al 40 % del ritmo del scroll y se oscurece un poco. Solo en compu.
   const portadaRef = useRef<HTMLElement>(null);
@@ -310,6 +330,8 @@ const Landing = () => {
             #smooth-content .rw_item, .footer-creador [class*="text-3xl"], nav [class*="text-[22px]"] {
               font-family: 'Inter Tight', 'Inter', system-ui, sans-serif; font-weight: 500; letter-spacing: -0.045em;
             }
+            /* «Portafolio» ocupa todo el ancho de la pantalla */
+            #smooth-content .portada-palabra { font-size: 21.6vw; letter-spacing: -0.065em; white-space: nowrap; }
             #smooth-content .t-quote { font-family: 'Inter Tight', 'Inter', sans-serif; font-weight: 500; letter-spacing: -0.03em; }
           `}</style>
           <LandingNavbar isLanding />
@@ -321,42 +343,25 @@ const Landing = () => {
         <div id="smooth-content" className="split-safe text-black dark:text-white font-sans" style={{ pointerEvents: esCompu ? "none" : undefined }}>
         <main className="relative bg-white dark:bg-[#0E0E10]" style={{ pointerEvents: "auto" }}>
 
-          <section ref={portadaRef} className="min-h-[85vh] md:min-h-screen dark:bg-[#0E0E10] flex flex-col items-center justify-center text-center px-6 pt-40 pb-16 md:pb-32 relative z-10">
+          {/* PORTADA: dividida en dos, arriba la foto completa (centrada en sus ojos) y abajo
+              «Portafolio» gigante a todo el ancho */}
+          <section ref={portadaRef} className="portada relative z-10 flex flex-col bg-white pt-[76px] dark:bg-[#0E0E10] md:h-[100svh] md:min-h-[560px] md:pt-0">
             {/* Velo que oscurece la portada mientras «Sobre mí» sube encima */}
             <div ref={veloPortadaRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 bg-black opacity-0" />
-            {/* Fondo: degradado de blanco a crema, sin puntos */}
-            <div
-              className="absolute inset-0 pointer-events-none z-0"
-              style={{
-                background: isDark
-                  ? "linear-gradient(180deg,#111114 0%,#0E0E10 100%)"
-                  : "linear-gradient(180deg,#FEFDFB 0%,#FEF5F0 100%)",
-              }}
-            />
-            
-            <div className="relative z-10 w-full max-w-6xl flex flex-col items-center justify-center">
-
-              <h1 className="hero-title text-[44px] leading-[1.08] sm:text-6xl md:text-7xl lg:text-[84px] font-normal tracking-[-0.035em] text-black dark:text-white max-w-6xl [text-wrap:balance]">
-                {t("home.landing.hero_h1_before") && <>{t("home.landing.hero_h1_before")}{" "}</>}
-                <span style={{ fontFamily: "'Welth Catritz', serif", fontStyle: "italic", letterSpacing: "-0.01em", marginRight: "0.07em" }}>
-                  {t("home.landing.hero_h1_accent")}
-                </span>
-                {/* dos líneas: "Every creator / needs a base" (y "Todo creador / necesita una base") */}
-                <br />
-                {t("home.landing.hero_h1_after")}
-              </h1>
-
-              <p
-                data-anim-heading
-                className="mt-6 md:mt-8 text-base sm:text-lg md:text-xl font-light text-black/70 dark:text-white/70 leading-relaxed max-w-2xl [text-wrap:balance]"
-              >
-                {t("home.landing.hero_desc")}
-              </p>
-
-              {/* El carrusel de plantillas (TemplateCarousel) se quitó: ahora manda la animación «Crear» de abajo */}
-
-
+            {/* En celular la foto va más chica (4:5) y abajo del navbar; en compu llena la mitad de arriba */}
+            <div className="relative aspect-[4/5] overflow-hidden md:aspect-auto md:min-h-0 md:flex-1">
+              <img
+                src="/laura/portada.webp"
+                alt="Laura asomándose entre las persianas azules, con lentes redondos"
+                width={2000}
+                height={1116}
+                fetchPriority="high"
+                className="absolute inset-0 h-full w-full object-cover object-[48%_46%]"
+              />
             </div>
+            <h1 ref={palabraRef} className="no-split portada-palabra px-[2vw] pt-[1.2vw] pb-[0.6vw] text-center leading-[0.8] text-black dark:text-white">
+              Portafolio
+            </h1>
           </section>
 
           {/* SOBRE MÍ: frase grande a todo el ancho que se enciende palabra por palabra con el
