@@ -20,6 +20,7 @@ import { getFlowSession } from "@/lib/userFlow";
 import logoImg from "@/assets/logo.webp";
 import creadoresHeroImg from "@/assets/creadores-hero-grupo.jpg";
 import LogosRotativos from "@/components/LogosRotativos";
+import { useTheme } from "@/contexts/ThemeContext";
 import { MousePointer, Hand, Square, Type, ListTodo, Image as ImageIcon, SquareDashed, ArrowLeft, Settings2, Share2, Undo2, Redo2, PanelRight, Plus, Minus, Gift, Link2, Percent, Users, Check } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText, CustomEase, MorphSVGPlugin);
@@ -604,6 +605,7 @@ const AnimatedDashboardMockup = () => {
 const Afiliados = () => {
   const smootherRef = useRef<ScrollSmoother | null>(null);
   const { t, i18n } = useTranslation();
+  const { isDark } = useTheme();
   const localePath = useLocalePath();
   const lang = langOf(i18n.language);
   const pageUrl = `https://miiles.app/${lang}/afiliados`;
@@ -952,7 +954,7 @@ const Afiliados = () => {
       <LandingNavbar />
 
       <div id="aff-wrapper" style={{ overflow: "hidden", position: "fixed", width: "100%", height: "100%", top: 0, left: 0 }}>
-        <div id="aff-content" className="bg-white text-black font-sans overflow-hidden">
+        <div id="aff-content" className="bg-white text-black dark:bg-[#0E0E10] dark:text-white font-sans overflow-hidden">
 
           {/* ── HERO ───────────────────────────────────────────────────── */}
           <section className="min-h-[90vh] flex flex-col items-center justify-center text-center px-6 pt-48 md:pt-56 pb-16 relative overflow-hidden">
@@ -960,7 +962,9 @@ const Afiliados = () => {
             <div 
               className="absolute inset-0 pointer-events-none z-0"
               style={{
-                background: "radial-gradient(circle at center, #FFFFFF 0%, rgba(140, 134, 162, 0.15) 59%, #FFFFFF 100%)",
+                background: isDark
+                  ? "radial-gradient(circle at center, rgba(255,255,255,0.02) 0%, rgba(200, 196, 220, 0.16) 59%, rgba(255,255,255,0.02) 100%)"
+                  : "radial-gradient(circle at center, #FFFFFF 0%, rgba(140, 134, 162, 0.15) 59%, #FFFFFF 100%)",
                 maskImage: "radial-gradient(circle, black 1px, transparent 1.5px)",
                 WebkitMaskImage: "radial-gradient(circle, black 1px, transparent 1.5px)",
                 maskSize: "16px 16px",
@@ -973,15 +977,15 @@ const Afiliados = () => {
               <span className="block"><span style={{ fontFamily: "'Welth Catritz', serif", fontStyle: "italic", marginRight: "0.07em" }} className="font-light">{t("affiliates.headlineAccent")}</span>{" "}{t("affiliates.headlineMid")}<br className="hidden md:block" />{t("affiliates.headlineAfter")}</span>
             </h1>
 
-            <p data-fade className="text-[17px] md:text-xl font-light text-black max-w-xl mx-auto mb-10 leading-relaxed px-2 md:px-0">
-              {t("affiliates.heroBefore")}<strong className="text-black font-normal">{t("affiliates.commission")}</strong>{t("affiliates.heroAfter")}
+            <p data-fade className="text-[17px] md:text-xl font-light text-black dark:text-white max-w-xl mx-auto mb-10 leading-relaxed px-2 md:px-0">
+              {t("affiliates.heroBefore")}<strong className="text-black dark:text-white font-normal">{t("affiliates.commission")}</strong>{t("affiliates.heroAfter")}
             </p>
 
             <div data-fade className="flex items-center justify-center gap-4 flex-wrap">
               <button
                 type="button"
                 onClick={openProTrial}
-                className="px-8 py-4 rounded-full bg-black text-white text-[15px] font-normal hover:-translate-y-2 transition-transform duration-300 flex items-center gap-2"
+                className="px-8 py-4 rounded-full bg-black text-white dark:bg-white dark:text-black text-[15px] font-normal hover:-translate-y-2 transition-transform duration-300 flex items-center gap-2"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C12.3 8.8 15.2 11.7 24 12C15.2 12.3 12.3 15.2 12 24C11.7 15.2 8.8 12.3 0 12C8.8 11.7 11.7 8.8 12 0Z" /></svg>
                 {t("affiliates.getPro")}
@@ -990,12 +994,12 @@ const Afiliados = () => {
 
             {/* BRAND CAROUSEL */}
             <div data-fade className="w-full mt-16 md:mt-24 mb-4 overflow-hidden relative z-10">
-              <h4 className="text-center text-xs font-light text-black/80 mb-8 tracking-widest">
+              <h4 className="text-center text-xs font-light text-black/80 dark:text-white/70 mb-8 tracking-widest">
                 {t("affiliates.trustedBy")}
               </h4>
               {/* 3 logos que cambian a los 3 siguientes (antes era un carrusel que se trababa) */}
               <div className="px-[8%] md:px-[22%] max-w-7xl mx-auto">
-                <LogosRotativos imgClassName="opacity-60" />
+                <LogosRotativos imgClassName="opacity-60 dark:[filter:invert(1)_brightness(1.8)]" />
               </div>
             </div>
 
@@ -1036,7 +1040,7 @@ const Afiliados = () => {
           </section>
 
           {/* ── 3 COLUMNAS CON IMAGEN AL FONDO ───────────────────────────── */}
-          <section className="pt-8 pb-24 md:pt-12 md:pb-24 px-6 bg-white">
+          <section className="pt-8 pb-24 md:pt-12 md:pb-24 px-6 bg-white dark:bg-[#0E0E10]">
             <div className="max-w-6xl mx-auto">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {(
@@ -1049,11 +1053,11 @@ const Afiliados = () => {
                 ).map((item) => (
                   <article
                     key={item.title}
-                    className="flex flex-col rounded-[24px] bg-gradient-to-b from-[#FDFDFD] to-[#F8F9FD] overflow-hidden"
+                    className="flex flex-col rounded-[24px] bg-gradient-to-b from-[#FDFDFD] to-[#F8F9FD] dark:from-[#18181B] dark:to-[#141417] overflow-hidden"
                   >
                     <div className="px-7 pt-7">
-                      <h3 className="text-3xl md:text-[34px] font-normal tracking-tight leading-tight text-black">{item.title}</h3>
-                      <p className="mt-4 text-[15px] font-light leading-relaxed text-black/75">{item.desc}</p>
+                      <h3 className="text-3xl md:text-[34px] font-normal tracking-tight leading-tight text-black dark:text-white">{item.title}</h3>
+                      <p className="mt-4 text-[15px] font-light leading-relaxed text-black/75 dark:text-white/70">{item.desc}</p>
                     </div>
                     <div className="mt-auto pt-6">
                       <img
@@ -1072,7 +1076,7 @@ const Afiliados = () => {
           </section>
 
           {/* ── TÍTULO INTERMEDIO ──────────────────────────────────────── */}
-          <section className="pt-12 pb-12 md:pt-24 md:pb-12 px-6 bg-white text-center">
+          <section className="pt-12 pb-12 md:pt-24 md:pb-12 px-6 bg-white dark:bg-[#0E0E10] text-center">
             <div className="max-w-4xl mx-auto" data-fade>
               <h2 className="text-4xl md:text-6xl font-normal leading-[1.3] tracking-tight pb-2">
                 {t("affiliates.aiBefore")}<span style={{ fontFamily: "'Welth Catritz', serif", overflow: 'visible' }} className="pr-1 italic tracking-normal font-light">{t("affiliates.aiPower")}</span><br />
@@ -1082,7 +1086,7 @@ const Afiliados = () => {
           </section>
 
           {/* ── DEMO: PORTAFOLIO CREADO CON MIILES ─────────────────────── */}
-          <section className="py-12 md:py-32 px-6 bg-white">
+          <section className="py-12 md:py-32 px-6 bg-white dark:bg-[#0E0E10]">
             <div className="max-w-5xl mx-auto">
               <div data-fade>
                 <PortfolioDemo />
@@ -1097,13 +1101,13 @@ const Afiliados = () => {
                 <h2 className="text-4xl md:text-6xl font-normal leading-[1.3] tracking-tight pb-2">
                   {t("affiliates.anyBefore")}<br className="hidden md:block" /> <span style={{ fontFamily: "'Welth Catritz', serif", overflow: 'visible' }} className="pr-1 italic tracking-normal font-light">{t("affiliates.any")}</span>{t("affiliates.anyAfter")}
                 </h2>
-                <div data-fade className="text-[15px] font-normal text-zinc-600 mt-6 max-w-lg mx-auto flex flex-col md:flex-row items-center justify-center gap-3 md:gap-6">
+                <div data-fade className="text-[15px] font-normal text-zinc-600 dark:text-white/60 mt-6 max-w-lg mx-auto flex flex-col md:flex-row items-center justify-center gap-3 md:gap-6">
                   <div>
-                    <Check className="w-4 h-4 inline-block mr-1.5 text-black" strokeWidth={3} />
+                    <Check className="w-4 h-4 inline-block mr-1.5 text-black dark:text-white" strokeWidth={3} />
                     <span>{t("affiliates.noForms")}</span>
                   </div>
                   <div>
-                    <Check className="w-4 h-4 inline-block mr-1.5 text-black" strokeWidth={3} />
+                    <Check className="w-4 h-4 inline-block mr-1.5 text-black dark:text-white" strokeWidth={3} />
                     <span>{t("affiliates.noWaiting")}</span>
                   </div>
                 </div>
@@ -1120,21 +1124,21 @@ const Afiliados = () => {
                     <div
                       key={n}
                       data-fade
-                      className={`rounded-3xl p-8 md:p-10 transition-all duration-300 hover:-translate-y-2 ${isTwo ? 'bg-black text-white' : 'border border-black/8 hover:shadow-[0_16px_40px_rgba(0,0,0,0.06)]'}`}
+                      className={`rounded-3xl p-8 md:p-10 transition-all duration-300 hover:-translate-y-2 ${isTwo ? 'bg-black text-white dark:bg-white dark:text-black' : 'border border-black/8 dark:border-white/10 hover:shadow-[0_16px_40px_rgba(0,0,0,0.06)] dark:hover:shadow-none'}`}
                     >
                       <span className={`inline-flex rounded-full px-3 py-1 text-xs font-normal ${isTwo ? 'bg-miiles-pink-light text-black' : 'bg-miiles-blue-light text-miiles-blue'}`}>
                         {t(`affiliates.phases.phase${n}`)}
                       </span>
                       <div className="mt-4 text-3xl font-normal tracking-tight">{t(`affiliates.phases.phase${n}Title`)}</div>
                       {/* Subtítulo: para quién es cada fase */}
-                      <p className={`mt-3 text-sm font-light ${isTwo ? 'text-white/60' : 'text-gray-500'}`}>{t(`affiliates.phases.phase${n}Note`)}</p>
+                      <p className={`mt-3 text-sm font-light ${isTwo ? 'text-white/60 dark:text-black/55' : 'text-gray-500 dark:text-white/60'}`}>{t(`affiliates.phases.phase${n}Note`)}</p>
                       <ul className="mt-6 space-y-4">
                         {items.map((b) => (
                           <li key={b.title} className="flex items-start gap-3 text-[15px] font-light">
-                            <Check className={`w-4 h-4 mt-1 shrink-0 ${isTwo ? 'text-white/50' : 'text-black'}`} strokeWidth={3} />
+                            <Check className={`w-4 h-4 mt-1 shrink-0 ${isTwo ? 'text-white/50 dark:text-black/50' : 'text-black dark:text-white'}`} strokeWidth={3} />
                             <span>
                               {b.title}
-                              {b.desc && <span className={`block text-[13px] font-light mt-1 ${isTwo ? 'text-white/55' : 'text-zinc-500'}`}>{b.desc}</span>}
+                              {b.desc && <span className={`block text-[13px] font-light mt-1 ${isTwo ? 'text-white/55 dark:text-black/55' : 'text-zinc-500 dark:text-white/55'}`}>{b.desc}</span>}
                             </span>
                           </li>
                         ))}
@@ -1143,7 +1147,7 @@ const Afiliados = () => {
                             <Check className="w-4 h-4 mt-1 shrink-0 text-miiles-pink" strokeWidth={3} />
                             <span>
                               <span className="text-miiles-pink">{t("affiliates.phases.bonus")}</span>
-                              <span className="block text-[13px] font-light mt-1 text-white/55">{t("affiliates.phases.bonusDesc")}</span>
+                              <span className="block text-[13px] font-light mt-1 text-white/55 dark:text-black/55">{t("affiliates.phases.bonusDesc")}</span>
                             </span>
                           </li>
                         )}
@@ -1161,7 +1165,7 @@ const Afiliados = () => {
           </section>
 
           {/* ── H104 HORIZONTAL SCROLL TEXT (DESKTOP) ─────────────────────────── */}
-          <div className="mwg-h104 hidden md:block" style={{ background: '#fff' }}>
+          <div className="mwg-h104 hidden md:block" style={{ background: isDark ? '#0E0E10' : '#fff' }}>
             <div className="h104-pin">
               <div className="h104-container">
                 <svg width="2577" height="391" viewBox="0 0 2577 391" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1174,15 +1178,15 @@ const Afiliados = () => {
                   <path id="h104-wave" d="M0.21875 190.5C0.21875 190.5 382.004 0.5 644.219 0.5C906.434 0.5 1051.3 78.1239 1288.22 190.5C1531.72 306 1668.87 390.5 1932.22 390.5C2195.57 390.5 2576.22 190.5 2576.22 190.5" style={{ opacity: 0 }} />
                   <g id="h104-track">
                     <image href="/afiliados/arrow.webp" height={300} clipPath="url(#h104-round-clip)" />
-                    <text className="h104-seg" fill="black" fontSize={350}>
+                    <text className="h104-seg" fill={isDark ? "white" : "black"} fontSize={350}>
                       <textPath href="#h104-line" textAnchor="start">{t("affiliates.start")}</textPath>
                     </text>
                     <image href="/afiliados/estrella.webp" height={300} clipPath="url(#h104-round-clip)" />
-                    <text className="h104-seg" fill="black" fontSize={350}>
+                    <text className="h104-seg" fill={isDark ? "white" : "black"} fontSize={350}>
                       <textPath href="#h104-line" textAnchor="start">{t("affiliates.journey")}</textPath>
                     </text>
                     <image href="/afiliados/sonrisa.webp" height={300} clipPath="url(#h104-round-clip)" />
-                    <text className="h104-seg" fill="black" fontSize={350}>
+                    <text className="h104-seg" fill={isDark ? "white" : "black"} fontSize={350}>
                       <textPath href="#h104-line" textAnchor="start">{t("affiliates.today")}</textPath>
                     </text>
                     <image href="/afiliados/group18.webp" height={300} clipPath="url(#h104-round-clip)" />
@@ -1193,7 +1197,7 @@ const Afiliados = () => {
           </div>
 
           {/* ── MOBILE CTA SECTION ─────────────────────────── */}
-          <div className="block md:hidden py-20 px-6 text-center bg-white border-t border-black/5">
+          <div className="block md:hidden py-20 px-6 text-center bg-white dark:bg-[#0E0E10] border-t border-black/5 dark:border-white/5">
             <div className="max-w-md mx-auto flex flex-col items-center">
               <h2 className="text-3xl font-normal leading-tight tracking-tight mb-8">
                 {t("affiliates.mobileBefore")}<span style={{ fontFamily: "'Welth Catritz', serif", overflow: 'visible' }} className="pr-1 italic tracking-normal font-light">{t("affiliates.mobileAccent")}</span>
@@ -1201,7 +1205,7 @@ const Afiliados = () => {
               <button
                 type="button"
                 onClick={openProTrial}
-                className="px-8 py-4 rounded-full bg-black text-white text-[15px] font-normal inline-flex items-center justify-center gap-2 hover:-translate-y-1 transition-transform duration-300"
+                className="px-8 py-4 rounded-full bg-black text-white dark:bg-white dark:text-black text-[15px] font-normal inline-flex items-center justify-center gap-2 hover:-translate-y-1 transition-transform duration-300"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 0C12.3 8.8 15.2 11.7 24 12C15.2 12.3 12.3 15.2 12 24C11.7 15.2 8.8 12.3 0 12C8.8 11.7 11.7 8.8 12 0Z" />
@@ -1211,7 +1215,7 @@ const Afiliados = () => {
             </div>
           </div>
 
-          <LandingFooter />
+          <LandingFooter themed />
         </div>
       </div>
       <ProTrialDialog open={proTrialOpen} onOpenChange={setProTrialOpen} />

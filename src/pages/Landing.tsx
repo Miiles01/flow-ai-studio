@@ -19,6 +19,7 @@ import HomeSections from "@/components/landing/HomeSections";
 import { usePageSeo } from "@/hooks/usePageSeo";
 import { useHeadTags } from "@/hooks/useHeadTags";
 import { langOf, LOCALE_OF } from "@/i18n";
+import { useTheme } from "@/contexts/ThemeContext";
 // Graphic assets copied from Downloads
 
 const swirlImages = [
@@ -60,6 +61,7 @@ const renderWord = (word: string, isItalic = false) => {
 
 const Landing = () => {
   const { t, i18n } = useTranslation();
+  const { isDark } = useTheme();
   const lang = langOf(i18n.language);
   const pageUrl = `https://miiles.app/${lang}/`;
   usePageSeo({
@@ -214,14 +216,16 @@ const Landing = () => {
           <LandingNavbar isLanding />
 
       <div id="smooth-wrapper" style={{ overflow: "hidden", position: "fixed", width: "100%", height: "100%", top: 0, left: 0 }}>
-        <div id="smooth-content" className="split-safe bg-white text-black font-sans">
+        <div id="smooth-content" className="split-safe bg-white text-black dark:bg-[#0E0E10] dark:text-white font-sans">
 
-          <section className="min-h-[85vh] md:min-h-screen bg-white flex flex-col items-center justify-center text-center px-6 pt-40 pb-16 md:pb-32 relative z-10">
+          <section className="min-h-[85vh] md:min-h-screen bg-white dark:bg-[#0E0E10] flex flex-col items-center justify-center text-center px-6 pt-40 pb-16 md:pb-32 relative z-10">
             {/* Dotted Radial Gradient Background */}
             <div 
               className="absolute inset-0 pointer-events-none z-0"
               style={{
-                background: "radial-gradient(circle at center, #FFFFFF 0%, rgba(140, 134, 162, 0.15) 59%, #FFFFFF 100%)",
+                background: isDark
+                  ? "radial-gradient(circle at center, rgba(255,255,255,0.02) 0%, rgba(200, 196, 220, 0.16) 59%, rgba(255,255,255,0.02) 100%)"
+                  : "radial-gradient(circle at center, #FFFFFF 0%, rgba(140, 134, 162, 0.15) 59%, #FFFFFF 100%)",
                 maskImage: "radial-gradient(circle, black 1px, transparent 1.5px)",
                 WebkitMaskImage: "radial-gradient(circle, black 1px, transparent 1.5px)",
                 maskSize: "16px 16px",
@@ -231,7 +235,7 @@ const Landing = () => {
             
             <div className="relative z-10 w-full max-w-6xl flex flex-col items-center justify-center">
 
-              <h1 className="hero-title text-[44px] leading-[1.08] sm:text-6xl md:text-7xl lg:text-[84px] font-normal tracking-[-0.035em] text-black max-w-6xl [text-wrap:balance]">
+              <h1 className="hero-title text-[44px] leading-[1.08] sm:text-6xl md:text-7xl lg:text-[84px] font-normal tracking-[-0.035em] text-black dark:text-white max-w-6xl [text-wrap:balance]">
                 {t("home.landing.hero_h1_before") && <>{t("home.landing.hero_h1_before")}{" "}</>}
                 <span style={{ fontFamily: "'Welth Catritz', serif", fontStyle: "italic", letterSpacing: "-0.01em", marginRight: "0.07em" }}>
                   {t("home.landing.hero_h1_accent")}
@@ -243,7 +247,7 @@ const Landing = () => {
 
               <p
                 data-anim-heading
-                className="mt-6 md:mt-8 text-base sm:text-lg md:text-xl font-light text-black/70 leading-relaxed max-w-2xl [text-wrap:balance]"
+                className="mt-6 md:mt-8 text-base sm:text-lg md:text-xl font-light text-black/70 dark:text-white/70 leading-relaxed max-w-2xl [text-wrap:balance]"
               >
                 {t("home.landing.hero_desc")}
               </p>
@@ -262,12 +266,12 @@ const Landing = () => {
 
               {/* BRAND CAROUSEL (Moved into Hero) */}
               <div className="w-full pt-12 md:pt-16 pb-6">
-                <p className="text-center text-xs font-light text-black/60 mb-8 tracking-widest transition-colors duration-300">
+                <p className="text-center text-xs font-light text-black/60 dark:text-white/60 mb-8 tracking-widest transition-colors duration-300">
                   {t("home.landing.trusted_by")}
                 </p>
                 {/* 3 logos que cambian a los 3 siguientes (antes era un carrusel que se trababa) */}
                 <div className="px-[8%] md:px-[22%]">
-                  <LogosRotativos />
+                  <LogosRotativos imgClassName="dark:[filter:invert(1)_brightness(1.8)]" />
                 </div>
               </div>
 
@@ -284,7 +288,7 @@ const Landing = () => {
               <section ref={orbitSectionRef} className="mwg_effect016 relative z-10 w-full hidden md:block">
                 <div className="pin-height">
                   <div className="container">
-                    <h2 className="scroll-text text-black text-4xl md:text-7xl lg:text-[90px] font-normal tracking-tight">
+                    <h2 className="scroll-text text-black dark:text-white text-4xl md:text-7xl lg:text-[90px] font-normal tracking-tight">
                       {t("home.landing.orbit_title_1")}<br />{t("home.landing.orbit_title_2")}
                     </h2>
                     {swirlImages.slice(0, 8).map((src, idx) => (
@@ -302,7 +306,7 @@ const Landing = () => {
             }
           />
 
-          <LandingFooter />
+          <LandingFooter themed />
         </div>
       </div>
     </>

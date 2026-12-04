@@ -981,6 +981,9 @@
     overflow: hidden;
     background: #FFFFFF;
 }
+.dark .mwg_effect016 {
+    background: #0E0E10;
+}
 .mwg_effect016 .scroll-text {
     position: absolute;
     top: 50%;

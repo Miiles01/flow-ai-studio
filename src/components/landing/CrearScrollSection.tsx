@@ -256,7 +256,7 @@ const CrearScrollSection = () => {
   }, [word, lang]);
 
   return (
-    <div ref={rootRef} className="crear-scroll relative z-10 w-full bg-white" style={{ overflowX: "clip" }}>
+    <div ref={rootRef} className="crear-scroll relative z-10 w-full bg-white dark:bg-[#0E0E10]" style={{ overflowX: "clip" }}>
       <style>{`
         .crear-scroll{height:360svh}
         .crear-scroll .crear-stage{height:100svh;display:grid;place-items:center;overflow:visible}

@@ -6,6 +6,7 @@ import { trackEvent } from "@/lib/trackEvent";
 import { motion } from "framer-motion";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { langOf } from "@/i18n";
+import { useTheme } from "@/contexts/ThemeContext";
 
 // Checkbox Icon Component
 const CheckIcon = ({ highlighted }: { highlighted?: boolean }) => {
@@ -72,10 +73,15 @@ type Moneda = "MXN" | "USD";
 interface PricingTableProps {
   onPlanSelect?: (planName: string, cycle: "monthly" | "annually") => void;
   isModal?: boolean;
+  /** Sigue el modo oscuro de la app (solo en la página de Precios; Features y el diálogo Pro quedan como estaban) */
+  themed?: boolean;
 }
 
-export default function PricingTable({ onPlanSelect, isModal }: PricingTableProps = {}) {
+export default function PricingTable({ onPlanSelect, isModal, themed }: PricingTableProps = {}) {
   const { t, i18n } = useTranslation();
+  const { isDark } = useTheme();
+  // inv: modo oscuro activo en esta tabla. La tarjeta destacada pasa a blanca y las demás a gris oscuro
+  const inv = !!themed && isDark;
   const localePath = useLocalePath();
   const plans = t("pricing.plans", { returnObjects: true }) as { id: string; name: string; monthlyPrice: string; annualPrice: string; description: string; features: string[]; cta: string; highlighted?: boolean; annualBadge?: string; customPrice?: boolean; prices?: Record<Moneda, { monthly: string; annual: string }> }[];
   const [cycle, setCycle] = useState<"monthly" | "annually">("monthly");
@@ -96,33 +102,33 @@ export default function PricingTable({ onPlanSelect, isModal }: PricingTableProp
       <section className="flex flex-col items-center justify-center gap-3 text-center px-6 pb-12">
         {/* Moneda: menú desplegable */}
         <Select value={moneda} onValueChange={(v) => setMoneda(v as Moneda)}>
-          <SelectTrigger aria-label="Moneda" className="h-9 w-auto gap-2 rounded-full border border-gray-200 bg-white px-4 text-xs font-normal text-black shadow-none focus:ring-0 focus:ring-offset-0">
+          <SelectTrigger aria-label="Moneda" className={`h-9 w-auto gap-2 rounded-full border px-4 text-xs font-normal shadow-none focus:ring-0 focus:ring-offset-0 ${inv ? "border-white/15 bg-[#18181B] text-white" : "border-gray-200 bg-white text-black"}`}>
             <SelectValue />
           </SelectTrigger>
-          <SelectContent className="rounded-2xl border border-gray-200 bg-white shadow-none">
+          <SelectContent className={`rounded-2xl border shadow-none ${inv ? "border-white/10 bg-[#18181B]" : "border-gray-200 bg-white"}`}>
             {(["MXN", "USD"] as Moneda[]).map((m) => (
-              <SelectItem key={m} value={m} className="text-xs text-black focus:bg-gray-100 focus:text-black data-[state=checked]:bg-transparent">{(monedas?.[m] ?? m) + " (" + m + ")"}</SelectItem>
+              <SelectItem key={m} value={m} className={`text-xs data-[state=checked]:bg-transparent ${inv ? "text-white focus:bg-white/10 focus:text-white" : "text-black focus:bg-gray-100 focus:text-black"}`}>{(monedas?.[m] ?? m) + " (" + m + ")"}</SelectItem>
             ))}
           </SelectContent>
         </Select>
-        <div className="relative flex w-64 p-1 bg-[#F5F5F8] rounded-full mx-auto cursor-pointer border border-gray-100 shadow-inner">
+        <div className={`relative flex w-64 p-1 rounded-full mx-auto cursor-pointer border ${inv ? "bg-white/[0.06] border-white/10" : "bg-[#F5F5F8] border-gray-100 shadow-inner"}`}>
           <motion.div
-            className="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-black rounded-full"
+            className={`absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full ${inv ? "bg-white" : "bg-black"}`}
             animate={{ x: cycle === "monthly" ? 0 : "100%" }}
             transition={{ type: "spring", stiffness: 350, damping: 30 }}
           />
           <button
             onClick={() => setCycle("monthly")}
-            className={`relative z-10 flex-1 py-2.5 text-xs font-normal transition-colors duration-300 ${cycle === "monthly" ? "text-white" : "text-gray-400"}`}
+            className={`relative z-10 flex-1 py-2.5 text-xs font-normal transition-colors duration-300 ${cycle === "monthly" ? (inv ? "text-black" : "text-white") : (inv ? "text-white/50" : "text-gray-400")}`}
           >
             {t("pricing.monthly")}
           </button>
           <button
             onClick={() => setCycle("annually")}
-            className={`relative z-10 flex-1 py-2.5 text-xs font-normal transition-colors duration-300 flex items-center justify-center gap-1.5 ${cycle === "annually" ? "text-white" : "text-gray-400"}`}
+            className={`relative z-10 flex-1 py-2.5 text-xs font-normal transition-colors duration-300 flex items-center justify-center gap-1.5 ${cycle === "annually" ? (inv ? "text-black" : "text-white") : (inv ? "text-white/50" : "text-gray-400")}`}
           >
             {t("pricing.annually")}
-            <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${cycle === "annually" ? "bg-white/20 text-white" : "bg-miiles-blue/10 text-miiles-blue"}`}>
+            <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${cycle === "annually" ? (inv ? "bg-black/10 text-black" : "bg-white/20 text-white") : "bg-miiles-blue/10 text-miiles-blue"}`}>
               -20%
             </span>
           </button>
@@ -145,12 +151,12 @@ export default function PricingTable({ onPlanSelect, isModal }: PricingTableProp
               }}
               className={`flex flex-col rounded-[2.5rem] p-10 transition-all duration-500 hover:-translate-y-2 ${
                 plan.highlighted
-                  ? "bg-black text-white shadow-[0_40px_80px_rgba(0,0,0,0.2)]"
-                  : "bg-white text-black shadow-[0_20px_60px_rgba(0,0,0,0.06)] ring-1 ring-black/5"
+                  ? inv ? "bg-white text-black" : "bg-black text-white shadow-[0_40px_80px_rgba(0,0,0,0.2)]"
+                  : inv ? "bg-[#18181B] text-white ring-1 ring-white/10" : "bg-white text-black shadow-[0_20px_60px_rgba(0,0,0,0.06)] ring-1 ring-black/5"
               }`}
             >
               <h3 className="text-2xl font-normal mb-2">{plan.name}</h3>
-              <p className={`text-xs font-light mb-8 ${plan.highlighted ? "text-gray-400" : "text-gray-500"}`}>
+              <p className={`text-xs font-light mb-8 ${plan.highlighted ? (inv ? "text-gray-500" : "text-gray-400") : (inv ? "text-white/60" : "text-gray-500")}`}>
                 {plan.description}
               </p>
               
@@ -165,7 +171,7 @@ export default function PricingTable({ onPlanSelect, isModal }: PricingTableProp
                       <span style={{ height: "1em", lineHeight: "1em" }}>$</span>
                       <RollingPrice value={precio(plan)} maxDigits={maxDigits} />
                     </div>
-                    <span className={`whitespace-nowrap text-xs font-light ${plan.highlighted ? "text-white" : "text-gray-400"}`}>
+                    <span className={`whitespace-nowrap text-xs font-light ${plan.highlighted ? (inv ? "text-gray-500" : "text-white") : (inv ? "text-white/60" : "text-gray-400")}`}>
                       <Swap options={["MXN", "USD"]} index={moneda === "MXN" ? 0 : 1} />{" "}
                       <Swap options={[t("pricing.perMonth"), t("pricing.perYear")]} index={cycle === "monthly" ? 0 : 1} />
                     </span>
@@ -176,7 +182,7 @@ export default function PricingTable({ onPlanSelect, isModal }: PricingTableProp
               {/* La línea de ahorro siempre ocupa su lugar (en todas las tarjetas): mensual y anual miden lo mismo */}
               <p
                 aria-hidden={!(cycle === "annually" && plan.annualBadge)}
-                className={`text-[11px] font-light mb-8 h-[1.5em] transition-all duration-300 ${plan.highlighted ? "text-white/70" : "text-miiles-blue"} ${cycle === "annually" && plan.annualBadge ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-1"}`}
+                className={`text-[11px] font-light mb-8 h-[1.5em] transition-all duration-300 ${plan.highlighted && !inv ? "text-white/70" : "text-miiles-blue"} ${cycle === "annually" && plan.annualBadge ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-1"}`}
               >
                 {plan.annualBadge ? `✦ ${plan.annualBadge}` : "\u00a0"}
               </p>
@@ -185,7 +191,7 @@ export default function PricingTable({ onPlanSelect, isModal }: PricingTableProp
                 {plan.features.map((f) => (
                   <li key={f} className="text-xs font-light flex items-center gap-2">
                     {/* Checkbox en vez de rombo (✦). En carta negra es blanco, en cartas grises es negro */}
-                    <CheckIcon highlighted={plan.highlighted} />
+                    <CheckIcon highlighted={inv ? !plan.highlighted : plan.highlighted} />
                     <span>{f}</span>
                   </li>
                 ))}
@@ -196,7 +202,7 @@ export default function PricingTable({ onPlanSelect, isModal }: PricingTableProp
                   data-cta
                   onClick={() => onPlanSelect(plan.id, cycle)}
                   className={`text-center px-8 py-4 rounded-full text-xs font-normal transition-all duration-300 font-sans ${
-                    plan.highlighted 
+                    plan.highlighted !== inv
                       ? "bg-white text-black hover:bg-opacity-90" 
                       : "bg-black text-white hover:bg-opacity-80"
                   }`}
@@ -207,7 +213,7 @@ export default function PricingTable({ onPlanSelect, isModal }: PricingTableProp
                 <Link
                   to={localePath(plan.customPrice ? "/precios/negocios" : "/login")}
                   className={`text-center px-8 py-4 rounded-full text-xs font-normal transition-all duration-300 font-sans ${
-                    plan.highlighted 
+                    plan.highlighted !== inv
                       ? "bg-white text-black hover:bg-opacity-90" 
                       : "bg-black text-white hover:bg-opacity-80"
                   }`}

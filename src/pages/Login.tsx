@@ -47,14 +47,14 @@ const Login = () => {
     <motion.div
       initial={{ y: 20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      className="bg-white w-full py-8 px-4 md:py-14 md:px-8 rounded-[32px] flex flex-col justify-center border border-solid border-[#E5E7EB]"
+      className="bg-white dark:bg-[#18181B] w-full py-8 px-4 md:py-14 md:px-8 rounded-[32px] flex flex-col justify-center border border-solid border-[#E5E7EB] dark:border-white/10"
 
     >
       <div className="text-center mb-10">
         <Link to="/" className="inline-block mb-8 hover:opacity-80 transition-opacity">
-          <img src={logotipoSvg} alt="miiles" className="h-6 mx-auto" />
+          <img src={logotipoSvg} alt="miiles" className="h-6 mx-auto dark:invert" />
         </Link>
-        <h1 className="text-[28px] font-medium text-black">Iniciar sesión</h1>
+        <h1 className="text-[28px] font-medium text-black dark:text-white">Iniciar sesión</h1>
       </div>
 
       <form onSubmit={handleLogin} className="space-y-5">
@@ -65,7 +65,7 @@ const Login = () => {
             placeholder="tu@email.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="pl-12 h-14 bg-transparent border-border rounded-full"
+            className="pl-12 h-14 bg-transparent border-border rounded-full dark:text-white dark:border-white/20 dark:bg-white/[0.04] dark:placeholder:text-white/40"
             required
           />
         </div>
@@ -76,13 +76,13 @@ const Login = () => {
             placeholder="Contraseña"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="pl-12 pr-12 h-14 bg-transparent border-border rounded-full"
+            className="pl-12 pr-12 h-14 bg-transparent border-border rounded-full dark:text-white dark:border-white/20 dark:bg-white/[0.04] dark:placeholder:text-white/40"
             required
           />
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-5 top-1/2 -translate-y-1/2 text-miiles-gray-400 hover:text-black transition-colors"
+            className="absolute right-5 top-1/2 -translate-y-1/2 text-miiles-gray-400 hover:text-black dark:hover:text-white transition-colors"
           >
             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>
@@ -90,7 +90,7 @@ const Login = () => {
         <div className="flex justify-center mt-8">
           <button
             type="submit"
-            className="w-auto px-12 min-w-[180px] h-12 rounded-full bg-black text-white font-medium hover:-translate-y-1 transition-transform disabled:opacity-50 disabled:pointer-events-none"
+            className="w-auto px-12 min-w-[180px] h-12 rounded-full bg-black text-white dark:bg-white dark:text-black font-medium hover:-translate-y-1 transition-transform disabled:opacity-50 disabled:pointer-events-none"
             disabled={loading}
           >
             {loading ? <Loader2 size={18} className="animate-spin mx-auto" /> : "Entrar"}
@@ -100,15 +100,15 @@ const Login = () => {
 
       <div className="relative my-8">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-border" />
+          <div className="w-full border-t border-border dark:border-white/10" />
         </div>
         <div className="relative flex justify-center text-xs">
-          <span className="bg-white px-4 text-muted-foreground">o</span>
+          <span className="bg-white dark:bg-[#18181B] px-4 text-muted-foreground">o</span>
         </div>
       </div>
 
       <div className="flex justify-center">
-        <Button variant="outline" className="w-auto px-10 rounded-full h-12 shadow-none border border-solid border-[#E5E7EB] hover:bg-gray-50" onClick={handleGoogleLogin}>
+        <Button variant="outline" className="w-auto px-10 rounded-full h-12 shadow-none border border-solid border-[#E5E7EB] dark:border-white/15 dark:bg-transparent dark:text-white hover:bg-gray-50 dark:hover:bg-white/5" onClick={handleGoogleLogin}>
           <svg className="w-5 h-5 mr-3" viewBox="0 0 24 24">
             <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
             <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
@@ -121,7 +121,7 @@ const Login = () => {
 
       <p className="text-center text-sm text-miiles-gray-400 font-normal mt-10">
         ¿No tienes cuenta?{" "}
-        <Link to={`/register${next !== "/dashboard" ? `?next=${encodeURIComponent(next)}` : ""}`} className="text-black hover:underline font-medium">
+        <Link to={`/register${next !== "/dashboard" ? `?next=${encodeURIComponent(next)}` : ""}`} className="text-black dark:text-white hover:underline font-medium">
           Registrarse
         </Link>
       </p>
