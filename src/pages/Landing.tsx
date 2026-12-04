@@ -133,8 +133,7 @@ const Landing = () => {
       });
     };
 
-    // Desvanecimiento ligero para cada sección
-    animate("#smooth-content section", 25, 1.2);
+    // (Sin fade por sección: las secciones que suben encima de otra deben verse sólidas)
 
     animate("[data-anim-heading]", 40, 0.8);
     animate("[data-split]", 15, 0.5);
@@ -263,6 +262,14 @@ const Landing = () => {
     document.fonts?.ready.then(() => { ajustar(); ScrollTrigger.refresh(); });
     window.addEventListener("resize", ajustar);
     return () => window.removeEventListener("resize", ajustar);
+  }, []);
+
+  // Entrada de «Portafolio»: las letras suben desde abajo, una tras otra
+  useEffect(() => {
+    const el = palabraRef.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const tw = gsap.from(el.querySelectorAll(".pf-letra"), { yPercent: 110, duration: 1.1, ease: "expo.out", stagger: 0.045, delay: 0.25 });
+    return () => { tw.kill(); };
   }, []);
 
   // Marcatextos de «Sobre mí»: se pinta mientras la frase se lee con el scroll
@@ -427,8 +434,10 @@ const Landing = () => {
             </div>
             {/* Mitad de abajo: «Portafolio» centrado; al mover el cursor caen stickers */}
             <div ref={lluviaRef} className="relative flex items-center justify-center">
-              <h1 ref={palabraRef} className="no-split portada-palabra relative z-[1] w-full px-[2vw] pt-[1.2vw] pb-[0.6vw] text-center leading-[0.8] text-black dark:text-white">
-                Portafolio
+              <h1 ref={palabraRef} aria-label="Portafolio" className="no-split portada-palabra relative z-[1] w-full overflow-hidden px-[2vw] pt-[1.2vw] pb-[0.6vw] text-center leading-[0.8] text-black dark:text-white">
+                {"Portafolio".split("").map((l, i) => (
+                  <span key={i} aria-hidden="true" className="pf-letra inline-block">{l}</span>
+                ))}
               </h1>
             </div>
           </section>
