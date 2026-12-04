@@ -398,7 +398,7 @@ const Landing = () => {
               font-family: 'Inter Tight', 'Inter', system-ui, sans-serif; font-weight: 500; letter-spacing: -0.045em;
             }
             /* «Portafolio» ocupa todo el ancho de la pantalla */
-            #smooth-content .portada-palabra { font-size: 21.6vw; letter-spacing: -0.025em; white-space: nowrap; }
+            #smooth-content .portada-palabra { font-size: 21.6vw; letter-spacing: -0.015em; white-space: nowrap; }
             .portada .sticker-cae { position: absolute; left: 0; top: 0; width: 96px; height: 96px; pointer-events: none; z-index: 5; will-change: transform; }
             /* Stickers dentro del texto de «Sobre mí» */
             #smooth-content .sm-icono img { display: inline-block; height: 0.82em; width: auto; vertical-align: -0.1em; margin: 0 0.04em; }
@@ -436,7 +436,8 @@ const Landing = () => {
             <div ref={lluviaRef} className="relative flex items-center justify-center">
               <h1 ref={palabraRef} aria-label="Portafolio" className="no-split portada-palabra relative z-[1] w-full overflow-hidden px-[2vw] pt-[1.2vw] pb-[0.6vw] text-center leading-[0.8] text-black dark:text-white">
                 {"Portafolio".split("").map((l, i) => (
-                  <span key={i} aria-hidden="true" className="pf-letra inline-block">{l}</span>
+                  // La «r» lleva aire extra: en Inter Tight su cola choca con la barra de la «t»
+                  <span key={i} aria-hidden="true" className="pf-letra inline-block" style={l === "r" ? { marginRight: "0.07em" } : undefined}>{l}</span>
                 ))}
               </h1>
             </div>
