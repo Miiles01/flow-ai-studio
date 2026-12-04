@@ -398,7 +398,7 @@ const Landing = () => {
               font-family: 'Inter Tight', 'Inter', system-ui, sans-serif; font-weight: 500; letter-spacing: -0.045em;
             }
             /* «Portafolio» ocupa todo el ancho de la pantalla */
-            #smooth-content .portada-palabra { font-size: 21.6vw; letter-spacing: -0.035em; white-space: nowrap; }
+            #smooth-content .portada-palabra { font-size: 21.6vw; letter-spacing: -0.025em; white-space: nowrap; }
             .portada .sticker-cae { position: absolute; left: 0; top: 0; width: 96px; height: 96px; pointer-events: none; z-index: 5; will-change: transform; }
             /* Stickers dentro del texto de «Sobre mí» */
             #smooth-content .sm-icono img { display: inline-block; height: 0.82em; width: auto; vertical-align: -0.1em; margin: 0 0.04em; }
