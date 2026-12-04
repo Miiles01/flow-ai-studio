@@ -275,7 +275,7 @@ const CrearScrollSection = () => {
         .crear-scroll .rueda-atras{z-index:2}
         .crear-scroll .capa-chica{z-index:3}
         .crear-scroll .rueda-frente{z-index:4}
-        .crear-scroll .crear-palabra{font-family:'Cabinet Grotesk','Inter',sans-serif;font-style:normal;font-weight:800;color:#fff;font-size:var(--word-size,37.05cqw);line-height:1;white-space:nowrap;margin-top:2.5cqh;letter-spacing:-.03em;transform:none}
+        .crear-scroll .crear-palabra{font-family:'Cabinet Grotesk','Inter',sans-serif;font-style:normal;font-weight:500;color:#fff;font-size:var(--word-size,37.05cqw);line-height:1;white-space:nowrap;margin-top:2.5cqh;letter-spacing:-.03em;transform:none}
         .crear-scroll .crear-letra{display:inline-block}
         .crear-scroll .crear-ficha{position:absolute;overflow:hidden;background:#EEEFF2;will-change:left,top,width,height}
         .crear-scroll .crear-ficha img{width:100%;height:100%;object-fit:cover;display:block}

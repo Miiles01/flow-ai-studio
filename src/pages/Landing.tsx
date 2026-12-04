@@ -389,7 +389,7 @@ const Landing = () => {
           {/* Tipografía: Cabinet Grotesk (Fontshare, libre) en títulos, números y frases grandes;
               Inter en el texto. Sin Welth Catritz en esta plantilla. */}
           <style>{`
-            @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap');
+            @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&display=swap');
             @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
             body, #smooth-content, .footer-creador, nav { font-family: 'Inter', system-ui, sans-serif; }
             #smooth-content h1, #smooth-content h2, #smooth-content h3, .footer-creador h2,
@@ -399,7 +399,7 @@ const Landing = () => {
               font-family: 'Cabinet Grotesk', 'Inter', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.025em;
             }
             /* «Portafolio» ocupa todo el ancho de la pantalla */
-            #smooth-content .portada-palabra { font-size: 21.6vw; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+            #smooth-content .portada-palabra { font-size: 21.6vw; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap; }
             .portada .sticker-cae { position: absolute; left: 0; top: 0; width: 96px; height: 96px; pointer-events: none; z-index: 5; will-change: transform; }
             /* Stickers dentro del texto de «Sobre mí» */
             #smooth-content .sm-icono img { display: inline-block; height: 0.82em; width: auto; vertical-align: -0.1em; margin: 0 0.04em; }
