@@ -11,6 +11,17 @@ import { defineTool } from "npm:@lovable.dev/mcp-js@3.1.1";
 // src/data/studio-templates.json
 var studio_templates_default = [
   {
+    slug: "portafolio-ugc-v26",
+    title: "Peek",
+    kind: "portfolio",
+    description: "Plantilla de portafolio UGC en blanco con crema y la palabra Portafolio gigante bajo una foto a media pantalla; al mover el cursor caen stickers. Incluye Sobre m\xED con \xEDconos dentro del texto y marcatextos, marcas, una rueda de tarjetas de herramientas UGC alrededor de la creadora, Mi trabajo en carrusel con desvanecidos, precios que suben encima de la secci\xF3n anterior, testimonios con stickers, ideas que giran con el scroll y un footer que se descubre con un carrusel de fotos.",
+    thumbnail_url: "https://wearemiiles.com/studio/thumbs/ugc-v26.jpg",
+    preview_url: "https://wearemiiles.com/ugc-v26/",
+    download_url: "https://wearemiiles.com/studio/descargas/ugc-v26.zip",
+    template_number: 26,
+    preview_video_url: "https://wearemiiles.com/studio/previews/ugc-v26.mp4"
+  },
+  {
     slug: "portafolio-ugc-v25",
     title: "Bloom",
     kind: "portfolio",
