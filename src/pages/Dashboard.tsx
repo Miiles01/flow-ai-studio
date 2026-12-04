@@ -242,7 +242,7 @@ export default function Dashboard() {
       {/* Tres tarjetas del mismo tamaño: Componentes y Portafolio llevan a su sección en Studio; Notificaciones abre la lista */}
       <motion.div variants={sectionVariants} className="grid grid-cols-2 gap-5 md:grid-cols-3">
         {[
-          { key: "componentes", icon: <Blocks size={16} className={isDark ? "text-white" : "text-black"} />, label: dt("dashboard.statComponents"), go: () => navigate("/studio#componentes") },
+          { key: "componentes", icon: <Blocks size={16} className={isDark ? "text-white" : "text-black"} />, label: dt("dashboard.statComponents"), go: () => navigate("/studio#escenas") },
           { key: "portafolio", icon: <LayoutTemplate size={16} className={isDark ? "text-white" : "text-black"} />, label: dt("dashboard.statPortfolio"), go: () => navigate("/studio#portafolio") },
         ].map((c) => (
           <motion.button

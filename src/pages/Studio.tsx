@@ -162,7 +162,7 @@ export default function Studio() {
 
       {/* Escenas: partes de un Reel (cuadrícula como Componentes) y banner principal con el video UGC · Pro */}
       {escenas.length > 0 && (
-        <div className="space-y-8">
+        <div id="escenas" className="space-y-8 scroll-mt-24">
           {/* Arriba, el banner con el título y el video; abajo, las escenas con la misma estructura que Componentes */}
           <ScenesBanner />
           <SeccionAnimaciones items={escenas} categorias={[]} />
