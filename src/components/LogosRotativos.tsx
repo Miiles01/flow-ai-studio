@@ -83,7 +83,7 @@ const LogosRotativos = ({ logos = brandLogos, imgClassName = "", className = "",
 
   return (
     <div
-      className={`logos-rotativos grid grid-cols-3 items-center gap-6 md:gap-14 ${className}`}
+      className={`logos-rotativos grid grid-cols-1 items-center gap-7 md:grid-cols-3 md:gap-14 ${className}`}
       style={{ ["--lr-alto" as string]: `${1.75 * scale}rem` } as React.CSSProperties}
     >
       <style>{`
@@ -96,7 +96,7 @@ const LogosRotativos = ({ logos = brandLogos, imgClassName = "", className = "",
         @keyframes lr-out{from{opacity:1;transform:none;filter:blur(0)}to{opacity:0;transform:translateY(-55%);filter:blur(4px)}}
         .logos-rotativos .lr-in{animation:lr-in .55s cubic-bezier(.22,1,.36,1) both}
         .logos-rotativos .lr-out{animation:lr-out .4s cubic-bezier(.55,0,1,.45) both}
-        @media (max-width:767px){.logos-rotativos .slot{height:calc(var(--lr-alto, 1.5rem) * 0.62)}}
+        @media (max-width:767px){.logos-rotativos .slot{height:calc(var(--lr-alto, 1.5rem) * 1.05)}}
         @media (prefers-reduced-motion:reduce){.logos-rotativos .lr-in,.logos-rotativos .lr-out{animation:none}.logos-rotativos .lr-out{opacity:0}}
       `}</style>
       {Array.from({ length: PER_GROUP }, (_, i) => (

@@ -157,6 +157,9 @@ const Testimonios = () => {
         }
         /* En celular nada de tarjetas torcidas: manda el carrusel */
         @media (max-width:767.98px){
+          /* El último hueco a la derecha (si no, el padding derecho se pierde al deslizar) */
+          .mwg-testimonios .t-row::after{content:"";flex:0 0 8px}
+          .mwg-testimonios .t-card{width:82vw}
           .mwg-testimonios .t-card,
           .mwg-testimonios .t-content{transform:none!important}
         }
@@ -174,7 +177,7 @@ const Testimonios = () => {
 
       <div
         ref={contenedor}
-        className="t-row flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pt-6 pb-2 [scrollbar-width:none] md:snap-none md:gap-0 md:overflow-visible md:px-0 md:pb-0"
+        className="t-row flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pt-6 pb-2 [scrollbar-width:none] md:snap-none md:gap-0 md:overflow-visible md:px-0 md:pb-0"
       >
         {TESTIMONIOS.map((t, i) => (
           <article
