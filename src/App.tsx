@@ -24,6 +24,7 @@ import ConectaIA from "./pages/ConectaIA";
 import ShopifyTutorial from "./pages/ShopifyTutorial";
 import Agentes from "./pages/Agentes";
 import Clinicas from "./pages/Clinicas";
+import PortafolioUgcV17 from "./pages/PortafolioUgcV17";
 import Dashboard from "./pages/Dashboard";
 import Boards from "./pages/Boards";
 import SearchAI from "./pages/SearchAI";
@@ -204,6 +205,7 @@ const App = () => (
                 <Route path="agentes" element={<Agentes />} />
                 <Route path="servicios" element={<Agentes />} />
                 <Route path="clinicas" element={<Clinicas />} />
+                <Route path="portafolio-ugc-v17" element={<PortafolioUgcV17 />} />
                 <Route path="shopify-tutorial" element={<ShopifyTutorial />} />
                 <Route path="conecta-tu-ia" element={<ConectaIA />} />
                 <Route path="propuesta" element={<Navigate to="../afiliados" replace />} />

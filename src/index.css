@@ -1016,7 +1016,8 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 2%;
+    border-radius: 12%; /* tarjetas tipo app, como las de la animación de arriba */
+    background: #FFFFFF;
     transform: translate(60vw, 0);
 }
 

@@ -16,29 +16,30 @@ import { langOf } from "@/i18n";
   La palabra se traduce con el idioma de la web: Crear / Build / Faire / Criar.
 */
 
-const WORDS: Record<string, string> = { es: "Crear", en: "Build", fr: "Faire", pt: "Criar" };
+const WORDS: Record<string, string> = { es: "Laura", en: "Laura", fr: "Laura", pt: "Laura" };
 const ARIA: Record<string, string> = {
-  es: "La palabra Crear sobre un cielo azul, con una chica al centro y fichas de Miiles girando a su alrededor",
-  en: "The word Build over a blue sky, with a girl in the center and Miiles cards circling around her",
-  fr: "Le mot Faire sur un ciel bleu, avec une jeune fille au centre et des cartes Miiles qui tournent autour d'elle",
-  pt: "A palavra Criar sobre um céu azul, com uma garota ao centro e cartões da Miiles girando ao redor dela",
+  es: "La palabra Laura sobre un cielo azul, con una chica al centro y fichas de Miiles girando a su alrededor",
+  en: "The word Laura over a blue sky, with a girl in the center and Miiles cards circling around her",
+  fr: "Le mot Laura sur un ciel bleu, avec une jeune fille au centre et des cartes Miiles qui tournent autour d'elle",
+  pt: "A palavra Laura sobre um céu azul, com uma garota ao centro e cartões da Miiles girando ao redor dela",
 };
 
 const BASE = "/scroll-crear/";
 // Las 10 fichas en el orden del diseño (la 03 y la 07 giran sobre sí mismas)
+// Tarjetas tipo V17 (herramientas de una creadora UGC): comentario, guion, kit de marca, archivo, métricas…
 const CARDS: { src: string; transparent?: boolean }[] = [
-  { src: "ficha-01.jpg" },
-  { src: "ficha-02.png" },
-  { src: "ficha-03.svg", transparent: true },
-  { src: "ficha-04.svg" },
-  { src: "ficha-05.webp" },
-  { src: "ficha-06.svg" },
-  { src: "ficha-07.webp", transparent: true },
-  { src: "ficha-08.svg" },
-  { src: "ficha-09.jpg" },
-  { src: "ficha-10.svg" },
+  { src: "/ugc-cards/tareas.webp" },
+  { src: "/ugc-cards/instagram.webp" },
+  { src: "/ugc-cards/kit.webp" },
+  { src: "/ugc-cards/metricas.webp" },
+  { src: "/ugc-cards/tiktok.webp" },
+  { src: "/ugc-cards/comentario.webp" },
+  { src: "/ugc-cards/archivo.webp" },
+  { src: "/ugc-cards/entrega.webp" },
+  { src: "/ugc-cards/youtube.webp" },
+  { src: "/ugc-cards/voz.webp" },
 ];
-const SPIN = [2, 6];
+const SPIN: number[] = [];
 
 // Constantes de la escena original (espacio de 1080 de ancho)
 const N = CARDS.length;
@@ -151,7 +152,7 @@ const CrearScrollSection = () => {
       el.className = "crear-ficha";
       if (c.transparent) el.style.background = "transparent";
       const img = document.createElement("img");
-      img.src = BASE + c.src; img.alt = ""; img.decoding = "async";
+      img.src = c.src.startsWith("/") ? c.src : BASE + c.src; img.alt = ""; img.decoding = "async";
       el.appendChild(img);
       back.appendChild(el);
       return el;

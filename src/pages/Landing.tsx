@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslation } from "react-i18next";
@@ -12,25 +12,53 @@ import LandingFooter from "@/components/LandingFooter";
 import LogosRotativos from "@/components/LogosRotativos";
 import CrearScrollSection from "@/components/landing/CrearScrollSection";
 // HeroPrompt (el campo de la portada) se conserva en src/components/landing/HeroPrompt.tsx — oculto por decisión del usuario.
-import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { ArrowUpRight } from "lucide-react";
 import HomeSections from "@/components/landing/HomeSections";
+import Testimonios from "@/components/landing/Testimonios";
 import { usePageSeo } from "@/hooks/usePageSeo";
 import { useHeadTags } from "@/hooks/useHeadTags";
 import { langOf, LOCALE_OF } from "@/i18n";
 import { useTheme } from "@/contexts/ThemeContext";
 // Graphic assets copied from Downloads
 
+// Marcas que confiaron en ella en otros portafolios (logos de ugc-v24/media/marcas)
+const MARCAS = [
+  "/laura/marcas/adidas-13.svg",
+  "/laura/marcas/bershka-1.svg",
+  "/laura/marcas/chanel.svg",
+  "/laura/marcas/dji-1.svg",
+  "/laura/marcas/la-roche-posay.svg",
+  "/laura/marcas/loreal.svg",
+  "/laura/marcas/pull-bear-2.svg",
+  "/laura/marcas/samsung-8.svg",
+  "/laura/marcas/shein.svg",
+  "/laura/marcas/spotify-logo.svg",
+  "/laura/marcas/versace.svg",
+  "/laura/marcas/vichy.svg",
+  "/laura/marcas/vogue.svg",
+  "/laura/marcas/zara.svg",
+  "/laura/marcas/zoah-1.svg",
+];
+
+// Tarjetas de ideas UGC (mismo estilo que la animación de arriba)
+// «Sobre mí» de Laura (plantilla: textos de ejemplo que la creadora reemplaza)
+const SOBRE_MI =
+  "Soy Laura, creadora UGC en la Ciudad de México. Convierto productos en videos que se sienten como la recomendación de una amiga: honestos, cercanos y hechos para vender.";
+const DATOS_SOBRE_MI = [
+  { t: "Desde", v: "Ciudad de México" },
+  { t: "Experiencia", v: "4 años creando video para marcas" },
+  { t: "Reconocimientos", v: "Creadora destacada en campañas de L’Oréal y Samsung" },
+  { t: "Idiomas", v: "Español e inglés" },
+];
+
 const swirlImages = [
-  "/bonito/1.png",
-  "/bonito/2.png",
-  "/bonito/3.png",
-  "/bonito/4.png",
-  "/bonito/5.png",
-  "/bonito/6.png",
-  "/bonito/7.png",
-  "/bonito/8.png",
+  "/ugc-cards/comentario.webp",
+  "/ugc-cards/tareas.webp",
+  "/ugc-cards/kit.webp",
+  "/ugc-cards/archivo.webp",
+  "/ugc-cards/metricas.webp",
+  "/ugc-cards/entrega.webp",
+  "/ugc-cards/voz.webp",
+  "/ugc-cards/instagram.webp",
 ];
 
 
@@ -63,23 +91,16 @@ const Landing = () => {
   const { t, i18n } = useTranslation();
   const { isDark } = useTheme();
   const lang = langOf(i18n.language);
-  const pageUrl = `https://miiles.app/${lang}/`;
+  // Plantilla de Laura (ugc-v26): SEO propio, no el de miiles.app
   usePageSeo({
-    title: t("home.landing.seo_title"),
-    description: t("home.landing.seo_description"),
+    title: "Laura · Creadora de contenido UGC | Portafolio",
+    description: "Laura, creadora de contenido UGC en la Ciudad de México: videos y fotos para marcas de belleza, moda, tecnología y lifestyle.",
     robots: "index, follow",
   });
   useHeadTags({
-    canonical: pageUrl,
-    alternates: [
-      { hreflang: "es", href: "https://miiles.app/es/" },
-      { hreflang: "en", href: "https://miiles.app/en/" },
-      { hreflang: "pt", href: "https://miiles.app/pt/" },
-      { hreflang: "fr", href: "https://miiles.app/fr/" },
-      { hreflang: "x-default", href: "https://miiles.app/es/" },
-    ],
+    canonical: "https://wearemiiles.com/ugc-v26/",
     meta: [
-      { attr: "property", key: "og:url", content: pageUrl },
+      { attr: "property", key: "og:url", content: "https://wearemiiles.com/ugc-v26/" },
       { attr: "property", key: "og:locale", content: LOCALE_OF[lang].replace("-", "_") },
     ],
   }, [lang]);
@@ -211,25 +232,105 @@ const Landing = () => {
       mm.revert();
     };
   }, []);
+
+  // «Sobre mí» sube ENCIMA de la portada (como Pauta sobre Trabajos y las secciones de la V25):
+  // la portada baja al 40 % del ritmo del scroll y se oscurece un poco. Solo en compu.
+  const portadaRef = useRef<HTMLElement>(null);
+  const veloPortadaRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+      const sec = portadaRef.current, velo = veloPortadaRef.current;
+      if (!sec || !velo) return;
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: sec, start: "bottom bottom", end: () => `+=${window.innerHeight}`, scrub: true, invalidateOnRefresh: true },
+        defaults: { ease: "none" },
+      });
+      tl.to(sec, { y: () => window.innerHeight * 0.6 }, 0).to(velo, { opacity: 0.18 }, 0);
+      return () => { tl.scrollTrigger?.kill(); tl.kill(); gsap.set([sec, velo], { clearProps: "transform,opacity" }); };
+    });
+    return () => mm.revert();
+  }, []);
+
+  // «Sobre mí»: cada palabra pasa de tenue a negra con el scroll
+  const sobreMiRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const el = sobreMiRef.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const palabras = el.querySelectorAll(".sm-palabra");
+    const tw = gsap.fromTo(palabras, { opacity: 0.14 }, {
+      opacity: 1, ease: "none", stagger: 0.1,
+      scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 45%", scrub: true },
+    });
+    return () => { tw.scrollTrigger?.kill(); tw.kill(); };
+  }, []);
+
+  // Footer revelado solo en compu (en celular va normal, al final de la página)
+  const [esCompu, setEsCompu] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches);
+  const [altoFooter, setAltoFooter] = useState(0);
+  const huecoRef = useRef<HTMLDivElement>(null);
+  const footerFijoRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const cambio = () => setEsCompu(mq.matches);
+    mq.addEventListener("change", cambio);
+    return () => mq.removeEventListener("change", cambio);
+  }, []);
+  useEffect(() => {
+    const pie = footerFijoRef.current;
+    if (!esCompu || !pie) return;
+    const medir = () => { setAltoFooter(pie.offsetHeight); ScrollTrigger.refresh(); };
+    const ro = new ResizeObserver(medir);
+    ro.observe(pie);
+    medir();
+    return () => ro.disconnect();
+  }, [esCompu]);
+  useEffect(() => {
+    const hueco = huecoRef.current, pie = footerFijoRef.current;
+    if (!esCompu || !hueco || !pie || !altoFooter) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // El footer sube un poco mientras se descubre (parallax, como en la V25)
+    const tw = gsap.fromTo(pie.querySelector(".footer-creador-in"), { yPercent: -30 }, {
+      yPercent: 0, ease: "none",
+      scrollTrigger: { trigger: hueco, start: "top bottom", end: "bottom bottom", scrub: true },
+    });
+    return () => { tw.scrollTrigger?.kill(); tw.kill(); };
+  }, [esCompu, altoFooter]);
+
   return (
     <>
+          {/* Tipografía de la V17: Inter Tight (500, letras juntas) en títulos y números, Inter en
+              el texto. Las palabras en Welth Catritz conservan su estilo en línea. */}
+          <style>{`
+            @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@300;400;500&display=swap');
+            body, #smooth-content, .footer-creador, nav { font-family: 'Inter', system-ui, sans-serif; }
+            #smooth-content h1, #smooth-content h2, #smooth-content h3, .footer-creador h2,
+            #smooth-content [class*="text-4xl"], #smooth-content [class*="text-5xl"], #smooth-content [class*="text-6xl"],
+            #smooth-content [class*="text-7xl"], #smooth-content [class*="text-8xl"], #smooth-content [class*="text-[44px]"],
+            #smooth-content .rw_item, .footer-creador [class*="text-3xl"], nav [class*="text-[22px]"] {
+              font-family: 'Inter Tight', 'Inter', system-ui, sans-serif; font-weight: 500; letter-spacing: -0.045em;
+            }
+            #smooth-content .t-quote { font-family: 'Inter Tight', 'Inter', sans-serif; font-weight: 500; letter-spacing: -0.03em; }
+          `}</style>
           <LandingNavbar isLanding />
 
-      <div id="smooth-wrapper" style={{ overflow: "hidden", position: "fixed", width: "100%", height: "100%", top: 0, left: 0 }}>
-        <div id="smooth-content" className="split-safe bg-white text-black dark:bg-[#0E0E10] dark:text-white font-sans">
+      {/* Footer revelado (como ugc-v25): en compu el footer queda fijo DETRÁS y la página se
+          desliza hacia arriba descubriéndolo; al final hay un hueco del alto del footer. El
+          wrapper deja pasar los clics al footer (pointer-events) y solo <main> los recibe. */}
+      <div id="smooth-wrapper" style={{ overflow: "hidden", position: "fixed", width: "100%", height: "100%", top: 0, left: 0, zIndex: 1, pointerEvents: esCompu ? "none" : undefined }}>
+        <div id="smooth-content" className="split-safe text-black dark:text-white font-sans" style={{ pointerEvents: esCompu ? "none" : undefined }}>
+        <main className="relative bg-white dark:bg-[#0E0E10]" style={{ pointerEvents: "auto" }}>
 
-          <section className="min-h-[85vh] md:min-h-screen bg-white dark:bg-[#0E0E10] flex flex-col items-center justify-center text-center px-6 pt-40 pb-16 md:pb-32 relative z-10">
-            {/* Dotted Radial Gradient Background */}
-            <div 
+          <section ref={portadaRef} className="min-h-[85vh] md:min-h-screen dark:bg-[#0E0E10] flex flex-col items-center justify-center text-center px-6 pt-40 pb-16 md:pb-32 relative z-10">
+            {/* Velo que oscurece la portada mientras «Sobre mí» sube encima */}
+            <div ref={veloPortadaRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 bg-black opacity-0" />
+            {/* Fondo: degradado de blanco a crema, sin puntos */}
+            <div
               className="absolute inset-0 pointer-events-none z-0"
               style={{
                 background: isDark
-                  ? "radial-gradient(circle at center, rgba(255,255,255,0.02) 0%, rgba(200, 196, 220, 0.16) 59%, rgba(255,255,255,0.02) 100%)"
-                  : "radial-gradient(circle at center, #FFFFFF 0%, rgba(140, 134, 162, 0.15) 59%, #FFFFFF 100%)",
-                maskImage: "radial-gradient(circle, black 1px, transparent 1.5px)",
-                WebkitMaskImage: "radial-gradient(circle, black 1px, transparent 1.5px)",
-                maskSize: "16px 16px",
-                WebkitMaskSize: "16px 16px",
+                  ? "linear-gradient(180deg,#111114 0%,#0E0E10 100%)"
+                  : "linear-gradient(180deg,#FEFDFB 0%,#FEF5F0 100%)",
               }}
             />
             
@@ -252,44 +353,60 @@ const Landing = () => {
                 {t("home.landing.hero_desc")}
               </p>
 
-              <div data-anim-heading className="w-full mt-10 md:mt-12">
-                {/* Igual que "Unirse": lleva a /login, que manda al dashboard si ya hay sesión */}
-                <Button asChild size="lg" className="group h-auto py-4 text-[15px]">
-                  <Link to="/login">
-                    {t("home.landing.hero_cta_gratis")}
-                    <ArrowUpRight aria-hidden="true" className="transition-transform duration-300 ease-out group-hover:rotate-45" />
-                  </Link>
-                </Button>
-              </div>
-
               {/* El carrusel de plantillas (TemplateCarousel) se quitó: ahora manda la animación «Crear» de abajo */}
 
-              {/* BRAND CAROUSEL (Moved into Hero) */}
-              <div className="w-full pt-12 md:pt-16 pb-6">
-                <p className="text-center text-xs font-light text-black/60 dark:text-white/60 mb-8 tracking-widest transition-colors duration-300">
-                  {t("home.landing.trusted_by")}
-                </p>
-                {/* 3 logos que cambian a los 3 siguientes (antes era un carrusel que se trababa) */}
-                <div className="px-[8%] md:px-[22%]">
-                  <LogosRotativos imgClassName="dark:[filter:invert(1)_brightness(1.8)]" />
-                </div>
-              </div>
 
             </div>
           </section>
 
-          {/* «CREAR»: fichas girando alrededor de la chica, atado al scroll (debajo de «Elegido por») */}
+          {/* SOBRE MÍ: frase grande a todo el ancho que se enciende palabra por palabra con el
+              scroll, y abajo datos cortos (de dónde es, experiencia, reconocimientos, idiomas) */}
+          <section id="sobre-mi" aria-labelledby="sobre-mi-title" className="relative z-20 w-full bg-white px-6 pt-28 pb-16 dark:bg-[#0E0E10] md:px-10 md:pt-40 md:pb-24">
+            <div className="mx-auto max-w-[1400px]">
+              <p className="text-sm font-light text-black/50 dark:text-white/50">Sobre mí</p>
+              <h2 ref={sobreMiRef} id="sobre-mi-title" className="no-split mt-6 text-[34px] font-normal leading-[1.08] tracking-[-0.035em] text-black [text-wrap:pretty] dark:text-white sm:text-5xl md:text-6xl lg:text-[76px] xl:text-[88px]">
+                {SOBRE_MI.split(" ").map((w, i) => (
+                  <span key={i} className="sm-palabra">{w} </span>
+                ))}
+              </h2>
+              <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 md:mt-20 md:grid-cols-4 md:gap-10">
+                {DATOS_SOBRE_MI.map((d) => (
+                  <div key={d.t}>
+                    <dt className="text-xs font-light text-black/45 dark:text-white/45">{d.t}</dt>
+                    <dd className="mt-2 text-base font-normal leading-snug text-black [text-wrap:balance] dark:text-white md:text-lg">{d.v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            {/* ELEGIDA POR: dentro de «Sobre mí», con los logos más grandes */}
+            <div className="mx-auto max-w-6xl pt-20 pb-6 md:pt-28" aria-label={t("home.landing.trusted_by")}>
+              <p className="text-center text-sm font-light text-black/50 dark:text-white/50 md:text-base">
+                {t("home.landing.trusted_by")}
+              </p>
+              <div className="mx-auto mt-10 max-w-5xl md:mt-16">
+                <LogosRotativos logos={MARCAS} scale={2.2} />
+              </div>
+            </div>
+          </section>
+
+          {/* «CREAR»: fichas girando alrededor de la chica, atado al scroll */}
           <CrearScrollSection />
 
           {/* QUÉ VAS A CREAR · PLANES · PREGUNTAS FRECUENTES */}
           <HomeSections
             beforeFaq={
-              /* DESCUBRE CONEXIONES (mwg_effect016) */
-              <section ref={orbitSectionRef} className="mwg_effect016 relative z-10 w-full hidden md:block">
+              /* Un solo degradado (blanco → crema) detrás de Testimonios y de «Ideas que se vuelven video» */
+              <div className="bg-[linear-gradient(180deg,#FEFDFB_0%,#FEF5F0_100%)] dark:bg-none dark:bg-[#0E0E10]">
+              {/* TESTIMONIOS (mwg_effect025) */}
+              <Testimonios />
+
+              {/* DESCUBRE CONEXIONES (mwg_effect016) */}
+              <section ref={orbitSectionRef} className="mwg_effect016 relative z-10 w-full hidden md:block" style={{ background: "transparent" }}>
                 <div className="pin-height">
                   <div className="container">
                     <h2 className="scroll-text text-black dark:text-white text-4xl md:text-7xl lg:text-[90px] font-normal tracking-tight">
-                      {t("home.landing.orbit_title_1")}<br />{t("home.landing.orbit_title_2")}
+                      Ideas que se<br />vuelven video
                     </h2>
                     {swirlImages.slice(0, 8).map((src, idx) => (
                       <div 
@@ -303,12 +420,24 @@ const Landing = () => {
                   </div>
                 </div>
               </section>
+              </div>
             }
           />
 
-          <LandingFooter themed />
+          {/* Pie de la creadora, al final de la página (siempre visible) */}
+        </main>
+          {esCompu ? (
+            <div ref={huecoRef} aria-hidden="true" style={{ height: altoFooter, pointerEvents: "none" }} />
+          ) : (
+            <LandingFooter themed variant="creator" />
+          )}
         </div>
       </div>
+      {esCompu && (
+        <div ref={footerFijoRef} className="fixed inset-x-0 bottom-0 z-0">
+          <LandingFooter themed variant="creator" />
+        </div>
+      )}
     </>
   );
 };
