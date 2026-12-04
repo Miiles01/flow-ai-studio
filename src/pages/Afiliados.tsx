@@ -698,6 +698,7 @@ const Afiliados = () => {
     e046Style.id = 'e046-css';
     e046Style.textContent = [
       '.mwg_effect046 { position: relative; background: #fff; color: #000; overflow: clip; }',
+      '.dark .mwg_effect046 { background: #0E0E10; color: #fff; }',
       '.mwg_effect046 .pin-height { height: auto; padding: 16vh 0 6vh 0; }',
       '.mwg_effect046 .container-pin { display: flex; flex-direction: column; justify-content: center; width: 100%; padding-left: 8vw; }',
       '.mwg_effect046 .sentence { width: 85%; max-width: 1200px; font-family: "Manrope", sans-serif; font-size: 6.5vw; line-height: 1.0; font-weight: 500; letter-spacing: -0.04em; text-align: left; }',
