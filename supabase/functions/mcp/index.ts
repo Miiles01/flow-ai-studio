@@ -19,7 +19,7 @@ var studio_templates_default = [
     preview_url: "https://wearemiiles.com/ugc-v26/",
     download_url: "https://wearemiiles.com/studio/descargas/ugc-v26.zip",
     template_number: 26,
-    preview_video_url: "https://wearemiiles.com/studio/previews/ugc-v26.mp4"
+    preview_video_url: "https://wearemiiles.com/studio/previews/ugc-v26.mp4?v=2"
   },
   {
     slug: "portafolio-ugc-v25",
