@@ -42,7 +42,7 @@ const LandingFooter = ({
             <div>
               <h2 className="no-split text-5xl font-normal leading-[1] tracking-[-0.035em] text-black [text-wrap:balance] dark:text-white md:text-7xl">
                 Vamos a{" "}
-                <span style={{ fontFamily: "'Welth Catritz', serif", fontStyle: "italic", paddingRight: "0.08em" }}>colaborar</span>
+                colaborar
               </h2>
               <p className="mt-6 max-w-md text-base font-light leading-relaxed text-black/65 [text-wrap:pretty] dark:text-white/65 md:text-lg">
                 ¿Tu marca necesita su próximo video? Cuéntame la idea y te contesto con propuesta y tiempos.

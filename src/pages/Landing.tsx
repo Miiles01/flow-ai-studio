@@ -386,26 +386,29 @@ const Landing = () => {
 
   return (
     <>
-          {/* Tipografía de la V17: Inter Tight (500, letras juntas) en títulos y números, Inter en
-              el texto. Las palabras en Welth Catritz conservan su estilo en línea. */}
+          {/* Tipografía: Cabinet Grotesk (Fontshare, libre) en títulos, números y frases grandes;
+              Inter en el texto. Sin Welth Catritz en esta plantilla. */}
           <style>{`
-            @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@300;400;500&display=swap');
+            @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap');
+            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
             body, #smooth-content, .footer-creador, nav { font-family: 'Inter', system-ui, sans-serif; }
             #smooth-content h1, #smooth-content h2, #smooth-content h3, .footer-creador h2,
             #smooth-content [class*="text-4xl"], #smooth-content [class*="text-5xl"], #smooth-content [class*="text-6xl"],
             #smooth-content [class*="text-7xl"], #smooth-content [class*="text-8xl"], #smooth-content [class*="text-[44px]"],
             #smooth-content .rw_item, .footer-creador [class*="text-3xl"], nav [class*="text-[22px]"] {
-              font-family: 'Inter Tight', 'Inter', system-ui, sans-serif; font-weight: 500; letter-spacing: -0.045em;
+              font-family: 'Cabinet Grotesk', 'Inter', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.025em;
             }
             /* «Portafolio» ocupa todo el ancho de la pantalla */
-            #smooth-content .portada-palabra { font-size: 21.6vw; letter-spacing: -0.015em; white-space: nowrap; }
+            #smooth-content .portada-palabra { font-size: 21.6vw; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
             .portada .sticker-cae { position: absolute; left: 0; top: 0; width: 96px; height: 96px; pointer-events: none; z-index: 5; will-change: transform; }
             /* Stickers dentro del texto de «Sobre mí» */
             #smooth-content .sm-icono img { display: inline-block; height: 0.82em; width: auto; vertical-align: -0.1em; margin: 0 0.04em; }
             /* Marcatextos: franja lima que se pinta de izquierda a derecha (--m va de 0 a 1 con el scroll) */
             #smooth-content .sm-marca { background-image: linear-gradient(transparent 52%, #DCF56F 52%, #DCF56F 92%, transparent 92%);
               background-repeat: no-repeat; background-size: calc(var(--m, 0) * 100%) 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 0.06em; }
-            #smooth-content .t-quote { font-family: 'Inter Tight', 'Inter', sans-serif; font-weight: 500; letter-spacing: -0.03em; }
+            #smooth-content .t-quote { font-family: 'Cabinet Grotesk', 'Inter', sans-serif; font-weight: 500; letter-spacing: -0.01em; }
+            /* Frase larga de «Sobre mí»: Cabinet en peso medio para que respire */
+            #smooth-content #sobre-mi-title { font-weight: 500; letter-spacing: -0.02em; }
           `}</style>
           <LandingNavbar isLanding />
 
@@ -436,8 +439,8 @@ const Landing = () => {
             <div ref={lluviaRef} className="relative flex items-center justify-center">
               <h1 ref={palabraRef} aria-label="Portafolio" className="no-split portada-palabra relative z-[1] w-full overflow-hidden px-[2vw] pt-[1.2vw] pb-[0.6vw] text-center leading-[0.8] text-black dark:text-white">
                 {"Portafolio".split("").map((l, i) => (
-                  // La «r» lleva aire extra: en Inter Tight su cola choca con la barra de la «t»
-                  <span key={i} aria-hidden="true" className="pf-letra inline-block" style={l === "r" ? { marginRight: "0.07em" } : undefined}>{l}</span>
+                  // La «r» lleva un poco de aire extra para que no toque la «t»
+                  <span key={i} aria-hidden="true" className="pf-letra inline-block" style={l === "r" ? { marginRight: "0.03em" } : undefined}>{l}</span>
                 ))}
               </h1>
             </div>

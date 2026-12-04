@@ -7,7 +7,7 @@ import { langOf } from "@/i18n";
 /*
   Sección «Crear» del home (va debajo de «Elegido por»).
   Adaptada del paquete «miiles-seccion-2» (escena de Remotion «EscenaRueda»):
-  - Fondo de cielo, la palabra «Crear» (Welth Catritz) y la chica recortada encima.
+  - Fondo de cielo, la palabra (Cabinet Grotesk) y la chica recortada encima.
   - Un tren de 10 fichas entra desde la derecha, rodea a la chica en un aro 3D
     (la mitad de enfrente pasa delante de ella) y sale por la izquierda.
   - Todo va atado al scroll: el escenario se fija (pin de ScrollTrigger, porque
@@ -275,7 +275,7 @@ const CrearScrollSection = () => {
         .crear-scroll .rueda-atras{z-index:2}
         .crear-scroll .capa-chica{z-index:3}
         .crear-scroll .rueda-frente{z-index:4}
-        .crear-scroll .crear-palabra{font-family:'Welth Catritz',serif;font-style:italic;font-weight:400;color:#fff;font-size:var(--word-size,37.05cqw);line-height:1;white-space:nowrap;margin-top:2.5cqh;letter-spacing:-.06em;transform:translateX(-6cqw)}
+        .crear-scroll .crear-palabra{font-family:'Cabinet Grotesk','Inter',sans-serif;font-style:normal;font-weight:800;color:#fff;font-size:var(--word-size,37.05cqw);line-height:1;white-space:nowrap;margin-top:2.5cqh;letter-spacing:-.03em;transform:none}
         .crear-scroll .crear-letra{display:inline-block}
         .crear-scroll .crear-ficha{position:absolute;overflow:hidden;background:#EEEFF2;will-change:left,top,width,height}
         .crear-scroll .crear-ficha img{width:100%;height:100%;object-fit:cover;display:block}

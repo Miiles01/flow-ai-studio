@@ -219,7 +219,7 @@ const MorphNavbar = ({ isLanding }: MorphNavbarProps) => {
                           type="button"
                           onClick={() => irA(item.target)}
                           className="block text-left text-4xl md:text-5xl lg:text-[50px] font-medium leading-[1.15] tracking-tight text-white hover:opacity-50 transition-opacity duration-300"
-                          style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif", letterSpacing: "-0.045em" }}
+                          style={{ fontFamily: "'Cabinet Grotesk', 'Inter', sans-serif", letterSpacing: "-0.02em" }}
                         >
                           {item.label}
                         </button>
