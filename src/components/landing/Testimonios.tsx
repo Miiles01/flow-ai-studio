@@ -7,7 +7,7 @@ import gsap from "gsap";
   texto negro. En celular es un carrusel normal que se desliza con el dedo.
 */
 
-type Testimonio = { frase: string; nombre: string; puesto: string; iniciales: string; tono: string; oscuro?: boolean };
+type Testimonio = { frase: string; nombre: string; puesto: string; iniciales: string; tono: string; oscuro?: boolean; sticker: string; giro: number };
 
 const TESTIMONIOS: Testimonio[] = [
   {
@@ -15,6 +15,8 @@ const TESTIMONIOS: Testimonio[] = [
     nombre: "Mariana López",
     puesto: "Marketing · La Roche-Posay",
     iniciales: "ML",
+    sticker: "corazon-rosa",
+    giro: -12,
     tono: "#FFFFFF",
   },
   {
@@ -22,6 +24,8 @@ const TESTIMONIOS: Testimonio[] = [
     nombre: "Andrés Ruiz",
     puesto: "Performance · Zara",
     iniciales: "AR",
+    sticker: "chispa-azul",
+    giro: 8,
     tono: "#0D0D0D",
     oscuro: true,
   },
@@ -30,6 +34,8 @@ const TESTIMONIOS: Testimonio[] = [
     nombre: "Sofía Herrera",
     puesto: "Brand Manager · Samsung",
     iniciales: "SH",
+    sticker: "corazon-lima",
+    giro: 14,
     tono: "#F4EFE6",
   },
 ];
@@ -168,14 +174,17 @@ const Testimonios = () => {
 
       <div
         ref={contenedor}
-        className="t-row flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:snap-none md:gap-0 md:overflow-visible md:px-0 md:pb-0"
+        className="t-row flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pt-6 pb-2 [scrollbar-width:none] md:snap-none md:gap-0 md:overflow-visible md:px-0 md:pb-0"
       >
         {TESTIMONIOS.map((t, i) => (
           <article
             key={t.nombre}
-            className="t-card shrink-0 snap-start md:shrink"
+            className="t-card relative shrink-0 snap-start md:shrink"
             style={{ zIndex: (i * 3) % 7 + 1 }}
           >
+            <img src={`/laura/stickers/${t.sticker}.svg`} alt="" aria-hidden="true" draggable={false}
+              className="pointer-events-none absolute -right-3 -top-5 z-10 w-14 md:-right-4 md:-top-6 md:w-[4.2vw] md:max-w-[64px]"
+              style={{ transform: `rotate(${t.giro}deg)` }} />
             <div
               className={`t-content flex h-full flex-col justify-between rounded-[24px] p-6 md:p-8 ${t.oscuro ? "text-white" : "text-black ring-1 ring-black/[0.06] dark:text-white dark:ring-white/10"}`}
               style={{ backgroundColor: t.tono }}

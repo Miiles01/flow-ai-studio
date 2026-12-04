@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import i18n, { pickLang } from "@/i18n";
 
 const PAGES = ["", "acerca-de", "funciones", "afiliados"];
 const COLOR = "#4059F1";
@@ -70,15 +69,8 @@ const LandingCursor = () => {
       className="pointer-events-none fixed left-0 top-0 z-[2147483647] opacity-0 transition-opacity duration-150"
       style={{ willChange: "transform" }}
     >
-      <svg width="22" height="22" viewBox="0 0 22 22" style={{ display: "block", filter: "drop-shadow(0 1px 2px rgba(0,0,0,.25))" }}>
-        <path d="M1 1 L1 19 L6 14.5 L9.5 21 L12.5 19.5 L9 13 L16 13 Z" fill={COLOR} stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" />
-      </svg>
-      <span
-        className="absolute left-[16px] top-[18px] whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-normal leading-none"
-        style={{ background: COLOR, color: "#fff" }}
-      >
-        {pickLang({ es: "Invitado", en: "Guest", pt: "Convidado", fr: "Invité" }, i18n.language)}
-      </span>
+      {/* Cursor de la plantilla: sticker de flor lima (centrado en el puntero) */}
+      <img src="/laura/stickers/flor-lima.svg" alt="" width={40} height={40} draggable={false} style={{ display: "block", transform: "translate(-50%, -50%)" }} />
     </div>
   );
 };

@@ -10,6 +10,7 @@ import "./index.css";
 import { ThemeContext } from "@/contexts/ThemeContext";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Landing from "./pages/Landing";
+import LandingCursor from "@/components/LandingCursor";
 
 void i18n.changeLanguage("es");
 document.documentElement.classList.remove("dark");
@@ -21,6 +22,7 @@ createRoot(document.getElementById("root")!).render(
   <ThemeContext.Provider value={temaClaro}>
     <TooltipProvider>
       <BrowserRouter basename="/ugc-v26">
+        <LandingCursor />
         <Routes>
           <Route path="*" element={<Landing />} />
         </Routes>

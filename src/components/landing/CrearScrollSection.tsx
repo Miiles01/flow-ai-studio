@@ -32,14 +32,15 @@ const CARDS: { src: string; transparent?: boolean }[] = [
   { src: "/ugc-cards/instagram.webp" },
   { src: "/ugc-cards/kit.webp" },
   { src: "/ugc-cards/metricas.webp" },
-  { src: "/ugc-cards/tiktok.webp" },
+  { src: "/laura/stickers/flor-azul.svg", transparent: true },
   { src: "/ugc-cards/comentario.webp" },
   { src: "/ugc-cards/archivo.webp" },
-  { src: "/ugc-cards/entrega.webp" },
+  { src: "/laura/stickers/chispa-rosa.svg", transparent: true },
   { src: "/ugc-cards/youtube.webp" },
   { src: "/ugc-cards/voz.webp" },
 ];
-const SPIN: number[] = [];
+// Los stickers giran sobre sí mismos con el scroll (como la estrella y la chispa de miiles.app)
+const SPIN: number[] = [4, 7];
 
 // Constantes de la escena original (espacio de 1080 de ancho)
 const N = CARDS.length;

@@ -41,8 +41,14 @@ const MARCAS = [
 
 // Tarjetas de ideas UGC (mismo estilo que la animación de arriba)
 // «Sobre mí» de Laura (plantilla: textos de ejemplo que la creadora reemplaza)
-const SOBRE_MI =
-  "Soy Laura, creadora UGC en la Ciudad de México. Convierto productos en videos que se sienten como la recomendación de una amiga: honestos, cercanos y hechos para vender.";
+// Frase de «Sobre mí»: palabras, stickers dentro del texto y un tramo resaltado con marcatextos
+type Pieza = { p: string } | { icono: string } | { marca: string };
+const SOBRE_MI: Pieza[] = [
+  { p: "Soy Laura," }, { icono: "flor-lima" }, { p: "creadora UGC en la Ciudad de México." },
+  { marca: "Convierto productos en videos" }, { icono: "ovalos-azul" },
+  { p: "que se sienten como la recomendación de una amiga:" }, { icono: "corazon-rosa" },
+  { p: "honestos, cercanos y hechos para vender." }, { icono: "chispa-azul" },
+];
 const DATOS_SOBRE_MI = [
   { t: "Desde", v: "Ciudad de México" },
   { t: "Experiencia", v: "4 años creando video para marcas" },
@@ -244,13 +250,67 @@ const Landing = () => {
       r.selectNodeContents(el);
       const ancho = r.getBoundingClientRect().width;
       const disponible = el.clientWidth - parseFloat(getComputedStyle(el).paddingLeft) * 2;
-      // 98 %: un respiro mínimo para que la última letra nunca toque el borde
-      if (ancho > 0) el.style.fontSize = `${(98 * disponible) / ancho}px`;
+      // 98 %: un respiro mínimo para que la última letra nunca toque el borde.
+      // En compu y tablet además no pasa del alto de su mitad de pantalla.
+      if (ancho > 0) {
+        let fs = (98 * disponible) / ancho;
+        const mitad = el.parentElement?.clientHeight ?? 0;
+        if (window.innerWidth >= 768 && mitad) fs = Math.min(fs, mitad * 1.05);
+        el.style.fontSize = `${fs}px`;
+      }
     };
     ajustar();
     document.fonts?.ready.then(() => { ajustar(); ScrollTrigger.refresh(); });
     window.addEventListener("resize", ajustar);
     return () => window.removeEventListener("resize", ajustar);
+  }, []);
+
+  // Marcatextos de «Sobre mí»: se pinta mientras la frase se lee con el scroll
+  useEffect(() => {
+    const marca = sobreMiRef.current?.querySelector<HTMLElement>(".sm-marca");
+    if (!marca) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { marca.style.setProperty("--m", "1"); return; }
+    const tw = gsap.fromTo(marca, { "--m": 0 }, {
+      "--m": 1, ease: "none",
+      scrollTrigger: { trigger: marca, start: "top 78%", end: "top 45%", scrub: true },
+    });
+    return () => { tw.scrollTrigger?.kill(); tw.kill(); };
+  }, []);
+
+  // Portada: al mover el cursor por la mitad de «Portafolio» van saliendo stickers que
+  // aparecen con rebote, caen al fondo y salen (como «Lluvia de likes» / Made With GSAP)
+  const lluviaRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const zona = lluviaRef.current?.closest<HTMLElement>(".portada");
+    if (!zona) return;
+    const fino = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!fino || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const STICKERS = ["flor-lima", "chispa-rosa", "corazon-lima", "ovalos-azul", "flor-azul", "chispa-azul", "corazon-rosa", "ovalos-rosa"];
+    let n = 0, ultX = 0, ultY = 0, vivos = 0;
+    const soltar = (x: number, y: number, dx: number) => {
+      if (vivos > 24) return;
+      const img = document.createElement("img");
+      img.src = `/laura/stickers/${STICKERS[n++ % STICKERS.length]}.svg`;
+      img.alt = ""; img.className = "sticker-cae"; img.draggable = false;
+      zona.appendChild(img); vivos++;
+      const alto = zona.clientHeight, tam = 96;
+      gsap.set(img, { x: x - tam / 2, y: y - tam / 2, rotation: gsap.utils.random(-12, 12), scale: 1.3 });
+      gsap.timeline({ onComplete: () => { img.remove(); vivos--; } })
+        .to(img, { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.5)" }, 0)
+        .to(img, { y: alto - tam * 0.95, duration: 0.55, ease: "back.in(1.1)" }, 0)
+        .to(img, { x: `+=${dx * 2}`, duration: 0.55, ease: "power1.in" }, 0)
+        .to(img, { y: alto + tam * 0.6, x: `+=${dx * 1.6}`, rotation: gsap.utils.random(-30, 30), scale: 0.9, duration: 0.4, ease: "back.in(1.6)" });
+    };
+    const mover = (e: PointerEvent) => {
+      const r = zona.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const dist = Math.hypot(x - ultX, y - ultY);
+      if (dist < 90) return; // uno cada ~90 px de movimiento
+      soltar(x, y, (x - ultX) * 0.35);
+      ultX = x; ultY = y;
+    };
+    zona.addEventListener("pointermove", mover);
+    return () => { zona.removeEventListener("pointermove", mover); zona.querySelectorAll(".sticker-cae").forEach((n) => n.remove()); };
   }, []);
 
   // «Sobre mí» sube ENCIMA de la portada (como Pauta sobre Trabajos y las secciones de la V25):
@@ -331,7 +391,13 @@ const Landing = () => {
               font-family: 'Inter Tight', 'Inter', system-ui, sans-serif; font-weight: 500; letter-spacing: -0.045em;
             }
             /* «Portafolio» ocupa todo el ancho de la pantalla */
-            #smooth-content .portada-palabra { font-size: 21.6vw; letter-spacing: -0.065em; white-space: nowrap; }
+            #smooth-content .portada-palabra { font-size: 21.6vw; letter-spacing: -0.035em; white-space: nowrap; }
+            .portada .sticker-cae { position: absolute; left: 0; top: 0; width: 96px; height: 96px; pointer-events: none; z-index: 5; will-change: transform; }
+            /* Stickers dentro del texto de «Sobre mí» */
+            #smooth-content .sm-icono img { display: inline-block; height: 0.82em; width: auto; vertical-align: -0.1em; margin: 0 0.04em; }
+            /* Marcatextos: franja lima que se pinta de izquierda a derecha (--m va de 0 a 1 con el scroll) */
+            #smooth-content .sm-marca { background-image: linear-gradient(transparent 52%, #DCF56F 52%, #DCF56F 92%, transparent 92%);
+              background-repeat: no-repeat; background-size: calc(var(--m, 0) * 100%) 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 0.06em; }
             #smooth-content .t-quote { font-family: 'Inter Tight', 'Inter', sans-serif; font-weight: 500; letter-spacing: -0.03em; }
           `}</style>
           <LandingNavbar isLanding />
@@ -345,23 +411,26 @@ const Landing = () => {
 
           {/* PORTADA: dividida en dos, arriba la foto completa (centrada en sus ojos) y abajo
               «Portafolio» gigante a todo el ancho */}
-          <section ref={portadaRef} className="portada relative z-10 flex flex-col bg-white pt-[76px] dark:bg-[#0E0E10] md:h-[100svh] md:min-h-[560px] md:pt-0">
+          <section ref={portadaRef} className="portada relative z-10 flex flex-col overflow-hidden bg-white pt-[76px] dark:bg-[#0E0E10] md:grid md:h-[100svh] md:min-h-[560px] md:grid-rows-2 md:pt-0">
             {/* Velo que oscurece la portada mientras «Sobre mí» sube encima */}
             <div ref={veloPortadaRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 bg-black opacity-0" />
             {/* En celular la foto va más chica (4:5) y abajo del navbar; en compu llena la mitad de arriba */}
-            <div className="relative aspect-[4/5] overflow-hidden md:aspect-auto md:min-h-0 md:flex-1">
+            <div className="relative aspect-[4/5] overflow-hidden md:aspect-auto md:min-h-0">
               <img
                 src="/laura/portada.webp"
                 alt="Laura asomándose entre las persianas azules, con lentes redondos"
                 width={2000}
                 height={1116}
-                fetchPriority="high"
+                {...{ fetchpriority: "high" }}
                 className="absolute inset-0 h-full w-full object-cover object-[48%_46%]"
               />
             </div>
-            <h1 ref={palabraRef} className="no-split portada-palabra px-[2vw] pt-[1.2vw] pb-[0.6vw] text-center leading-[0.8] text-black dark:text-white">
-              Portafolio
-            </h1>
+            {/* Mitad de abajo: «Portafolio» centrado; al mover el cursor caen stickers */}
+            <div ref={lluviaRef} className="relative flex items-center justify-center">
+              <h1 ref={palabraRef} className="no-split portada-palabra relative z-[1] w-full px-[2vw] pt-[1.2vw] pb-[0.6vw] text-center leading-[0.8] text-black dark:text-white">
+                Portafolio
+              </h1>
+            </div>
           </section>
 
           {/* SOBRE MÍ: frase grande a todo el ancho que se enciende palabra por palabra con el
@@ -370,9 +439,15 @@ const Landing = () => {
             <div className="mx-auto max-w-[1400px]">
               <p className="text-sm font-light text-black/50 dark:text-white/50">Sobre mí</p>
               <h2 ref={sobreMiRef} id="sobre-mi-title" className="no-split mt-6 text-[34px] font-normal leading-[1.08] tracking-[-0.035em] text-black [text-wrap:pretty] dark:text-white sm:text-5xl md:text-6xl lg:text-[76px] xl:text-[88px]">
-                {SOBRE_MI.split(" ").map((w, i) => (
-                  <span key={i} className="sm-palabra">{w} </span>
-                ))}
+                {SOBRE_MI.map((pz, i) =>
+                  "icono" in pz ? (
+                    <span key={i} className="sm-palabra sm-icono" aria-hidden="true"><img src={`/laura/stickers/${pz.icono}.svg`} alt="" draggable={false} /> </span>
+                  ) : "marca" in pz ? (
+                    <span key={i}><span className="sm-marca">{pz.marca.split(" ").map((w, k) => <span key={k} className="sm-palabra">{w} </span>)}</span> </span>
+                  ) : (
+                    pz.p.split(" ").map((w, k) => <span key={`${i}-${k}`} className="sm-palabra">{w} </span>)
+                  ),
+                )}
               </h2>
               <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 md:mt-20 md:grid-cols-4 md:gap-10">
                 {DATOS_SOBRE_MI.map((d) => (
