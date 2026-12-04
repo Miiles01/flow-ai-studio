@@ -16,3 +16,16 @@ export const brandLogos = [
   brand6,
   anthropic,
 ];
+
+// Escala óptica de cada logo: todos miden lo mismo de alto, pero los de letra gruesa que
+// llenan todo su alto (TikTok, Zapp, Fiverr) o muy anchos (Anthropic) se veían más grandes.
+// Con esto se ven parejos junto a los de letra delgada (Empower, Erpxtender, Beespeaker).
+export const brandLogoScale: Record<string, number> = {
+  [brand1]: 0.7,    // TikTok
+  [brand2]: 1,      // Empower
+  [brand3]: 1,      // Erpxtender
+  [brand4]: 1.05,   // Beespeaker
+  [brand5]: 0.72,   // Zapp
+  [brand6]: 0.84,   // Fiverr
+  [anthropic]: 0.64,
+};
