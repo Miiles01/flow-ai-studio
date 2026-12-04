@@ -14,6 +14,8 @@ import { STUDIO_COMPONENTS, buildComponentPrompt, copyText, fetchComponentCode }
 import antigravityLogo from "@/assets/ai-logos/antigravity.png.asset.json";
 import codexLogo from "@/assets/ai-logos/codex.png.asset.json";
 import cursorLogo from "@/assets/ai-logos/cursor.png.asset.json";
+import { QuickSettings } from "@/components/QuickSettings";
+import { NotificationsBell } from "@/components/NotificationsBell";
 
 const AI_TOOLS = [
   { name: "Claude", logo: "/logos/claude.svg" },
@@ -93,7 +95,12 @@ export default function StudioComponentPage() {
         <span className="hidden h-5 w-px bg-foreground/10 sm:block" />
         <span className="hidden truncate text-xs font-light text-muted-foreground sm:block">{c.title}</span>
       </div>
-      <Button variant="secondary" onClick={() => setLibraryOpen(true)} className="shrink-0 hover:translate-y-0 lg:hidden"><Library />{label("explore")}</Button>
+      <div className="flex shrink-0 items-center gap-2">
+        <Button variant="secondary" onClick={() => setLibraryOpen(true)} className="shrink-0 hover:translate-y-0 lg:hidden"><Library />{label("explore")}</Button>
+        {/* Notificaciones y ajustes, igual que en el dashboard */}
+        <NotificationsBell />
+        <QuickSettings />
+      </div>
     </header>
     <main className="relative z-10 grid flex-1 gap-5 px-4 pb-5 md:px-6 lg:min-h-0 lg:grid-cols-[300px_minmax(0,1fr)_300px] xl:grid-cols-[340px_minmax(0,1fr)_330px]">
       <aside className="studio-component-panel hidden min-h-0 overflow-hidden rounded-lg bg-card/95 lg:block"><ComponentLibrary {...libraryProps} /></aside>
