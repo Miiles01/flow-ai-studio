@@ -173,7 +173,7 @@ const Onboarding = () => {
     setIndex(Math.max(0, Math.min(to, steps.length - 1)));
   };
   const next = () => go(index + 1);
-  const prev = () => go(index - 1);
+  const prev = () => go(tourStage >= 0 ? steps.indexOf("contacto") : index - 1);
 
   const save = async (fields: Record<string, unknown>) => {
     if (!user) return false;
@@ -199,20 +199,26 @@ const Onboarding = () => {
 
   const saveProfile = async () => {
     const clean = username.trim();
+    if (!bio.trim()) { toast.error("Escribe algo sobre ti"); return; }
     if (!clean) { toast.error("Elige tu nombre de usuario"); return; }
     if (!isValidUsername(clean)) { toast.error("Usa de 3 a 30 letras, números, guion o guion bajo"); return; }
-    if (await save({ bio: bio.trim() || null, username: clean })) next();
+    if (await save({ bio: bio.trim(), username: clean })) next();
   };
 
   const saveContact = async () => {
     const email = contactEmail.trim();
-    if (contactBy === "email" && email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      toast.error("Revisa el correo");
+    const digits = phone.replace(/\D/g, "");
+    if (contactBy === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      toast.error(email ? "Revisa el correo" : "Escribe tu correo");
+      return;
+    }
+    if (contactBy === "phone" && digits.length < 7) {
+      toast.error(digits ? "Revisa el número" : "Escribe tu número");
       return;
     }
     const fields = contactBy === "phone"
-      ? { phone: phone.trim() ? `${countryCode.code} ${phone.trim()}` : null }
-      : { contact_email: email || null };
+      ? { phone: `${countryCode.code} ${phone.trim()}` }
+      : { contact_email: email };
     if (await save(fields)) next();
   };
 
@@ -241,8 +247,8 @@ const Onboarding = () => {
           transition={{ duration: 0.4, ease: "easeInOut" }}
         />
       </div>
-      <div className="flex-none flex items-center px-4 sm:px-6 h-[68px]">
-        {canGoBack && (
+      <div className="flex-none flex items-center justify-between px-4 sm:px-6 h-[68px]">
+        {canGoBack ? (
           <button
             type="button"
             onClick={prev}
@@ -250,6 +256,16 @@ const Onboarding = () => {
             title="Atrás"
           >
             <ArrowLeft size={20} />
+          </button>
+        ) : <span />}
+        {/* Only the tour can be skipped; name, profile and contact are required */}
+        {tourStage >= 0 && (
+          <button
+            type="button"
+            onClick={() => go(steps.indexOf("listo"))}
+            className="px-3 py-2 rounded-full text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors"
+          >
+            Omitir
           </button>
         )}
       </div>
@@ -260,7 +276,6 @@ const Onboarding = () => {
           stage={tourStage}
           name={firstName}
           onNext={next}
-          onSkip={() => go(steps.indexOf("listo"))}
         />
       ) : (
         <div className="flex-1 flex items-center justify-center p-4 sm:p-6 pb-16">

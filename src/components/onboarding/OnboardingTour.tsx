@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Home, LayoutDashboard, Palette, Clapperboard, LayoutTemplate, Blocks, Check } from "lucide-react";
 import logoImg from "@/assets/logo.webp";
@@ -32,11 +33,20 @@ type Props = {
   stage: number;
   name: string;
   onNext: () => void;
-  onSkip: () => void;
 };
 
-export default function OnboardingTour({ stage, name, onNext, onSkip }: Props) {
+/** The intro plays its words and then opens the app on its own. */
+const INTRO_MS = 2800;
+
+export default function OnboardingTour({ stage, name, onNext }: Props) {
   const showApp = stage > 0;
+
+  useEffect(() => {
+    if (stage !== 0) return;
+    const t = window.setTimeout(onNext, INTRO_MS);
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage]);
   const active = NAV[Math.max(0, stage - 1)].key;
   const isLast = stage === TOUR_STAGES - 1;
 
@@ -95,23 +105,17 @@ export default function OnboardingTour({ stage, name, onNext, onSkip }: Props) {
             )}
           </AnimatePresence>
 
-          <motion.div
-            className="mt-5 sm:mt-6 flex items-center justify-center gap-5"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: stage === 0 ? 1.6 : 0.2 }}
-          >
-            <button type="button" onClick={onSkip} className="text-sm text-neutral-600 hover:text-neutral-950 font-medium py-2 transition-colors">
-              Saltar
-            </button>
-            <button
-              type="button"
-              onClick={onNext}
-              className="h-11 px-9 rounded-full bg-neutral-950 text-white text-sm font-medium hover:bg-neutral-800 transition-colors"
-            >
-              {stage === 0 ? "Empezar" : isLast ? "Terminar" : "Siguiente"}
-            </button>
-          </motion.div>
+          {stage > 0 && (
+            <motion.div className="mt-5 sm:mt-6 flex justify-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
+              <button
+                type="button"
+                onClick={onNext}
+                className="h-11 px-9 rounded-full bg-neutral-950 text-white text-sm font-medium hover:bg-neutral-800 transition-colors"
+              >
+                {isLast ? "Terminar" : "Siguiente"}
+              </button>
+            </motion.div>
+          )}
         </div>
       </div>
 
