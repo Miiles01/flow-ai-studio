@@ -164,32 +164,12 @@
     <loc>https://miiles.app/es/blog</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/blog"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/blog"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/blog"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/blog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/blog"/>
   </url>
   <url>
     <loc>https://miiles.app/en/blog</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/blog"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/blog"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/blog"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/blog"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/blog"/>
-  </url>
-  <url>
-    <loc>https://miiles.app/pt/blog</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/blog"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/blog"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/blog"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/blog"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/blog"/>
-  </url>
-  <url>
-    <loc>https://miiles.app/fr/blog</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/blog"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/blog"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/blog"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/blog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/blog"/>
   </url>
   <url>
@@ -258,34 +238,58 @@
   </url>
   <url>
     <loc>https://miiles.app/es/blog/miiles-herramienta-ia-creadores-2026</loc>
+    <lastmod>2026-11-09</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/blog/miiles-herramienta-ia-creadores-2026"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/blog/miiles-herramienta-ia-creadores-2026"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/blog/miiles-herramienta-ia-creadores-2026"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/blog/miiles-herramienta-ia-creadores-2026"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/blog/miiles-ai-tool-for-creators-2026"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/blog/miiles-herramienta-ia-creadores-2026"/>
   </url>
   <url>
-    <loc>https://miiles.app/en/blog/miiles-herramienta-ia-creadores-2026</loc>
+    <loc>https://miiles.app/en/blog/miiles-ai-tool-for-creators-2026</loc>
+    <lastmod>2026-11-09</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/blog/miiles-herramienta-ia-creadores-2026"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/blog/miiles-herramienta-ia-creadores-2026"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/blog/miiles-herramienta-ia-creadores-2026"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/blog/miiles-herramienta-ia-creadores-2026"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/blog/miiles-ai-tool-for-creators-2026"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/blog/miiles-herramienta-ia-creadores-2026"/>
   </url>
   <url>
-    <loc>https://miiles.app/pt/blog/miiles-herramienta-ia-creadores-2026</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/blog/miiles-herramienta-ia-creadores-2026"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/blog/miiles-herramienta-ia-creadores-2026"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/blog/miiles-herramienta-ia-creadores-2026"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/blog/miiles-herramienta-ia-creadores-2026"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/blog/miiles-herramienta-ia-creadores-2026"/>
+    <loc>https://miiles.app/es/blog/portafolio-web-para-disenadores</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/blog/portafolio-web-para-disenadores"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/blog/designer-portfolio-website"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/blog/portafolio-web-para-disenadores"/>
   </url>
   <url>
-    <loc>https://miiles.app/fr/blog/miiles-herramienta-ia-creadores-2026</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/blog/miiles-herramienta-ia-creadores-2026"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/blog/miiles-herramienta-ia-creadores-2026"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/blog/miiles-herramienta-ia-creadores-2026"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/blog/miiles-herramienta-ia-creadores-2026"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/blog/miiles-herramienta-ia-creadores-2026"/>
+    <loc>https://miiles.app/en/blog/designer-portfolio-website</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/blog/portafolio-web-para-disenadores"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/blog/designer-portfolio-website"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/blog/portafolio-web-para-disenadores"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/blog/como-hacer-un-portafolio-ugc</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/blog/como-hacer-un-portafolio-ugc"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/blog/how-to-make-a-ugc-portfolio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/blog/como-hacer-un-portafolio-ugc"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/blog/how-to-make-a-ugc-portfolio</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/blog/como-hacer-un-portafolio-ugc"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/blog/how-to-make-a-ugc-portfolio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/blog/como-hacer-un-portafolio-ugc"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/blog/mcp-crear-publicar-paginas-web-claude-cursor</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/blog/mcp-crear-publicar-paginas-web-claude-cursor"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/blog/mcp-build-publish-websites-claude-cursor"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/blog/mcp-crear-publicar-paginas-web-claude-cursor"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/blog/mcp-build-publish-websites-claude-cursor</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/blog/mcp-crear-publicar-paginas-web-claude-cursor"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/blog/mcp-build-publish-websites-claude-cursor"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/blog/mcp-crear-publicar-paginas-web-claude-cursor"/>
   </url>
 </urlset>

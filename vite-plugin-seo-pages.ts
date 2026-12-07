@@ -123,6 +123,42 @@ export default function seoPages(): Plugin {
           n++;
         }
       }
+      // Artículos publicados de Miiles Blog (es/en): título, descripción, canonical, hreflang e imagen propios
+      type Post = { published: boolean; date: string; cover?: string } & Record<"es" | "en", { slug: string; title: string; metaTitle?: string; description: string }>;
+      const posts = (JSON.parse(fs.readFileSync(path.join(raiz, "src/data/blog-posts.json"), "utf8")) as Post[]).filter((p) => p.published);
+      for (const post of posts) {
+        const ruta = (l: "es" | "en") => `blog/${post[l].slug}`;
+        const alternos =
+          (["es", "en"] as const).map((l) => `    <link rel="alternate" hreflang="${l}" href="${url(l, ruta(l))}" data-prerender />`).join("\n") +
+          `\n    <link rel="alternate" hreflang="x-default" href="${url("es", ruta("es"))}" data-prerender />`;
+        for (const l of ["es", "en"] as const) {
+          const titulo = esc(post[l].metaTitle ?? post[l].title);
+          const desc = esc(post[l].description);
+          const canon = url(l, ruta(l));
+          let out = html
+            .replace(/<html lang="[^"]*"/, `<html lang="${l}"`)
+            .replace(/<title>[^<]*<\/title>/, `<title>${titulo}</title>`)
+            .replace(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${desc}" />`)
+            .replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${canon}" />\n${alternos}`)
+            .replace(/<meta property="og:type" content="[^"]*"\s*\/?>/, `<meta property="og:type" content="article" />`)
+            .replace(/<meta property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${canon}" />`)
+            .replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${titulo}" />`)
+            .replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${desc}" />`)
+            .replace(/<meta property="og:locale" content="[^"]*"\s*\/?>/, `<meta property="og:locale" content="${OG_LOCALE[l]}" />`)
+            .replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${titulo}" />`)
+            .replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${desc}" />`);
+          if (post.cover) {
+            out = out
+              .replace(/<meta property="og:image" content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${SITE}${post.cover}" />`)
+              .replace(/<meta name="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${SITE}${post.cover}" />`);
+          }
+          const dir = path.join(salida, l, ruta(l));
+          fs.mkdirSync(dir, { recursive: true });
+          fs.writeFileSync(path.join(dir, "index.html"), out);
+          fs.writeFileSync(path.join(salida, l, `${ruta(l)}.html`), out);
+          n++;
+        }
+      }
       console.log(`[seo-pages] ${n} páginas con su propio título y canonical`);
     },
   };
