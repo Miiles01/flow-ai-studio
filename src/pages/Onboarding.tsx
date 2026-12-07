@@ -275,6 +275,8 @@ const Onboarding = () => {
         <OnboardingTour
           stage={tourStage}
           name={firstName}
+          fullName={name.trim()}
+          username={username.trim()}
           onNext={next}
         />
       ) : (

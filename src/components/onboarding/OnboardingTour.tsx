@@ -1,23 +1,24 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Home, LayoutDashboard, Palette, Clapperboard, LayoutTemplate, Blocks, Check } from "lucide-react";
+import { Home, LayoutDashboard, Palette, Blocks, LayoutTemplate, Bell, Settings, Gift, Plus, PanelLeft, ArrowRight } from "lucide-react";
 import logoImg from "@/assets/logo.webp";
-import { STUDIO_COMPONENTS } from "@/lib/studioComponents";
+import bannerQuePodemos from "@/assets/dashboard-que-podemos-crear.webp.asset.json";
 
 /**
- * Tutorial animado del onboarding: una maqueta de la app que se mueve conforme avanzas.
- * Escena 0 presenta Miiles; 1 Inicio, 2 Tableros y 3 Estudio. La maqueta no se desmonta
- * entre escenas, así el menú y el contenido se transforman en lugar de reaparecer.
+ * Tutorial animado del onboarding. Abajo se ve la app real (mismo markup y clases que
+ * DashboardLayout, Dashboard, Boards y Studio) con contenido de ejemplo; se dibuja a su
+ * tamaño real (1440 px o 390 px) y se escala para caber. Escena 0 presenta Miiles;
+ * 1 Inicio, 2 Tableros y 3 Estudio. Todo avanza solo; la app no se desmonta entre
+ * escenas: el menú y el cursor se mueven en lugar de reaparecer.
  */
 
 export const TOUR_STAGES = 4;
 
+/** The intro plays its words and then opens the app on its own. */
+const INTRO_MS = 2800;
+/** Each scene stays long enough to read its title and line; Tableros only flashes by. */
+const SCENE_MS: Record<number, number> = { 1: 7000, 2: 3500, 3: 7000 };
 const EASE = [0.22, 1, 0.36, 1] as const;
-const NAV = [
-  { key: "inicio", label: "Inicio", icon: Home },
-  { key: "tableros", label: "Tableros", icon: LayoutDashboard },
-  { key: "estudio", label: "Estudio", icon: Palette },
-] as const;
 
 const COPY = [
   { title: "", text: "" },
@@ -26,33 +27,51 @@ const COPY = [
   { title: "Estudio, tu librería para editar más rápido", text: "Plantillas, componentes y escenas diseñadas para que edites en minutos." },
 ];
 
-const THUMBS = ["ugc-v22", "ugc-v25", "ugc-v21"].map((v) => `https://wearemiiles.com/studio/thumbs/${v}.jpg`);
-const POSTERS = STUDIO_COMPONENTS.filter((c) => c.poster_url).slice(0, 8).map((c) => ({ src: c.poster_url as string, title: c.title }));
+const NAV = [
+  { key: "inicio", label: "Inicio", icon: Home },
+  { key: "tableros", label: "Tableros", icon: LayoutDashboard },
+  { key: "estudio", label: "Estudio", icon: Palette },
+] as const;
+type Section = (typeof NAV)[number]["key"];
+
+/** Sample content so the first look at the app is not empty. */
+const SAMPLE_BOARDS = ["Plan de contenido diciembre", "Mood board marca", "Lanzamiento curso"];
+const SAMPLE_PAGES = [
+  { title: "Portafolio", path: "portafolio" },
+  { title: "Página de ventas", path: "ventas" },
+  { title: "Mi curso", path: "curso" },
+];
+
+function greeting() {
+  const h = new Date().getHours();
+  if (h < 12) return "Buenos días";
+  if (h < 18) return "Buenas tardes";
+  return "Buenas noches";
+}
 
 type Props = {
   stage: number;
+  /** First name, for the intro line. */
   name: string;
+  /** Full name, as the dashboard greets. */
+  fullName: string;
+  username: string;
   onNext: () => void;
 };
 
-/** The intro plays its words and then opens the app on its own. */
-const INTRO_MS = 2800;
-
-export default function OnboardingTour({ stage, name, onNext }: Props) {
+export default function OnboardingTour({ stage, name, fullName, username, onNext }: Props) {
   const showApp = stage > 0;
+  const section: Section = NAV[Math.max(0, stage - 1)].key;
 
   useEffect(() => {
-    if (stage !== 0) return;
-    const t = window.setTimeout(onNext, INTRO_MS);
+    const t = window.setTimeout(onNext, stage === 0 ? INTRO_MS : SCENE_MS[stage]);
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stage]);
-  const active = NAV[Math.max(0, stage - 1)].key;
-  const isLast = stage === TOUR_STAGES - 1;
 
   return (
     <div className="relative flex flex-col h-[calc(100dvh-72px)] overflow-hidden">
-      {/* Texto de arriba: qué estás viendo y qué hacer */}
+      {/* Texto de arriba: qué estás viendo */}
       <div className={`relative z-10 flex-none px-5 sm:px-8 transition-[padding] duration-700 ${showApp ? "pt-2 sm:pt-6" : "pt-[14vh] sm:pt-[18vh]"}`}>
         <div className="max-w-3xl mx-auto text-center">
           <AnimatePresence mode="wait">
@@ -98,233 +117,306 @@ export default function OnboardingTour({ stage, name, onNext }: Props) {
                 exit={{ opacity: 0, y: -14 }}
                 transition={{ duration: 0.35, ease: EASE }}
               >
-                <p className="text-xs font-medium text-neutral-500 mb-2">{stage} de 3</p>
                 <h2 className="text-2xl sm:text-4xl font-normal tracking-tight text-neutral-950 leading-tight text-balance">{COPY[stage].title}</h2>
                 <p className="mt-2 text-sm sm:text-base text-neutral-700 max-w-md mx-auto leading-relaxed">{COPY[stage].text}</p>
               </motion.div>
             )}
           </AnimatePresence>
 
+          {/* Tres barras que se llenan con el tiempo de cada escena */}
           {stage > 0 && (
-            <motion.div className="mt-5 sm:mt-6 flex justify-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
-              <button
-                type="button"
-                onClick={onNext}
-                className="h-11 px-9 rounded-full bg-neutral-950 text-white text-sm font-medium hover:bg-neutral-800 transition-colors"
-              >
-                {isLast ? "Terminar" : "Siguiente"}
-              </button>
-            </motion.div>
+            <div className="mt-5 sm:mt-6 flex justify-center gap-1.5" aria-label={`Paso ${stage} de 3`}>
+              {[1, 2, 3].map((i) => (
+                <span key={i} className="h-1 w-10 sm:w-14 rounded-full bg-neutral-200 overflow-hidden">
+                  <motion.span
+                    key={i === stage ? `run-${stage}` : `still-${i}`}
+                    className="block h-full bg-neutral-950 rounded-full"
+                    initial={{ width: i < stage ? "100%" : "0%" }}
+                    animate={{ width: i <= stage ? "100%" : "0%" }}
+                    transition={i === stage ? { duration: SCENE_MS[stage] / 1000, ease: "linear" } : { duration: 0 }}
+                  />
+                </span>
+              ))}
+            </div>
           )}
         </div>
       </div>
 
-      {/* La app, asomada desde abajo */}
+      {/* La app real, asomada desde abajo */}
       <motion.div
         className="relative flex-1 min-h-0 mt-6 sm:mt-10 px-3 sm:px-8"
         initial={false}
         animate={{ y: showApp ? "0%" : "105%", opacity: showApp ? 1 : 0 }}
         transition={{ duration: 0.9, ease: EASE }}
       >
-        <div className="mx-auto max-w-[1100px] h-[calc(100%+40px)] rounded-t-[28px] sm:rounded-t-[36px] bg-[#F8F9FD] border border-b-0 border-black/[0.06] flex overflow-hidden">
-          {/* Menú lateral (desktop y tablet) */}
-          <aside className="hidden md:flex flex-col w-[210px] shrink-0 p-5 gap-6">
-            <div className="flex items-center gap-2.5 px-2 pt-1">
-              <img src={logoImg} alt="" className="h-6 w-6" />
-              <span className="text-xl font-normal tracking-tight text-black">miiles</span>
-            </div>
-            <nav className="flex flex-col gap-1">
-              {NAV.map(({ key, label, icon: Icon }) => (
-                <div key={key} className="relative flex items-center gap-3 px-4 py-3 rounded-[22px] text-[14px] text-black">
-                  {active === key && (
-                    <motion.span layoutId="tour-nav" className="absolute inset-0 rounded-[22px] bg-white border border-[#F3F4F6]" transition={{ type: "spring", stiffness: 380, damping: 34 }} />
-                  )}
-                  <Icon className="relative h-[18px] w-[18px]" strokeWidth={1.5} />
-                  <span className={`relative ${active === key ? "font-normal" : "font-light"}`}>{label}</span>
-                </div>
-              ))}
-            </nav>
-          </aside>
-
-          <div className="flex-1 min-w-0 flex flex-col bg-white md:rounded-tl-[28px] md:border-l md:border-t border-black/[0.04] md:mt-3">
-            {/* Pestañas (celular) */}
-            <div className="md:hidden flex items-center gap-1 p-3">
-              {NAV.map(({ key, label }) => (
-                <div key={key} className="relative px-4 h-9 flex items-center rounded-full text-[13px] text-black">
-                  {active === key && (
-                    <motion.span layoutId="tour-tab" className="absolute inset-0 rounded-full bg-neutral-100" transition={{ type: "spring", stiffness: 380, damping: 34 }} />
-                  )}
-                  <span className="relative">{label}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="relative flex-1 min-h-0 overflow-hidden">
-              <AnimatePresence mode="wait">
-                {active === "inicio" && <InicioScene key="inicio" name={name} />}
-                {active === "tableros" && <TablerosScene key="tableros" />}
-                {active === "estudio" && <EstudioScene key="estudio" />}
-              </AnimatePresence>
-            </div>
-          </div>
-        </div>
+        <ScaledApp section={section} fullName={fullName} username={username} />
       </motion.div>
     </div>
   );
 }
 
-const scene = {
-  initial: { opacity: 0 },
-  animate: { opacity: 1, transition: { duration: 0.3, staggerChildren: 0.09, delayChildren: 0.15 } },
+/** Draws the app at its real width and scales it down to the frame, cut at the bottom. */
+function ScaledApp({ section, fullName, username }: { section: Section; fullName: string; username: string }) {
+  const frame = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState({ w: 0, h: 0 });
+
+  useLayoutEffect(() => {
+    const el = frame.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setBox({ w: el.clientWidth, h: el.clientHeight }));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const mobile = box.w > 0 && box.w < 640;
+  const VW = mobile ? 390 : 1440;
+  const scale = box.w ? box.w / VW : 0;
+  const VH = scale ? Math.max(box.h / scale, 600) : 900;
+
+  return (
+    <div
+      ref={frame}
+      className="mx-auto max-w-[1180px] h-[calc(100%+40px)] rounded-t-[24px] sm:rounded-t-[32px] border border-b-0 border-black/[0.08] overflow-hidden bg-background"
+    >
+      {scale > 0 && (
+        <div style={{ width: VW, height: VH, transform: `scale(${scale})`, transformOrigin: "top left" }} className="relative">
+          <AppScreen section={section} mobile={mobile} fullName={fullName} username={username} height={VH} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+const sectionVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.25, 0.1, 0.25, 1] as const } },
+};
+const containerVariants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.1, delayChildren: 0.15 } },
   exit: { opacity: 0, transition: { duration: 0.2 } },
 };
-const pop = {
-  initial: { opacity: 0, y: 18, scale: 0.97 },
-  animate: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5, ease: EASE } },
-};
 
-function InicioScene({ name }: { name: string }) {
+/* Same structure and classes as DashboardLayout: floating sidebar on desktop, top bar on mobile. */
+function AppScreen({ section, mobile, fullName, username, height }: { section: Section; mobile: boolean; fullName: string; username: string; height: number }) {
+  const first = fullName.split(" ")[0] || "";
+  const initial = (fullName || "M").charAt(0).toUpperCase();
+  const navY: Record<Section, number> = { inicio: 0, tableros: 1, estudio: 2 };
+
   return (
-    <motion.div className="absolute inset-0 p-4 sm:p-8 space-y-4 sm:space-y-6" variants={scene} initial="initial" animate="animate" exit="exit">
-      <motion.div variants={pop}>
-        <p className="text-xl sm:text-3xl font-normal text-black leading-tight">Buenas tardes{name ? `, ${name}` : ""}</p>
-        <p className="text-xs sm:text-sm font-light text-neutral-500 mt-1">¿Qué vamos a hacer hoy?</p>
-      </motion.div>
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 max-w-xl">
-        {[
-          { icon: Clapperboard, label: "Animaciones", hint: "Escenas para tus videos" },
-          { icon: LayoutTemplate, label: "Crea una página", hint: "Portafolio o ventas" },
-        ].map(({ icon: Icon, label, hint }, i) => (
-          <motion.div key={label} variants={pop} className="relative rounded-2xl bg-[#F4F5FA] p-4 sm:p-5">
-            <Icon className="h-5 w-5 text-black" strokeWidth={1.5} />
-            <p className="mt-3 sm:mt-6 text-sm sm:text-lg font-normal text-black">{label}</p>
-            <p className="text-[11px] sm:text-xs font-light text-neutral-500">{hint}</p>
-            {i === 0 && (
-              <motion.span
-                className="absolute -inset-[3px] rounded-[18px] border-2 border-[#4059F1] pointer-events-none"
-                initial={{ opacity: 0, scale: 1.04 }}
-                animate={{ opacity: [0, 1, 1, 0.6], scale: 1 }}
-                transition={{ delay: 1.1, duration: 1.4 }}
-              />
-            )}
-          </motion.div>
-        ))}
-      </div>
-      <motion.div variants={pop} className="flex gap-3 sm:gap-4">
-        {POSTERS.slice(0, 3).map((p, i) => (
+    <div className="flex w-full bg-background text-black" style={{ height }}>
+      {!mobile && (
+        <div className="relative w-[256px] shrink-0 py-[40px] pl-6 pr-2 h-full">
+          <div className="flex flex-col h-full rounded-[50px] overflow-hidden w-full" style={{ background: "linear-gradient(to bottom, #FDFDFD, #F8F9FD)" }}>
+            <div className="flex flex-col h-full py-4">
+              <div className="pt-2 pb-8 px-8">
+                <div className="flex mb-4"><span className="h-7 w-7 flex items-center justify-center"><PanelLeft className="h-4 w-4" /></span></div>
+                <div className="flex items-center gap-3">
+                  <img src={logoImg} alt="" className="h-8 w-8" />
+                  <span className="text-3xl font-normal tracking-tight text-black">miiles</span>
+                </div>
+              </div>
+              <div className="px-6 space-y-1">
+                {NAV.map(({ key, label, icon: Icon }) => {
+                  const on = section === key;
+                  return (
+                    <div key={key} className="relative">
+                      {on && (
+                        <motion.span layoutId="tour-nav" className="absolute inset-0 rounded-[25px] bg-white border border-[#F3F4F6] shadow-sm" transition={{ type: "spring", stiffness: 380, damping: 34 }} />
+                      )}
+                      <div className={`relative flex items-center w-full gap-3 px-5 py-4 rounded-[25px] border border-transparent text-black ${on ? "font-normal" : "font-light"}`}>
+                        <Icon className="h-[22px] w-[22px] flex-shrink-0" strokeWidth={1.5} />
+                        <span className="text-[15px]">{label}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="flex-1" />
+              <div className="mx-6 mb-3 px-3 py-3 rounded-[20px] flex items-center gap-3 text-left bg-white border border-[#F3F4F6] shadow-sm">
+                <div className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 bg-zinc-100"><Gift size={17} className="text-black" strokeWidth={1.7} /></div>
+                <div className="min-w-0">
+                  <p className="text-[13px] font-normal leading-tight text-black">Afiliados</p>
+                  <p className="text-[11px] text-muted-foreground font-light leading-tight mt-0.5">Comparte tu link y recibe comisiones</p>
+                </div>
+              </div>
+              <div className="mx-6 mb-4 mt-3 px-2 py-2 flex items-center gap-3">
+                <div className="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 ring-2 ring-white shadow-sm bg-black">
+                  <span className="text-white text-sm font-normal">{initial}</span>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[15px] font-normal truncate text-black">{first}</p>
+                  <p className="text-[13px] text-muted-foreground font-light">Plan Gratis</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          {/* Cursor que va eligiendo la sección */}
           <motion.div
-            key={p.src}
-            className="w-24 sm:w-36 rounded-xl bg-[#F4F5FA] overflow-hidden"
-            initial={{ rotate: 0 }}
-            animate={{ rotate: [-3, 0, 3][i] }}
-            transition={{ delay: 0.9 + i * 0.1, type: "spring", stiffness: 120, damping: 14 }}
+            className="absolute z-20 pointer-events-none"
+            initial={false}
+            animate={{ left: 160, top: 196 + navY[section] * 60 }}
+            transition={{ duration: 0.7, ease: EASE }}
           >
-            <img src={p.src} alt="" className="w-full aspect-[9/16] object-cover mix-blend-multiply" />
+            <svg className="w-6 h-6" viewBox="0 0 24 24"><path d="M4 3l16 8-8 2-6 7z" fill="#111" stroke="white" strokeWidth="1.6" strokeLinejoin="round" /></svg>
           </motion.div>
-        ))}
-      </motion.div>
-    </motion.div>
+        </div>
+      )}
+
+      <div className="flex-1 flex flex-col min-w-0 relative">
+        {mobile && (
+          <header className="h-12 flex items-center px-4 bg-background">
+            <span className="h-7 w-7 flex items-center justify-center"><PanelLeft className="h-4 w-4" /></span>
+          </header>
+        )}
+        <div className="absolute top-5 right-6 z-10 flex items-center gap-2">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white text-black shadow-sm"><Bell size={16} /></span>
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white text-black shadow-sm"><Settings size={16} /></span>
+        </div>
+        {/* En celular el menú lateral está guardado: las pestañas indican la sección */}
+        {mobile && (
+          <div className="flex items-center gap-1 px-8 pt-2">
+            {NAV.map(({ key, label }) => (
+              <div key={key} className="relative px-4 h-9 flex items-center rounded-full text-[13px] text-black">
+                {section === key && <motion.span layoutId="tour-tab" className="absolute inset-0 rounded-full bg-miiles-gray-50 border border-[#F3F4F6]" transition={{ type: "spring", stiffness: 380, damping: 34 }} />}
+                <span className="relative">{label}</span>
+              </div>
+            ))}
+          </div>
+        )}
+        <main className="dashboard-scope flex-1 overflow-hidden">
+          <AnimatePresence mode="wait">
+            {section === "inicio" && <InicioPage key="inicio" mobile={mobile} fullName={fullName} />}
+            {section === "tableros" && <TablerosPage key="tableros" mobile={mobile} />}
+            {section === "estudio" && <EstudioPage key="estudio" mobile={mobile} username={username} />}
+          </AnimatePresence>
+        </main>
+      </div>
+    </div>
   );
 }
 
-function TablerosScene() {
-  const notes = [
-    { text: "Ideas para reels", color: "#FEF3C7", x: "6%", y: "10%", r: -4 },
-    { text: "Guion del lunes", color: "#FEEDED", x: "30%", y: "46%", r: 3 },
-  ];
+const pagePad = (mobile: boolean) => (mobile ? "p-8 max-w-5xl mx-auto space-y-12" : "px-12 pb-12 pt-24 max-w-5xl mx-auto space-y-12");
+
+/* Dashboard.tsx, tal cual: saludo, tres tarjetas, banner y Mis tableros. */
+function InicioPage({ mobile, fullName }: { mobile: boolean; fullName: string }) {
+  const card = "p-5 rounded-lg shadow-md text-left bg-white";
+  const iconBox = "w-8 h-8 rounded-sm bg-background shadow-sm flex items-center justify-center";
   return (
-    <motion.div
-      className="absolute inset-0"
-      variants={scene}
-      initial="initial"
-      animate="animate"
-      exit="exit"
-      style={{ backgroundImage: "radial-gradient(circle, rgba(0,0,0,0.12) 1px, transparent 1.5px)", backgroundSize: "20px 20px" }}
-    >
-      {notes.map((n) => (
-        <motion.div
-          key={n.text}
-          variants={pop}
-          className="absolute w-28 sm:w-40 aspect-square rounded-lg p-3 text-[12px] sm:text-sm font-normal text-black"
-          style={{ left: n.x, top: n.y, background: n.color, rotate: n.r }}
-        >
-          {n.text}
-        </motion.div>
-      ))}
-      {/* Mood board */}
-      <motion.div variants={pop} className="absolute left-[44%] sm:left-[38%] top-[8%] grid grid-cols-2 gap-1.5 p-2 rounded-xl bg-[#F4F5FA] w-36 sm:w-56">
-        <p className="col-span-2 text-[11px] sm:text-xs font-medium text-black px-1 pb-1">Mood board</p>
-        {[...THUMBS, POSTERS[3]?.src].filter(Boolean).slice(0, 4).map((src) => (
-          <img key={src} src={src} alt="" className="w-full aspect-square object-cover rounded-md bg-white" />
-        ))}
+    <motion.div className={pagePad(mobile)} variants={containerVariants} initial="hidden" animate="visible" exit="exit">
+      <motion.div variants={sectionVariants}>
+        <h1 className={`${mobile ? "text-2xl" : "text-3xl"} font-normal leading-tight text-black`}>
+          {greeting()},<br />
+          <span className="font-medium text-black">{fullName}</span>
+        </h1>
+        <p className="text-miiles-gray-400 mt-2 text-sm font-light">¿Qué vamos hacer hoy?</p>
       </motion.div>
-      {/* Planificador */}
-      <motion.div variants={pop} className="hidden sm:block absolute right-[5%] top-[14%] w-56 rounded-xl bg-[#F4F5FA] p-4">
-        <p className="text-sm font-medium text-black">Planificador</p>
-        <p className="text-[11px] text-neutral-500 mb-3">Esta semana</p>
-        {["Grabar 3 videos", "Editar con escenas", "Publicar portafolio"].map((t, i) => (
-          <motion.div
-            key={t}
-            className="flex items-center gap-2 py-1.5 text-[13px] text-black"
-            initial={{ opacity: 0, x: -6 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.9 + i * 0.15 }}
-          >
-            <span className={`h-4 w-4 rounded-[5px] border flex items-center justify-center ${i < 2 ? "bg-black border-black" : "border-neutral-400 bg-white"}`}>
-              {i < 2 && <Check className="h-3 w-3 text-white" strokeWidth={2.5} />}
-            </span>
-            <span className={i < 2 ? "line-through text-neutral-400" : ""}>{t}</span>
-          </motion.div>
+      <motion.div variants={sectionVariants} className={`grid gap-5 ${mobile ? "grid-cols-2" : "grid-cols-3"}`}>
+        {[
+          { icon: <Blocks size={16} className="text-black" />, label: "Animaciones" },
+          { icon: <LayoutTemplate size={16} className="text-black" />, label: "Crea una página" },
+        ].map((c) => (
+          <div key={c.label} className={card}>
+            <div className={`${iconBox} mb-4`}>{c.icon}</div>
+            <p className={`${mobile ? "text-xl" : "text-2xl"} font-normal leading-tight text-foreground`}>{c.label}</p>
+          </div>
         ))}
+        <div className={`${card} ${mobile ? "col-span-2" : ""}`}>
+          <div className={`${iconBox} mb-3`}><Bell size={16} className="text-black" /></div>
+          <p className="text-2xl font-normal text-foreground">0</p>
+          <p className="text-xs text-miiles-gray-400 font-light mt-1">Notificaciones</p>
+        </div>
       </motion.div>
-      {/* Cursor colaborando */}
       <motion.div
-        className="absolute flex items-start pointer-events-none"
-        initial={{ left: "70%", top: "80%", opacity: 0 }}
-        animate={{ left: "52%", top: "58%", opacity: 1 }}
-        transition={{ delay: 1, duration: 1.2, ease: EASE }}
+        variants={sectionVariants}
+        className={`relative block w-full overflow-hidden ${mobile ? "rounded-[20px]" : "rounded-[24px]"} shadow-md ring-1 ring-black/5 bg-gradient-to-br from-[#C9D2FF] to-[#FCB5B9]`}
+        style={{ aspectRatio: "1920 / 1072" }}
       >
-        <svg className="w-5 h-5 rotate-[-10deg]" viewBox="0 0 24 24"><path d="M4 3l16 8-8 2-6 7z" fill="#4059F1" stroke="white" strokeWidth="2" strokeLinejoin="round" /></svg>
-        <span className="-ml-1.5 mt-4 rounded-full px-3 py-1 text-[10px] font-semibold bg-[#4059F1] text-white">Sofía</span>
+        <img src={bannerQuePodemos.url} alt="" className="h-full w-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+        <div className="absolute top-[9%] left-[5%] flex flex-col items-start gap-1">
+          <span className={`inline-flex items-center bg-white text-black font-normal rounded-full ${mobile ? "text-[10px] px-3 py-0.5" : "text-sm px-4 py-1"}`}>Novedades</span>
+          <p className="text-white font-light leading-none tracking-tight" style={{ fontSize: mobile ? 34 : 84 }}>Cómo</p>
+        </div>
+        <p className="absolute bottom-[12%] right-[6%] text-white" style={{ fontFamily: "'WelthCatritz', serif", fontSize: mobile ? 34 : 84, fontStyle: "italic", fontWeight: 400, lineHeight: 1 }}>
+          crear
+        </p>
+      </motion.div>
+      <motion.div variants={sectionVariants}>
+        <div className="flex items-center justify-between mb-5">
+          <h2 className="text-lg font-normal text-foreground">Mis tableros</h2>
+          <span className="text-xs text-foreground/60 flex items-center gap-1 font-light">Ver todos <ArrowRight size={12} /></span>
+        </div>
+        <div className="flex gap-4 overflow-hidden">
+          {SAMPLE_BOARDS.map((b) => (
+            <div key={b} className={`shrink-0 ${mobile ? "w-[280px]" : "w-[320px]"} aspect-[4/3] rounded-[24px] overflow-hidden bg-white shadow-[0_20px_40px_rgba(0,0,0,0.04)] flex flex-col justify-end p-6 m-2`}>
+              <div className="flex items-center gap-3 text-black">
+                <LayoutDashboard className="w-[22px] h-[22px]" strokeWidth={1.5} />
+                <span className="font-normal text-[16px] truncate">{b}</span>
+              </div>
+            </div>
+          ))}
+        </div>
       </motion.div>
     </motion.div>
   );
 }
 
-function EstudioScene() {
+/* Boards.tsx, tal cual, con tres tableros de ejemplo. */
+function TablerosPage({ mobile }: { mobile: boolean }) {
   return (
-    <motion.div className="absolute inset-0 p-4 sm:p-8" variants={scene} initial="initial" animate="animate" exit="exit">
-      <motion.div variants={pop} className="flex gap-2 mb-4 sm:mb-6 overflow-hidden">
-        {[
-          { icon: LayoutTemplate, label: "Plantillas" },
-          { icon: Blocks, label: "Componentes" },
-          { icon: Clapperboard, label: "Escenas" },
-        ].map(({ icon: Icon, label }, i) => (
-          <span
-            key={label}
-            className={`shrink-0 inline-flex items-center gap-1.5 h-8 sm:h-9 px-3 sm:px-4 rounded-full text-[12px] sm:text-sm ${i === 1 ? "bg-neutral-950 text-white" : "bg-neutral-100 text-neutral-700"}`}
-          >
-            <Icon className="h-3.5 w-3.5" strokeWidth={1.6} /> {label}
-          </span>
-        ))}
+    <motion.div className={pagePad(mobile)} variants={containerVariants} initial="hidden" animate="visible" exit="exit">
+      <motion.div variants={sectionVariants} className="flex items-center justify-between flex-wrap gap-4">
+        <h1 className={`${mobile ? "text-2xl" : "text-3xl"} font-normal text-black`}>Mis Tableros</h1>
+        <span className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-light bg-black text-white">
+          <Plus size={16} /> Nuevo tablero
+        </span>
       </motion.div>
-      <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3">
-        {POSTERS.map((p, i) => (
-          <motion.div key={p.src} variants={pop} className={`relative ${i >= 6 ? "hidden sm:block lg:hidden" : ""}`}>
-            <div className="rounded-xl bg-[#F4F5FA] overflow-hidden"><img src={p.src} alt="" className="w-full aspect-[9/16] object-cover mix-blend-multiply" /></div>
-            {i === 1 && (
-              <motion.span
-                className="absolute left-2 right-2 bottom-2 text-center whitespace-nowrap rounded-full bg-neutral-950 text-white text-[10px] sm:text-xs font-medium py-1.5"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.2, duration: 0.4 }}
-              >
-                Copiar prompt
-              </motion.span>
-            )}
+      <div className={`grid gap-6 ${mobile ? "grid-cols-1" : "grid-cols-3"}`}>
+        {SAMPLE_BOARDS.map((b) => (
+          <motion.div key={b} variants={sectionVariants} className="aspect-[4/3] rounded-[24px] overflow-hidden relative flex flex-col justify-end p-6 bg-white shadow-md">
+            <div className="flex items-center gap-3 min-w-0 text-black">
+              <LayoutDashboard className="w-[22px] h-[22px] shrink-0" strokeWidth={1.5} />
+              <span className="font-normal text-[16px] truncate">{b}</span>
+            </div>
           </motion.div>
         ))}
       </div>
+    </motion.div>
+  );
+}
+
+/* Studio.tsx, solo lo de arriba: el título y Mis páginas con páginas de ejemplo. */
+function EstudioPage({ mobile, username }: { mobile: boolean; username: string }) {
+  const handle = username || "tunombre";
+  return (
+    <motion.div className={pagePad(mobile)} variants={containerVariants} initial="hidden" animate="visible" exit="exit">
+      <motion.div variants={sectionVariants}>
+        <h1 className={`${mobile ? "text-2xl" : "text-3xl"} font-normal text-foreground`}>Estudio</h1>
+      </motion.div>
+      <motion.section variants={sectionVariants} className="space-y-6">
+        <h2 className={`${mobile ? "text-xl" : "text-2xl"} font-medium text-foreground`}>Mis páginas</h2>
+        <div className={`grid gap-x-5 gap-y-8 pt-2 ${mobile ? "grid-cols-2" : "grid-cols-3"}`}>
+          {SAMPLE_PAGES.map((p) => (
+            <div key={p.path}>
+              <div
+                className="relative flex h-[136px] w-full items-start justify-center overflow-hidden rounded-[24px] pt-14"
+                style={{ background: "linear-gradient(180deg, #FDFDFD 0%, #F8F9FD 100%)" }}
+              >
+                <div className="w-[76%] overflow-hidden rounded-[8px] shadow-[0_8px_24px_-10px_rgba(28,30,42,0.10)]">
+                  <img src="/studio-pages/pagina-claro.svg" alt="" className="block aspect-[4/3] h-auto w-full" />
+                </div>
+                <span className="absolute right-4 top-4 z-10 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-normal bg-white text-black shadow-sm">
+                  <span className="h-1.5 w-1.5 rounded-full bg-miiles-blue" /> Visible
+                </span>
+              </div>
+              <div className="mt-3 min-w-0">
+                <p className="h-8 flex items-center text-base font-normal text-foreground truncate">{p.title}</p>
+                <p className="truncate text-xs font-light text-muted-foreground">wearemiiles.com/{handle}/{p.path}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </motion.section>
     </motion.div>
   );
 }
