@@ -282,7 +282,7 @@
   {
     "id": "portafolio-web-disenadores",
     "date": "2026-12-07",
-    "published": false,
+    "published": true,
     "cover": "/blog/lanzamiento/es-plantilla.webp",
     "es": {
       "slug": "portafolio-web-para-disenadores",
@@ -736,7 +736,7 @@
   {
     "id": "portafolio-ugc",
     "date": "2026-12-07",
-    "published": false,
+    "published": true,
     "cover": "/blog/portafolio-ugc/peek.webp",
     "es": {
       "slug": "como-hacer-un-portafolio-ugc",
@@ -1078,7 +1078,7 @@
   {
     "id": "mcp-miiles-desarrolladores",
     "date": "2026-12-07",
-    "published": false,
+    "published": true,
     "cover": "/blog/mcp-desarrolladores/es-conecta-ia.webp",
     "es": {
       "slug": "mcp-crear-publicar-paginas-web-claude-cursor",
