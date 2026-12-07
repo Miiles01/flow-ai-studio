@@ -13,6 +13,7 @@ const posts = JSON.parse(fs.readFileSync(path.join(root, "src/data/blog-posts.js
 const IMAGENES_MARCA = [
   { loc: "/miiles-logo.png", title: "Logo de Miiles", caption: "Ícono de Miiles, herramientas con IA para creadores" },
   { loc: "/miiles-logotipo.png", title: "Logotipo de Miiles", caption: "Logotipo de Miiles en negro" },
+  { loc: "/miiles-logo-completo.png", title: "Logo completo de Miiles", caption: "Estrella y logotipo de Miiles" },
   { loc: "/og-miiles.png", title: "Miiles: herramientas con IA para creadores", caption: "Logo y lema de Miiles" },
   { loc: "/logotipo.svg", title: "Logotipo de Miiles (SVG)", caption: "Logotipo vectorial de Miiles" },
 ];

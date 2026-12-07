@@ -60,6 +60,7 @@ const Marca = () => {
         { "@type": "ImageObject", url: "https://miiles.app/miiles-logo.png", name: "Logo de Miiles", width: 512, height: 512 },
         { "@type": "ImageObject", url: "https://miiles.app/miiles-logotipo.png", name: "Logotipo de Miiles", width: 1200, height: 400 },
         { "@type": "ImageObject", url: "https://miiles.app/logotipo.svg", name: "Logotipo de Miiles (SVG)" },
+        { "@type": "ImageObject", url: "https://miiles.app/miiles-logo-completo.png", name: "Logo completo de Miiles", width: 993, height: 350 },
       ],
       about: { "@type": "Organization", name: "Miiles", url: "https://miiles.app/", logo: "https://miiles.app/miiles-logo.png" },
     },
@@ -102,12 +103,15 @@ const Marca = () => {
       ],
     },
     {
-      id: "compartir",
-      titulo: T({ es: "Imagen para compartir", en: "Share image", pt: "Imagem para compartilhar", fr: "Image de partage" }),
-      texto: T({ es: "Ícono, logotipo y lema en 1200 × 630 px, lista para artículos y redes.", en: "Icon, logo and tagline at 1200 × 630 px, ready for articles and social media.", pt: "Ícone, logotipo e lema em 1200 × 630 px, pronta para artigos e redes.", fr: "Icône, logo et slogan en 1200 × 630 px, prête pour les articles et les réseaux." }),
-      vista: "/og-miiles.png",
-      alt: "Logo de Miiles con el lema Herramientas con IA para creadores",
-      archivos: [{ etiqueta: "PNG", href: "/og-miiles.png", nombre: "miiles-compartir.png" }],
+      id: "completo",
+      titulo: T({ es: "Logotipo con isotipo", en: "Logo with icon", pt: "Logotipo com ícone", fr: "Logo avec icône" }),
+      texto: T({ es: "La estrella y el logotipo juntos, la versión completa de la marca.", en: "The star and the logo together, the full version of the brand.", pt: "A estrela e o logotipo juntos, a versão completa da marca.", fr: "L’étoile et le logo ensemble, la version complète de la marque." }),
+      vista: "/miiles-logo-completo.png",
+      alt: "Logo completo de Miiles: estrella de cuatro puntas y logotipo",
+      archivos: [
+        { etiqueta: T({ es: "PNG transparente", en: "Transparent PNG", pt: "PNG transparente", fr: "PNG transparent" }), href: "/miiles-logo-completo.png", nombre: "miiles-logo-completo.png" },
+        { etiqueta: T({ es: "PNG con fondo", en: "PNG with background", pt: "PNG com fundo", fr: "PNG avec fond" }), href: "/miiles-logo-completo-fondo.png", nombre: "miiles-logo-completo-fondo.png" },
+      ],
     },
   ];
 
