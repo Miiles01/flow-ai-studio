@@ -1121,25 +1121,27 @@ const Afiliados = () => {
                     ? rawItems.map((i: unknown) => (typeof i === "string" ? { title: i, desc: "" } : (i as { title: string; desc: string })))
                     : [];
                   const isTwo = n === 2;
+                  // La Fase 1 va resaltada en negro
+                  const dark = n === 1;
                   return (
                     <div
                       key={n}
                       data-fade
-                      className={`rounded-3xl p-8 md:p-10 transition-all duration-300 hover:-translate-y-2 ${isTwo ? 'bg-black text-white dark:bg-white dark:text-black' : 'border border-black/8 dark:border-white/10 hover:shadow-[0_16px_40px_rgba(0,0,0,0.06)] dark:hover:shadow-none'}`}
+                      className={`rounded-3xl p-8 md:p-10 transition-all duration-300 hover:-translate-y-2 ${dark ? 'bg-black text-white dark:bg-white dark:text-black' : 'border border-black/8 dark:border-white/10 hover:shadow-[0_16px_40px_rgba(0,0,0,0.06)] dark:hover:shadow-none'}`}
                     >
                       <span className={`inline-flex rounded-full px-3 py-1 text-xs font-normal ${isTwo ? 'bg-miiles-pink-light text-black' : 'bg-miiles-blue-light text-miiles-blue'}`}>
                         {t(`affiliates.phases.phase${n}`)}
                       </span>
                       <div className="mt-4 text-3xl font-normal tracking-tight">{t(`affiliates.phases.phase${n}Title`)}</div>
                       {/* Subtítulo: para quién es cada fase */}
-                      <p className={`mt-3 text-sm font-light ${isTwo ? 'text-white/60 dark:text-black/55' : 'text-gray-500 dark:text-white/60'}`}>{t(`affiliates.phases.phase${n}Note`)}</p>
+                      <p className={`mt-3 text-sm font-light ${dark ? 'text-white/60 dark:text-black/55' : 'text-gray-500 dark:text-white/60'}`}>{t(`affiliates.phases.phase${n}Note`)}</p>
                       <ul className="mt-6 space-y-4">
                         {items.map((b) => (
                           <li key={b.title} className="flex items-start gap-3 text-[15px] font-light">
-                            <Check className={`w-4 h-4 mt-1 shrink-0 ${isTwo ? 'text-white/50 dark:text-black/50' : 'text-black dark:text-white'}`} strokeWidth={3} />
+                            <Check className={`w-4 h-4 mt-1 shrink-0 ${dark ? 'text-white/50 dark:text-black/50' : 'text-black dark:text-white'}`} strokeWidth={3} />
                             <span>
                               {b.title}
-                              {b.desc && <span className={`block text-[13px] font-light mt-1 ${isTwo ? 'text-white/55 dark:text-black/55' : 'text-zinc-500 dark:text-white/55'}`}>{b.desc}</span>}
+                              {b.desc && <span className={`block text-[13px] font-light mt-1 ${dark ? 'text-white/55 dark:text-black/55' : 'text-zinc-500 dark:text-white/55'}`}>{b.desc}</span>}
                             </span>
                           </li>
                         ))}
@@ -1148,7 +1150,7 @@ const Afiliados = () => {
                             <Check className="w-4 h-4 mt-1 shrink-0 text-miiles-pink" strokeWidth={3} />
                             <span>
                               <span className="text-miiles-pink">{t("affiliates.phases.bonus")}</span>
-                              <span className="block text-[13px] font-light mt-1 text-white/55 dark:text-black/55">{t("affiliates.phases.bonusDesc")}</span>
+                              <span className={`block text-[13px] font-light mt-1 ${dark ? 'text-white/55 dark:text-black/55' : 'text-zinc-500 dark:text-white/55'}`}>{t("affiliates.phases.bonusDesc")}</span>
                             </span>
                           </li>
                         )}
