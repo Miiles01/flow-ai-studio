@@ -73,6 +73,29 @@ function Block({ b }: { b: BlogBlock }) {
     );
   }
   if (b.type === "h2") return <h2 className="pt-6 text-2xl md:text-3xl font-normal leading-tight text-black">{b.text}</h2>;
+  if (b.type === "h3") return <h3 className="pt-2 text-xl md:text-2xl font-normal leading-tight text-black">{b.text}</h3>;
+  if (b.type === "code") {
+    return (
+      <pre className="overflow-x-auto rounded-[16px] border border-miiles-gray-100 bg-miiles-gray-50 p-5 text-sm leading-relaxed text-black"><code>{b.text}</code></pre>
+    );
+  }
+  if (b.type === "video") {
+    const many = b.items.length > 1;
+    return (
+      <figure className="py-2">
+        <div className={many ? `grid gap-3 ${b.items.length === 2 ? "grid-cols-2" : "grid-cols-3"}` : ""}>
+          {b.items.map((v) => (
+            <div key={v.src}>
+              <video src={v.src} poster={v.poster} autoPlay muted loop playsInline preload="metadata" aria-label={v.label}
+                className="h-auto w-full rounded-[16px] border border-miiles-gray-100 bg-miiles-gray-50" />
+              {many && v.label && <p className="mt-2 text-xs font-light text-miiles-gray-400">{v.label}</p>}
+            </div>
+          ))}
+        </div>
+        {b.caption && <figcaption className="mt-3 text-sm font-light text-miiles-gray-400">{b.caption}</figcaption>}
+      </figure>
+    );
+  }
   if (b.type === "p") return <p className="text-base md:text-lg font-light leading-relaxed text-miiles-gray-600"><Inline text={b.text} /></p>;
   if (b.type === "ul" || b.type === "ol") {
     const Tag = b.type;
@@ -87,6 +110,7 @@ function Block({ b }: { b: BlogBlock }) {
   return (
     <figure className="py-2">
       <img src={b.src} alt={b.alt} loading="lazy" width={1440} height={698} className="h-auto w-full rounded-[16px] border border-miiles-gray-100 bg-miiles-gray-50" />
+      {b.caption && <figcaption className="mt-3 text-sm font-light text-miiles-gray-400">{b.caption}</figcaption>}
     </figure>
   );
 }
