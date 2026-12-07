@@ -28,6 +28,14 @@ export function useHeadTags(tags: HeadTags, deps: unknown[]) {
       });
       link("canonical", tags.canonical);
     }
+    if (tags.alternates?.length) {
+      // Las versiones por idioma que ya trae el HTML generado al compilar (vite-plugin-seo-pages) se
+      // reemplazan por las de la página, para no duplicarlas
+      document.head.querySelectorAll('link[rel="alternate"][data-prerender]').forEach((el) => {
+        el.remove();
+        restores.push(() => document.head.appendChild(el));
+      });
+    }
     tags.alternates?.forEach((a) => link("alternate", a.href, { hreflang: a.hreflang }));
     tags.meta?.forEach(({ attr, key, content }) => {
       const existing = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);

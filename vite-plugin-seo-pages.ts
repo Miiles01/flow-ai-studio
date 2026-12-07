@@ -1,0 +1,129 @@
+/*
+  SEO por página (para Google y los sitelinks).
+
+  La app es una SPA: sin esto, el HTML que recibe Google en /es/precios dice que es el home
+  (mismo <title> y canonical https://miiles.app/), así que Google tiende a juntar todas las
+  páginas con el home. Al terminar la compilación, este plugin copia dist/index.html una vez por
+  cada página pública y por idioma (dist/es/precios/index.html y dist/es/precios.html) con su
+  propio título, descripción, canonical, hreflang y Open Graph. React sigue funcionando igual.
+
+  Los textos salen de las mismas traducciones que usa cada página (src/locales/…); si cambias
+  un seoTitle en el JSON, aquí cambia solo. Para agregar una página, súmala a PAGINAS.
+*/
+import fs from "fs";
+import path from "path";
+import type { Plugin } from "vite";
+
+const SITE = "https://miiles.app";
+const LANGS = ["es", "en", "pt", "fr"] as const;
+type Lang = (typeof LANGS)[number];
+const OG_LOCALE: Record<Lang, string> = { es: "es_MX", en: "en_US", pt: "pt_BR", fr: "fr_FR" };
+
+type Texto = { key: string } | Partial<Record<Lang, string>>;
+type Pagina = { ruta: string; titulo: Texto; descripcion: Texto };
+
+const PAGINAS: Pagina[] = [
+  { ruta: "", titulo: { key: "home.landing.seo_title" }, descripcion: { key: "home.landing.seo_description" } },
+  { ruta: "funciones", titulo: { key: "features.seoTitle" }, descripcion: { key: "features.seoDescription" } },
+  { ruta: "precios", titulo: { key: "pricing.seoTitle" }, descripcion: { key: "pricing.seoDescription" } },
+  { ruta: "acerca-de", titulo: { key: "about.seoTitle" }, descripcion: { key: "about.seoDescription" } },
+  { ruta: "afiliados", titulo: { key: "affiliates.seoTitle" }, descripcion: { key: "affiliates.seoDescription" } },
+  {
+    ruta: "blog",
+    // Mismos textos que src/pages/Blog.tsx
+    titulo: { es: "Miiles Blog: IA para creadores de contenido", en: "Miiles Blog: AI for content creators" },
+    descripcion: {
+      es: "Novedades de Miiles, guías para creadores de contenido y freelancers, y cómo usar la IA para tu portafolio, tus clientes y tus campañas.",
+      en: "Miiles news, guides for content creators and freelancers, and how to use AI for your portfolio, clients and campaigns.",
+    },
+  },
+  {
+    ruta: "terminos",
+    titulo: { es: "Términos y condiciones | Miiles", en: "Terms and conditions | Miiles", pt: "Termos e condições | Miiles", fr: "Conditions générales | Miiles" },
+    descripcion: {
+      es: "Términos y condiciones de uso de Miiles, la herramienta con IA para creadores de contenido, diseñadores y creativos.",
+      en: "Terms and conditions for using Miiles, the AI tool for content creators, designers and creatives.",
+      pt: "Termos e condições de uso do Miiles, a ferramenta com IA para criadores de conteúdo, designers e criativos.",
+      fr: "Conditions générales d’utilisation de Miiles, l’outil d’IA pour les créateurs de contenu, designers et créatifs.",
+    },
+  },
+  {
+    ruta: "privacidad",
+    titulo: { es: "Política de privacidad | Miiles", en: "Privacy policy | Miiles", pt: "Política de privacidade | Miiles", fr: "Politique de confidentialité | Miiles" },
+    descripcion: {
+      es: "Cómo Miiles recopila, usa y protege tus datos.",
+      en: "How Miiles collects, uses and protects your data.",
+      pt: "Como o Miiles coleta, usa e protege seus dados.",
+      fr: "Comment Miiles collecte, utilise et protège vos données.",
+    },
+  },
+];
+
+// Traducciones: src/locales/<lang>.json + src/locales/<lang>/<sección>.json → "<sección>.clave"
+const cargarTextos = (raiz: string, lang: Lang): Record<string, unknown> => {
+  const dir = path.join(raiz, "src/locales");
+  const base = JSON.parse(fs.readFileSync(path.join(dir, `${lang}.json`), "utf8"));
+  const sub = path.join(dir, lang);
+  if (fs.existsSync(sub)) {
+    for (const f of fs.readdirSync(sub)) {
+      if (f.endsWith(".json")) base[f.replace(/\.json$/, "")] = JSON.parse(fs.readFileSync(path.join(sub, f), "utf8"));
+    }
+  }
+  return base;
+};
+const leer = (obj: Record<string, unknown>, clave: string): string | undefined => {
+  const v = clave.split(".").reduce<unknown>((o, k) => (o && typeof o === "object" ? (o as Record<string, unknown>)[k] : undefined), obj);
+  return typeof v === "string" ? v : undefined;
+};
+const resolver = (t: Texto, textos: Record<string, unknown>, lang: Lang): string | undefined =>
+  "key" in t ? leer(textos, t.key as string) : (t as Partial<Record<Lang, string>>)[lang];
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const url = (lang: string, ruta: string) => `${SITE}/${lang}/${ruta}`.replace(/\/$/, ruta ? "" : "/");
+
+export default function seoPages(): Plugin {
+  let raiz = process.cwd();
+  let salida = "dist";
+  return {
+    name: "miiles-seo-pages",
+    apply: "build",
+    configResolved(c) { raiz = c.root; salida = path.resolve(c.root, c.build.outDir); },
+    closeBundle() {
+      const plantilla = path.join(salida, "index.html");
+      if (!fs.existsSync(plantilla)) return;
+      const html = fs.readFileSync(plantilla, "utf8");
+      const textos = Object.fromEntries(LANGS.map((l) => [l, cargarTextos(raiz, l)])) as Record<Lang, Record<string, unknown>>;
+      let n = 0;
+      for (const p of PAGINAS) {
+        // Idiomas que tienen título y descripción para esta página
+        const idiomas = LANGS.filter((l) => resolver(p.titulo, textos[l], l) && resolver(p.descripcion, textos[l], l));
+        const alternos =
+          idiomas.map((l) => `    <link rel="alternate" hreflang="${l}" href="${url(l, p.ruta)}" data-prerender />`).join("\n") +
+          `\n    <link rel="alternate" hreflang="x-default" href="${url("es", p.ruta)}" data-prerender />`;
+        for (const l of idiomas) {
+          const titulo = esc(resolver(p.titulo, textos[l], l)!);
+          const desc = esc(resolver(p.descripcion, textos[l], l)!);
+          const canon = url(l, p.ruta);
+          const out = html
+            .replace(/<html lang="[^"]*"/, `<html lang="${l}"`)
+            .replace(/<title>[^<]*<\/title>/, `<title>${titulo}</title>`)
+            .replace(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${desc}" />`)
+            .replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${canon}" />\n${alternos}`)
+            .replace(/<meta property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${canon}" />`)
+            .replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${titulo}" />`)
+            .replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${desc}" />`)
+            .replace(/<meta property="og:locale" content="[^"]*"\s*\/?>/, `<meta property="og:locale" content="${OG_LOCALE[l]}" />`)
+            .replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${titulo}" />`)
+            .replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${desc}" />`);
+          // /es/precios/index.html y /es/precios.html (según cómo sirva el hosting la dirección sin "/")
+          const dir = path.join(salida, l, p.ruta);
+          fs.mkdirSync(dir, { recursive: true });
+          fs.writeFileSync(path.join(dir, "index.html"), out);
+          if (p.ruta) fs.writeFileSync(path.join(salida, l, `${p.ruta}.html`), out);
+          n++;
+        }
+      }
+      console.log(`[seo-pages] ${n} páginas con su propio título y canonical`);
+    },
+  };
+}
