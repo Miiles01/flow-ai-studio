@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
-import { ArrowLeft, Loader2, ChevronDown, Search } from "lucide-react";
+import { ArrowLeft, Loader2, ChevronDown, Search, Mail, Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -142,7 +142,7 @@ const Onboarding = () => {
   const [name, setName] = useState(() => nameFromAccount(user?.user_metadata));
   const [bio, setBio] = useState("");
   const [username, setUsername] = useState(() => usernameFromGmail(user?.email, user?.app_metadata?.provider));
-  const [contactBy, setContactBy] = useState<"phone" | "email">("phone");
+  const [contactBy, setContactBy] = useState<"phone" | "email">("email");
   const [phone, setPhone] = useState("");
   const [contactEmail, setContactEmail] = useState(user?.email || "");
   const [countryCode, setCountryCode] = useState(COUNTRY_CODES[0]);
@@ -345,97 +345,85 @@ const Onboarding = () => {
                       <AnimatedText text="Contacto" className={titleClass} />
                       <p className={`${leadClass} mt-1.5`}>¿Cómo pueden contactarte directamente?</p>
                     </div>
-                    <div className="inline-flex p-1 rounded-full bg-neutral-100" role="tablist">
-                      {([["phone", "Número"], ["email", "Correo"]] as const).map(([key, label]) => (
-                        <button
-                          key={key}
-                          type="button"
-                          role="tab"
-                          aria-selected={contactBy === key}
-                          onClick={() => setContactBy(key)}
-                          className={`px-5 h-9 rounded-full text-sm font-medium transition-colors ${contactBy === key ? "bg-neutral-950 text-white" : "text-neutral-700 hover:text-neutral-950"}`}
-                        >
-                          {label}
-                        </button>
-                      ))}
-                    </div>
-
-                    {contactBy === "phone" ? (
-                      <div>
-                        <label className="text-xs text-neutral-800 mb-2 block font-semibold">Número celular</label>
-                        <div className="flex gap-2.5">
-                          <div className="relative">
-                            <button
-                              type="button"
-                              onClick={() => { setShowCountryPicker(!showCountryPicker); setCountrySearch(""); }}
-                              className="flex items-center gap-2 h-11 px-3.5 rounded-xl bg-neutral-100 border border-black/[0.08] text-neutral-950 text-sm font-medium whitespace-nowrap hover:bg-neutral-200/60 transition-colors"
-                            >
-                              <span className="text-base">{countryCode.flag}</span>
-                              <span>{countryCode.code}</span>
-                              <ChevronDown size={14} className="text-neutral-600" />
-                            </button>
-                            <AnimatePresence>
-                              {showCountryPicker && (
-                                <motion.div
-                                  initial={{ opacity: 0, y: 4 }}
-                                  animate={{ opacity: 1, y: 0 }}
-                                  exit={{ opacity: 0, y: 4 }}
-                                  className="absolute top-13 left-0 z-50 w-64 max-h-60 overflow-hidden rounded-2xl bg-white border border-neutral-200 flex flex-col"
-                                >
-                                  <div className="p-2">
-                                    <div className="flex items-center gap-2 px-3 rounded-xl bg-neutral-100">
-                                      <Search size={14} className="text-neutral-500" />
-                                      <input
-                                        autoFocus
-                                        value={countrySearch}
-                                        onChange={(e) => setCountrySearch(e.target.value)}
-                                        placeholder="Buscar país..."
-                                        className="flex-1 bg-transparent border-none outline-none text-sm py-2 text-neutral-950 placeholder:text-neutral-400 font-normal"
-                                      />
-                                    </div>
-                                  </div>
-                                  <div className="overflow-y-auto flex-1 p-1">
-                                    {COUNTRY_CODES.filter((cc) =>
-                                      cc.country.toLowerCase().includes(countrySearch.toLowerCase()) || cc.code.includes(countrySearch),
-                                    ).map((cc, i) => (
-                                      <button
-                                        key={`${cc.code}-${cc.country}-${i}`}
-                                        type="button"
-                                        onClick={() => { setCountryCode(cc); setShowCountryPicker(false); }}
-                                        className="w-full flex items-center gap-3 px-3.5 py-2.5 text-sm rounded-xl hover:bg-neutral-100 transition-colors text-left text-neutral-900"
-                                      >
-                                        <span className="text-base">{cc.flag}</span>
-                                        <span className="flex-1 font-medium">{cc.country}</span>
-                                        <span className="text-neutral-600 font-semibold text-xs">{cc.code}</span>
-                                      </button>
-                                    ))}
-                                  </div>
-                                </motion.div>
-                              )}
-                            </AnimatePresence>
-                          </div>
-                          <Input
-                            value={phone}
-                            onChange={(e) => setPhone(e.target.value.replace(/[^0-9\s]/g, ""))}
-                            placeholder="55 1234 5678"
-                            className={`${fieldClass} flex-1 px-4`}
-                            type="tel"
-                          />
-                        </div>
-                      </div>
-                    ) : (
-                      <div>
-                        <label htmlFor="onb-email" className="text-xs text-neutral-800 mb-2 block font-semibold">Correo</label>
-                        <Input
-                          id="onb-email"
-                          value={contactEmail}
-                          onChange={(e) => setContactEmail(e.target.value)}
-                          placeholder="tu@email.com"
-                          className={`${fieldClass} px-4`}
-                          type="email"
+                    <div>
+                      <label htmlFor="onb-contact" className="text-xs text-neutral-800 mb-2 block font-semibold">
+                        {contactBy === "email" ? "Correo" : "Número celular"}
+                      </label>
+                      {/* One field: the button inside switches between email and phone */}
+                      <div className="relative flex items-center h-12 rounded-xl bg-neutral-100 border border-black/[0.08] focus-within:border-black/20 transition-colors">
+                        {contactBy === "phone" && (
+                          <button
+                            type="button"
+                            onClick={() => { setShowCountryPicker(!showCountryPicker); setCountrySearch(""); }}
+                            className="flex items-center gap-1.5 h-full pl-4 pr-2 text-neutral-950 text-sm font-medium whitespace-nowrap"
+                          >
+                            <span className="text-base">{countryCode.flag}</span>
+                            <span>{countryCode.code}</span>
+                            <ChevronDown size={14} className="text-neutral-600" />
+                          </button>
+                        )}
+                        <input
+                          key={contactBy}
+                          id="onb-contact"
+                          autoFocus
+                          value={contactBy === "email" ? contactEmail : phone}
+                          onChange={(e) => contactBy === "email"
+                            ? setContactEmail(e.target.value)
+                            : setPhone(e.target.value.replace(/[^0-9\s]/g, ""))}
+                          placeholder={contactBy === "email" ? "tu@email.com" : "55 1234 5678"}
+                          type={contactBy === "email" ? "email" : "tel"}
+                          className={`flex-1 min-w-0 h-full bg-transparent outline-none text-base sm:text-sm font-medium text-neutral-950 placeholder:text-neutral-400 ${contactBy === "email" ? "pl-4" : "pl-1"}`}
                         />
+                        <button
+                          type="button"
+                          onClick={() => { setContactBy(contactBy === "email" ? "phone" : "email"); setShowCountryPicker(false); }}
+                          aria-label={contactBy === "email" ? "Cambiar a número" : "Cambiar a correo"}
+                          title={contactBy === "email" ? "Cambiar a número" : "Cambiar a correo"}
+                          className="shrink-0 mr-1.5 h-9 w-9 rounded-lg inline-flex items-center justify-center text-neutral-700 bg-white hover:text-neutral-950 transition-colors"
+                        >
+                          {contactBy === "email" ? <Phone size={16} /> : <Mail size={16} />}
+                        </button>
+                        <AnimatePresence>
+                          {contactBy === "phone" && showCountryPicker && (
+                            <motion.div
+                              initial={{ opacity: 0, y: 4 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0, y: 4 }}
+                              className="absolute top-14 left-0 z-50 w-64 max-h-60 overflow-hidden rounded-2xl bg-white border border-neutral-200 flex flex-col"
+                            >
+                              <div className="p-2">
+                                <div className="flex items-center gap-2 px-3 rounded-xl bg-neutral-100">
+                                  <Search size={14} className="text-neutral-500" />
+                                  <input
+                                    autoFocus
+                                    value={countrySearch}
+                                    onChange={(e) => setCountrySearch(e.target.value)}
+                                    placeholder="Buscar país..."
+                                    className="flex-1 bg-transparent border-none outline-none text-sm py-2 text-neutral-950 placeholder:text-neutral-400 font-normal"
+                                  />
+                                </div>
+                              </div>
+                              <div className="overflow-y-auto flex-1 p-1">
+                                {COUNTRY_CODES.filter((cc) =>
+                                  cc.country.toLowerCase().includes(countrySearch.toLowerCase()) || cc.code.includes(countrySearch),
+                                ).map((cc, i) => (
+                                  <button
+                                    key={`${cc.code}-${cc.country}-${i}`}
+                                    type="button"
+                                    onClick={() => { setCountryCode(cc); setShowCountryPicker(false); }}
+                                    className="w-full flex items-center gap-3 px-3.5 py-2.5 text-sm rounded-xl hover:bg-neutral-100 transition-colors text-left text-neutral-900"
+                                  >
+                                    <span className="text-base">{cc.flag}</span>
+                                    <span className="flex-1 font-medium">{cc.country}</span>
+                                    <span className="text-neutral-600 font-semibold text-xs">{cc.code}</span>
+                                  </button>
+                                ))}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
                       </div>
-                    )}
+                    </div>
                     <Button type="submit" disabled={saving} className="rounded-full px-9 text-sm font-medium h-11">
                       {saving ? <Loader2 size={16} className="animate-spin" /> : "Continuar"}
                     </Button>
