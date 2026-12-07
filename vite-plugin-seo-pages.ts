@@ -38,6 +38,17 @@ const PAGINAS: Pagina[] = [
     },
   },
   {
+    ruta: "marca",
+    // Mismos textos que src/pages/Marca.tsx
+    titulo: { es: "Kit de marca de Miiles: logotipo, ícono y colores", en: "Miiles brand kit: logo, icon and colors", pt: "Kit de marca da Miiles: logotipo, ícone e cores", fr: "Kit de marque Miiles : logo, icône et couleurs" },
+    descripcion: {
+      es: "Descarga el logotipo de Miiles en SVG y PNG, el ícono y la paleta de colores oficial para usarlos en artículos, presentaciones y colaboraciones.",
+      en: "Download the Miiles logo in SVG and PNG, the icon and the official color palette for articles, presentations and partnerships.",
+      pt: "Baixe o logotipo da Miiles em SVG e PNG, o ícone e a paleta de cores oficial para artigos, apresentações e parcerias.",
+      fr: "Téléchargez le logo Miiles en SVG et PNG, l’icône et la palette de couleurs officielle pour vos articles, présentations et partenariats.",
+    },
+  },
+  {
     ruta: "terminos",
     titulo: { es: "Términos y condiciones | Miiles", en: "Terms and conditions | Miiles", pt: "Termos e condições | Miiles", fr: "Conditions générales | Miiles" },
     descripcion: {

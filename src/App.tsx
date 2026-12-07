@@ -18,6 +18,7 @@ import BusinessInquiry from "./pages/BusinessInquiry";
 import BusinessInquiryThanks from "./pages/BusinessInquiryThanks";
 import Features from "./pages/Features";
 import Terms from "./pages/Terms";
+import Marca from "./pages/Marca";
 import { BlogArticle, BlogIndex } from "./pages/Blog";
 import Privacy from "./pages/Privacy";
 import ConectaIA from "./pages/ConectaIA";
@@ -157,6 +158,7 @@ const App = () => (
               <Route path="/precios/negocios/gracias" element={<LangRedirect />} />
               <Route path="/funciones" element={<LangRedirect />} />
               <Route path="/terminos" element={<LangRedirect />} />
+              <Route path="/marca" element={<LangRedirect />} />
               <Route path="/privacidad" element={<LangRedirect />} />
               <Route path="/dashboard" element={<DashboardRoute><Dashboard /></DashboardRoute>} />
               <Route path="/boards" element={<DashboardRoute><Boards /></DashboardRoute>} />
@@ -200,6 +202,7 @@ const App = () => (
                 <Route path="precios/negocios/gracias" element={<BusinessInquiryThanks />} />
                 <Route path="funciones" element={<Features />} />
                 <Route path="terminos" element={<Terms />} />
+                <Route path="marca" element={<Marca />} />
                 <Route path="privacidad" element={<Privacy />} />
                 <Route path="agentes" element={<Agentes />} />
                 <Route path="servicios" element={<Agentes />} />

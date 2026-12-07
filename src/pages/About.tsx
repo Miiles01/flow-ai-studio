@@ -11,7 +11,7 @@ import LandingNavbar from "@/components/LandingNavbar";
 import LandingFooter from "@/components/LandingFooter";
 import { usePageSeo } from "@/hooks/usePageSeo";
 import { useHeadTags } from "@/hooks/useHeadTags";
-import { langOf, LOCALE_OF } from "@/i18n";
+import { langOf, LOCALE_OF, pickLang } from "@/i18n";
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText, CustomEase);
 
@@ -164,6 +164,10 @@ const About = () => {
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                   <path d="M12 0C12.3 8.8 15.2 11.7 24 12C15.2 12.3 12.3 15.2 12 24C11.7 15.2 8.8 12.3 0 12C8.8 11.7 11.7 8.8 12 0Z" />
                 </svg>{t("about.copy.text12")}</Link>
+              {/* Kit de marca: logotipo, ícono y colores para descargar */}
+              <Link to={localePath("/marca")} className="mt-8 text-sm font-light text-black/60 underline-offset-4 transition-opacity hover:opacity-60 hover:underline">
+                {pickLang({ es: "Descarga el logotipo y el kit de marca de Miiles", en: "Download the Miiles logo and brand kit", pt: "Baixe o logotipo e o kit de marca da Miiles", fr: "Téléchargez le logo et le kit de marque Miiles" }, i18n.language)}
+              </Link>
             </div>
           </section>
 

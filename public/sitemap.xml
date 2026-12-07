@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://miiles.app/es/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/"/>
@@ -7,6 +7,26 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/"/>
+    <image:image>
+      <image:loc>https://miiles.app/miiles-logo.png</image:loc>
+      <image:title>Logo de Miiles</image:title>
+      <image:caption>Ícono de Miiles, herramientas con IA para creadores</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/miiles-logotipo.png</image:loc>
+      <image:title>Logotipo de Miiles</image:title>
+      <image:caption>Logotipo de Miiles en negro</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/og-miiles.png</image:loc>
+      <image:title>Miiles: herramientas con IA para creadores</image:title>
+      <image:caption>Logo y lema de Miiles</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/logotipo.svg</image:loc>
+      <image:title>Logotipo de Miiles (SVG)</image:title>
+      <image:caption>Logotipo vectorial de Miiles</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://miiles.app/en/</loc>
@@ -15,6 +35,26 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/"/>
+    <image:image>
+      <image:loc>https://miiles.app/miiles-logo.png</image:loc>
+      <image:title>Logo de Miiles</image:title>
+      <image:caption>Ícono de Miiles, herramientas con IA para creadores</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/miiles-logotipo.png</image:loc>
+      <image:title>Logotipo de Miiles</image:title>
+      <image:caption>Logotipo de Miiles en negro</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/og-miiles.png</image:loc>
+      <image:title>Miiles: herramientas con IA para creadores</image:title>
+      <image:caption>Logo y lema de Miiles</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/logotipo.svg</image:loc>
+      <image:title>Logotipo de Miiles (SVG)</image:title>
+      <image:caption>Logotipo vectorial de Miiles</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://miiles.app/pt/</loc>
@@ -23,6 +63,26 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/"/>
+    <image:image>
+      <image:loc>https://miiles.app/miiles-logo.png</image:loc>
+      <image:title>Logo de Miiles</image:title>
+      <image:caption>Ícono de Miiles, herramientas con IA para creadores</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/miiles-logotipo.png</image:loc>
+      <image:title>Logotipo de Miiles</image:title>
+      <image:caption>Logotipo de Miiles en negro</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/og-miiles.png</image:loc>
+      <image:title>Miiles: herramientas con IA para creadores</image:title>
+      <image:caption>Logo y lema de Miiles</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/logotipo.svg</image:loc>
+      <image:title>Logotipo de Miiles (SVG)</image:title>
+      <image:caption>Logotipo vectorial de Miiles</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://miiles.app/fr/</loc>
@@ -31,6 +91,26 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/"/>
+    <image:image>
+      <image:loc>https://miiles.app/miiles-logo.png</image:loc>
+      <image:title>Logo de Miiles</image:title>
+      <image:caption>Ícono de Miiles, herramientas con IA para creadores</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/miiles-logotipo.png</image:loc>
+      <image:title>Logotipo de Miiles</image:title>
+      <image:caption>Logotipo de Miiles en negro</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/og-miiles.png</image:loc>
+      <image:title>Miiles: herramientas con IA para creadores</image:title>
+      <image:caption>Logo y lema de Miiles</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/logotipo.svg</image:loc>
+      <image:title>Logotipo de Miiles (SVG)</image:title>
+      <image:caption>Logotipo vectorial de Miiles</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://miiles.app/es/funciones</loc>
@@ -171,6 +251,118 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/blog"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/blog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/blog"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/marca</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/marca"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/marca"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/marca"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/marca"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/marca"/>
+    <image:image>
+      <image:loc>https://miiles.app/miiles-logo.png</image:loc>
+      <image:title>Logo de Miiles</image:title>
+      <image:caption>Ícono de Miiles, herramientas con IA para creadores</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/miiles-logotipo.png</image:loc>
+      <image:title>Logotipo de Miiles</image:title>
+      <image:caption>Logotipo de Miiles en negro</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/og-miiles.png</image:loc>
+      <image:title>Miiles: herramientas con IA para creadores</image:title>
+      <image:caption>Logo y lema de Miiles</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/logotipo.svg</image:loc>
+      <image:title>Logotipo de Miiles (SVG)</image:title>
+      <image:caption>Logotipo vectorial de Miiles</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/marca</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/marca"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/marca"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/marca"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/marca"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/marca"/>
+    <image:image>
+      <image:loc>https://miiles.app/miiles-logo.png</image:loc>
+      <image:title>Logo de Miiles</image:title>
+      <image:caption>Ícono de Miiles, herramientas con IA para creadores</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/miiles-logotipo.png</image:loc>
+      <image:title>Logotipo de Miiles</image:title>
+      <image:caption>Logotipo de Miiles en negro</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/og-miiles.png</image:loc>
+      <image:title>Miiles: herramientas con IA para creadores</image:title>
+      <image:caption>Logo y lema de Miiles</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/logotipo.svg</image:loc>
+      <image:title>Logotipo de Miiles (SVG)</image:title>
+      <image:caption>Logotipo vectorial de Miiles</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://miiles.app/pt/marca</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/marca"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/marca"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/marca"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/marca"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/marca"/>
+    <image:image>
+      <image:loc>https://miiles.app/miiles-logo.png</image:loc>
+      <image:title>Logo de Miiles</image:title>
+      <image:caption>Ícono de Miiles, herramientas con IA para creadores</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/miiles-logotipo.png</image:loc>
+      <image:title>Logotipo de Miiles</image:title>
+      <image:caption>Logotipo de Miiles en negro</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/og-miiles.png</image:loc>
+      <image:title>Miiles: herramientas con IA para creadores</image:title>
+      <image:caption>Logo y lema de Miiles</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/logotipo.svg</image:loc>
+      <image:title>Logotipo de Miiles (SVG)</image:title>
+      <image:caption>Logotipo vectorial de Miiles</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://miiles.app/fr/marca</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/marca"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/marca"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/marca"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/marca"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/marca"/>
+    <image:image>
+      <image:loc>https://miiles.app/miiles-logo.png</image:loc>
+      <image:title>Logo de Miiles</image:title>
+      <image:caption>Ícono de Miiles, herramientas con IA para creadores</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/miiles-logotipo.png</image:loc>
+      <image:title>Logotipo de Miiles</image:title>
+      <image:caption>Logotipo de Miiles en negro</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/og-miiles.png</image:loc>
+      <image:title>Miiles: herramientas con IA para creadores</image:title>
+      <image:caption>Logo y lema de Miiles</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://miiles.app/logotipo.svg</image:loc>
+      <image:title>Logotipo de Miiles (SVG)</image:title>
+      <image:caption>Logotipo vectorial de Miiles</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://miiles.app/es/terminos</loc>
