@@ -278,5 +278,1197 @@
         }
       ]
     }
+  },
+  {
+    "id": "portafolio-web-disenadores",
+    "date": "2026-12-07",
+    "published": false,
+    "cover": "/blog/lanzamiento/es-plantilla.webp",
+    "es": {
+      "slug": "portafolio-web-para-disenadores",
+      "title": "Portafolio web para diseñadores: cómo crearlo con plantillas e IA",
+      "metaTitle": "Portafolio web para diseñadores: plantillas e IA | Miiles",
+      "description": "Cómo armar un portafolio web de diseño: qué incluir, cómo elegir una plantilla que no compita con tu trabajo y cómo editarla con IA en Miiles, sin programar.",
+      "author": "Equipo Miiles",
+      "body": [
+        {
+          "type": "p",
+          "text": "A un diseñador se le juzga por cómo presenta. Un PDF pesado o un perfil en una red de portafolios, con el mismo marco que todos, dice poco de tu criterio. Una página web propia sí: tú decides la tipografía, el ritmo, el movimiento y el orden en que alguien descubre tu trabajo."
+        },
+        {
+          "type": "p",
+          "text": "En esta guía vas a ver qué debe tener un **portafolio web para diseñadores**, cómo elegir una plantilla y cómo adaptarla con IA en Miiles en una tarde."
+        },
+        {
+          "type": "video",
+          "items": [
+            {
+              "src": "https://wearemiiles.com/studio/previews/ugc-v25.mp4",
+              "poster": "https://wearemiiles.com/studio/thumbs/ugc-v25.jpg",
+              "label": "Bloom"
+            }
+          ],
+          "caption": "Bloom, una de las plantillas de portafolio de Miiles Estudio"
+        },
+        {
+          "type": "h2",
+          "text": "Por qué un portafolio web y no solo un PDF"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Se comparte con un enlace.** Lo mandas por correo, lo pones en tu bio o en tu firma, y siempre es la versión más reciente.",
+            "**Muestra movimiento.** Si haces motion, UI o dirección de arte, una página reproduce tu trabajo como se ve en pantalla, no en una captura.",
+            "**Te encuentran en Google.** Una página con tu nombre y tu especialidad puede aparecer cuando alguien busca a quién contratar.",
+            "**Es tuyo.** No depende del algoritmo de una red ni de que una plataforma cambie su diseño."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Qué debe incluir un portafolio de diseño"
+        },
+        {
+          "type": "h3",
+          "text": "Una portada que diga qué haces"
+        },
+        {
+          "type": "p",
+          "text": "En los primeros segundos alguien tiene que entender tu nombre, tu especialidad y para quién trabajas. «Diseño de marca para negocios de comida» dice más que «Diseño creativo»."
+        },
+        {
+          "type": "h3",
+          "text": "De 4 a 8 proyectos, no todos"
+        },
+        {
+          "type": "p",
+          "text": "Elige los proyectos que se parecen al trabajo que quieres conseguir. Si quieres más clientes de identidad de marca, que la identidad de marca vaya primero. Un portafolio corto y bien elegido se lee completo; uno largo se abandona a la mitad."
+        },
+        {
+          "type": "h3",
+          "text": "El proceso, en corto"
+        },
+        {
+          "type": "p",
+          "text": "Para cada proyecto: el problema, qué decidiste y el resultado. Tres o cuatro líneas y las imágenes clave. Quien te contrata quiere ver cómo piensas, no leer un ensayo."
+        },
+        {
+          "type": "h3",
+          "text": "Contacto sin vueltas"
+        },
+        {
+          "type": "p",
+          "text": "Un correo visible, tus redes y, si te sirve, un enlace para agendar. Si alguien tiene que buscar cómo escribirte, se va."
+        },
+        {
+          "type": "h2",
+          "text": "Cómo elegir una plantilla de portafolio"
+        },
+        {
+          "type": "p",
+          "text": "Una buena plantilla deja que tu trabajo sea lo más fuerte de la página. Antes de elegir, revisa tres cosas:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Que el estilo no compita con tus proyectos.** Si tu trabajo es muy colorido, una base blanca o crema lo deja respirar. Si es minimalista, una plantilla con más carácter tipográfico le da presencia.",
+            "**Que funcione en celular.** Mucha gente abre tu enlace desde el teléfono. En Miiles puedes ver cada plantilla en escritorio, tablet y móvil antes de usarla.",
+            "**Que puedas cambiarlo todo.** Textos, fotos, colores, tipografías, secciones y animaciones. Si una plantilla te obliga a quedarte con su estructura, terminas pareciéndote a todos los que la usan."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "En [Miiles Estudio](https://miiles.app/studio) hay 24 plantillas de portafolio y páginas web. Estas dos funcionan bien para diseño:"
+        },
+        {
+          "type": "video",
+          "items": [
+            {
+              "src": "https://wearemiiles.com/studio/previews/ugc-v23.mp4",
+              "poster": "https://wearemiiles.com/studio/thumbs/ugc-v23.jpg",
+              "label": "Studio: estilo de app de diseño, en blanco y negro"
+            },
+            {
+              "src": "https://wearemiiles.com/studio/previews/ugc-v18.mp4",
+              "poster": "https://wearemiiles.com/studio/thumbs/ugc-v18.jpg",
+              "label": "Meadow: editorial, en tonos arena con títulos serif"
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/blog/lanzamiento/es-plantilla.webp",
+          "alt": "Plantilla de portafolio Bloom en Miiles Estudio, con el botón Usar esta plantilla"
+        },
+        {
+          "type": "h2",
+          "text": "Cómo crear tu portafolio con IA en Miiles"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Crea tu cuenta en [miiles.app](https://miiles.app/register) y abre **Estudio**.",
+            "Elige una plantilla y revísala en pantalla completa, en escritorio, tablet y móvil.",
+            "Toca **Usar esta plantilla**: descárgala en ZIP o ábrela en tu herramienta de IA (Claude, Codex, Cursor, Antigravity o DeepSeek).",
+            "Pide los cambios con tus palabras: tu nombre, tus textos, tus proyectos, tus colores y tus datos de contacto.",
+            "Publícala en wearemiiles.com/tu-usuario desde tu asistente conectado a Miiles, o en el hosting que ya uses."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "No necesitas programar. La descarga trae la página completa (HTML, estilos, imágenes y animaciones), ordenada para que cualquier herramienta de IA la lea y la edite."
+        },
+        {
+          "type": "h3",
+          "text": "Ejemplos de lo que le puedes pedir"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "«Cambia el nombre por el mío y pon como especialidad identidad de marca para restaurantes.»",
+            "«Usa mi paleta: #1A1A1A, #F4EDE4 y #E85D3A.»",
+            "«Agrega una sección de proyectos con estas seis imágenes y un texto corto para cada una.»",
+            "«Pon los títulos en una serif y deja el texto en sans.»"
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Dale movimiento con componentes de video"
+        },
+        {
+          "type": "p",
+          "text": "Si también publicas tu trabajo en redes, Miiles Estudio tiene más de 90 componentes de video en 9:16 para Reels, TikTok y Shorts: textos animados, transiciones, carruseles y galerías. Cada uno trae su código y un prompt para adaptarlo con tu IA. Sirven para presentar un proyecto en redes con el mismo cuidado que en tu portafolio."
+        },
+        {
+          "type": "video",
+          "items": [
+            {
+              "src": "https://wearemiiles.com/studio/componentes/carrusel-circular.mp4",
+              "poster": "https://wearemiiles.com/studio/componentes/carrusel-circular.jpg",
+              "label": "Carrusel circular"
+            },
+            {
+              "src": "https://wearemiiles.com/studio/componentes/subrayado-garabato.mp4",
+              "poster": "https://wearemiiles.com/studio/componentes/subrayado-garabato.jpg",
+              "label": "Subrayado: garabato"
+            },
+            {
+              "src": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-peel.mp4",
+              "poster": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-peel.jpg",
+              "label": "Cambio de página"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Errores comunes en un portafolio de diseño"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Poner todos los proyectos, incluidos los de la escuela que ya no te representan.",
+            "Imágenes muy pesadas que tardan en cargar en el celular.",
+            "Textos que hablan de ti en abstracto («apasionada por el diseño») en lugar de lo que resuelves.",
+            "No actualizarlo. Si tu último proyecto es de hace dos años, parece que dejaste de trabajar."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Preguntas frecuentes"
+        },
+        {
+          "type": "h3",
+          "text": "¿Necesito saber programar para tener un portafolio web?"
+        },
+        {
+          "type": "p",
+          "text": "No. En Miiles eliges una plantilla y le pides los cambios a tu asistente de IA con tus palabras."
+        },
+        {
+          "type": "h3",
+          "text": "¿Dónde se publica mi portafolio?"
+        },
+        {
+          "type": "p",
+          "text": "En wearemiiles.com/tu-usuario o en cualquier servicio de hosting para sitios estáticos."
+        },
+        {
+          "type": "h3",
+          "text": "¿Cuánto cuesta?"
+        },
+        {
+          "type": "p",
+          "text": "Puedes crear tu cuenta gratis. El plan Pro abre proyectos y colaboraciones ilimitadas; los precios están en [miiles.app/precios](https://miiles.app/es/precios)."
+        },
+        {
+          "type": "cta",
+          "title": "Tu trabajo ya es bueno.\nQue tu portafolio también lo sea.",
+          "text": "Elige una plantilla en Miiles Estudio y adáptala con IA.",
+          "button": "Crea tu portafolio",
+          "href": "https://miiles.app/register"
+        }
+      ]
+    },
+    "en": {
+      "slug": "designer-portfolio-website",
+      "title": "Designer portfolio website: how to build one with templates and AI",
+      "metaTitle": "Designer portfolio website: templates and AI | Miiles",
+      "description": "How to build a design portfolio website: what to include, how to pick a template that doesn't compete with your work and how to edit it with AI in Miiles, no code.",
+      "author": "Miiles Team",
+      "body": [
+        {
+          "type": "p",
+          "text": "Designers get judged by how they present. A heavy PDF or a profile on a portfolio network, in the same frame as everyone else, says little about your taste. A website of your own does: you choose the type, the pacing, the motion and the order in which someone discovers your work."
+        },
+        {
+          "type": "p",
+          "text": "This guide covers what a **designer portfolio website** needs, how to choose a template and how to adapt it with AI in Miiles in an afternoon."
+        },
+        {
+          "type": "video",
+          "items": [
+            {
+              "src": "https://wearemiiles.com/studio/previews/ugc-v25.mp4",
+              "poster": "https://wearemiiles.com/studio/thumbs/ugc-v25.jpg",
+              "label": "Bloom"
+            }
+          ],
+          "caption": "Bloom, one of the portfolio templates in Miiles Studio"
+        },
+        {
+          "type": "h2",
+          "text": "Why a website and not just a PDF"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**You share it with a link.** Send it by email, put it in your bio or signature, and it's always the latest version.",
+            "**It shows motion.** If you do motion, UI or art direction, a website plays your work the way it looks on screen, not as a screenshot.",
+            "**People find you on Google.** A page with your name and specialty can show up when someone is looking for who to hire.",
+            "**It's yours.** It doesn't depend on a social algorithm or on a platform changing its layout."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "What a design portfolio should include"
+        },
+        {
+          "type": "h3",
+          "text": "A hero that says what you do"
+        },
+        {
+          "type": "p",
+          "text": "In the first few seconds, people need to get your name, your specialty and who you work for. \"Brand design for food businesses\" says more than \"Creative design\"."
+        },
+        {
+          "type": "h3",
+          "text": "4 to 8 projects, not all of them"
+        },
+        {
+          "type": "p",
+          "text": "Pick the projects that look like the work you want to get. If you want more brand identity clients, put brand identity first. A short, well-curated portfolio gets read to the end; a long one gets abandoned halfway."
+        },
+        {
+          "type": "h3",
+          "text": "The process, briefly"
+        },
+        {
+          "type": "p",
+          "text": "For each project: the problem, what you decided and the result. Three or four lines and the key images. Whoever hires you wants to see how you think, not read an essay."
+        },
+        {
+          "type": "h3",
+          "text": "Easy contact"
+        },
+        {
+          "type": "p",
+          "text": "A visible email, your socials and, if it helps, a booking link. If someone has to hunt for how to reach you, they leave."
+        },
+        {
+          "type": "h2",
+          "text": "How to choose a portfolio template"
+        },
+        {
+          "type": "p",
+          "text": "A good template lets your work be the strongest thing on the page. Before choosing, check three things:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**The style doesn't compete with your projects.** If your work is very colorful, a white or cream base lets it breathe. If it's minimal, a template with more typographic character gives it presence.",
+            "**It works on mobile.** Many people open your link on their phone. In Miiles you can preview every template on desktop, tablet and mobile before using it.",
+            "**You can change everything.** Copy, photos, colors, fonts, sections and animations. If a template locks you into its structure, you end up looking like everyone else who uses it."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "[Miiles Studio](https://miiles.app/studio) has 24 portfolio and website templates. These two work well for design:"
+        },
+        {
+          "type": "video",
+          "items": [
+            {
+              "src": "https://wearemiiles.com/studio/previews/ugc-v23.mp4",
+              "poster": "https://wearemiiles.com/studio/thumbs/ugc-v23.jpg",
+              "label": "Studio: a design-app look, in black and white"
+            },
+            {
+              "src": "https://wearemiiles.com/studio/previews/ugc-v18.mp4",
+              "poster": "https://wearemiiles.com/studio/thumbs/ugc-v18.jpg",
+              "label": "Meadow: editorial, sand tones with serif titles"
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/blog/lanzamiento/en-plantilla.webp",
+          "alt": "Bloom portfolio template in Miiles Studio, with the Use this template button"
+        },
+        {
+          "type": "h2",
+          "text": "How to build your portfolio with AI in Miiles"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Create your account at [miiles.app](https://miiles.app/register) and open **Studio**.",
+            "Pick a template and preview it full screen on desktop, tablet and mobile.",
+            "Tap **Use this template**: download it as a ZIP or open it in your AI tool (Claude, Codex, Cursor, Antigravity or DeepSeek).",
+            "Ask for changes in your own words: your name, your copy, your projects, your colors and your contact details.",
+            "Publish it at wearemiiles.com/your-username from your assistant connected to Miiles, or on the hosting you already use."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "You don't need to code. The download includes the whole page (HTML, styles, images and animations), organized so any AI tool can read and edit it."
+        },
+        {
+          "type": "h3",
+          "text": "Examples of what you can ask"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "\"Replace the name with mine and set my specialty as brand identity for restaurants.\"",
+            "\"Use my palette: #1A1A1A, #F4EDE4 and #E85D3A.\"",
+            "\"Add a projects section with these six images and a short text for each.\"",
+            "\"Set the titles in a serif and keep the body in sans.\""
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Add motion with video components"
+        },
+        {
+          "type": "p",
+          "text": "If you also share your work on social media, Miiles Studio has more than 90 vertical (9:16) video components for Reels, TikTok and Shorts: animated text, transitions, carousels and galleries. Each one comes with its code and a prompt to adapt it with your AI. Use them to present a project on social with the same care as your portfolio."
+        },
+        {
+          "type": "video",
+          "items": [
+            {
+              "src": "https://wearemiiles.com/studio/componentes/carrusel-circular.mp4",
+              "poster": "https://wearemiiles.com/studio/componentes/carrusel-circular.jpg",
+              "label": "Circular carousel"
+            },
+            {
+              "src": "https://wearemiiles.com/studio/componentes/subrayado-garabato.mp4",
+              "poster": "https://wearemiiles.com/studio/componentes/subrayado-garabato.jpg",
+              "label": "Underline: scribble"
+            },
+            {
+              "src": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-peel.mp4",
+              "poster": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-peel.jpg",
+              "label": "Page turn"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Common design portfolio mistakes"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Including every project, even school work that no longer represents you.",
+            "Heavy images that load slowly on mobile.",
+            "Copy that talks about you in the abstract (\"passionate about design\") instead of what you solve.",
+            "Not updating it. If your latest project is two years old, it looks like you stopped working."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "FAQ"
+        },
+        {
+          "type": "h3",
+          "text": "Do I need to code to have a portfolio website?"
+        },
+        {
+          "type": "p",
+          "text": "No. In Miiles you pick a template and ask your AI assistant for the changes in your own words."
+        },
+        {
+          "type": "h3",
+          "text": "Where is my portfolio published?"
+        },
+        {
+          "type": "p",
+          "text": "At wearemiiles.com/your-username or on any static hosting service."
+        },
+        {
+          "type": "h3",
+          "text": "How much does it cost?"
+        },
+        {
+          "type": "p",
+          "text": "You can create your account for free. The Pro plan unlocks unlimited projects and collaborations; see pricing at [miiles.app/pricing](https://miiles.app/en/precios)."
+        },
+        {
+          "type": "cta",
+          "title": "Your work is already good.\nMake your portfolio match.",
+          "text": "Pick a template in Miiles Studio and adapt it with AI.",
+          "button": "Build your portfolio",
+          "href": "https://miiles.app/register"
+        }
+      ]
+    }
+  },
+  {
+    "id": "portafolio-ugc",
+    "date": "2026-12-07",
+    "published": false,
+    "cover": "/blog/portafolio-ugc/peek.webp",
+    "es": {
+      "slug": "como-hacer-un-portafolio-ugc",
+      "title": "Cómo hacer un portafolio UGC: plantillas, estrategias por red y edición con IA",
+      "metaTitle": "Cómo hacer un portafolio UGC (con plantillas) | Miiles",
+      "description": "Guía para creadores UGC: qué poner en tu portafolio, cómo publicarlo con una plantilla, cómo ver qué estrategias funcionan en cada red y cómo editar tus videos con IA.",
+      "author": "Equipo Miiles",
+      "body": [
+        {
+          "type": "p",
+          "text": "Para una marca, tu perfil de TikTok o de Instagram no es tu portafolio. Ahí tus videos están mezclados con tu vida, ordenados por fecha y sin contexto. Un **portafolio UGC** es una página hecha para que una marca decida en un minuto si quiere trabajar contigo."
+        },
+        {
+          "type": "p",
+          "text": "Esta guía cubre tres cosas: qué poner en tu portafolio, cómo saber qué contenido está funcionando en cada red y cómo editar tus videos más rápido con IA. Todo lo puedes hacer en Miiles."
+        },
+        {
+          "type": "video",
+          "items": [
+            {
+              "src": "https://wearemiiles.com/studio/previews/ugc-v26.mp4",
+              "poster": "https://wearemiiles.com/studio/thumbs/ugc-v26.jpg",
+              "label": "Peek"
+            }
+          ],
+          "caption": "Peek, la plantilla de portafolio UGC más nueva de Miiles Estudio"
+        },
+        {
+          "type": "h2",
+          "text": "Qué es un portafolio UGC"
+        },
+        {
+          "type": "p",
+          "text": "UGC (contenido generado por usuarios) es el contenido que creas para que una marca lo use en sus redes o en sus anuncios. La marca paga por el video, no por tu audiencia, así que no necesitas muchos seguidores. Por eso tu portafolio pesa más que tu número de seguidores."
+        },
+        {
+          "type": "h2",
+          "text": "Qué incluir en tu portafolio UGC"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Quién eres, en una línea.** Tu nombre, tu nicho (belleza, comida, tecnología, maternidad, fitness) y el tipo de video que haces.",
+            "**Tus mejores videos, en vertical.** Entre 4 y 8, que se reproduzcan en la página. Mezcla formatos: unboxing, reseña, tutorial, antes y después, testimonio.",
+            "**Marcas con las que has trabajado.** Solo las reales. Si vas empezando, graba videos de productos que ya usas y preséntalos como contenido propio.",
+            "**Qué ofreces.** Paquetes claros: cuántos videos, cuántas versiones del gancho, si incluyes fotos, tiempos de entrega y derechos de uso.",
+            "**Cómo contactarte.** Correo y redes a la vista."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Plantillas de portafolio UGC"
+        },
+        {
+          "type": "p",
+          "text": "En [Miiles Estudio](https://miiles.app/studio) hay plantillas de portafolio pensadas para creadores UGC, con espacio para videos verticales, marcas y paquetes. Puedes verlas en vivo en escritorio, tablet y móvil antes de elegir."
+        },
+        {
+          "type": "video",
+          "items": [
+            {
+              "src": "https://wearemiiles.com/studio/previews/ugc-v25.mp4",
+              "poster": "https://wearemiiles.com/studio/thumbs/ugc-v25.jpg",
+              "label": "Bloom"
+            },
+            {
+              "src": "https://wearemiiles.com/studio/previews/ugc-v19.mp4",
+              "poster": "https://wearemiiles.com/studio/thumbs/ugc-v19.jpg",
+              "label": "Coral"
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/blog/lanzamiento/es-libreria.webp",
+          "alt": "Librería de plantillas de portafolio en Miiles Estudio"
+        },
+        {
+          "type": "p",
+          "text": "Para adaptarla, abre la plantilla en tu herramienta de IA (Claude, Codex, Cursor, Antigravity o DeepSeek) y pídele los cambios: tu nombre, tus videos, tus marcas, tus colores y tus datos de contacto. Después la publicas en wearemiiles.com/tu-usuario y mandas ese enlace en cada propuesta."
+        },
+        {
+          "type": "h2",
+          "text": "Qué está funcionando en cada red"
+        },
+        {
+          "type": "p",
+          "text": "Un portafolio con formatos que ya no se usan envejece rápido. Las marcas buscan creadores que entiendan cómo funciona cada red, y eso cambia seguido."
+        },
+        {
+          "type": "p",
+          "text": "En Miiles, **Descubrimientos** reúne actualizaciones de estrategia que publicamos de forma constante: qué formatos y tácticas usan los creadores que están creciendo. Y en **Arquitectura algorítmica** tienes un diagrama por red, de TikTok, Instagram, YouTube y Facebook, con las señales que cada una toma en cuenta para decidir qué mostrar."
+        },
+        {
+          "type": "img",
+          "src": "/blog/lanzamiento/es-arquitectura.webp",
+          "alt": "Arquitectura algorítmica de Instagram, YouTube y TikTok en Miiles"
+        },
+        {
+          "type": "h3",
+          "text": "Cómo usarlo a tu favor"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Antes de grabar para una marca, revisa qué formato está funcionando en la red donde se va a publicar.",
+            "Ajusta tus ganchos a las señales que esa red toma en cuenta.",
+            "Pon en tu portafolio los formatos que las marcas están pidiendo y quita los que ya no."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Edita tus videos con IA"
+        },
+        {
+          "type": "p",
+          "text": "La edición es lo que más tiempo se lleva en UGC. Miiles Estudio tiene más de 90 componentes de video en formato 9:16 para Reels, TikTok y Shorts: textos animados, subrayados, transiciones, carruseles de fotos y galerías."
+        },
+        {
+          "type": "video",
+          "items": [
+            {
+              "src": "https://wearemiiles.com/studio/componentes/subrayado-garabato.mp4",
+              "poster": "https://wearemiiles.com/studio/componentes/subrayado-garabato.jpg",
+              "label": "Subrayado: garabato"
+            },
+            {
+              "src": "https://wearemiiles.com/studio/componentes/carrusel-circular.mp4",
+              "poster": "https://wearemiiles.com/studio/componentes/carrusel-circular.jpg",
+              "label": "Carrusel circular"
+            },
+            {
+              "src": "https://wearemiiles.com/studio/componentes/transicion-cortina-curva.mp4",
+              "poster": "https://wearemiiles.com/studio/componentes/transicion-cortina-curva.jpg",
+              "label": "Cortina curva"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cada componente trae un prompt y su código. Lo copias en tu IA (Claude, Codex, Gemini o Cursor), le das tus fotos y tu texto, y arma la animación con tu contenido. Úsalo para el gancho de los primeros segundos, para mostrar varios productos en un carrusel o para cerrar con tu llamado a la acción."
+        },
+        {
+          "type": "img",
+          "src": "/blog/lanzamiento/es-componentes.webp",
+          "alt": "Componentes de video de Miiles Estudio con filtros por categoría"
+        },
+        {
+          "type": "h2",
+          "text": "Cómo empezar hoy"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Crea tu cuenta gratis en [miiles.app](https://miiles.app/register).",
+            "Elige una plantilla de portafolio UGC en Estudio y adáptala con tu IA.",
+            "Revisa Descubrimientos antes de tu siguiente video.",
+            "Usa un componente de video en tu próximo gancho."
+          ]
+        },
+        {
+          "type": "cta",
+          "title": "Las marcas ven tu portafolio\nantes que tu perfil.",
+          "text": "Arma tu portafolio UGC en Miiles y compártelo con un enlace.",
+          "button": "Empieza gratis",
+          "href": "https://miiles.app/register"
+        }
+      ]
+    },
+    "en": {
+      "slug": "how-to-make-a-ugc-portfolio",
+      "title": "How to make a UGC portfolio: templates, platform strategies and AI editing",
+      "metaTitle": "How to make a UGC portfolio (with templates) | Miiles",
+      "description": "A guide for UGC creators: what to put in your portfolio, how to publish it with a template, how to see which strategies work on each platform and how to edit videos with AI.",
+      "author": "Miiles Team",
+      "body": [
+        {
+          "type": "p",
+          "text": "To a brand, your TikTok or Instagram profile isn't your portfolio. There your videos are mixed with your life, sorted by date and without context. A **UGC portfolio** is a page built so a brand can decide in a minute whether to work with you."
+        },
+        {
+          "type": "p",
+          "text": "This guide covers three things: what to put in your portfolio, how to know what content is working on each platform and how to edit your videos faster with AI. You can do all of it in Miiles."
+        },
+        {
+          "type": "video",
+          "items": [
+            {
+              "src": "https://wearemiiles.com/studio/previews/ugc-v26.mp4",
+              "poster": "https://wearemiiles.com/studio/thumbs/ugc-v26.jpg",
+              "label": "Peek"
+            }
+          ],
+          "caption": "Peek, the newest UGC portfolio template in Miiles Studio"
+        },
+        {
+          "type": "h2",
+          "text": "What a UGC portfolio is"
+        },
+        {
+          "type": "p",
+          "text": "UGC (user-generated content) is content you create for a brand to use on its social channels or in its ads. The brand pays for the video, not your audience, so you don't need a big following. That's why your portfolio matters more than your follower count."
+        },
+        {
+          "type": "h2",
+          "text": "What to include in your UGC portfolio"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Who you are, in one line.** Your name, your niche (beauty, food, tech, parenting, fitness) and the kind of video you make.",
+            "**Your best videos, vertical.** Between 4 and 8, playing on the page. Mix formats: unboxing, review, tutorial, before and after, testimonial.",
+            "**Brands you've worked with.** Only real ones. If you're starting out, film videos of products you already use and present them as your own content.",
+            "**What you offer.** Clear packages: how many videos, how many hook versions, whether you include photos, turnaround times and usage rights.",
+            "**How to reach you.** Email and socials in plain sight."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "UGC portfolio templates"
+        },
+        {
+          "type": "p",
+          "text": "[Miiles Studio](https://miiles.app/studio) has portfolio templates designed for UGC creators, with room for vertical videos, brands and packages. You can preview them live on desktop, tablet and mobile before choosing."
+        },
+        {
+          "type": "video",
+          "items": [
+            {
+              "src": "https://wearemiiles.com/studio/previews/ugc-v25.mp4",
+              "poster": "https://wearemiiles.com/studio/thumbs/ugc-v25.jpg",
+              "label": "Bloom"
+            },
+            {
+              "src": "https://wearemiiles.com/studio/previews/ugc-v19.mp4",
+              "poster": "https://wearemiiles.com/studio/thumbs/ugc-v19.jpg",
+              "label": "Coral"
+            }
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/blog/lanzamiento/en-libreria.webp",
+          "alt": "Portfolio template library in Miiles Studio"
+        },
+        {
+          "type": "p",
+          "text": "To adapt one, open the template in your AI tool (Claude, Codex, Cursor, Antigravity or DeepSeek) and ask for the changes: your name, your videos, your brands, your colors and your contact details. Then publish it at wearemiiles.com/your-username and send that link with every pitch."
+        },
+        {
+          "type": "h2",
+          "text": "What's working on each platform"
+        },
+        {
+          "type": "p",
+          "text": "A portfolio full of formats nobody uses anymore ages fast. Brands look for creators who understand how each platform works, and that changes often."
+        },
+        {
+          "type": "p",
+          "text": "In Miiles, **Discoveries** collects strategy updates we publish constantly: the formats and tactics creators who are growing are using. And **Algorithmic architecture** gives you a diagram per platform, for TikTok, Instagram, YouTube and Facebook, with the signals each one weighs to decide what to show."
+        },
+        {
+          "type": "img",
+          "src": "/blog/lanzamiento/en-arquitectura.webp",
+          "alt": "Algorithmic architecture of Instagram, YouTube and TikTok in Miiles"
+        },
+        {
+          "type": "h3",
+          "text": "How to use it"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Before filming for a brand, check which format is working on the platform where it will be posted.",
+            "Adjust your hooks to the signals that platform weighs.",
+            "Put the formats brands are asking for in your portfolio and drop the ones they aren't."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Edit your videos with AI"
+        },
+        {
+          "type": "p",
+          "text": "Editing is what takes the most time in UGC. Miiles Studio has more than 90 vertical (9:16) video components for Reels, TikTok and Shorts: animated text, underlines, transitions, photo carousels and galleries."
+        },
+        {
+          "type": "video",
+          "items": [
+            {
+              "src": "https://wearemiiles.com/studio/componentes/subrayado-garabato.mp4",
+              "poster": "https://wearemiiles.com/studio/componentes/subrayado-garabato.jpg",
+              "label": "Underline: scribble"
+            },
+            {
+              "src": "https://wearemiiles.com/studio/componentes/carrusel-circular.mp4",
+              "poster": "https://wearemiiles.com/studio/componentes/carrusel-circular.jpg",
+              "label": "Circular carousel"
+            },
+            {
+              "src": "https://wearemiiles.com/studio/componentes/transicion-cortina-curva.mp4",
+              "poster": "https://wearemiiles.com/studio/componentes/transicion-cortina-curva.jpg",
+              "label": "Curved curtain"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Each component comes with a prompt and its code. Paste it into your AI (Claude, Codex, Gemini or Cursor), give it your photos and copy, and it builds the animation with your content. Use it for the hook in the first seconds, to show several products in a carousel or to close with your call to action."
+        },
+        {
+          "type": "img",
+          "src": "/blog/lanzamiento/en-componentes.webp",
+          "alt": "Miiles Studio video components with category filters"
+        },
+        {
+          "type": "h2",
+          "text": "How to start today"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Create your free account at [miiles.app](https://miiles.app/register).",
+            "Pick a UGC portfolio template in Studio and adapt it with your AI.",
+            "Check Discoveries before your next video.",
+            "Use a video component in your next hook."
+          ]
+        },
+        {
+          "type": "cta",
+          "title": "Brands see your portfolio\nbefore your profile.",
+          "text": "Build your UGC portfolio in Miiles and share it with a link.",
+          "button": "Start for free",
+          "href": "https://miiles.app/register"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mcp-miiles-desarrolladores",
+    "date": "2026-12-07",
+    "published": false,
+    "cover": "/blog/mcp-desarrolladores/es-conecta-ia.webp",
+    "es": {
+      "slug": "mcp-crear-publicar-paginas-web-claude-cursor",
+      "title": "MCP de Miiles: crea y publica páginas web desde Claude, Cursor o Codex",
+      "metaTitle": "MCP de Miiles: publica páginas web desde Claude y Cursor",
+      "description": "Conecta Miiles a Claude, Cursor o tu agente con MCP: consulta plantillas, guarda tu página y publícala en wearemiiles.com. Además, plantillas y componentes en código.",
+      "author": "Equipo Miiles",
+      "body": [
+        {
+          "type": "p",
+          "text": "Si ya trabajas con un agente de IA en tu editor, no tiene sentido salir de ahí para armar una página. El **servidor MCP de Miiles** conecta tu agente con Miiles Estudio: consulta las plantillas, adapta la que elijas y la publica en wearemiiles.com/tu-usuario cuando se lo pides."
+        },
+        {
+          "type": "p",
+          "text": "Aquí vas a ver qué hace el MCP, cómo conectarlo en Claude y en Cursor, y qué traen las plantillas y los componentes de Miiles como código."
+        },
+        {
+          "type": "img",
+          "src": "/blog/mcp-desarrolladores/es-conecta-ia.webp",
+          "alt": "Página Conecta tu IA a Miiles con los pasos para Claude, Cursor y otros agentes"
+        },
+        {
+          "type": "h2",
+          "text": "Qué es MCP, en corto"
+        },
+        {
+          "type": "p",
+          "text": "Model Context Protocol (MCP) es un estándar abierto para que un asistente de IA use herramientas externas. Un servidor MCP expone acciones con nombre y parámetros, y tu agente decide cuándo llamarlas. Así Claude, Cursor o Codex trabajan con los datos de otra app sin que copies y pegues nada."
+        },
+        {
+          "type": "h2",
+          "text": "Qué puede hacer el MCP de Miiles"
+        },
+        {
+          "type": "p",
+          "text": "El servidor expone estas herramientas:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**list_studio_templates:** lista las plantillas de Miiles Estudio con su identificador y sus enlaces de vista previa.",
+            "**get_studio_template:** devuelve el detalle de una plantilla.",
+            "**list_my_pages:** lista tus páginas, con su estado (borrador o publicada) y su enlace.",
+            "**save_page_files:** guarda los archivos de tu página como borrador. No publica.",
+            "**publish_page:** publica tu página en wearemiiles.com y devuelve el enlace. Tu agente te pide confirmación antes.",
+            "**unpublish_page:** quita tu página de internet y la regresa a borrador, sin borrar los archivos."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Lo que no puede hacer: ver tu contraseña, ver datos, tableros o plantillas de otras personas, tocar páginas ajenas ni publicar sin que se lo pidas. La conexión usa tu cuenta de Miiles y solo accede a lo que autorizas."
+        },
+        {
+          "type": "h2",
+          "text": "Cómo conectarlo"
+        },
+        {
+          "type": "p",
+          "text": "Copia el enlace o la configuración en [miiles.app/conecta-tu-ia](https://miiles.app/es/conecta-tu-ia). Necesitas una cuenta de Miiles para autorizar a tu agente."
+        },
+        {
+          "type": "h3",
+          "text": "En Claude"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Abre Claude y ve a Ajustes → Conectores.",
+            "Toca «Agregar conector personalizado».",
+            "Ponle de nombre Miiles y pega el enlace.",
+            "Inicia sesión con tu cuenta de Miiles y acepta."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "En Cursor"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Abre Cursor → Settings → MCP.",
+            "Toca «Add new MCP server».",
+            "Pega la configuración que copiaste. Tiene esta forma:"
+          ]
+        },
+        {
+          "type": "code",
+          "text": "{\n  \"mcpServers\": {\n    \"miiles\": { \"url\": \"<enlace de Miiles>\" }\n  }\n}"
+        },
+        {
+          "type": "h3",
+          "text": "En otro agente"
+        },
+        {
+          "type": "p",
+          "text": "Busca la opción para agregar un servidor MCP, elige la conexión por enlace (HTTP) y pega el enlace de Miiles."
+        },
+        {
+          "type": "h2",
+          "text": "Un flujo completo, desde el chat"
+        },
+        {
+          "type": "p",
+          "text": "Ya conectado, puedes ir de cero a una página publicada con cuatro mensajes:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "«¿Qué plantillas de portafolio tiene Miiles Estudio?»",
+            "«Muéstrame los detalles de la plantilla Peek y su vista previa.»",
+            "«Adáptala para un desarrollador frontend: mi nombre, mis proyectos de GitHub y mi correo.»",
+            "«Publica mi página en Miiles.»"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tu agente lista las plantillas, edita los archivos, los guarda como borrador y, cuando lo confirmas, publica. Tú revisas cada paso."
+        },
+        {
+          "type": "video",
+          "items": [
+            {
+              "src": "https://wearemiiles.com/studio/previews/ugc-v26.mp4",
+              "poster": "https://wearemiiles.com/studio/thumbs/ugc-v26.jpg",
+              "label": "Peek"
+            }
+          ],
+          "caption": "Peek, una de las plantillas que tu agente puede consultar por MCP"
+        },
+        {
+          "type": "h2",
+          "text": "Plantillas como código"
+        },
+        {
+          "type": "p",
+          "text": "Las plantillas de Miiles Estudio se descargan en ZIP con la página completa: HTML, estilos, imágenes y animaciones, ordenada para que una herramienta de IA la lea y la edite. No hay un editor visual cerrado de por medio. Es tu código: lo versionas en Git, lo despliegas donde quieras o lo publicas en wearemiiles.com."
+        },
+        {
+          "type": "img",
+          "src": "/blog/lanzamiento/es-plantilla.webp",
+          "alt": "Plantilla de portafolio en Miiles Estudio con las opciones para descargarla o abrirla en tu IA"
+        },
+        {
+          "type": "h2",
+          "text": "Componentes de video en React con Remotion"
+        },
+        {
+          "type": "p",
+          "text": "Estudio también tiene más de 90 componentes de video: textos animados, transiciones, carruseles, galerías y elementos de interfaz. Cada uno es un componente de React para Remotion, en 1080×1920 a 30 fps, con su código descargable y un prompt con instrucciones para adaptarlo."
+        },
+        {
+          "type": "video",
+          "items": [
+            {
+              "src": "https://wearemiiles.com/studio/componentes/texto-que-rueda.mp4",
+              "poster": "https://wearemiiles.com/studio/componentes/texto-que-rueda.jpg",
+              "label": "Texto que rueda en 3D"
+            },
+            {
+              "src": "https://wearemiiles.com/studio/componentes/cover-flow.mp4",
+              "poster": "https://wearemiiles.com/studio/componentes/cover-flow.jpg",
+              "label": "Cover flow"
+            },
+            {
+              "src": "https://wearemiiles.com/studio/componentes/busqueda.mp4",
+              "poster": "https://wearemiiles.com/studio/componentes/busqueda.jpg",
+              "label": "Búsqueda"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sirven para generar videos verticales desde código: el lanzamiento de un producto, un changelog animado para redes o la demo de una función. Cambias fotos, textos y colores, y renderizas con Remotion."
+        },
+        {
+          "type": "h2",
+          "text": "Por qué Miiles si eres desarrollador"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Funciona con el agente que ya usas:** Claude, Cursor, Codex o cualquiera compatible con MCP.",
+            "**Código que puedes cambiar:** plantillas en HTML y componentes en React, sin quedar atado a un constructor visual.",
+            "**Publicar es un paso:** de tu editor a wearemiiles.com/tu-usuario.",
+            "**Permisos claros:** el agente trabaja solo con tu cuenta y publica solo cuando se lo pides."
+          ]
+        },
+        {
+          "type": "cta",
+          "title": "Conecta tu agente.\nPublica desde tu editor.",
+          "text": "Crea tu cuenta de Miiles y conecta Claude, Cursor o Codex en un minuto.",
+          "button": "Conecta tu IA",
+          "href": "https://miiles.app/es/conecta-tu-ia"
+        }
+      ]
+    },
+    "en": {
+      "slug": "mcp-build-publish-websites-claude-cursor",
+      "title": "Miiles MCP: build and publish web pages from Claude, Cursor or Codex",
+      "metaTitle": "Miiles MCP: publish web pages from Claude and Cursor",
+      "description": "Connect Miiles to Claude, Cursor or your agent with MCP: browse templates, save your page and publish it on wearemiiles.com. Plus templates and components as code.",
+      "author": "Miiles Team",
+      "body": [
+        {
+          "type": "p",
+          "text": "If you already work with an AI agent in your editor, there's no reason to leave it to build a page. The **Miiles MCP server** connects your agent to Miiles Studio: it browses the templates, adapts the one you choose and publishes it at wearemiiles.com/your-username when you ask."
+        },
+        {
+          "type": "p",
+          "text": "Here's what the MCP does, how to connect it in Claude and Cursor, and what Miiles templates and components give you as code."
+        },
+        {
+          "type": "img",
+          "src": "/blog/mcp-desarrolladores/en-conecta-ia.webp",
+          "alt": "Connect your AI to Miiles page with the steps for Claude, Cursor and other agents"
+        },
+        {
+          "type": "h2",
+          "text": "What MCP is, briefly"
+        },
+        {
+          "type": "p",
+          "text": "Model Context Protocol (MCP) is an open standard that lets an AI assistant use external tools. An MCP server exposes named actions with parameters, and your agent decides when to call them. That way Claude, Cursor or Codex can work with another app's data without you copying and pasting anything."
+        },
+        {
+          "type": "h2",
+          "text": "What the Miiles MCP can do"
+        },
+        {
+          "type": "p",
+          "text": "The server exposes these tools:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**list_studio_templates:** lists Miiles Studio templates with their ID and preview links.",
+            "**get_studio_template:** returns the details of one template.",
+            "**list_my_pages:** lists your pages, with their status (draft or published) and link.",
+            "**save_page_files:** saves your page files as a draft. It doesn't publish.",
+            "**publish_page:** publishes your page on wearemiiles.com and returns the link. Your agent asks you to confirm first.",
+            "**unpublish_page:** takes your page offline and back to draft, without deleting the files."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "What it can't do: see your password, see other people's data, boards or templates, touch other people's pages or publish without you asking. The connection uses your Miiles account and only accesses what you authorize."
+        },
+        {
+          "type": "h2",
+          "text": "How to connect it"
+        },
+        {
+          "type": "p",
+          "text": "Copy the link or the config at [miiles.app/conecta-tu-ia](https://miiles.app/en/conecta-tu-ia). You need a Miiles account to authorize your agent."
+        },
+        {
+          "type": "h3",
+          "text": "In Claude"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Open Claude and go to Settings → Connectors.",
+            "Tap \"Add custom connector\".",
+            "Name it Miiles and paste the link.",
+            "Sign in with your Miiles account and accept."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "In Cursor"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Open Cursor → Settings → MCP.",
+            "Tap \"Add new MCP server\".",
+            "Paste the config you copied. It looks like this:"
+          ]
+        },
+        {
+          "type": "code",
+          "text": "{\n  \"mcpServers\": {\n    \"miiles\": { \"url\": \"<your Miiles link>\" }\n  }\n}"
+        },
+        {
+          "type": "h3",
+          "text": "In another agent"
+        },
+        {
+          "type": "p",
+          "text": "Look for the option to add an MCP server, choose a link (HTTP) connection and paste the Miiles link."
+        },
+        {
+          "type": "h2",
+          "text": "A full workflow, from the chat"
+        },
+        {
+          "type": "p",
+          "text": "Once connected, you can go from zero to a published page in four messages:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "\"Which portfolio templates does Miiles Studio have?\"",
+            "\"Show me the details of the Peek template and its preview.\"",
+            "\"Adapt it for a frontend developer: my name, my GitHub projects and my email.\"",
+            "\"Publish my page on Miiles.\""
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Your agent lists the templates, edits the files, saves them as a draft and, once you confirm, publishes. You review every step."
+        },
+        {
+          "type": "video",
+          "items": [
+            {
+              "src": "https://wearemiiles.com/studio/previews/ugc-v26.mp4",
+              "poster": "https://wearemiiles.com/studio/thumbs/ugc-v26.jpg",
+              "label": "Peek"
+            }
+          ],
+          "caption": "Peek, one of the templates your agent can browse through MCP"
+        },
+        {
+          "type": "h2",
+          "text": "Templates as code"
+        },
+        {
+          "type": "p",
+          "text": "Miiles Studio templates download as a ZIP with the whole page: HTML, styles, images and animations, organized so an AI tool can read and edit it. There's no locked visual editor in between. It's your code: version it in Git, deploy it wherever you want or publish it on wearemiiles.com."
+        },
+        {
+          "type": "img",
+          "src": "/blog/lanzamiento/en-plantilla.webp",
+          "alt": "Portfolio template in Miiles Studio with the options to download it or open it in your AI"
+        },
+        {
+          "type": "h2",
+          "text": "Video components in React with Remotion"
+        },
+        {
+          "type": "p",
+          "text": "Studio also has more than 90 video components: animated text, transitions, carousels, galleries and UI elements. Each one is a React component for Remotion, at 1080×1920 and 30 fps, with downloadable code and a prompt with instructions to adapt it."
+        },
+        {
+          "type": "video",
+          "items": [
+            {
+              "src": "https://wearemiiles.com/studio/componentes/texto-que-rueda.mp4",
+              "poster": "https://wearemiiles.com/studio/componentes/texto-que-rueda.jpg",
+              "label": "3D rolling text"
+            },
+            {
+              "src": "https://wearemiiles.com/studio/componentes/cover-flow.mp4",
+              "poster": "https://wearemiiles.com/studio/componentes/cover-flow.jpg",
+              "label": "Cover flow"
+            },
+            {
+              "src": "https://wearemiiles.com/studio/componentes/busqueda.mp4",
+              "poster": "https://wearemiiles.com/studio/componentes/busqueda.jpg",
+              "label": "Search"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Use them to generate vertical videos from code: a product launch, an animated changelog for social or a feature demo. Swap photos, copy and colors, and render with Remotion."
+        },
+        {
+          "type": "h2",
+          "text": "Why Miiles if you're a developer"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Works with the agent you already use:** Claude, Cursor, Codex or anything MCP-compatible.",
+            "**Code you can change:** HTML templates and React components, not locked into a visual builder.",
+            "**Publishing is one step:** from your editor to wearemiiles.com/your-username.",
+            "**Clear permissions:** the agent only works with your account and only publishes when you ask."
+          ]
+        },
+        {
+          "type": "cta",
+          "title": "Connect your agent.\nPublish from your editor.",
+          "text": "Create your Miiles account and connect Claude, Cursor or Codex in a minute.",
+          "button": "Connect your AI",
+          "href": "https://miiles.app/en/conecta-tu-ia"
+        }
+      ]
+    }
   }
 ]
