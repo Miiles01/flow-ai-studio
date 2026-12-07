@@ -70,7 +70,7 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
   }, [stage]);
 
   return (
-    <div className="relative flex flex-col h-[calc(100dvh-72px)] overflow-hidden">
+    <div className="relative flex flex-col h-[calc(100dvh-68px)] overflow-hidden">
       {/* Texto de arriba: qué estás viendo */}
       <div className={`relative z-10 flex-none px-5 sm:px-8 transition-[padding] duration-700 ${showApp ? "pt-2 sm:pt-6" : "pt-[14vh] sm:pt-[18vh]"}`}>
         <div className="max-w-3xl mx-auto text-center">

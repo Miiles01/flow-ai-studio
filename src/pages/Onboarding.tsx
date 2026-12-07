@@ -234,19 +234,10 @@ const Onboarding = () => {
     navigate(hasPendingHomePrompt() ? "/boards" : "/dashboard", { replace: true });
   };
 
-  const progress = ((index + 1) / steps.length) * 100;
   const canGoBack = index > 0 && step !== "listo";
 
   return (
     <div className="min-h-[100dvh] bg-white flex flex-col text-neutral-950 overflow-x-hidden">
-      {/* Progress bar */}
-      <div className="w-full h-1 bg-neutral-200 flex-none">
-        <motion.div
-          className="h-full bg-neutral-950"
-          animate={{ width: `${progress}%` }}
-          transition={{ duration: 0.4, ease: "easeInOut" }}
-        />
-      </div>
       <div className="flex-none flex items-center justify-between px-4 sm:px-6 h-[68px]">
         {canGoBack ? (
           <button
