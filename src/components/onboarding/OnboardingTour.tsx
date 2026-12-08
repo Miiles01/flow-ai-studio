@@ -15,10 +15,12 @@ import { useTheme } from "@/contexts/ThemeContext";
 
 export const TOUR_STAGES = 7;
 
+const INTRO_LINES = ["Con Miiles tienes todo lo necesario", "para empezar a crear"].map((l) => l.split(" "));
+
 /** The intro plays its words and then opens the app on its own. */
-const INTRO_MS = 2800;
+const INTRO_MS = 3200;
 /** Each scene stays long enough to read its title and line; Tableros only flashes by. */
-const SCENE_MS: Record<number, number> = { 1: 7000, 2: 3500, 3: 7000, 4: 4600, 5: 10500, 6: 11800 };
+const SCENE_MS: Record<number, number> = { 1: 7000, 2: 3500, 3: 7000, 4: 4600, 5: 13000, 6: 11800 };
 const BARS = [1, 2, 3, 4, 5, 6];
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -85,9 +87,37 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
 
   return (
     <div className="relative flex flex-col h-[calc(100dvh-68px)] overflow-hidden">
-      {/* Texto de arriba: qué estás viendo */}
-      {/* En la intro el título va al centro exacto de la pantalla; después sube y deja lugar a la app */}
-      <div className={`z-10 px-5 sm:px-8 ${stage > 0 ? "relative flex-none pt-8 sm:pt-16" : "absolute inset-0 -top-[68px] flex items-center justify-center"}`}>
+      {/* Intro: su propia capa, centrada en la pantalla; se desvanece en su lugar (no brinca al cambiar de escena) */}
+      <div className="pointer-events-none absolute inset-0 -top-[68px] z-20 flex items-center justify-center px-5 sm:px-8">
+        <AnimatePresence>
+          {stage === 0 && active && (
+            <motion.div key="intro" className="text-center" exit={{ opacity: 0, transition: { duration: 0.35 } }}>
+              {INTRO_LINES.map((line, li) => (
+                <p key={li} className="flex flex-wrap justify-center gap-x-[0.26em] text-4xl sm:text-6xl font-normal tracking-tight leading-[1.1] text-neutral-950 dark:text-white">
+                  {line.map((w, i) => {
+                    const n = INTRO_LINES.slice(0, li).reduce((acc, l) => acc + l.length, 0) + i;
+                    return (
+                      <span key={i} className="inline-block overflow-hidden py-[0.08em]">
+                        <motion.span
+                          className="inline-block"
+                          initial={{ y: "110%" }}
+                          animate={{ y: "0%" }}
+                          transition={{ delay: 0.15 + n * 0.09, duration: 0.7, ease: [0.625, 0.05, 0, 1] }}
+                        >
+                          {w}
+                        </motion.span>
+                      </span>
+                    );
+                  })}
+                </p>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      {/* Texto de arriba: qué estás viendo (oculto durante la intro, sin cambiar de lugar) */}
+      <div className={`relative z-10 flex-none px-5 sm:px-8 pt-8 sm:pt-16 transition-opacity duration-300 ${stage > 0 ? "opacity-100" : "opacity-0"}`}>
         <div className="max-w-3xl mx-auto text-center">
           {/* Barras arriba del texto: se llenan con el tiempo de cada escena y al tocarlas saltas a esa escena */}
           {stage > 0 && (
@@ -115,34 +145,9 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
             </div>
           )}
           {/* Alto fijo (título y subtítulo de hasta dos líneas): la app de abajo nunca se mueve */}
-          <div className={stage > 0 && COPY[stage].title ? "relative h-[136px] sm:h-[120px]" : ""}>
+          <div className={COPY[stage].title || stage === 0 ? "relative h-[136px] sm:h-[120px]" : ""}>
           <AnimatePresence mode="wait">
-            {stage === 0 ? (
-              !active ? null : <motion.div key="intro" exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.3 }}>
-                <motion.p
-                  className="text-3xl sm:text-5xl font-normal tracking-tight text-neutral-950 dark:text-white leading-tight"
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, ease: EASE }}
-                >
-                  Con Miiles puedes
-                </motion.p>
-                <div className="mt-2 flex flex-wrap justify-center gap-x-[0.28em] text-4xl sm:text-6xl">
-                  {["crear,", "editar", "y aprender"].map((w, i) => (
-                    <span key={w} className="inline-block overflow-hidden py-1">
-                      <motion.span
-                        className="inline-block text-4xl sm:text-6xl font-normal tracking-tight text-neutral-950 dark:text-white"
-                        initial={{ y: "110%" }}
-                        animate={{ y: "0%" }}
-                        transition={{ delay: 0.45 + i * 0.28, duration: 0.7, ease: [0.625, 0.05, 0, 1] }}
-                      >
-                        {w}
-                      </motion.span>
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            ) : (
+            {stage === 0 ? null : (
               COPY[stage].title && <motion.div
                 key={stage}
                 initial={{ opacity: 0, y: 14 }}

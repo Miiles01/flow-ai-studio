@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { Copy, Check, ArrowUp, Plus, FileCode2, Loader2, Heart, MessageCircle, Send, Plug } from "lucide-react";
+import { Copy, Check, ArrowUp, Plus, FileCode2, Loader2, Heart, MessageCircle, Plug, Bookmark, Music2, Home, Compass, MessageSquare, User, Search } from "lucide-react";
 import { STUDIO_COMPONENTS } from "@/lib/studioComponents";
 import { pickLang } from "@/i18n";
 
@@ -194,6 +194,8 @@ const RISE = [0.65, 0, 0, 1] as const;
 
 /* 5 · Pégala en tu IA: medidas compartidas por la escena (tarjeta, cursor) y el chat */
 const PASTED_AT = 5000, SENT_AT = 6200, DONE_AT = 8600;
+/** Después de integrarla: se va el chat y el video crece para verse como un video corto publicado. */
+const GROW_AT = 9400;
 function pasteLayout(t: number, VW: number, VH: number, mobile: boolean) {
   const pasted = t >= PASTED_AT, sent = t >= SENT_AT;
   const w = mobile ? VW - 24 : 680;
@@ -229,6 +231,10 @@ function assistLayout(VW: number, VH: number, mobile: boolean) {
 function PasteScene({ t, VW, VH, mobile, username }: { t: number; VW: number; VH: number; mobile: boolean; username: string }) {
   const L = pasteLayout(t, VW, VH, mobile);
   const done = t >= DONE_AT;
+  const grow = t >= GROW_AT;
+  const bigH = Math.min(VH - 24, mobile ? 620 : 600);
+  const bigW = Math.round((bigH * 9) / 16);
+  const big = { left: (VW - bigW) / 2, top: (VH - bigH) / 2, width: bigW, height: bigH };
   const copied = t >= 3700;
   const hoverCard = t >= 3100 && t < 4400;
 
@@ -241,7 +247,7 @@ function PasteScene({ t, VW, VH, mobile, username }: { t: number; VW: number; VH
   return (
     <motion.div className="absolute inset-0" initial={{ opacity: 1 }} exit={{ opacity: 0 }}>
       {/* La elegida, arriba; al terminar, ya dentro de un video */}
-      <div className="absolute" style={{ left: L.cardX, top: L.cardY, width: L.cardW, height: L.cardH }}>
+      <div className="absolute" style={{ ...(grow ? big : { left: L.cardX, top: L.cardY, width: L.cardW, height: L.cardH }), transition: `left 600ms ${MORPH}, top 600ms ${MORPH}, width 600ms ${MORPH}, height 600ms ${MORPH}` }}>
         <AnimatePresence mode="wait">
           {!done ? (
             <motion.div key="card" layoutId="picked-card" className="relative" exit={{ opacity: 0, scale: 0.96 }}>
@@ -264,25 +270,74 @@ function PasteScene({ t, VW, VH, mobile, username }: { t: number; VW: number; VH
             <motion.div
               key="reel"
               className="relative overflow-hidden rounded-[22px] bg-white ring-1 ring-black/10 dark:ring-white/15"
-              style={{ width: L.cardW, height: L.cardH }}
+              style={{ width: "100%", height: "100%" }}
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, ease: EASE }}
             >
               <video src={chosen.preview_video_url} poster={chosen.poster_url ?? undefined} autoPlay muted loop playsInline className="h-full w-full object-cover" />
-              {/* Interfaz de reel: la animación ya vive en un video */}
-              <div className="absolute right-2.5 bottom-12 flex flex-col items-center gap-3 text-black">
-                <Heart size={18} /><MessageCircle size={18} /><Send size={18} />
-              </div>
-              <div className="absolute left-3 bottom-3 right-10 text-black">
-                <p className="text-[12px] font-semibold truncate">@{username || "tunombre"}</p>
-                <p className="text-[11px] truncate">Nueva colección</p>
-              </div>
+              {/* La animación ya vive en un video corto: interfaz abstracta encima */}
+              <ShortVideoUI username={username} show={grow} />
             </motion.div>
           )}
         </AnimatePresence>
       </div>
       <Cursor x={target.x} y={target.y} show={t >= 2400 && t < 6500} press={pressing} />
+    </motion.div>
+  );
+}
+
+/* Interfaz de video corto, abstracta (sin teléfono ni marcas): pestañas, acciones a la derecha, perfil y barra */
+function ShortVideoUI({ username, show }: { username: string; show: boolean }) {
+  const actions = [
+    { icon: Heart, n: "55K" },
+    { icon: MessageCircle, n: "330" },
+    { icon: Bookmark, n: "9.7K" },
+  ];
+  return (
+    <motion.div
+      className="absolute inset-0 text-white pointer-events-none [&_svg]:drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)] [&_p]:drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)] [&_span]:drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]"
+      initial={false}
+      animate={{ opacity: show ? 1 : 0 }}
+      transition={{ duration: 0.5, delay: show ? 0.35 : 0 }}
+    >
+      <div className="absolute inset-x-0 top-0 h-[22%] bg-gradient-to-b from-black/45 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-black/60 to-transparent" />
+      <div className="absolute inset-y-0 right-0 w-[30%] bg-gradient-to-l from-black/35 to-transparent" />
+      {/* Arriba: pestañas y búsqueda */}
+      <div className="absolute inset-x-0 top-[4%] flex items-center justify-center gap-[7%] text-[12px]">
+        <span className="opacity-70">Siguiendo</span>
+        <span className="font-semibold border-b-2 border-white pb-0.5">Para ti</span>
+        <Search className="absolute right-[5%] w-[6%] h-auto" />
+      </div>
+      {/* Derecha: perfil, likes, comentarios, guardados y audio */}
+      <div className="absolute right-[3%] bottom-[16%] flex flex-col items-center gap-[1.4vh] w-[13%]">
+        <span className="relative w-full aspect-square rounded-full bg-white/90 ring-2 ring-white">
+          <User className="absolute inset-[22%] text-neutral-500" />
+          <span className="absolute -bottom-[18%] left-1/2 -translate-x-1/2 w-[42%] aspect-square rounded-full bg-[#FE2C55] flex items-center justify-center"><Plus className="w-[80%] h-[80%]" /></span>
+        </span>
+        {actions.map(({ icon: Icon, n }) => (
+          <span key={n} className="flex flex-col items-center mt-[18%]">
+            <Icon className="w-[70%] h-auto fill-white" style={{ width: "100%" }} />
+            <span className="mt-0.5 text-[10px] font-semibold leading-none">{n}</span>
+          </span>
+        ))}
+        <span className="mt-[18%] w-[80%] aspect-square rounded-full bg-neutral-900 ring-[3px] ring-neutral-700 flex items-center justify-center"><Music2 className="w-[50%] h-[50%]" /></span>
+      </div>
+      {/* Abajo: usuario, descripción y audio */}
+      <div className="absolute left-[4%] right-[20%] bottom-[11%] space-y-1">
+        <p className="text-[12px] font-semibold truncate">@{username || "tunombre"}</p>
+        <p className="text-[11px] truncate opacity-90">Nueva colección #miiles</p>
+        <p className="text-[10px] truncate opacity-80 flex items-center gap-1"><Music2 size={10} /> sonido original</p>
+      </div>
+      {/* Barra de navegación */}
+      <div className="absolute inset-x-0 bottom-0 h-[8%] bg-black flex items-center justify-around px-[3%]">
+        <Home className="w-[6%] h-auto" />
+        <Compass className="w-[6%] h-auto" />
+        <span className="w-[11%] h-[55%] rounded-md bg-white text-black flex items-center justify-center"><Plus className="w-[60%] h-[80%]" /></span>
+        <MessageSquare className="w-[6%] h-auto" />
+        <User className="w-[6%] h-auto" />
+      </div>
     </motion.div>
   );
 }
@@ -326,7 +381,7 @@ function ChatBox({ stage, t, VW, VH, mobile, phrase }: { stage: number; t: numbe
       w = mobile ? 190 : 210; h = 52; x = (VW - w) / 2; y = A.pillY; radius = 26;
     }
   }
-  const gone = stage === 6 && t >= OUT_AT;
+  const gone = (stage === 6 && t >= OUT_AT) || (stage === 5 && t >= GROW_AT - 300);
   const sending = stage === 5 && t >= 6100 && t < 6300;
 
   return (
