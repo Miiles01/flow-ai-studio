@@ -2,8 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Home, LayoutDashboard, Palette, Blocks, LayoutTemplate, Bell, Settings, Gift, Plus, PanelLeft, ArrowRight } from "lucide-react";
 import logoImg from "@/assets/logo.webp";
-import bannerQuePodemos from "@/assets/dashboard-que-podemos-crear.webp.asset.json";
 import AiScenes from "@/components/onboarding/AiScenes";
+import { useTheme } from "@/contexts/ThemeContext";
 
 /**
  * Tutorial animado del onboarding. Abajo se ve la app real (mismo markup y clases que
@@ -84,7 +84,7 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
             {stage === 0 ? (
               <motion.div key="intro" exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.3 }}>
                 <motion.p
-                  className="text-3xl sm:text-5xl font-normal tracking-tight text-neutral-950 leading-tight"
+                  className="text-3xl sm:text-5xl font-normal tracking-tight text-neutral-950 dark:text-white leading-tight"
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, ease: EASE }}
@@ -95,7 +95,7 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
                   {["crear,", "editar", "y aprender"].map((w, i) => (
                     <span key={w} className="inline-block overflow-hidden py-1">
                       <motion.span
-                        className="inline-block text-4xl sm:text-6xl text-neutral-950"
+                        className="inline-block text-4xl sm:text-6xl text-neutral-950 dark:text-white"
                         style={{ fontFamily: "'WelthCatritz', serif", fontStyle: "italic" }}
                         initial={{ y: "110%" }}
                         animate={{ y: "0%" }}
@@ -107,7 +107,7 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
                   ))}
                 </div>
                 <motion.p
-                  className="mt-5 text-neutral-700 text-base max-w-sm mx-auto"
+                  className="mt-5 text-neutral-700 dark:text-white/70 text-base max-w-sm mx-auto"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 1.4, duration: 0.5 }}
@@ -123,8 +123,8 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
                 exit={{ opacity: 0, y: -14 }}
                 transition={{ duration: 0.35, ease: EASE }}
               >
-                <h2 className="text-2xl sm:text-4xl font-normal tracking-tight text-neutral-950 leading-tight text-balance">{COPY[stage].title}</h2>
-                <p className="mt-2 text-sm sm:text-base text-neutral-700 max-w-md mx-auto leading-relaxed">{COPY[stage].text}</p>
+                <h2 className="text-2xl sm:text-4xl font-normal tracking-tight text-neutral-950 dark:text-white leading-tight text-balance">{COPY[stage].title}</h2>
+                <p className="mt-2 text-sm sm:text-base text-neutral-700 dark:text-white/70 max-w-md mx-auto leading-relaxed">{COPY[stage].text}</p>
               </motion.div>
             )}
           </AnimatePresence>
@@ -133,10 +133,10 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
           {stage > 0 && (
             <div className="mt-5 sm:mt-6 flex justify-center gap-1.5" aria-label={`Paso ${stage} de ${BARS.length}`}>
               {BARS.map((i) => (
-                <span key={i} className="h-1 w-7 sm:w-12 rounded-full bg-neutral-200 overflow-hidden">
+                <span key={i} className="h-1 w-7 sm:w-12 rounded-full bg-neutral-200 dark:bg-white/15 overflow-hidden">
                   <motion.span
                     key={i === stage ? `run-${stage}` : `still-${i}`}
-                    className="block h-full bg-neutral-950 rounded-full"
+                    className="block h-full bg-neutral-950 dark:bg-white rounded-full"
                     initial={{ width: i < stage ? "100%" : "0%" }}
                     animate={{ width: i <= stage ? "100%" : "0%" }}
                     transition={i === stage ? { duration: SCENE_MS[stage] / 1000, ease: "linear" } : { duration: 0 }}
@@ -199,7 +199,7 @@ function ScaledApp({ section, fullName, username }: { section: Section; fullName
   return (
     <div
       ref={frame}
-      className="mx-auto max-w-[1180px] h-[calc(100%+40px)] rounded-t-[24px] sm:rounded-t-[32px] border border-b-0 border-black/[0.08] overflow-hidden bg-background"
+      className="mx-auto max-w-[1180px] h-[calc(100%+40px)] rounded-t-[24px] sm:rounded-t-[32px] border border-b-0 border-black/[0.08] dark:border-white/10 overflow-hidden bg-background dark:bg-[#0f0f11]"
     >
       {scale > 0 && (
         <div style={{ width: VW, height: VH, transform: `scale(${scale})`, transformOrigin: "top left" }} className="relative">
@@ -222,21 +222,22 @@ const containerVariants = {
 
 /* Same structure and classes as DashboardLayout: floating sidebar on desktop, top bar on mobile. */
 function AppScreen({ section, mobile, fullName, username, height }: { section: Section; mobile: boolean; fullName: string; username: string; height: number }) {
+  const { isDark } = useTheme();
   const first = fullName.split(" ")[0] || "";
   const initial = (fullName || "M").charAt(0).toUpperCase();
   const navY: Record<Section, number> = { inicio: 0, tableros: 1, estudio: 2 };
 
   return (
-    <div className="flex w-full bg-background text-black" style={{ height }}>
+    <div className="flex w-full bg-background dark:bg-[#0f0f11] text-black dark:text-white" style={{ height }}>
       {!mobile && (
         <div className="relative w-[256px] shrink-0 py-[40px] pl-6 pr-2 h-full">
-          <div className="flex flex-col h-full rounded-[50px] overflow-hidden w-full" style={{ background: "linear-gradient(to bottom, #FDFDFD, #F8F9FD)" }}>
+          <div className="flex flex-col h-full rounded-[50px] overflow-hidden w-full" style={{ background: isDark ? "linear-gradient(to bottom, #151517, #0f0f11)" : "linear-gradient(to bottom, #FDFDFD, #F8F9FD)" }}>
             <div className="flex flex-col h-full py-4">
               <div className="pt-2 pb-8 px-8">
                 <div className="flex mb-4"><span className="h-7 w-7 flex items-center justify-center"><PanelLeft className="h-4 w-4" /></span></div>
                 <div className="flex items-center gap-3">
                   <img src={logoImg} alt="" className="h-8 w-8" />
-                  <span className="text-3xl font-normal tracking-tight text-black">miiles</span>
+                  <span className="text-3xl font-normal tracking-tight text-black dark:text-white">miiles</span>
                 </div>
               </div>
               <div className="px-6 space-y-1">
@@ -245,9 +246,9 @@ function AppScreen({ section, mobile, fullName, username, height }: { section: S
                   return (
                     <div key={key} className="relative">
                       {on && (
-                        <motion.span layoutId="tour-nav" className="absolute inset-0 rounded-[25px] bg-white border border-[#F3F4F6] shadow-sm" transition={{ type: "spring", stiffness: 380, damping: 34 }} />
+                        <motion.span layoutId="tour-nav" className="absolute inset-0 rounded-[25px] bg-white dark:bg-white/10 border border-[#F3F4F6] dark:border-white/10 shadow-sm dark:shadow-none" transition={{ type: "spring", stiffness: 380, damping: 34 }} />
                       )}
-                      <div className={`relative flex items-center w-full gap-3 px-5 py-4 rounded-[25px] border border-transparent text-black ${on ? "font-normal" : "font-light"}`}>
+                      <div className={`relative flex items-center w-full gap-3 px-5 py-4 rounded-[25px] border border-transparent dark:border-white/10 text-black dark:text-white ${on ? "font-normal" : "font-light"}`}>
                         <Icon className="h-[22px] w-[22px] flex-shrink-0" strokeWidth={1.5} />
                         <span className="text-[15px]">{label}</span>
                       </div>
@@ -256,19 +257,19 @@ function AppScreen({ section, mobile, fullName, username, height }: { section: S
                 })}
               </div>
               <div className="flex-1" />
-              <div className="mx-6 mb-3 px-3 py-3 rounded-[20px] flex items-center gap-3 text-left bg-white border border-[#F3F4F6] shadow-sm">
-                <div className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 bg-zinc-100"><Gift size={17} className="text-black" strokeWidth={1.7} /></div>
+              <div className="mx-6 mb-3 px-3 py-3 rounded-[20px] flex items-center gap-3 text-left bg-white dark:bg-white/5 border border-[#F3F4F6] dark:border-white/10 shadow-sm dark:shadow-none">
+                <div className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 bg-zinc-100 dark:bg-white/10"><Gift size={17} className="text-black dark:text-white" strokeWidth={1.7} /></div>
                 <div className="min-w-0">
-                  <p className="text-[13px] font-normal leading-tight text-black">Afiliados</p>
+                  <p className="text-[13px] font-normal leading-tight text-black dark:text-white">Afiliados</p>
                   <p className="text-[11px] text-muted-foreground font-light leading-tight mt-0.5">Comparte tu link y recibe comisiones</p>
                 </div>
               </div>
               <div className="mx-6 mb-4 mt-3 px-2 py-2 flex items-center gap-3">
-                <div className="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 ring-2 ring-white shadow-sm bg-black">
+                <div className="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 ring-2 ring-white dark:ring-black/60 shadow-sm bg-black dark:bg-white/20">
                   <span className="text-white text-sm font-normal">{initial}</span>
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[15px] font-normal truncate text-black">{first}</p>
+                  <p className="text-[15px] font-normal truncate text-black dark:text-white">{first}</p>
                   <p className="text-[13px] text-muted-foreground font-light">Plan Gratis</p>
                 </div>
               </div>
@@ -281,27 +282,27 @@ function AppScreen({ section, mobile, fullName, username, height }: { section: S
             animate={{ left: 160, top: 196 + navY[section] * 60 }}
             transition={{ duration: 0.7, ease: EASE }}
           >
-            <svg className="w-6 h-6" viewBox="0 0 24 24"><path d="M4 3l16 8-8 2-6 7z" fill="#111" stroke="white" strokeWidth="1.6" strokeLinejoin="round" /></svg>
+            <svg className="w-6 h-6" viewBox="0 0 24 24"><path d="M4 3l16 8-8 2-6 7z" className="fill-[#111] stroke-white dark:fill-white dark:stroke-black" strokeWidth="1.6" strokeLinejoin="round" /></svg>
           </motion.div>
         </div>
       )}
 
       <div className="flex-1 flex flex-col min-w-0 relative">
         {mobile && (
-          <header className="h-12 flex items-center px-4 bg-background">
+          <header className="h-12 flex items-center px-4 bg-background dark:bg-[#0f0f11]">
             <span className="h-7 w-7 flex items-center justify-center"><PanelLeft className="h-4 w-4" /></span>
           </header>
         )}
         <div className="absolute top-5 right-6 z-10 flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white text-black shadow-sm"><Bell size={16} /></span>
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white text-black shadow-sm"><Settings size={16} /></span>
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 dark:border-white/20 bg-white dark:bg-white/10 text-black dark:text-white shadow-sm dark:shadow-none"><Bell size={16} /></span>
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 dark:border-white/20 bg-white dark:bg-white/10 text-black dark:text-white shadow-sm dark:shadow-none"><Settings size={16} /></span>
         </div>
         {/* En celular el menú lateral está guardado: las pestañas indican la sección */}
         {mobile && (
           <div className="flex items-center gap-1 px-8 pt-2">
             {NAV.map(({ key, label }) => (
-              <div key={key} className="relative px-4 h-9 flex items-center rounded-full text-[13px] text-black">
-                {section === key && <motion.span layoutId="tour-tab" className="absolute inset-0 rounded-full bg-miiles-gray-50 border border-[#F3F4F6]" transition={{ type: "spring", stiffness: 380, damping: 34 }} />}
+              <div key={key} className="relative px-4 h-9 flex items-center rounded-full text-[13px] text-black dark:text-white">
+                {section === key && <motion.span layoutId="tour-tab" className="absolute inset-0 rounded-full bg-miiles-gray-50 dark:bg-white/10 border border-[#F3F4F6] dark:border-white/10" transition={{ type: "spring", stiffness: 380, damping: 34 }} />}
                 <span className="relative">{label}</span>
               </div>
             ))}
@@ -321,23 +322,23 @@ function AppScreen({ section, mobile, fullName, username, height }: { section: S
 
 const pagePad = (mobile: boolean) => (mobile ? "p-8 max-w-5xl mx-auto space-y-12" : "px-12 pb-12 pt-24 max-w-5xl mx-auto space-y-12");
 
-/* Dashboard.tsx, tal cual: saludo, tres tarjetas, banner y Mis tableros. */
+/* Dashboard.tsx, tal cual: saludo, tres tarjetas y Mis tableros (sin el banner de novedades). */
 function InicioPage({ mobile, fullName }: { mobile: boolean; fullName: string }) {
-  const card = "p-5 rounded-lg shadow-md text-left bg-white";
-  const iconBox = "w-8 h-8 rounded-sm bg-background shadow-sm flex items-center justify-center";
+  const card = "p-5 rounded-lg shadow-md text-left bg-white dark:bg-white/5";
+  const iconBox = "w-8 h-8 rounded-sm bg-background dark:bg-[#0f0f11] shadow-sm flex items-center justify-center";
   return (
     <motion.div className={pagePad(mobile)} variants={containerVariants} initial="hidden" animate="visible" exit="exit">
       <motion.div variants={sectionVariants}>
-        <h1 className={`${mobile ? "text-2xl" : "text-3xl"} font-normal leading-tight text-black`}>
+        <h1 className={`${mobile ? "text-2xl" : "text-3xl"} font-normal leading-tight text-black dark:text-white`}>
           {greeting()},<br />
-          <span className="font-medium text-black">{fullName}</span>
+          <span className="font-medium text-black dark:text-white">{fullName}</span>
         </h1>
         <p className="text-miiles-gray-400 mt-2 text-sm font-light">¿Qué vamos hacer hoy?</p>
       </motion.div>
       <motion.div variants={sectionVariants} className={`grid gap-5 ${mobile ? "grid-cols-2" : "grid-cols-3"}`}>
         {[
-          { icon: <Blocks size={16} className="text-black" />, label: "Animaciones" },
-          { icon: <LayoutTemplate size={16} className="text-black" />, label: "Crea una página" },
+          { icon: <Blocks size={16} className="text-black dark:text-white" />, label: "Animaciones" },
+          { icon: <LayoutTemplate size={16} className="text-black dark:text-white" />, label: "Crea una página" },
         ].map((c) => (
           <div key={c.label} className={card}>
             <div className={`${iconBox} mb-4`}>{c.icon}</div>
@@ -345,24 +346,10 @@ function InicioPage({ mobile, fullName }: { mobile: boolean; fullName: string })
           </div>
         ))}
         <div className={`${card} ${mobile ? "col-span-2" : ""}`}>
-          <div className={`${iconBox} mb-3`}><Bell size={16} className="text-black" /></div>
+          <div className={`${iconBox} mb-3`}><Bell size={16} className="text-black dark:text-white" /></div>
           <p className="text-2xl font-normal text-foreground">0</p>
           <p className="text-xs text-miiles-gray-400 font-light mt-1">Notificaciones</p>
         </div>
-      </motion.div>
-      <motion.div
-        variants={sectionVariants}
-        className={`relative block w-full overflow-hidden ${mobile ? "rounded-[20px]" : "rounded-[24px]"} shadow-md ring-1 ring-black/5 bg-gradient-to-br from-[#C9D2FF] to-[#FCB5B9]`}
-        style={{ aspectRatio: "1920 / 1072" }}
-      >
-        <img src={bannerQuePodemos.url} alt="" className="h-full w-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} />
-        <div className="absolute top-[9%] left-[5%] flex flex-col items-start gap-1">
-          <span className={`inline-flex items-center bg-white text-black font-normal rounded-full ${mobile ? "text-[10px] px-3 py-0.5" : "text-sm px-4 py-1"}`}>Novedades</span>
-          <p className="text-white font-light leading-none tracking-tight" style={{ fontSize: mobile ? 34 : 84 }}>Cómo</p>
-        </div>
-        <p className="absolute bottom-[12%] right-[6%] text-white" style={{ fontFamily: "'WelthCatritz', serif", fontSize: mobile ? 34 : 84, fontStyle: "italic", fontWeight: 400, lineHeight: 1 }}>
-          crear
-        </p>
       </motion.div>
       <motion.div variants={sectionVariants}>
         <div className="flex items-center justify-between mb-5">
@@ -371,8 +358,8 @@ function InicioPage({ mobile, fullName }: { mobile: boolean; fullName: string })
         </div>
         <div className="flex gap-4 overflow-hidden">
           {SAMPLE_BOARDS.map((b) => (
-            <div key={b} className={`shrink-0 ${mobile ? "w-[280px]" : "w-[320px]"} aspect-[4/3] rounded-[24px] overflow-hidden bg-white shadow-[0_20px_40px_rgba(0,0,0,0.04)] flex flex-col justify-end p-6 m-2`}>
-              <div className="flex items-center gap-3 text-black">
+            <div key={b} className={`shrink-0 ${mobile ? "w-[280px]" : "w-[320px]"} aspect-[4/3] rounded-[24px] overflow-hidden bg-white dark:bg-black dark:ring-1 dark:ring-white/10 shadow-[0_20px_40px_rgba(0,0,0,0.04)] dark:shadow-none flex flex-col justify-end p-6 m-2`}>
+              <div className="flex items-center gap-3 text-black dark:text-white">
                 <LayoutDashboard className="w-[22px] h-[22px]" strokeWidth={1.5} />
                 <span className="font-normal text-[16px] truncate">{b}</span>
               </div>
@@ -389,15 +376,15 @@ function TablerosPage({ mobile }: { mobile: boolean }) {
   return (
     <motion.div className={pagePad(mobile)} variants={containerVariants} initial="hidden" animate="visible" exit="exit">
       <motion.div variants={sectionVariants} className="flex items-center justify-between flex-wrap gap-4">
-        <h1 className={`${mobile ? "text-2xl" : "text-3xl"} font-normal text-black`}>Mis Tableros</h1>
-        <span className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-light bg-black text-white">
+        <h1 className={`${mobile ? "text-2xl" : "text-3xl"} font-normal text-black dark:text-white`}>Mis Tableros</h1>
+        <span className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-light bg-black text-white dark:border-white/10">
           <Plus size={16} /> Nuevo tablero
         </span>
       </motion.div>
       <div className={`grid gap-6 ${mobile ? "grid-cols-1" : "grid-cols-3"}`}>
         {SAMPLE_BOARDS.map((b) => (
-          <motion.div key={b} variants={sectionVariants} className="aspect-[4/3] rounded-[24px] overflow-hidden relative flex flex-col justify-end p-6 bg-white shadow-md">
-            <div className="flex items-center gap-3 min-w-0 text-black">
+          <motion.div key={b} variants={sectionVariants} className="aspect-[4/3] rounded-[24px] overflow-hidden relative flex flex-col justify-end p-6 bg-white dark:bg-black dark:ring-1 dark:ring-white/10 shadow-md dark:shadow-none">
+            <div className="flex items-center gap-3 min-w-0 text-black dark:text-white">
               <LayoutDashboard className="w-[22px] h-[22px] shrink-0" strokeWidth={1.5} />
               <span className="font-normal text-[16px] truncate">{b}</span>
             </div>
@@ -410,6 +397,7 @@ function TablerosPage({ mobile }: { mobile: boolean }) {
 
 /* Studio.tsx, solo lo de arriba: el título y Mis páginas con páginas de ejemplo. */
 function EstudioPage({ mobile, username }: { mobile: boolean; username: string }) {
+  const { isDark } = useTheme();
   const handle = username || "tunombre";
   return (
     <motion.div className={pagePad(mobile)} variants={containerVariants} initial="hidden" animate="visible" exit="exit">
@@ -423,12 +411,12 @@ function EstudioPage({ mobile, username }: { mobile: boolean; username: string }
             <div key={p.path}>
               <div
                 className="relative flex h-[136px] w-full items-start justify-center overflow-hidden rounded-[24px] pt-14"
-                style={{ background: "linear-gradient(180deg, #FDFDFD 0%, #F8F9FD 100%)" }}
+                style={{ background: isDark ? "linear-gradient(180deg, #121212 0%, #0A0A0A 100%)" : "linear-gradient(180deg, #FDFDFD 0%, #F8F9FD 100%)" }}
               >
-                <div className="w-[76%] overflow-hidden rounded-[8px] shadow-[0_8px_24px_-10px_rgba(28,30,42,0.10)]">
-                  <img src="/studio-pages/pagina-claro.svg" alt="" className="block aspect-[4/3] h-auto w-full" />
+                <div className={`w-[76%] overflow-hidden rounded-[8px] ${isDark ? "" : "shadow-[0_8px_24px_-10px_rgba(28,30,42,0.10)]"}`}>
+                  <img src={isDark ? "/studio-pages/pagina-oscuro.svg" : "/studio-pages/pagina-claro.svg"} alt="" className="block aspect-[4/3] h-auto w-full" />
                 </div>
-                <span className="absolute right-4 top-4 z-10 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-normal bg-white text-black shadow-sm">
+                <span className="absolute right-4 top-4 z-10 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-normal bg-white dark:bg-white/10 text-black dark:text-white shadow-sm dark:shadow-none">
                   <span className="h-1.5 w-1.5 rounded-full bg-miiles-blue" /> Visible
                 </span>
               </div>

@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
-import { ArrowLeft, Loader2, ChevronDown, Search, Mail, Phone } from "lucide-react";
+import { ArrowLeft, Loader2, ChevronDown, Search, Mail, Phone, Gift, Copy, Check } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -84,7 +84,10 @@ const COUNTRY_CODES = [
   { code: "+61", country: "Australia", flag: "🇦🇺" },
 ];
 
-type Step = "nombre" | "perfil" | "contacto" | `tour-${number}` | "listo";
+type Step = "nombre" | "perfil" | "contacto" | `tour-${number}` | "afiliados" | "listo";
+
+/** Same base the affiliate popup in the dashboard uses. */
+const AFFILIATE_BASE = "https://miiles.app";
 
 /** Name the account already brings: Google sends it; an email sign-up does not. */
 function nameFromAccount(meta: Record<string, unknown> | undefined): string {
@@ -100,9 +103,9 @@ function usernameFromGmail(email: string | undefined, provider: unknown): string
   return local.replace(/[^a-z0-9_-]/g, "").slice(0, 30);
 }
 
-const titleClass = "text-2xl sm:text-3xl font-normal text-neutral-950 tracking-tight";
-const leadClass = "text-neutral-700 font-normal text-sm sm:text-base leading-relaxed";
-const fieldClass = "bg-neutral-100 border border-black/[0.08] text-neutral-950 placeholder:text-neutral-400 font-medium h-11 rounded-xl shadow-none";
+const titleClass = "text-2xl sm:text-3xl font-normal text-neutral-950 dark:text-white tracking-tight";
+const leadClass = "text-neutral-700 dark:text-white/70 font-normal text-sm sm:text-base leading-relaxed";
+const fieldClass = "bg-neutral-100 dark:bg-white/[0.06] border border-black/[0.08] dark:border-white/10 text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/35 font-medium h-11 rounded-xl shadow-none";
 
 const Onboarding = () => {
   const { user } = useAuth();
@@ -122,6 +125,7 @@ const Onboarding = () => {
     "perfil",
     "contacto",
     ...Array.from({ length: TOUR_STAGES }, (_, i) => `tour-${i}` as Step),
+    "afiliados",
     "listo",
   ];
   const [index, setIndex] = useState(0);
@@ -230,6 +234,20 @@ const Onboarding = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step, user?.id]);
 
+  // Everyone has an affiliate link from day one: it is their username.
+  const affiliateLink = `${AFFILIATE_BASE}/?ref=${username.trim()}`;
+  const [linkCopied, setLinkCopied] = useState(false);
+  const copyAffiliate = async () => {
+    try {
+      await navigator.clipboard.writeText(affiliateLink);
+      setLinkCopied(true);
+      toast.success("Link copiado");
+      window.setTimeout(() => setLinkCopied(false), 1800);
+    } catch {
+      toast.error("No se pudo copiar, cópialo a mano");
+    }
+  };
+
   const handleFinish = () => {
     navigate(hasPendingHomePrompt() ? "/boards" : "/dashboard", { replace: true });
   };
@@ -237,13 +255,13 @@ const Onboarding = () => {
   const canGoBack = index > 0 && step !== "listo";
 
   return (
-    <div className="min-h-[100dvh] bg-white flex flex-col text-neutral-950 overflow-x-hidden">
+    <div className="min-h-[100dvh] bg-white dark:bg-[#0f0f11] flex flex-col text-neutral-950 dark:text-white overflow-x-hidden">
       <div className="flex-none flex items-center justify-between px-4 sm:px-6 h-[68px]">
         {canGoBack ? (
           <button
             type="button"
             onClick={prev}
-            className="p-2.5 rounded-full hover:bg-neutral-100 transition-colors text-neutral-800 hover:text-neutral-950"
+            className="p-2.5 rounded-full hover:bg-neutral-100 dark:hover:bg-white/10 transition-colors text-neutral-800 dark:text-white/90 hover:text-neutral-950 dark:hover:text-white"
             title="Atrás"
           >
             <ArrowLeft size={20} />
@@ -253,8 +271,8 @@ const Onboarding = () => {
         {tourStage >= 0 && (
           <button
             type="button"
-            onClick={() => go(steps.indexOf("listo"))}
-            className="px-3 py-2 rounded-full text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors"
+            onClick={() => go(steps.indexOf("afiliados"))}
+            className="px-3 py-2 rounded-full text-sm font-medium text-neutral-500 dark:text-white/50 hover:text-neutral-900 dark:hover:text-white transition-colors"
           >
             Omitir
           </button>
@@ -308,25 +326,25 @@ const Onboarding = () => {
                 {step === "perfil" && (
                   <form className="max-w-lg mx-auto space-y-8" onSubmit={(e) => { e.preventDefault(); void saveProfile(); }}>
                     <div>
-                      <AnimatedText text={firstName ? `¡Hola ${firstName}!` : "¡Hola!"} className="text-3xl sm:text-4xl font-normal text-neutral-950 tracking-tight" />
+                      <AnimatedText text={firstName ? `¡Hola ${firstName}!` : "¡Hola!"} className="text-3xl sm:text-4xl font-normal text-neutral-950 dark:text-white tracking-tight" />
                       <p className={`${leadClass} mt-2`}>Cuéntanos sobre ti y elige tu nombre de usuario.</p>
                     </div>
                     <div className="space-y-2">
-                      <label htmlFor="onb-bio" className="text-sm font-semibold text-neutral-900 block">Sobre ti</label>
+                      <label htmlFor="onb-bio" className="text-sm font-semibold text-neutral-900 dark:text-white block">Sobre ti</label>
                       <Textarea
                         id="onb-bio"
                         value={bio}
                         onChange={(e) => setBio(e.target.value)}
                         placeholder="Me dedico a crear contenido sobre estilo de vida, fotografía y tecnología..."
-                        className="min-h-[120px] bg-neutral-100 border border-black/[0.08] rounded-2xl shadow-none resize-none p-4 text-base font-normal text-neutral-950 placeholder:text-neutral-400 leading-relaxed focus-visible:ring-0"
+                        className="min-h-[120px] bg-neutral-100 dark:bg-white/[0.06] border border-black/[0.08] dark:border-white/10 rounded-2xl shadow-none resize-none p-4 text-base font-normal text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/35 leading-relaxed focus-visible:ring-0"
                         maxLength={200}
                       />
-                      <p className="text-xs text-neutral-600 font-medium text-right">{bio.length}/200</p>
+                      <p className="text-xs text-neutral-600 dark:text-white/60 font-medium text-right">{bio.length}/200</p>
                     </div>
                     <div>
-                      <label htmlFor="onb-username" className="text-sm font-semibold text-neutral-900 block mb-2">Elige tu nombre de usuario</label>
+                      <label htmlFor="onb-username" className="text-sm font-semibold text-neutral-900 dark:text-white block mb-2">Elige tu nombre de usuario</label>
                       <div className="relative">
-                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-600 font-semibold text-sm">@</span>
+                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-600 dark:text-white/60 font-semibold text-sm">@</span>
                         <Input
                           id="onb-username"
                           value={username}
@@ -336,7 +354,7 @@ const Onboarding = () => {
                           maxLength={30}
                         />
                       </div>
-                      <p className="text-xs text-neutral-600 font-normal mt-2">Es tu nombre en Miiles y en tus links. Podrás cambiarlo después.</p>
+                      <p className="text-xs text-neutral-600 dark:text-white/60 font-normal mt-2">Es tu nombre en Miiles y en tus links. Podrás cambiarlo después.</p>
                     </div>
                     <div className="flex justify-end">
                       <Button type="submit" disabled={saving} className="rounded-full px-9 text-sm font-medium h-11">
@@ -354,20 +372,20 @@ const Onboarding = () => {
                       <p className={`${leadClass} mt-1.5`}>¿Cómo pueden contactarte directamente?</p>
                     </div>
                     <div>
-                      <label htmlFor="onb-contact" className="text-xs text-neutral-800 mb-2 block font-semibold">
+                      <label htmlFor="onb-contact" className="text-xs text-neutral-800 dark:text-white/90 mb-2 block font-semibold">
                         {contactBy === "email" ? "Correo" : "Número celular"}
                       </label>
                       {/* One field: the button inside switches between email and phone */}
-                      <div className="relative flex items-center h-12 rounded-xl bg-neutral-100 border border-black/[0.08] focus-within:border-black/20 transition-colors">
+                      <div className="relative flex items-center h-12 rounded-xl bg-neutral-100 dark:bg-white/[0.06] border border-black/[0.08] dark:border-white/10 focus-within:border-black/20 dark:focus-within:border-white/25 transition-colors">
                         {contactBy === "phone" && (
                           <button
                             type="button"
                             onClick={() => { setShowCountryPicker(!showCountryPicker); setCountrySearch(""); }}
-                            className="flex items-center gap-1.5 h-full pl-4 pr-2 text-neutral-950 text-sm font-medium whitespace-nowrap"
+                            className="flex items-center gap-1.5 h-full pl-4 pr-2 text-neutral-950 dark:text-white text-sm font-medium whitespace-nowrap"
                           >
                             <span className="text-base">{countryCode.flag}</span>
                             <span>{countryCode.code}</span>
-                            <ChevronDown size={14} className="text-neutral-600" />
+                            <ChevronDown size={14} className="text-neutral-600 dark:text-white/60" />
                           </button>
                         )}
                         <input
@@ -380,14 +398,14 @@ const Onboarding = () => {
                             : setPhone(e.target.value.replace(/[^0-9\s]/g, ""))}
                           placeholder={contactBy === "email" ? "tu@email.com" : "55 1234 5678"}
                           type={contactBy === "email" ? "email" : "tel"}
-                          className={`flex-1 min-w-0 h-full bg-transparent outline-none text-base sm:text-sm font-medium text-neutral-950 placeholder:text-neutral-400 ${contactBy === "email" ? "pl-4" : "pl-1"}`}
+                          className={`flex-1 min-w-0 h-full bg-transparent outline-none text-base sm:text-sm font-medium text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/35 ${contactBy === "email" ? "pl-4" : "pl-1"}`}
                         />
                         <button
                           type="button"
                           onClick={() => { setContactBy(contactBy === "email" ? "phone" : "email"); setShowCountryPicker(false); }}
                           aria-label={contactBy === "email" ? "Cambiar a número" : "Cambiar a correo"}
                           title={contactBy === "email" ? "Cambiar a número" : "Cambiar a correo"}
-                          className="shrink-0 mr-1.5 h-9 w-9 rounded-lg inline-flex items-center justify-center text-neutral-700 bg-white hover:text-neutral-950 transition-colors"
+                          className="shrink-0 mr-1.5 h-9 w-9 rounded-lg inline-flex items-center justify-center text-neutral-700 dark:text-white/70 bg-white dark:bg-white/10 hover:text-neutral-950 dark:hover:text-white transition-colors"
                         >
                           {contactBy === "email" ? <Phone size={16} /> : <Mail size={16} />}
                         </button>
@@ -397,17 +415,17 @@ const Onboarding = () => {
                               initial={{ opacity: 0, y: 4 }}
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0, y: 4 }}
-                              className="absolute top-14 left-0 z-50 w-64 max-h-60 overflow-hidden rounded-2xl bg-white border border-neutral-200 flex flex-col"
+                              className="absolute top-14 left-0 z-50 w-64 max-h-60 overflow-hidden rounded-2xl bg-white dark:bg-[#1C1C1E] border border-neutral-200 dark:border-white/10 flex flex-col"
                             >
                               <div className="p-2">
-                                <div className="flex items-center gap-2 px-3 rounded-xl bg-neutral-100">
-                                  <Search size={14} className="text-neutral-500" />
+                                <div className="flex items-center gap-2 px-3 rounded-xl bg-neutral-100 dark:bg-white/[0.06]">
+                                  <Search size={14} className="text-neutral-500 dark:text-white/50" />
                                   <input
                                     autoFocus
                                     value={countrySearch}
                                     onChange={(e) => setCountrySearch(e.target.value)}
                                     placeholder="Buscar país..."
-                                    className="flex-1 bg-transparent border-none outline-none text-sm py-2 text-neutral-950 placeholder:text-neutral-400 font-normal"
+                                    className="flex-1 bg-transparent border-none outline-none text-sm py-2 text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-white/35 font-normal"
                                   />
                                 </div>
                               </div>
@@ -419,11 +437,11 @@ const Onboarding = () => {
                                     key={`${cc.code}-${cc.country}-${i}`}
                                     type="button"
                                     onClick={() => { setCountryCode(cc); setShowCountryPicker(false); }}
-                                    className="w-full flex items-center gap-3 px-3.5 py-2.5 text-sm rounded-xl hover:bg-neutral-100 transition-colors text-left text-neutral-900"
+                                    className="w-full flex items-center gap-3 px-3.5 py-2.5 text-sm rounded-xl hover:bg-neutral-100 dark:hover:bg-white/10 transition-colors text-left text-neutral-900 dark:text-white"
                                   >
                                     <span className="text-base">{cc.flag}</span>
                                     <span className="flex-1 font-medium">{cc.country}</span>
-                                    <span className="text-neutral-600 font-semibold text-xs">{cc.code}</span>
+                                    <span className="text-neutral-600 dark:text-white/60 font-semibold text-xs">{cc.code}</span>
                                   </button>
                                 ))}
                               </div>
@@ -438,14 +456,43 @@ const Onboarding = () => {
                   </form>
                 )}
 
+                {/* Affiliate link, ready from the start with their username */}
+                {step === "afiliados" && (
+                  <div className="max-w-md mx-auto space-y-6">
+                    <div className="w-12 h-12 rounded-full bg-neutral-100 dark:bg-white/[0.06] flex items-center justify-center">
+                      <Gift size={20} className="text-neutral-950 dark:text-white" strokeWidth={1.7} />
+                    </div>
+                    <div>
+                      <AnimatedText text="Tu link de afiliados" className={titleClass} />
+                      <p className={`${leadClass} mt-1.5`}>Cópialo y recibe premios por cada persona que se une a Miiles con tu link.</p>
+                    </div>
+                    <div className="flex items-center h-12 rounded-xl bg-neutral-100 dark:bg-white/[0.06] border border-black/[0.08] dark:border-white/10">
+                      <span className="flex-1 min-w-0 truncate pl-4 text-sm font-medium text-neutral-950 dark:text-white">
+                        {affiliateLink.replace("https://", "")}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={copyAffiliate}
+                        aria-label="Copiar link de afiliados"
+                        title="Copiar"
+                        className="shrink-0 mr-1.5 h-9 w-9 rounded-lg inline-flex items-center justify-center text-neutral-700 dark:text-white/80 bg-white dark:bg-white/10 hover:text-neutral-950 dark:hover:text-white transition-colors"
+                      >
+                        {linkCopied ? <Check size={16} /> : <Copy size={16} />}
+                      </button>
+                    </div>
+                    <p className="text-xs text-neutral-600 dark:text-white/60">Ya está activo. Lo encuentras siempre en Afiliados, en el menú.</p>
+                    <Button onClick={next} className="rounded-full px-9 text-sm font-medium h-11">Continuar</Button>
+                  </div>
+                )}
+
                 {/* Done */}
                 {step === "listo" && (
                   <div className="text-center space-y-6 max-w-md mx-auto">
                     <div className="mx-auto w-28 h-28">
                       <img src={onboardingDone} alt="Listo" className="w-full h-full object-contain" />
                     </div>
-                    <AnimatedText text="¡Todo listo!" className="text-3xl sm:text-4xl font-normal text-neutral-950 tracking-tight" />
-                    <p className="text-neutral-700 font-normal text-base max-w-xs mx-auto leading-relaxed">
+                    <AnimatedText text="¡Todo listo!" className="text-3xl sm:text-4xl font-normal text-neutral-950 dark:text-white tracking-tight" />
+                    <p className="text-neutral-700 dark:text-white/70 font-normal text-base max-w-xs mx-auto leading-relaxed">
                       Empieza con una plantilla, una escena o un tablero.
                     </p>
                     <div className="pt-2">

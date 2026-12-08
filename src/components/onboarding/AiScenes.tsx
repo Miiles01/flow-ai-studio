@@ -7,7 +7,7 @@ import { pickLang } from "@/i18n";
 
 /**
  * Escenas del tutorial después del Estudio, todas automáticas:
- *  4 · Elige una animación: el cursor recorre componentes reales y elige Cover flow.
+ *  4 · Elige una animación: componentes reales pasan en un cover flow, se detiene y el cursor elige el del centro.
  *  5 · Pégala en tu IA: la elegida queda arriba, sube un chat, se escribe la frase, se copia
  *      el prompt de la tarjeta, se pega, la IA trabaja y la animación queda en un video.
  *  6 · El chat pasa por Claude, ChatGPT y Gemini, se va y queda el mensaje final.
@@ -15,10 +15,13 @@ import { pickLang } from "@/i18n";
  */
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const PICK_SLUGS = ["carrusel-circular", "letras-elasticas", "abanico", "cover-flow", "fotos-que-crecen", "transicion-espiral"];
+/** Pasan en un cover flow; se queda al centro y se elige la de CHOSEN. */
+const PICK_SLUGS = ["carrusel-circular", "letras-elasticas", "abanico", "fotos-que-crecen", "rueda-inclinada", "pila-3d", "transicion-espiral", "cover-flow"];
 const CHOSEN = 3;
 const PICKS = PICK_SLUGS.map((slug) => STUDIO_COMPONENTS.find((c) => c.slug === slug)).filter(Boolean) as typeof STUDIO_COMPONENTS;
 const chosen = PICKS[CHOSEN] ?? PICKS[0];
+/** "Fotos que crecen" → "FotosQueCrecen.tsx", like the file the prompt asks to create. */
+const chosenFile = chosen.title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^A-Za-z0-9]+/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join("") + ".tsx";
 
 const PHRASE = {
   es: "Añade esta animación a mi video",
@@ -34,8 +37,10 @@ function useElapsed(key: number) {
   useEffect(() => {
     const start = performance.now();
     setT(0);
-    const id = window.setInterval(() => setT(performance.now() - start), 40);
-    return () => window.clearInterval(id);
+    let raf = 0;
+    const tick = () => { setT(performance.now() - start); raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
   }, [key]);
   return t;
 }
@@ -48,7 +53,7 @@ function Cursor({ x, y, show, press }: { x: number; y: number; show: boolean; pr
       animate={{ x: x - 4, y: y - 3, opacity: show ? 1 : 0, scale: press ? 0.82 : 1 }}
       transition={{ x: { duration: 0.55, ease: EASE }, y: { duration: 0.55, ease: EASE }, opacity: { duration: 0.2 }, scale: { duration: 0.12 } }}
     >
-      <svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 3l16 8-8 2-6 7z" fill="#111" stroke="white" strokeWidth="1.6" strokeLinejoin="round" /></svg>
+      <svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 3l16 8-8 2-6 7z" className="fill-[#111] stroke-white dark:fill-white dark:stroke-black" strokeWidth="1.6" strokeLinejoin="round" /></svg>
     </motion.div>
   );
 }
@@ -90,62 +95,99 @@ export default function AiScenes({ stage, username }: { stage: number; username:
 
 function ComponentCard({ c, w, h, ring }: { c: (typeof STUDIO_COMPONENTS)[number]; w: number; h: number; ring?: boolean }) {
   return (
-    <div className={`relative overflow-hidden rounded-2xl bg-white ${ring ? "ring-2 ring-[#4059F1] ring-offset-2" : "ring-1 ring-black/[0.08]"}`} style={{ width: w, height: h }}>
+    <div className={`relative overflow-hidden rounded-2xl bg-white ${ring ? "ring-2 ring-[#4059F1] ring-offset-2 dark:ring-offset-[#0f0f11]" : "ring-1 ring-black/[0.08] dark:ring-white/10"}`} style={{ width: w, height: h }}>
       <video src={c.preview_video_url} poster={c.poster_url ?? undefined} autoPlay muted loop playsInline preload="metadata" className="h-full w-full object-cover" />
     </div>
   );
 }
 
-/* 4 · Elige una animación */
-function PickScene({ t, VW, mobile }: { t: number; VW: number; mobile: boolean }) {
-  const w = mobile ? 108 : 150;
-  const h = Math.round((w * 16) / 9);
-  const gap = mobile ? 12 : 24;
-  const cols = mobile ? 3 : 6;
-  const rowGap = 40;
-  const left = (VW - (cols * w + (cols - 1) * gap)) / 2;
-  const pos = (i: number) => ({ x: left + (i % cols) * (w + gap), y: 16 + Math.floor(i / cols) * (h + rowGap) });
-  const center = (i: number) => ({ x: pos(i).x + w / 2, y: pos(i).y + h / 2 });
+/* 4 · Elige una animación: un cover flow de componentes que avanza, se detiene y se elige el del centro */
+const STEP_AT = [600, 1400, 2200];   // momentos en que avanza una tarjeta
+const STEP_MS = 520;
+const easeOut = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 
-  const hovered = t >= 2500 ? CHOSEN : t >= 1600 ? 1 : t >= 800 ? 0 : -1;
-  const selected = t >= 3300;
-  const target = hovered >= 0 ? center(hovered) : { x: VW - 30, y: pos(cols).y + h };
-  const pressing = t >= 3200 && t < 3400;
+function PickScene({ t, VW, mobile }: { t: number; VW: number; mobile: boolean }) {
+  const w = mobile ? 150 : 200;
+  const h = Math.round((w * 16) / 9);
+  const gap = mobile ? 92 : 165;
+  const angle = 38;
+  const n = PICKS.length;
+  const cx = VW / 2;
+  const top = 44;
+
+  // posición continua: empieza en CHOSEN - pasos y termina con CHOSEN al centro
+  const pos = CHOSEN - STEP_AT.length + STEP_AT.reduce((acc, at) => acc + easeOut((t - at) / STEP_MS), 0);
+  const dist = (i: number) => {
+    let d = (i - pos) % n;
+    if (d < -n / 2) d += n;
+    if (d >= n / 2) d -= n;
+    return d;
+  };
+
+  const settled = t >= STEP_AT[STEP_AT.length - 1] + STEP_MS;
+  const selected = t >= 3500;
+  const pressing = t >= 3400 && t < 3600;
+  const target = t >= 2700 ? { x: cx + w * 0.18, y: top + h * 0.55 } : { x: cx + w * 1.6, y: top + h + 30 };
 
   return (
     <motion.div className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-      {PICKS.map((c, i) => {
-        const p = pos(i);
-        const isChosen = i === CHOSEN;
-        return (
-          <motion.div
-            key={c.slug}
-            className="absolute"
-            style={{ left: p.x, top: p.y }}
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: selected && !isChosen ? 0.3 : 1, y: 0, scale: hovered === i ? 1.04 : 1 }}
-            transition={{ opacity: { delay: selected ? 0 : 0.08 * i, duration: 0.4 }, y: { delay: 0.08 * i, duration: 0.5, ease: EASE }, scale: { duration: 0.25 } }}
-          >
-            {isChosen ? (
-              <motion.div layoutId="picked-card"><ComponentCard c={c} w={w} h={h} ring={selected} /></motion.div>
-            ) : (
-              <ComponentCard c={c} w={w} h={h} />
-            )}
-            <p className={`mt-2 truncate text-black ${mobile ? "text-[11px]" : "text-[13px]"}`} style={{ width: w }}>{c.title}</p>
-            {isChosen && selected && (
-              <motion.span
-                className="absolute -top-2 -right-2 h-7 w-7 rounded-full bg-[#4059F1] text-white flex items-center justify-center"
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ type: "spring", stiffness: 500, damping: 22 }}
+      <div className="absolute inset-0" style={{ perspective: 1400, transformStyle: "preserve-3d" }}>
+        {PICKS.map((c, i) => ({ c, i, d: dist(i) }))
+          .sort((a, b) => Math.abs(b.d) - Math.abs(a.d))
+          .map(({ c, i, d }) => {
+            const a = Math.abs(d);
+            if (a > 3) return null;
+            const k = Math.min(1, a);
+            const rot = -angle * Math.max(-1, Math.min(1, d));
+            const z = a < 1 ? 100 - 200 * k : -a * 100;
+            const sc = a < 1 ? 1.08 - 0.16 * k : 1 - a * 0.08;
+            const op = a <= 1.5 ? 1 : Math.max(0, 1 - (a - 1.5) / 1.1);
+            const isChosen = i === CHOSEN;
+            const faded = selected && !isChosen;
+            return (
+              <div
+                key={c.slug}
+                className="absolute"
+                style={{ left: cx - w / 2, top, width: w, height: h, transform: `translateX(${d * gap}px) translateZ(${z}px) rotateY(${rot}deg) scale(${sc})` }}
               >
-                <Check size={15} strokeWidth={2.5} />
-              </motion.span>
-            )}
-          </motion.div>
-        );
-      })}
-      <Cursor x={target.x} y={target.y} show={t >= 500 && t < 5200} press={pressing} />
+                <div style={{ opacity: faded ? op * 0.35 : op, transition: "opacity 300ms" }}>
+                  {isChosen && selected ? (
+                    <motion.div layoutId="picked-card"><ComponentCard c={c} w={w} h={h} ring /></motion.div>
+                  ) : (
+                    <ComponentCard c={c} w={w} h={h} />
+                  )}
+                </div>
+              </div>
+            );
+          })}
+      </div>
+      {/* Nombre de la del centro y la marca de elegida */}
+      <div className="absolute inset-x-0 text-center" style={{ top: top + h * 1.08 + 18 }}>
+        <AnimatePresence mode="wait">
+          {settled && (
+            <motion.p
+              key="name"
+              className={`text-black dark:text-white ${mobile ? "text-[14px]" : "text-[16px]"}`}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+            >
+              {chosen.title}
+            </motion.p>
+          )}
+        </AnimatePresence>
+      </div>
+      {selected && (
+        <motion.span
+          className="absolute h-8 w-8 rounded-full bg-[#4059F1] text-white flex items-center justify-center z-20"
+          style={{ left: cx + (w * 1.08) / 2 - 14, top: top - h * 0.04 - 12 }}
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ type: "spring", stiffness: 500, damping: 22 }}
+        >
+          <Check size={16} strokeWidth={2.5} />
+        </motion.span>
+      )}
+      <Cursor x={target.x} y={target.y} show={t >= 2400 && t < 5200} press={pressing} />
     </motion.div>
   );
 }
@@ -190,7 +232,7 @@ function PasteScene({ t, VW, VH, mobile, phrase, username }: { t: number; VW: nu
               <AnimatePresence>
                 {hoverCard && (
                   <motion.span
-                    className="absolute right-3 top-3 flex h-9 items-center gap-1.5 rounded-full bg-black px-3 text-[13px] font-medium text-white"
+                    className="absolute right-3 top-3 flex h-9 items-center gap-1.5 rounded-full bg-black dark:bg-white px-3 text-[13px] font-medium text-white dark:text-black"
                     initial={{ opacity: 0, y: -6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
@@ -204,7 +246,7 @@ function PasteScene({ t, VW, VH, mobile, phrase, username }: { t: number; VW: nu
           ) : (
             <motion.div
               key="reel"
-              className="relative overflow-hidden rounded-[22px] bg-white ring-1 ring-black/10"
+              className="relative overflow-hidden rounded-[22px] bg-white ring-1 ring-black/10 dark:ring-white/15"
               style={{ width: cardW, height: cardH }}
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -227,7 +269,7 @@ function PasteScene({ t, VW, VH, mobile, phrase, username }: { t: number; VW: nu
       {/* Chat de tu IA */}
       <motion.div
         layoutId="chat-input"
-        className="absolute rounded-[24px] border border-black/[0.08] bg-[#F7F7F8] px-4 pt-3 pb-2.5 flex flex-col"
+        className="absolute rounded-[24px] border border-black/[0.08] dark:border-white/10 bg-[#F7F7F8] dark:bg-white/[0.06] px-4 pt-3 pb-2.5 flex flex-col"
         style={{ left: inputX, top: inputTop, width: inputW, height: inputH }}
         initial={{ opacity: 0, y: 60 }}
         animate={{ opacity: 1, y: 0 }}
@@ -239,37 +281,37 @@ function PasteScene({ t, VW, VH, mobile, phrase, username }: { t: number; VW: nu
               <AnimatePresence>
                 {pasted && (
                   <motion.div
-                    className="mb-2 inline-flex items-center gap-2.5 rounded-xl bg-white border border-black/[0.06] px-3 py-2"
+                    className="mb-2 inline-flex items-center gap-2.5 rounded-xl bg-white dark:bg-white/10 border border-black/[0.06] dark:border-white/10 px-3 py-2"
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.25 }}
                   >
-                    <FileCode2 size={18} className="text-black" strokeWidth={1.6} />
+                    <FileCode2 size={18} className="text-black dark:text-white" strokeWidth={1.6} />
                     <span className="leading-tight">
-                      <span className="block text-[13px] font-medium text-black">CoverFlow.tsx</span>
-                      <span className="block text-[11px] text-neutral-500">Prompt de Miiles · 182 líneas</span>
+                      <span className="block text-[13px] font-medium text-black dark:text-white">{chosenFile}</span>
+                      <span className="block text-[11px] text-neutral-500 dark:text-white/50">Prompt de Miiles · 182 líneas</span>
                     </span>
                   </motion.div>
                 )}
               </AnimatePresence>
-              <p className={`text-[15px] ${typed ? "text-black" : "text-neutral-400"}`}>
+              <p className={`text-[15px] ${typed ? "text-black dark:text-white" : "text-neutral-400 dark:text-white/40"}`}>
                 {typed || "Escríbele a tu IA"}
                 {typing && <span className="ml-0.5 inline-block h-4 w-px translate-y-0.5 bg-black animate-pulse" />}
               </p>
             </>
           ) : (
             <div className="flex items-center gap-2 pt-1 text-[15px]">
-              {done ? <Check size={16} className="text-black" /> : <Loader2 size={16} className="animate-spin text-neutral-500" />}
+              {done ? <Check size={16} className="text-black dark:text-white" /> : <Loader2 size={16} className="animate-spin text-neutral-500 dark:text-white/50" />}
               <AnimatePresence mode="wait">
                 <motion.span
                   key={done ? "done" : status}
-                  className={done ? "text-black" : "text-neutral-500"}
+                  className={done ? "text-black dark:text-white" : "text-neutral-500 dark:text-white/50"}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.2 }}
                 >
-                  {done ? "Listo, Cover flow ya está en tu video" : status}
+                  {done ? `Listo, ${chosen.title} ya está en tu video` : status}
                 </motion.span>
               </AnimatePresence>
             </div>
@@ -287,11 +329,11 @@ function ChatFooter({ label, sending }: { label: React.ReactNode; sending?: bool
   return (
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-2">
-        <span className="h-8 w-8 rounded-full border border-black/10 flex items-center justify-center text-black"><Plus size={16} /></span>
-        <span className="h-8 px-3 rounded-full bg-white border border-black/[0.06] flex items-center text-[13px] text-black overflow-hidden">{label}</span>
+        <span className="h-8 w-8 rounded-full border border-black/10 dark:border-white/15 flex items-center justify-center text-black dark:text-white"><Plus size={16} /></span>
+        <span className="h-8 px-3 rounded-full bg-white dark:bg-white/10 border border-black/[0.06] dark:border-white/10 flex items-center text-[13px] text-black dark:text-white overflow-hidden">{label}</span>
       </div>
       <motion.span
-        className="h-9 w-9 rounded-full bg-black text-white flex items-center justify-center"
+        className="h-9 w-9 rounded-full bg-black dark:bg-white text-white dark:text-black flex items-center justify-center"
         animate={{ scale: sending ? 0.85 : 1 }}
         transition={{ duration: 0.12 }}
       >
@@ -315,15 +357,15 @@ function AssistantsScene({ t, VW, VH, mobile }: { t: number; VW: number; VH: num
         {!gone && (
           <motion.div
             layoutId="chat-input"
-            className="absolute rounded-[24px] border border-black/[0.08] bg-[#F7F7F8] px-4 pt-3 pb-2.5 flex flex-col"
+            className="absolute rounded-[24px] border border-black/[0.08] dark:border-white/10 bg-[#F7F7F8] dark:bg-white/[0.06] px-4 pt-3 pb-2.5 flex flex-col"
             style={{ left: (VW - inputW) / 2, top: VH / 2 - inputH / 2 - 30, width: inputW, height: inputH }}
             exit={{ opacity: 0, y: 40, transition: { duration: 0.45, ease: EASE } }}
             transition={{ duration: 0.7, ease: EASE }}
           >
-            <p className="flex-1 text-[15px] text-neutral-400 flex gap-1 overflow-hidden">
+            <p className="flex-1 text-[15px] text-neutral-400 dark:text-white/40 flex gap-1 overflow-hidden">
               Escríbele a
               <AnimatePresence mode="wait">
-                <motion.span key={name} className="text-black" initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }} transition={{ duration: 0.3 }}>
+                <motion.span key={name} className="text-black dark:text-white" initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }} transition={{ duration: 0.3 }}>
                   {name}
                 </motion.span>
               </AnimatePresence>
@@ -344,7 +386,7 @@ function AssistantsScene({ t, VW, VH, mobile }: { t: number; VW: number; VH: num
       {t >= 3900 && (
         <div className="absolute inset-x-0 text-center px-6" style={{ top: VH / 2 - (mobile ? 90 : 80) }}>
           <motion.p
-            className={`${mobile ? "text-[30px]" : "text-5xl"} font-normal tracking-tight text-neutral-950 leading-tight`}
+            className={`${mobile ? "text-[30px]" : "text-5xl"} font-normal tracking-tight text-neutral-950 dark:text-white leading-tight`}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: EASE }}
@@ -353,7 +395,7 @@ function AssistantsScene({ t, VW, VH, mobile }: { t: number; VW: number; VH: num
           </motion.p>
           <span className="inline-block overflow-hidden py-1 mt-1">
             <motion.span
-              className={`inline-block ${mobile ? "text-[38px]" : "text-6xl"} text-neutral-950`}
+              className={`inline-block ${mobile ? "text-[38px]" : "text-6xl"} text-neutral-950 dark:text-white`}
               style={{ fontFamily: "'WelthCatritz', serif", fontStyle: "italic" }}
               initial={{ y: "110%" }}
               animate={{ y: "0%" }}
