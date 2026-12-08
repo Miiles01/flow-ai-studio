@@ -7,11 +7,13 @@ import { pickLang } from "@/i18n";
 
 /**
  * Escenas del tutorial después del Estudio, todas automáticas:
- *  4 · Elige una animación: componentes reales pasan en un cover flow, se detiene y el cursor elige el del centro.
+ *  4 · Elige una animación: componentes reales pasan en un cover flow, se detiene en uno, se van los
+ *      de los lados y el que queda se encoge y vuela a su lugar en la escena del chat.
  *  5 · Pégala en tu IA: la elegida queda arriba, sube un chat, se escribe la frase, se copia
  *      el prompt de la tarjeta, se pega, la IA trabaja y la animación queda en un video.
- *  6 · El chat pasa por Claude, ChatGPT y Gemini, se encoge (como el Macbar) y arriba salen
- *      sus logotipos con «Conéctalo a través de MCP…»; al final queda el mensaje de cierre.
+ *  6 · Arriba salen los logotipos de Claude, ChatGPT y Gemini mientras el chat les escribe (se
+ *      resalta el de turno); luego el chat se encoge como el Macbar y aparece «Conéctalo a través
+ *      de MCP…»; al final queda el mensaje de cierre.
  * El chat es una sola caja que vive entre las escenas 5 y 6: cambia de tamaño y redondeo con
  * la curva del Macbar y su contenido sube desde el borde recortado, sin deformarse.
  * Se dibuja en un lienzo fijo (1100 px o 390 px) escalado, para que el cursor caiga exacto.
@@ -108,6 +110,7 @@ function ComponentCard({ c, w, h, ring }: { c: (typeof STUDIO_COMPONENTS)[number
 /* 4 · Elige una animación: un cover flow de componentes que avanza, se detiene y se elige el del centro */
 const STEP_AT = [600, 1400, 2200];   // momentos en que avanza una tarjeta
 const STEP_MS = 520;
+const SIDES_OUT_AT = 3100;   // se detiene, y luego se van las de los lados
 const easeOut = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 
 function PickScene({ t, VW, mobile }: { t: number; VW: number; mobile: boolean }) {
@@ -129,9 +132,7 @@ function PickScene({ t, VW, mobile }: { t: number; VW: number; mobile: boolean }
   };
 
   const settled = t >= STEP_AT[STEP_AT.length - 1] + STEP_MS;
-  const selected = t >= 3500;
-  const pressing = t >= 3400 && t < 3600;
-  const target = t >= 2700 ? { x: cx + w * 0.18, y: top + h * 0.55 } : { x: cx + w * 1.6, y: top + h + 30 };
+  const sidesGone = t >= SIDES_OUT_AT;
 
   return (
     <motion.div className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -147,16 +148,16 @@ function PickScene({ t, VW, mobile }: { t: number; VW: number; mobile: boolean }
             const sc = a < 1 ? 1.08 - 0.16 * k : 1 - a * 0.08;
             const op = a <= 1.5 ? 1 : Math.max(0, 1 - (a - 1.5) / 1.1);
             const isChosen = i === CHOSEN;
-            const faded = selected && !isChosen;
+            const hide = sidesGone && !isChosen;
             return (
               <div
                 key={c.slug}
                 className="absolute"
                 style={{ left: cx - w / 2, top, width: w, height: h, transform: `translateX(${d * gap}px) translateZ(${z}px) rotateY(${rot}deg) scale(${sc})` }}
               >
-                <div style={{ opacity: faded ? op * 0.35 : op, transition: "opacity 300ms" }}>
-                  {isChosen && selected ? (
-                    <motion.div layoutId="picked-card"><ComponentCard c={c} w={w} h={h} ring /></motion.div>
+                <div style={{ opacity: hide ? 0 : op, transition: "opacity 450ms ease" }}>
+                  {isChosen && settled ? (
+                    <motion.div layoutId="picked-card" transition={{ duration: 0.7, ease: EASE }}><ComponentCard c={c} w={w} h={h} /></motion.div>
                   ) : (
                     <ComponentCard c={c} w={w} h={h} />
                   )}
@@ -165,33 +166,6 @@ function PickScene({ t, VW, mobile }: { t: number; VW: number; mobile: boolean }
             );
           })}
       </div>
-      {/* Nombre de la del centro y la marca de elegida */}
-      <div className="absolute inset-x-0 text-center" style={{ top: top + h * 1.08 + 18 }}>
-        <AnimatePresence mode="wait">
-          {settled && (
-            <motion.p
-              key="name"
-              className={`text-black dark:text-white ${mobile ? "text-[14px]" : "text-[16px]"}`}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-            >
-              {chosen.title}
-            </motion.p>
-          )}
-        </AnimatePresence>
-      </div>
-      {selected && (
-        <motion.span
-          className="absolute h-8 w-8 rounded-full bg-[#4059F1] text-white flex items-center justify-center z-20"
-          style={{ left: cx + (w * 1.08) / 2 - 14, top: top - h * 0.04 - 12 }}
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ type: "spring", stiffness: 500, damping: 22 }}
-        >
-          <Check size={16} strokeWidth={2.5} />
-        </motion.span>
-      )}
-      <Cursor x={target.x} y={target.y} show={t >= 2400 && t < 5200} press={pressing} />
     </motion.div>
   );
 }
@@ -214,14 +188,17 @@ function pasteLayout(t: number, VW: number, VH: number, mobile: boolean) {
 }
 
 /* 6 · Medidas de la escena final: logotipos, texto MCP y el chat ya pequeño, centrados */
-const SHRINK_AT = 2700, LOGOS_AT = 2900, OUT_AT = 6200, FINAL_AT = 6500;
+const PER_AI_MS = 1400;   // cuánto se queda cada IA (Claude, ChatGPT, Gemini)
+const SHRINK_AT = 300 + 3 * PER_AI_MS, LOGOS_AT = 150, OUT_AT = SHRINK_AT + 3400, FINAL_AT = OUT_AT + 300;
+/** Which assistant the chat is talking to at time t (Claude, ChatGPT, Gemini). */
+const assistantAt = (t: number) => Math.max(0, Math.min(ASSISTANTS.length - 1, Math.floor((t - 300) / PER_AI_MS)));
 function assistLayout(VW: number, VH: number, mobile: boolean) {
-  const tile = mobile ? 76 : 104;
-  const block = tile + 26 + 28 + (mobile ? 64 : 64) + 32 + 52;
+  const tile = mobile ? 56 : 72;
+  const block = tile + 32 + 64 + 32 + 52;
   const y0 = Math.max(16, (VH - block) / 2 - 10);
-  const textY = y0 + tile + 26 + 28;
+  const textY = y0 + tile + 32;
   const pillY = textY + 64 + 32;
-  return { tile, y0, textY, pillY };
+  return { tile, y0, textY, pillY, chatY: textY };
 }
 
 function PasteScene({ t, VW, VH, mobile, username }: { t: number; VW: number; VH: number; mobile: boolean; username: string }) {
@@ -296,6 +273,17 @@ function Rise({ id, children, className = "" }: { id: string; children: React.Re
   );
 }
 
+/* Cambia con desvanecimiento, sin moverse ni recortarse */
+function Fade({ id, children }: { id: string; children: React.ReactNode }) {
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.span key={id} className="inline-block" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
+        {children}
+      </motion.span>
+    </AnimatePresence>
+  );
+}
+
 /* El chat: una sola caja para las escenas 5 y 6 */
 function ChatBox({ stage, t, VW, VH, mobile, phrase }: { stage: number; t: number; VW: number; VH: number; mobile: boolean; phrase: string }) {
   let x: number, y: number, w: number, h: number, radius = 24;
@@ -307,7 +295,7 @@ function ChatBox({ stage, t, VW, VH, mobile, phrase }: { stage: number; t: numbe
     const A = assistLayout(VW, VH, mobile);
     if (t < SHRINK_AT) {
       mode = "assist";
-      w = mobile ? VW - 24 : 680; h = 112; x = (VW - w) / 2; y = VH / 2 - h / 2 - 20;
+      w = mobile ? VW - 64 : 460; h = 112; x = (VW - w) / 2; y = A.chatY;
     } else {
       mode = "mcp";
       w = mobile ? 190 : 210; h = 52; x = (VW - w) / 2; y = A.pillY; radius = 26;
@@ -383,15 +371,14 @@ function PasteChat({ t, phrase, sending }: { t: number; phrase: string; sending:
 }
 
 function AssistChat({ t }: { t: number }) {
-  const idx = Math.max(0, Math.min(ASSISTANTS.length - 1, Math.floor((t - 300) / 800)));
-  const name = ASSISTANTS[idx];
+  const name = ASSISTANTS[assistantAt(t)];
   return (
     <div className="h-full px-4 pt-3 pb-2.5 flex flex-col">
       <div className="flex-1 flex gap-1 text-[15px] text-neutral-400 dark:text-white/40">
         Escríbele a
-        <Rise id={name}><span className="text-black dark:text-white">{name}</span></Rise>
+        <Fade id={name}><span className="text-black dark:text-white">{name}</span></Fade>
       </div>
-      <ChatFooter label={<Rise id={name}>{name}</Rise>} />
+      <ChatFooter label={<Fade id={name}>{name}</Fade>} />
     </div>
   );
 }
@@ -424,40 +411,57 @@ const LOGOS = [
 function AssistantsScene({ t, VW, VH, mobile }: { t: number; VW: number; VH: number; mobile: boolean }) {
   const A = assistLayout(VW, VH, mobile);
   const showLogos = t >= LOGOS_AT && t < OUT_AT;
-  const gap = mobile ? 18 : 32;
+  const gap = mobile ? 28 : 48;
 
   return (
     <motion.div className="absolute inset-0" exit={{ opacity: 0 }}>
       <AnimatePresence>
         {showLogos && (
           <motion.div key="logos" className="absolute inset-x-0" style={{ top: A.y0 }} exit={{ opacity: 0, y: -16, transition: { duration: 0.35 } }}>
-            <div className="flex justify-center" style={{ gap }}>
-              {LOGOS.map((l, i) => (
-                <div key={l.name} className="overflow-hidden" style={{ width: A.tile, height: A.tile + 26 }}>
-                  <motion.div
-                    initial={{ y: "110%" }}
-                    animate={{ y: "0%" }}
-                    transition={{ duration: 0.6, ease: RISE, delay: i * 0.08 }}
-                    className="flex flex-col items-center"
-                  >
-                    <span className="flex items-center justify-center rounded-[24px] bg-white ring-1 ring-black/[0.08] dark:ring-white/15" style={{ width: A.tile, height: A.tile }}>
-                      <img src={l.src} alt={l.name} className="w-1/2 h-1/2" />
-                    </span>
-                    <span className="mt-2 text-[13px] text-black dark:text-white">{l.name}</span>
-                  </motion.div>
-                </div>
-              ))}
-            </div>
-            <div className="mt-7 overflow-hidden px-6">
+            {t < SHRINK_AT ? (
+              /* Un logotipo a la vez: el de la IA a la que le escribe el chat, cambia con fade */
+              <div className="relative mx-auto" style={{ width: A.tile, height: A.tile }}>
+                <AnimatePresence initial={false}>
+                  <motion.img
+                    key={LOGOS[assistantAt(t)].name}
+                    src={LOGOS[assistantAt(t)].src}
+                    alt={LOGOS[assistantAt(t)].name}
+                    className="absolute inset-0 brightness-0 dark:invert"
+                    style={{ width: A.tile, height: A.tile }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.45 }}
+                  />
+                </AnimatePresence>
+              </div>
+            ) : (
+              /* Ya conectado por MCP: los tres juntos */
+              <div className="flex justify-center" style={{ gap }}>
+                {LOGOS.map((l, i) => (
+                  <motion.img
+                    key={l.name}
+                    src={l.src}
+                    alt={l.name}
+                    className="brightness-0 dark:invert"
+                    style={{ width: A.tile, height: A.tile }}
+                    initial={{ opacity: l.name === LOGOS[LOGOS.length - 1].name ? 1 : 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.45, delay: i * 0.08 }}
+                  />
+                ))}
+              </div>
+            )}
+            {t >= SHRINK_AT + 200 && <div className="mt-7 overflow-hidden px-6">
               <motion.p
                 className={`mx-auto max-w-[520px] text-center ${mobile ? "text-[19px]" : "text-[24px]"} leading-snug tracking-tight text-neutral-950 dark:text-white`}
-                initial={{ y: "110%" }}
-                animate={{ y: "0%" }}
-                transition={{ duration: 0.6, ease: RISE, delay: 0.3 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.5 }}
               >
                 Conéctalo a través de MCP a cualquiera de tus IAs favoritas
               </motion.p>
-            </div>
+            </div>}
           </motion.div>
         )}
       </AnimatePresence>
@@ -474,8 +478,7 @@ function AssistantsScene({ t, VW, VH, mobile }: { t: number; VW: number; VH: num
           </motion.p>
           <span className="inline-block overflow-hidden py-1 mt-1">
             <motion.span
-              className={`inline-block ${mobile ? "text-[38px]" : "text-6xl"} text-neutral-950 dark:text-white`}
-              style={{ fontFamily: "'WelthCatritz', serif", fontStyle: "italic" }}
+              className={`inline-block ${mobile ? "text-[30px]" : "text-5xl"} font-normal tracking-tight text-neutral-950 dark:text-white`}
               initial={{ y: "110%" }}
               animate={{ y: "0%" }}
               transition={{ delay: 0.35, duration: 0.7, ease: [0.625, 0.05, 0, 1] }}

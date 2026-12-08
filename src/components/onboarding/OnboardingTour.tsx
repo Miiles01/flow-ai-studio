@@ -18,13 +18,13 @@ export const TOUR_STAGES = 7;
 /** The intro plays its words and then opens the app on its own. */
 const INTRO_MS = 2800;
 /** Each scene stays long enough to read its title and line; Tableros only flashes by. */
-const SCENE_MS: Record<number, number> = { 1: 7000, 2: 3500, 3: 7000, 4: 6000, 5: 10500, 6: 9500 };
+const SCENE_MS: Record<number, number> = { 1: 7000, 2: 3500, 3: 7000, 4: 4600, 5: 10500, 6: 11800 };
 const BARS = [1, 2, 3, 4, 5, 6];
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const COPY = [
   { title: "", text: "" },
-  { title: "En Inicio editas y animas", text: "Crea tu página con una plantilla o anima tus videos con escenas listas para usar." },
+  { title: "Todo el kit para creadores", text: "Todo lo que necesitas para crear, en un solo lugar." },
   { title: "Tableros para organizar tu espacio", text: "Un canvas para ordenar ideas, armar mood boards, planificadores y lo que necesites." },
   { title: "Estudio, tu librería para editar más rápido", text: "Plantillas, componentes y escenas diseñadas para que edites en minutos." },
   { title: "Elige una animación", text: "Explora la librería del Estudio y escoge la que va con tu video." },
@@ -80,7 +80,8 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
   return (
     <div className="relative flex flex-col h-[calc(100dvh-68px)] overflow-hidden">
       {/* Texto de arriba: qué estás viendo */}
-      <div className={`relative z-10 flex-none px-5 sm:px-8 transition-[padding] duration-700 ${stage > 0 ? "pt-2 sm:pt-6" : "pt-[14vh] sm:pt-[18vh]"}`}>
+      {/* En la intro el título va al centro exacto de la pantalla; después sube y deja lugar a la app */}
+      <div className={`z-10 px-5 sm:px-8 ${stage > 0 ? "relative flex-none pt-8 sm:pt-16" : "absolute inset-0 -top-[68px] flex items-center justify-center"}`}>
         <div className="max-w-3xl mx-auto text-center">
           {/* Barras arriba del texto: se llenan con el tiempo de cada escena y al tocarlas saltas a esa escena */}
           {stage > 0 && (
@@ -118,7 +119,7 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
                 >
                   Con Miiles puedes
                 </motion.p>
-                <div className="mt-2 flex flex-wrap justify-center gap-x-4 sm:gap-x-6">
+                <div className="mt-2 flex flex-wrap justify-center gap-x-[0.28em] text-4xl sm:text-6xl">
                   {["crear,", "editar", "y aprender"].map((w, i) => (
                     <span key={w} className="inline-block overflow-hidden py-1">
                       <motion.span
@@ -132,14 +133,6 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
                     </span>
                   ))}
                 </div>
-                <motion.p
-                  className="mt-5 text-neutral-700 dark:text-white/70 text-base max-w-sm mx-auto"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 1.4, duration: 0.5 }}
-                >
-                  {name ? `${name}, te` : "Te"} mostramos cómo funciona.
-                </motion.p>
               </motion.div>
             ) : (
               COPY[stage].title && <motion.div
@@ -158,7 +151,7 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
         </div>
       </div>
 
-      <div className="relative flex-1 min-h-0 mt-6 sm:mt-10">
+      <div className="relative flex-1 min-h-0 mt-8 sm:mt-14">
         {/* La app real, asomada desde abajo */}
         <motion.div
           className="absolute inset-0 px-3 sm:px-8"
@@ -167,6 +160,8 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
           transition={{ duration: 0.9, ease: EASE }}
         >
           <ScaledApp section={section} fullName={fullName} username={username} />
+          {/* Se desvanece hacia abajo al color de la página, con todo y el borde del marco */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-b from-transparent via-white/70 to-white dark:via-[#0f0f11]/70 dark:to-[#0f0f11]" />
         </motion.div>
         {/* Elegir una animación, pegarla en tu IA y verla en tu video */}
         <AnimatePresence>
@@ -209,7 +204,7 @@ function ScaledApp({ section, fullName, username }: { section: Section; fullName
   return (
     <div
       ref={frame}
-      className="mx-auto max-w-[1180px] h-[calc(100%+40px)] rounded-t-[24px] sm:rounded-t-[32px] border-solid border-neutral-300 dark:border-white/25 overflow-hidden bg-background dark:bg-[#0f0f11]"
+      className="relative mx-auto max-w-[1180px] h-[calc(100%+40px)] rounded-t-[24px] sm:rounded-t-[32px] border-solid border-neutral-300 dark:border-white/25 overflow-hidden bg-background dark:bg-[#0f0f11]"
       style={{ borderWidth: "1.5px 1.5px 0 1.5px" }}
     >
       {scale > 0 && (
@@ -217,6 +212,7 @@ function ScaledApp({ section, fullName, username }: { section: Section; fullName
           <AppScreen section={section} mobile={mobile} fullName={fullName} username={username} height={VH} />
         </div>
       )}
+
     </div>
   );
 }
@@ -234,9 +230,6 @@ const containerVariants = {
 /* Same structure and classes as DashboardLayout: floating sidebar on desktop, top bar on mobile. */
 function AppScreen({ section, mobile, fullName, username, height }: { section: Section; mobile: boolean; fullName: string; username: string; height: number }) {
   const { isDark } = useTheme();
-  const first = fullName.split(" ")[0] || "";
-  const initial = (fullName || "M").charAt(0).toUpperCase();
-  const navY: Record<Section, number> = { inicio: 0, tableros: 1, estudio: 2 };
 
   return (
     <div className="flex w-full bg-background dark:bg-[#0f0f11] text-black dark:text-white" style={{ height }}>
@@ -267,34 +260,8 @@ function AppScreen({ section, mobile, fullName, username, height }: { section: S
                   );
                 })}
               </div>
-              <div className="flex-1" />
-              <div className="mx-6 mb-3 px-3 py-3 rounded-[20px] flex items-center gap-3 text-left bg-white dark:bg-white/5 border border-[#F3F4F6] dark:border-white/10 shadow-sm dark:shadow-none">
-                <div className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 bg-zinc-100 dark:bg-white/10"><Gift size={17} className="text-black dark:text-white" strokeWidth={1.7} /></div>
-                <div className="min-w-0">
-                  <p className="text-[13px] font-normal leading-tight text-black dark:text-white">Afiliados</p>
-                  <p className="text-[11px] text-muted-foreground font-light leading-tight mt-0.5">Comparte tu link y recibe comisiones</p>
-                </div>
-              </div>
-              <div className="mx-6 mb-4 mt-3 px-2 py-2 flex items-center gap-3">
-                <div className="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 ring-2 ring-white dark:ring-black/60 shadow-sm bg-black dark:bg-white/20">
-                  <span className="text-white text-sm font-normal">{initial}</span>
-                </div>
-                <div className="min-w-0">
-                  <p className="text-[15px] font-normal truncate text-black dark:text-white">{first}</p>
-                  <p className="text-[13px] text-muted-foreground font-light">Plan Gratis</p>
-                </div>
-              </div>
             </div>
           </div>
-          {/* Cursor que va eligiendo la sección */}
-          <motion.div
-            className="absolute z-20 pointer-events-none"
-            initial={false}
-            animate={{ left: 160, top: 196 + navY[section] * 60 }}
-            transition={{ duration: 0.7, ease: EASE }}
-          >
-            <svg className="w-6 h-6" viewBox="0 0 24 24"><path d="M4 3l16 8-8 2-6 7z" className="fill-[#111] stroke-white dark:fill-white dark:stroke-black" strokeWidth="1.6" strokeLinejoin="round" /></svg>
-          </motion.div>
         </div>
       )}
 
@@ -436,6 +403,31 @@ function EstudioPage({ mobile, username }: { mobile: boolean; username: string }
                 <p className="truncate text-xs font-light text-muted-foreground">wearemiiles.com/{handle}/{p.path}</p>
               </div>
             </div>
+          ))}
+        </div>
+      </motion.section>
+      {/* Lo que sigue en el Estudio, en abstracto: bloques sin imágenes para no cargar peso */}
+      <motion.section variants={sectionVariants} className="space-y-6">
+        <h2 className={`${mobile ? "text-xl" : "text-2xl"} font-medium text-foreground`}>Arquitectura algorítmica</h2>
+        <div className="rounded-[24px] p-6 bg-[#F8F9FD] dark:bg-white/[0.03]">
+          <div className={`grid gap-5 ${mobile ? "grid-cols-1" : "grid-cols-3"}`}>
+            {[0, 1, 2].slice(0, mobile ? 1 : 3).map((i) => (
+              <div key={i} className="rounded-[20px] bg-white dark:bg-white/[0.05] p-5 space-y-4">
+                <div className="flex items-center gap-2.5">
+                  <span className="h-5 w-5 rounded-md bg-neutral-200 dark:bg-white/10" />
+                  <span className="h-3 w-24 rounded-full bg-neutral-200 dark:bg-white/10" />
+                </div>
+                <div className="h-40 rounded-2xl bg-neutral-100 dark:bg-white/[0.06]" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </motion.section>
+      <motion.section variants={sectionVariants} className="space-y-6">
+        <span className="block h-6 w-40 rounded-full bg-neutral-200 dark:bg-white/10" />
+        <div className={`grid gap-4 ${mobile ? "grid-cols-2" : "grid-cols-4"}`}>
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="aspect-[9/16] rounded-2xl bg-neutral-100 dark:bg-white/[0.06]" />
           ))}
         </div>
       </motion.section>
