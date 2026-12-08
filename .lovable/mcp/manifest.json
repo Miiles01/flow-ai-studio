@@ -23,6 +23,7 @@
         "description": "Lista las plantillas disponibles en Miiles Estudio con su identificador y enlaces de vista previa.",
         "annotations": {
           "readOnlyHint": true,
+          "destructiveHint": false,
           "idempotentHint": true,
           "openWorldHint": false
         },
@@ -40,6 +41,7 @@
         "description": "Obtiene información y enlaces de una plantilla del catálogo; no crea ni publica páginas de usuario.",
         "annotations": {
           "readOnlyHint": true,
+          "destructiveHint": false,
           "idempotentHint": true,
           "openWorldHint": false
         },
@@ -67,6 +69,7 @@
         "description": "Lista las páginas del usuario conectado en Miiles, con su estado (borrador o publicada) y su enlace en wearemiiles.com.",
         "annotations": {
           "readOnlyHint": true,
+          "destructiveHint": false,
           "idempotentHint": true,
           "openWorldHint": false
         },
@@ -84,9 +87,9 @@
         "description": "Crea (si no existe) y guarda archivos de la página del usuario en Miiles como borrador. Debe incluir index.html. Las imágenes y fuentes van en base64. No publica: usa publish_page después.",
         "annotations": {
           "readOnlyHint": false,
-          "destructiveHint": false,
+          "destructiveHint": true,
           "idempotentHint": true,
-          "openWorldHint": false
+          "openWorldHint": true
         },
         "inputSchema": {
           "type": "object",
