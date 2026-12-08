@@ -4,7 +4,7 @@ import { filterComponentLibrary } from "@/lib/studioComponentLibrary";
 
 describe("component workspace library", () => {
   it("Todo includes every available resource", () => {
-    expect(filterComponentLibrary(STUDIO_COMPONENTS, "", "all")).toHaveLength(90);
+    expect(filterComponentLibrary(STUDIO_COMPONENTS, "", "all")).toHaveLength(STUDIO_COMPONENTS.length);
   });
   it("searches names without accents or case sensitivity", () => {
     expect(filterComponentLibrary(STUDIO_COMPONENTS, "PANTALLA DIVIDIDA", "all").map(c => c.slug)).toContain("escena-split-suave");

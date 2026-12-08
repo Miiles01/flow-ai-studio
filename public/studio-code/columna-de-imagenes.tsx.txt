@@ -1,0 +1,169 @@
+/* ============================================================================
+   CÓMO USAR ESTE COMPONENTE (instrucciones para tu asistente de IA:
+   Claude, Codex, Gemini, Cursor, Antigravity o cualquier otro)
+   ----------------------------------------------------------------------------
+   - Componente de Remotion (React) para video vertical 1080×1920 a 30 fps.
+     Si el proyecto no tiene Remotion, créalo (npx create-video@latest), copia este
+     archivo en src/ y registra una <Composition>. Duración: columnaImagenesDuration.
+   - Columna de imágenes: las fotos salen por pares desde el centro, chiquitas, y viajan
+     hacia arriba y hacia abajo creciendo hasta su lugar (primero las de afuera, luego las
+     de adentro) y forman una columna de 6 fotos en 16:9, completas, sin recortar, la grande
+     encima de la de en medio y esa encima de la chica (anchas en los extremos, angostas cerca del centro). Luego sale el logo en el renglón del medio y dos palabras que
+     salen de detrás de él. Al final una foto a pantalla completa entra desde la derecha
+     y empuja la columna hacia la izquierda.
+   - Props: images (6 tiras: 3 de arriba de afuera hacia el centro y 3 de abajo del
+     centro hacia afuera; cada una { src } con una foto o { color, icon, iconColor }), final (foto que queda a pantalla completa), left y right
+     (las dos palabras), color, logo (SVG de una tinta) con logoColor y logoBg,
+     background (blanco), font (Manrope.woff2 en public/fonts/).
+   - Para renderizar: npx remotion render src/index.ts <Id> out/video.mp4
+   ========================================================================== */
+// Columna de imágenes que se abre (Remotion) · Miiles Estudio
+import React, { useEffect, useState } from "react";
+import { AbsoluteFill, Easing, Img, continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from "remotion";
+
+// Archivos: si la ruta empieza con http se usa tal cual (los ejemplos viven en wearemiiles.com y funcionan sin copiar nada);
+// si es una ruta local (p. ej. "fotos/mia.jpg"), se busca en la carpeta public/ de tu proyecto.
+const archivo = (p: string) => (/^https?:\/\//.test(p) ? p : staticFile(p));
+
+
+// Cada tira es una foto (src) o un color sólido con un ícono SVG de una tinta
+export type ColumnaItem = { src?: string; color?: string; icon?: string; iconColor?: string };
+export type ColumnaImagenesProps = {
+  images?: ColumnaItem[]; final?: string; left?: string; right?: string; color?: string;
+  background?: string; logo?: string; logoColor?: string; logoBg?: string; font?: string;
+};
+
+export const columnaImagenesDuration = 165;
+
+const EASE = Easing.bezier(0.16, 1, 0.3, 1);
+const INOUT = Easing.bezier(0.76, 0, 0.24, 1);
+const POP = Easing.bezier(0.34, 1.56, 0.64, 1);
+const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+
+// Tamaños finales de las fotos, todas en 16:9 (no se recortan): de afuera hacia el centro
+const STRIPS = [
+  { w: 960, h: Math.round(960 * 9 / 16) },   // las de afuera pueden salirse un poco del cuadro
+  { w: 700, h: Math.round(700 * 9 / 16) },
+  { w: 470, h: Math.round(470 * 9 / 16) },
+];
+const OVERLAP = 0.3; // cada foto se encima con la siguiente un 30 % de su alto
+const MID = 330; // alto del renglón del logo (con aire arriba y abajo; empuja las fotos hacia las orillas)
+
+export const ColumnaImagenes: React.FC<ColumnaImagenesProps> = ({
+  images = [
+    { src: "https://wearemiiles.com/studio/componentes/assets/foto.jpg" },
+    { color: "#4059F1", icon: "https://wearemiiles.com/studio/componentes/assets/estrella.svg", iconColor: "#FCB5B9" },
+    { src: "https://wearemiiles.com/studio/componentes/assets/rosa.jpg" },
+    { src: "https://wearemiiles.com/studio/componentes/assets/azul.jpg" },
+    { color: "#FCB5B9", icon: "https://wearemiiles.com/studio/componentes/assets/flor.svg", iconColor: "#4059F1" },
+    { src: "https://wearemiiles.com/studio/componentes/assets/gorra.jpg" },
+  ],
+  final = "https://wearemiiles.com/studio/componentes/assets/foto.jpg", left = "Crea", right = "libre", color = "#4059F1", background = "#FFFFFF",
+  logo = "https://wearemiiles.com/studio/componentes/assets/miiles.svg", logoColor = "#FFFFFF", logoBg = "#4059F1", font = "https://wearemiiles.com/studio/componentes/assets/Manrope.woff2",
+}) => {
+  const frame = useCurrentFrame();
+  const [handle] = useState(() => delayRender("Cargando tipografía"));
+  const isFile = /\.(woff2?|otf|ttf)$/.test(font);
+  useEffect(() => {
+    if (!isFile) { continueRender(handle); return; }
+    new FontFace("CI-Font", `url(${archivo(font)})`, { weight: "800" }).load()
+      .then((f) => { document.fonts.add(f); continueRender(handle); }).catch(() => continueRender(handle));
+  }, [font, handle, isFile]);
+
+  // Posiciones finales (centro vertical de cada tira) a partir del renglón del medio
+  const cy = 960;
+  const slots: { y: number; w: number; h: number; level: number }[] = [];
+  let up = cy - MID / 2, down = cy + MID / 2;
+  const above: typeof slots = [], below: typeof slots = [];
+  for (let k = STRIPS.length - 1; k >= 0; k--) {      // del centro hacia afuera
+    const s = STRIPS[k];
+    above.unshift({ y: up - s.h / 2, w: s.w, h: s.h, level: k });
+    below.push({ y: down + s.h / 2, w: s.w, h: s.h, level: k });
+    const next = STRIPS[k - 1];
+    const lap = next ? OVERLAP * Math.min(s.h, next.h) : 0;  // la de afuera queda debajo de esta
+    up -= s.h - lap; down += s.h - lap;
+  }
+  slots.push(...above, ...below);
+
+  // Salida: la foto final entra desde la derecha y empuja la columna hacia la izquierda
+  const push = interpolate(frame, [118, 138], [0, 1], { ...cl, easing: INOUT });
+  const finalZoom = interpolate(frame, [118, columnaImagenesDuration], [1.12, 1], { ...cl, easing: EASE });
+  // El logo sale al final, cuando ya están todas las fotos; las palabras salen de detrás de él
+  const logoIn = interpolate(frame, [26, 38], [0, 1], { ...cl, easing: POP });   // cuando ya casi están las 6 fotos
+  const words = interpolate(frame, [32, 52], [0, 1], { ...cl, easing: EASE });
+  const breathe = interpolate(frame, [0, 118], [1, 1.08], cl);  // zoom lento y poquito hacia el centro («Crea · libre») desde el inicio
+
+  // Contenido de una tira: foto, o color con ícono centrado
+  const face = (it: ColumnaItem, h: number) => (
+    <>
+      {it.src && <Img src={archivo(it.src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />}
+      {!it.src && <div style={{ position: "absolute", inset: 0, background: it.color ?? "#4059F1" }} />}
+      {it.icon && (
+        <div style={{
+          position: "absolute", left: "50%", top: "50%", width: h * 0.55, height: h * 0.55, transform: "translate(-50%, -50%)",
+          background: it.iconColor ?? "#FFFFFF",
+          WebkitMaskImage: `url(${archivo(it.icon)})`, maskImage: `url(${archivo(it.icon)})`,
+          WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat",
+          WebkitMaskPosition: "center", maskPosition: "center",
+        }} />
+      )}
+    </>
+  );
+
+  const chip = (size: number) => (
+    <div style={{ width: size, height: size, borderRadius: size * 0.22, background: logoBg, display: "grid", placeItems: "center" }}>
+      <div style={{
+        width: "52%", height: "52%", background: logoColor,
+        WebkitMaskImage: `url(${archivo(logo)})`, maskImage: `url(${archivo(logo)})`,
+        WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat",
+        WebkitMaskPosition: "center", maskPosition: "center",
+      }} />
+    </div>
+  );
+
+  return (
+    <AbsoluteFill style={{ background, overflow: "hidden", fontFamily: `${isFile ? "CI-Font" : font}, Helvetica, Arial, sans-serif` }}>
+      {/* Columna: al final la empuja hacia la izquierda la foto que entra */}
+      <AbsoluteFill style={{ background, transform: `translateX(${-push * 1080}px)` }}>
+        <AbsoluteFill style={{ transform: `scale(${breathe})` }}>
+          {slots.map((s, i) => {
+            // Salen por pares desde el centro (las de afuera primero): chiquitas, viajan a su
+            // lugar y crecen en el camino. La más grande queda encima de las demás, luego la de en medio y abajo la más chica.
+            const delay = s.level * 7;                        // level 0 = la de afuera (la más grande): sale primero
+            const p = interpolate(frame, [2 + delay, 22 + delay], [0, 1], { ...cl, easing: EASE });
+            if (p <= 0) return null;
+            const y = cy + (s.y - cy) * p;
+            const w = 64 + (s.w - 64) * p, h = w * 9 / 16;    // siempre 16:9 mientras crece
+            return (
+              <div key={i} style={{ position: "absolute", left: 540 - w / 2, top: y - h / 2, width: w, height: h, overflow: "hidden", zIndex: 10 - s.level }}>
+                {face(images[i % images.length], h)}
+              </div>
+            );
+          })}
+          {/* Renglón del medio: palabra · logo · palabra */}
+          <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+            <div style={{ position: "relative", width: 1080, height: MID, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              {[{ t: left, dir: -1 }, { t: right, dir: 1 }].map(({ t, dir }) => (
+                <div key={dir} style={{
+                  position: "absolute", left: "50%", top: "50%", color, fontWeight: 800, fontSize: 76, letterSpacing: "-0.04em",
+                  transform: `translate(calc(-50% + ${dir * 245 * words}px), -50%)`, opacity: words > 0 ? 1 : 0,
+                }}>{t}</div>
+              ))}
+              <div style={{ position: "relative", transform: `scale(${logoIn})` }}>{chip(150)}</div>
+            </div>
+          </AbsoluteFill>
+        </AbsoluteFill>
+      </AbsoluteFill>
+
+      {/* Foto final: entra desde la derecha; el logo aparece encima, chiquito */}
+      <AbsoluteFill style={{ overflow: "hidden", transform: `translateX(${(1 - push) * 1080}px)` }}>
+        <AbsoluteFill style={{ transform: `scale(${finalZoom})` }}>
+          <Img src={archivo(final)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        </AbsoluteFill>
+        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+          <div style={{ transform: `scale(${interpolate(frame, [140, 152], [0, 1], { ...cl, easing: POP })})` }}>{chip(130)}</div>
+        </AbsoluteFill>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};

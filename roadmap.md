@@ -40,5 +40,5 @@
 - [x] Convertir detalle de Componentes y Escenas en estudio de tres paneles; verificar búsqueda, selección, video, copia, descarga y móvil en ambos temas.
 - [x] Añadir «Reportar un problema» en Ajustes rápidos con formulario traducido y envío privado.
 - [x] Mostrar los reportes en el panel de administración con estado y eliminación; verificar envío y recepción.
-- [ ] Construir la sección pública Documentación para creadores y desarrolladores; plan aprobado y desarrollo en curso.
-- [ ] Publicar `mcp.miiles.app/mcp` para ChatGPT mediante Hostinger, conservando OAuth y la conexión actual; requiere configurar el subdominio en Hostinger.
+- [x] Construir la sección pública Documentación para creadores y desarrolladores: portada, búsqueda, 12 guías en cuatro idiomas, SEO, navegación y pruebas verificadas.
+- [ ] Activar `mcp.miiles.app/mcp` para ChatGPT: DNS y puente validados; falta crear el sitio en Hostinger, subir el ZIP, activar SSL y comprobar la conexión externa.
