@@ -29,6 +29,21 @@ import { getStripeEnvironment } from "@/lib/stripe";
 import { getVideoEmbedUrl } from "@/lib/videoEmbed";
 import { isValidUsername } from "@/lib/referral";
 import { pickLang } from "@/i18n";
+
+/** Volver a ver el tutorial del onboarding, las veces que quiera. */
+function TutorialButton({ isDark, onClick, className = "" }: { isDark: boolean; onClick: () => void; className?: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      style={{ borderWidth: 1, borderStyle: "solid" }}
+      className={`shrink-0 items-center gap-2 h-9 px-4 rounded-full text-sm font-normal border transition-colors ${isDark ? "border-white/15 text-white hover:bg-white/10" : "border-black/10 text-black hover:bg-black/5"} ${className}`}
+    >
+      <PlayCircle size={16} strokeWidth={1.6} />
+      {pickLang({ es: "Ver tutorial", en: "Watch tutorial", pt: "Ver tutorial", fr: "Voir le tutoriel" }, dashboardI18n.language)}
+    </button>
+  );
+}
 import { publicSiteUrl } from "@/lib/userSites";
 
 function VideoLinkPopover({ value, onSave, onCancel }: { value: string; onSave: (v: string) => void; onCancel: () => void }) {
@@ -302,21 +317,14 @@ const Profile = () => {
           <div className="min-w-0">
             <h1 className="text-xl font-normal truncate text-foreground">{displayName || dt("dashboard.text137")}</h1>
             <p className="text-xs text-muted-foreground font-light">{user?.email}</p>
+            <TutorialButton isDark={isDark} onClick={() => navigate("/tutorial")} className="inline-flex sm:hidden mt-3" />
             {niche && (
               <Badge variant="secondary" className="mt-2 text-xs font-light">
                 {niche}
               </Badge>
             )}
           </div>
-          {/* Volver a ver el tutorial del onboarding, las veces que quiera */}
-          <button
-            type="button"
-            onClick={() => navigate("/tutorial")}
-            className={`ml-auto shrink-0 inline-flex items-center gap-2 h-9 px-4 rounded-full text-sm font-normal border transition-colors ${isDark ? "border-white/15 text-white hover:bg-white/10" : "border-black/10 text-black hover:bg-black/5"}`}
-          >
-            <PlayCircle size={16} strokeWidth={1.6} />
-            {pickLang({ es: "Ver tutorial", en: "Watch tutorial", pt: "Ver tutorial", fr: "Voir le tutoriel" }, dashboardI18n.language)}
-          </button>
+          <TutorialButton isDark={isDark} onClick={() => navigate("/tutorial")} className="hidden sm:inline-flex ml-auto" />
         </div>
 
         <form onSubmit={handleSave} className="space-y-6">
