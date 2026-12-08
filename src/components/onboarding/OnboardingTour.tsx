@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Home, LayoutDashboard, Palette, Blocks, LayoutTemplate, Bell, Settings, Gift, Plus, PanelLeft, ArrowRight } from "lucide-react";
 import logoImg from "@/assets/logo.webp";
 import bannerQuePodemos from "@/assets/dashboard-que-podemos-crear.webp.asset.json";
+import AiScenes from "@/components/onboarding/AiScenes";
 
 /**
  * Tutorial animado del onboarding. Abajo se ve la app real (mismo markup y clases que
@@ -12,12 +13,13 @@ import bannerQuePodemos from "@/assets/dashboard-que-podemos-crear.webp.asset.js
  * escenas: el menú y el cursor se mueven en lugar de reaparecer.
  */
 
-export const TOUR_STAGES = 4;
+export const TOUR_STAGES = 7;
 
 /** The intro plays its words and then opens the app on its own. */
 const INTRO_MS = 2800;
 /** Each scene stays long enough to read its title and line; Tableros only flashes by. */
-const SCENE_MS: Record<number, number> = { 1: 7000, 2: 3500, 3: 7000 };
+const SCENE_MS: Record<number, number> = { 1: 7000, 2: 3500, 3: 7000, 4: 6000, 5: 10500, 6: 6500 };
+const BARS = [1, 2, 3, 4, 5, 6];
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const COPY = [
@@ -25,6 +27,9 @@ const COPY = [
   { title: "En Inicio editas y animas", text: "Crea tu página con una plantilla o anima tus videos con escenas listas para usar." },
   { title: "Tableros para organizar tu espacio", text: "Un canvas para ordenar ideas, armar mood boards, planificadores y lo que necesites." },
   { title: "Estudio, tu librería para editar más rápido", text: "Plantillas, componentes y escenas diseñadas para que edites en minutos." },
+  { title: "Elige una animación", text: "Explora la librería del Estudio y escoge la que va con tu video." },
+  { title: "Pégala en tu IA", text: "Copia el prompt, pégalo en tu asistente y la integra en tu video." },
+  { title: "", text: "" },
 ];
 
 const NAV = [
@@ -60,8 +65,9 @@ type Props = {
 };
 
 export default function OnboardingTour({ stage, name, fullName, username, onNext }: Props) {
-  const showApp = stage > 0;
-  const section: Section = NAV[Math.max(0, stage - 1)].key;
+  const showApp = stage >= 1 && stage <= 3;
+  const showAi = stage >= 4;
+  const section: Section = NAV[Math.max(0, Math.min(2, stage - 1))].key;
 
   useEffect(() => {
     const t = window.setTimeout(onNext, stage === 0 ? INTRO_MS : SCENE_MS[stage]);
@@ -72,7 +78,7 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
   return (
     <div className="relative flex flex-col h-[calc(100dvh-68px)] overflow-hidden">
       {/* Texto de arriba: qué estás viendo */}
-      <div className={`relative z-10 flex-none px-5 sm:px-8 transition-[padding] duration-700 ${showApp ? "pt-2 sm:pt-6" : "pt-[14vh] sm:pt-[18vh]"}`}>
+      <div className={`relative z-10 flex-none px-5 sm:px-8 transition-[padding] duration-700 ${stage > 0 ? "pt-2 sm:pt-6" : "pt-[14vh] sm:pt-[18vh]"}`}>
         <div className="max-w-3xl mx-auto text-center">
           <AnimatePresence mode="wait">
             {stage === 0 ? (
@@ -106,11 +112,11 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
                   animate={{ opacity: 1 }}
                   transition={{ delay: 1.4, duration: 0.5 }}
                 >
-                  {name ? `${name}, te` : "Te"} mostramos cómo en tres pasos.
+                  {name ? `${name}, te` : "Te"} mostramos cómo funciona.
                 </motion.p>
               </motion.div>
             ) : (
-              <motion.div
+              COPY[stage].title && <motion.div
                 key={stage}
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -125,9 +131,9 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
 
           {/* Tres barras que se llenan con el tiempo de cada escena */}
           {stage > 0 && (
-            <div className="mt-5 sm:mt-6 flex justify-center gap-1.5" aria-label={`Paso ${stage} de 3`}>
-              {[1, 2, 3].map((i) => (
-                <span key={i} className="h-1 w-10 sm:w-14 rounded-full bg-neutral-200 overflow-hidden">
+            <div className="mt-5 sm:mt-6 flex justify-center gap-1.5" aria-label={`Paso ${stage} de ${BARS.length}`}>
+              {BARS.map((i) => (
+                <span key={i} className="h-1 w-7 sm:w-12 rounded-full bg-neutral-200 overflow-hidden">
                   <motion.span
                     key={i === stage ? `run-${stage}` : `still-${i}`}
                     className="block h-full bg-neutral-950 rounded-full"
@@ -142,15 +148,32 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
         </div>
       </div>
 
-      {/* La app real, asomada desde abajo */}
-      <motion.div
-        className="relative flex-1 min-h-0 mt-6 sm:mt-10 px-3 sm:px-8"
-        initial={false}
-        animate={{ y: showApp ? "0%" : "105%", opacity: showApp ? 1 : 0 }}
-        transition={{ duration: 0.9, ease: EASE }}
-      >
-        <ScaledApp section={section} fullName={fullName} username={username} />
-      </motion.div>
+      <div className="relative flex-1 min-h-0 mt-6 sm:mt-10">
+        {/* La app real, asomada desde abajo */}
+        <motion.div
+          className="absolute inset-0 px-3 sm:px-8"
+          initial={false}
+          animate={{ y: showApp ? "0%" : "105%", opacity: showApp ? 1 : 0 }}
+          transition={{ duration: 0.9, ease: EASE }}
+        >
+          <ScaledApp section={section} fullName={fullName} username={username} />
+        </motion.div>
+        {/* Elegir una animación, pegarla en tu IA y verla en tu video */}
+        <AnimatePresence>
+          {showAi && (
+            <motion.div
+              key="ai"
+              className="absolute inset-0 px-3 sm:px-8 pb-4"
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6, ease: EASE, delay: 0.3 }}
+            >
+              <AiScenes stage={stage} username={username} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }
