@@ -35,6 +35,7 @@ const PHRASE = {
   fr: "Ajoute cette animation à ma vidéo",
 };
 const ASSISTANTS = ["Claude", "ChatGPT", "Gemini"];
+const LOGO_SRCS = ["/logos/claude.svg", "/logos/chatgpt.svg", "/logos/gemini.svg"];
 
 /** Milliseconds since the scene started, refreshed often enough for typing and cursor moves. */
 function useElapsed(key: number) {
@@ -99,12 +100,29 @@ export default function AiScenes({ stage, username }: { stage: number; username:
   );
 }
 
-function ComponentCard({ c, w, h, ring }: { c: (typeof STUDIO_COMPONENTS)[number]; w: number; h: number; ring?: boolean }) {
+function ComponentCard({ c, w, h, ring, play = true }: { c: (typeof STUDIO_COMPONENTS)[number]; w: number; h: number; ring?: boolean; play?: boolean }) {
   return (
     <div className={`relative overflow-hidden rounded-2xl bg-white ${ring ? "ring-2 ring-[#4059F1] ring-offset-2 dark:ring-offset-[#0f0f11]" : "ring-1 ring-black/[0.08] dark:ring-white/10"}`} style={{ width: w, height: h }}>
-      <video src={c.preview_video_url} poster={c.poster_url ?? undefined} autoPlay muted loop playsInline preload="metadata" className="h-full w-full object-cover" />
+      {play ? (
+        <video src={c.preview_video_url} poster={c.poster_url ?? undefined} autoPlay muted loop playsInline preload="auto" className="h-full w-full object-cover" />
+      ) : (
+        /* En el carrusel solo la portada: 8 videos a la vez traban la animación */
+        <img src={c.poster_url ?? undefined} alt="" decoding="async" className="h-full w-full object-cover" />
+      )}
     </div>
   );
+}
+
+/** Fetch early (while the person is still on Contacto) what the AI scenes show, so they start smooth. */
+let preloaded: HTMLVideoElement | null = null;
+export function preloadAiAssets() {
+  if (preloaded || typeof window === "undefined") return;
+  [...PICKS.map((c) => c.poster_url), ...LOGO_SRCS].forEach((src) => { if (src) { const img = new Image(); img.decoding = "async"; img.src = src; } });
+  preloaded = document.createElement("video");
+  preloaded.preload = "auto";
+  preloaded.muted = true;
+  preloaded.src = chosen.preview_video_url;
+  preloaded.load();
 }
 
 /* 4 · Elige una animación: un cover flow de componentes que avanza, se detiene y se elige el del centro */
@@ -159,7 +177,7 @@ function PickScene({ t, VW, mobile }: { t: number; VW: number; mobile: boolean }
                   {isChosen && settled ? (
                     <motion.div layoutId="picked-card" transition={{ duration: 0.7, ease: EASE }}><ComponentCard c={c} w={w} h={h} /></motion.div>
                   ) : (
-                    <ComponentCard c={c} w={w} h={h} />
+                    <ComponentCard c={c} w={w} h={h} play={false} />
                   )}
                 </div>
               </div>
@@ -194,11 +212,18 @@ const SHRINK_AT = 300 + 3 * PER_AI_MS, LOGOS_AT = 150, OUT_AT = SHRINK_AT + 3400
 const assistantAt = (t: number) => Math.max(0, Math.min(ASSISTANTS.length - 1, Math.floor((t - 300) / PER_AI_MS)));
 function assistLayout(VW: number, VH: number, mobile: boolean) {
   const tile = mobile ? 56 : 72;
-  const block = tile + 32 + 64 + 32 + 52;
-  const y0 = Math.max(16, (VH - block) / 2 - 10);
-  const textY = y0 + tile + 32;
-  const pillY = textY + 64 + 32;
-  return { tile, y0, textY, pillY, chatY: textY };
+  // Sube lo que ocupan las barras de arriba, para centrar respecto a toda la pantalla
+  const lift = mobile ? 64 : 72;
+  // Primero: logotipo + chat, centrados como grupo
+  const blockA = tile + 32 + 112;
+  const logoY = Math.max(16, (VH - blockA) / 2 - lift);
+  const chatY = logoY + tile + 32;
+  // Después: la frase de MCP + la pastilla, centradas como grupo
+  const phraseH = mobile ? 96 : 104;
+  const blockB = phraseH + 32 + 52;
+  const phraseY = Math.max(16, (VH - blockB) / 2 - lift);
+  const pillY = phraseY + phraseH + 32;
+  return { tile, logoY, chatY, phraseH, phraseY, pillY };
 }
 
 function PasteScene({ t, VW, VH, mobile, username }: { t: number; VW: number; VH: number; mobile: boolean; username: string }) {
@@ -365,7 +390,7 @@ function PasteChat({ t, phrase, sending }: { t: number; phrase: string; sending:
           </Rise>
         )}
       </div>
-      <ChatFooter label="Tu IA" sending={sending} />
+      <ChatFooter sending={sending} />
     </div>
   );
 }
@@ -378,17 +403,16 @@ function AssistChat({ t }: { t: number }) {
         Escríbele a
         <Fade id={name}><span className="text-black dark:text-white">{name}</span></Fade>
       </div>
-      <ChatFooter label={<Fade id={name}>{name}</Fade>} />
+      <ChatFooter />
     </div>
   );
 }
 
-function ChatFooter({ label, sending }: { label: React.ReactNode; sending?: boolean }) {
+function ChatFooter({ sending }: { sending?: boolean }) {
   return (
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-2">
         <span className="h-8 w-8 rounded-full border border-black/10 dark:border-white/15 flex items-center justify-center text-black dark:text-white"><Plus size={16} /></span>
-        <span className="h-8 px-3 rounded-full bg-white dark:bg-white/10 border border-black/[0.06] dark:border-white/10 flex items-center text-[13px] text-black dark:text-white overflow-hidden">{label}</span>
       </div>
       <motion.span
         className="h-9 w-9 rounded-full bg-black dark:bg-white text-white dark:text-black flex items-center justify-center"
@@ -411,16 +435,15 @@ const LOGOS = [
 function AssistantsScene({ t, VW, VH, mobile }: { t: number; VW: number; VH: number; mobile: boolean }) {
   const A = assistLayout(VW, VH, mobile);
   const showLogos = t >= LOGOS_AT && t < OUT_AT;
-  const gap = mobile ? 28 : 48;
 
   return (
     <motion.div className="absolute inset-0" exit={{ opacity: 0 }}>
       <AnimatePresence>
         {showLogos && (
-          <motion.div key="logos" className="absolute inset-x-0" style={{ top: A.y0 }} exit={{ opacity: 0, y: -16, transition: { duration: 0.35 } }}>
+          <motion.div key="logos" className="absolute inset-0" exit={{ opacity: 0, transition: { duration: 0.35 } }}>
             {t < SHRINK_AT ? (
               /* Un logotipo a la vez: el de la IA a la que le escribe el chat, cambia con fade */
-              <div className="relative mx-auto" style={{ width: A.tile, height: A.tile }}>
+              <div className="absolute" style={{ left: (VW - A.tile) / 2, top: A.logoY, width: A.tile, height: A.tile }}>
                 <AnimatePresence initial={false}>
                   <motion.img
                     key={LOGOS[assistantAt(t)].name}
@@ -435,26 +458,11 @@ function AssistantsScene({ t, VW, VH, mobile }: { t: number; VW: number; VH: num
                   />
                 </AnimatePresence>
               </div>
-            ) : (
-              /* Ya conectado por MCP: los tres juntos */
-              <div className="flex justify-center" style={{ gap }}>
-                {LOGOS.map((l, i) => (
-                  <motion.img
-                    key={l.name}
-                    src={l.src}
-                    alt={l.name}
-                    className="brightness-0 dark:invert"
-                    style={{ width: A.tile, height: A.tile }}
-                    initial={{ opacity: l.name === LOGOS[LOGOS.length - 1].name ? 1 : 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.45, delay: i * 0.08 }}
-                  />
-                ))}
-              </div>
-            )}
-            {t >= SHRINK_AT + 200 && <div className="mt-7 overflow-hidden px-6">
+            ) : null}
+            {/* Ya conectado por MCP: solo la frase, en grande, donde estaba el logotipo */}
+            {t >= SHRINK_AT + 200 && <div className="absolute inset-x-0 px-6 flex items-center justify-center" style={{ top: A.phraseY, height: A.phraseH }}>
               <motion.p
-                className={`mx-auto max-w-[520px] text-center ${mobile ? "text-[19px]" : "text-[24px]"} leading-snug tracking-tight text-neutral-950 dark:text-white`}
+                className={`mx-auto max-w-[760px] text-center ${mobile ? "text-[28px]" : "text-[44px]"} leading-[1.1] tracking-tight text-neutral-950 dark:text-white text-balance`}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.5 }}

@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Home, LayoutDashboard, Palette, Blocks, LayoutTemplate, Bell, Settings, Gift, Plus, PanelLeft, ArrowRight } from "lucide-react";
 import logoImg from "@/assets/logo.webp";
-import AiScenes from "@/components/onboarding/AiScenes";
+import AiScenes, { preloadAiAssets } from "@/components/onboarding/AiScenes";
 import { useTheme } from "@/contexts/ThemeContext";
 
 /**
@@ -64,18 +64,24 @@ type Props = {
   onNext: () => void;
   /** Jump to a scene from its bar. */
   onJump: (stage: number) => void;
+  /** False while it waits mounted in the background (during Contacto), so it is ready when it starts. */
+  active: boolean;
 };
 
-export default function OnboardingTour({ stage, name, fullName, username, onNext, onJump }: Props) {
+export default function OnboardingTour({ stage, name, fullName, username, onNext, onJump, active }: Props) {
   const showApp = stage >= 1 && stage <= 3;
   const showAi = stage >= 4;
   const section: Section = NAV[Math.max(0, Math.min(2, stage - 1))].key;
 
   useEffect(() => {
+    if (!active) return;
     const t = window.setTimeout(onNext, stage === 0 ? INTRO_MS : SCENE_MS[stage]);
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stage]);
+  }, [stage, active]);
+
+  // While it waits in the background, fetch what the later scenes show (posters, logos, the chosen video).
+  useEffect(() => { preloadAiAssets(); }, []);
 
   return (
     <div className="relative flex flex-col h-[calc(100dvh-68px)] overflow-hidden">
@@ -108,9 +114,11 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
               ))}
             </div>
           )}
+          {/* Alto fijo (título y subtítulo de hasta dos líneas): la app de abajo nunca se mueve */}
+          <div className={stage > 0 && COPY[stage].title ? "relative h-[136px] sm:h-[120px]" : ""}>
           <AnimatePresence mode="wait">
             {stage === 0 ? (
-              <motion.div key="intro" exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.3 }}>
+              !active ? null : <motion.div key="intro" exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.3 }}>
                 <motion.p
                   className="text-3xl sm:text-5xl font-normal tracking-tight text-neutral-950 dark:text-white leading-tight"
                   initial={{ opacity: 0, y: 16 }}
@@ -147,7 +155,7 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
               </motion.div>
             )}
           </AnimatePresence>
-
+          </div>
         </div>
       </div>
 

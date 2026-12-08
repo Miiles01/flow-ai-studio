@@ -255,7 +255,7 @@ const Onboarding = () => {
   const canGoBack = index > 0 && step !== "listo";
 
   return (
-    <div className="min-h-[100dvh] bg-white dark:bg-[#0f0f11] flex flex-col text-neutral-950 dark:text-white overflow-x-hidden">
+    <div className="relative min-h-[100dvh] bg-white dark:bg-[#0f0f11] flex flex-col text-neutral-950 dark:text-white overflow-x-hidden">
       <div className="flex-none flex items-center justify-between px-4 sm:px-6 h-[68px]">
         {canGoBack ? (
           <button
@@ -279,17 +279,25 @@ const Onboarding = () => {
         )}
       </div>
 
-      {tourStage >= 0 ? (
-        // The tour stays mounted between its scenes so the app mock moves instead of reloading.
-        <OnboardingTour
-          stage={tourStage}
-          name={firstName}
-          fullName={name.trim()}
-          username={username.trim()}
-          onNext={next}
-          onJump={(i) => go(steps.indexOf(`tour-${i}` as Step))}
-        />
-      ) : (
+      {/* The tour mounts in the background from Contacto (hidden) so its app, images and video are
+          ready when it starts; it stays mounted between scenes so the app mock moves instead of reloading. */}
+      {index >= steps.indexOf("contacto") && step !== "afiliados" && step !== "listo" && (
+        <div
+          className={tourStage >= 0 ? "" : "invisible pointer-events-none absolute inset-x-0 top-[68px] -z-10"}
+          aria-hidden={tourStage < 0}
+        >
+          <OnboardingTour
+            stage={Math.max(0, tourStage)}
+            active={tourStage >= 0}
+            name={firstName}
+            fullName={name.trim()}
+            username={username.trim()}
+            onNext={next}
+            onJump={(i) => go(steps.indexOf(`tour-${i}` as Step))}
+          />
+        </div>
+      )}
+      {tourStage < 0 && (
         <div className="flex-1 flex items-center justify-center p-4 sm:p-6 pb-16">
           <div className="w-full max-w-2xl">
             <AnimatePresence mode="wait" custom={dir}>
