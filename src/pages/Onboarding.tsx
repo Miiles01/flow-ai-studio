@@ -490,7 +490,7 @@ const Onboarding = () => {
                       </button>
                     </div>
                     <p className="text-xs text-neutral-600 dark:text-white/60">Ya está activo. Lo encuentras siempre en Afiliados, en el menú.</p>
-                    <Button onClick={next} className="rounded-full px-9 text-sm font-medium h-11">Continuar</Button>
+                    <Button onClick={next} className="rounded-full px-9 text-sm font-medium h-11">Terminar</Button>
                   </div>
                 )}
 

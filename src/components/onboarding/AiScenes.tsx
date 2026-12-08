@@ -215,7 +215,7 @@ const assistantAt = (t: number) => Math.max(0, Math.min(ASSISTANTS.length - 1, M
 function assistLayout(VW: number, VH: number, mobile: boolean) {
   const tile = mobile ? 56 : 72;
   // Sube lo que ocupan las barras de arriba, para centrar respecto a toda la pantalla
-  const lift = mobile ? 64 : 72;
+  const lift = mobile ? 80 : 108;
   // Primero: logotipo + chat, centrados como grupo
   const blockA = tile + 32 + 112;
   const logoY = Math.max(16, (VH - blockA) / 2 - lift);
@@ -225,7 +225,7 @@ function assistLayout(VW: number, VH: number, mobile: boolean) {
   const blockB = phraseH + 32 + 52;
   const phraseY = Math.max(16, (VH - blockB) / 2 - lift);
   const pillY = phraseY + phraseH + 32;
-  return { tile, logoY, chatY, phraseH, phraseY, pillY };
+  return { tile, lift, logoY, chatY, phraseH, phraseY, pillY };
 }
 
 function PasteScene({ t, VW, VH, mobile, username }: { t: number; VW: number; VH: number; mobile: boolean; username: string }) {
@@ -530,7 +530,8 @@ function AssistantsScene({ t, VW, VH, mobile }: { t: number; VW: number; VH: num
       </AnimatePresence>
 
       {t >= FINAL_AT && (
-        <div className="absolute inset-x-0 text-center px-6" style={{ top: VH / 2 - (mobile ? 90 : 80) }}>
+        /* Centrado de verdad: flex sobre toda el área, compensando el espacio de las barras de arriba */
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6" data-final style={{ transform: `translateY(${-A.lift}px)` }}>
           <motion.p
             className={`${mobile ? "text-[30px]" : "text-5xl"} font-normal tracking-tight text-neutral-950 dark:text-white leading-tight`}
             initial={{ opacity: 0, y: 16 }}
