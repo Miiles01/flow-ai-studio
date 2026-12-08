@@ -5,6 +5,7 @@ import { ShieldCheck, Loader2, AlertCircle, Check, X } from "lucide-react";
 import logotipoSvg from "@/assets/miiles/logotipo.svg";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import MiilesStar from "@/components/MiilesStar";
 
 export default function OAuthConsent() {
   const [params] = useSearchParams();
@@ -12,6 +13,7 @@ export default function OAuthConsent() {
   const [details, setDetails] = useState<OAuthAuthorizationDetails | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [connected, setConnected] = useState(false);
   useEffect(() => {
     let active = true;
     setError(""); setDetails(null);
@@ -42,18 +44,31 @@ export default function OAuthConsent() {
     try {
       const { data, error } = approve ? await supabase.auth.oauth.approveAuthorization(authorizationId) : await supabase.auth.oauth.denyAuthorization(authorizationId);
       if (error || !data?.redirect_url) throw new Error("No redirect");
-      window.location.assign(data.redirect_url);
+      if (!approve) { window.location.assign(data.redirect_url); return; }
+      setConnected(true);
+      const url = data.redirect_url;
+      window.setTimeout(() => window.location.assign(url), 1600);
     } catch { setError("No pudimos completar tu decisión. Intenta nuevamente."); setBusy(false); }
   }
 
   return <main className="min-h-screen bg-muted/40 px-5 py-12 text-foreground flex flex-col items-center justify-center gap-8">
     <img src={logotipoSvg} alt="miiles" className="h-7" />
     <section className="w-full max-w-md rounded-[24px] bg-card text-card-foreground shadow-md border border-border p-8 space-y-6">
-      {details ? <>
+      {connected ? <div className="flex flex-col items-center text-center gap-5 py-4 animate-in fade-in zoom-in-95 duration-500">
+        <div className="relative h-20 w-20">
+          <span className="absolute inset-0 rounded-full bg-miiles-pink/40 animate-ping" />
+          <div className="relative h-20 w-20 rounded-full bg-foreground text-background flex items-center justify-center"><MiilesStar className="h-9 w-9" /></div>
+        </div>
+        <div className="space-y-2">
+          <h1 className="text-2xl font-normal break-words">¡Listo, {details?.client.name || "tu agente"} ya está conectado!</h1>
+          <p className="text-sm font-light text-muted-foreground">Ya puede usar tus plantillas y páginas de Miiles. Te estamos regresando a tu agente…</p>
+        </div>
+        <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
+      </div> : details ? <>
         <div className="flex flex-col items-center text-center gap-4">
           <div className="h-14 w-14 rounded-full bg-muted flex items-center justify-center"><ShieldCheck className="h-7 w-7 text-foreground" /></div>
           <div className="space-y-2">
-            <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Conexión con agentes</p>
+            <p className="text-xs text-muted-foreground">Conexión con agentes</p>
             <h1 className="text-2xl font-normal break-words">Conectar {details.client.name || "tu agente"}</h1>
             <p className="text-sm font-light text-muted-foreground">Este agente podrá usar las plantillas de Miiles y crear, guardar y publicar tus páginas en wearemiiles.com.</p>
           </div>
