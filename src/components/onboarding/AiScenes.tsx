@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { Copy, Check, ArrowUp, Plus, FileCode2, Loader2, Heart, MessageCircle, Send } from "lucide-react";
+import { Copy, Check, ArrowUp, Plus, FileCode2, Loader2, Heart, MessageCircle, Send, Plug } from "lucide-react";
 import { STUDIO_COMPONENTS } from "@/lib/studioComponents";
 import { pickLang } from "@/i18n";
 
@@ -10,7 +10,10 @@ import { pickLang } from "@/i18n";
  *  4 · Elige una animación: componentes reales pasan en un cover flow, se detiene y el cursor elige el del centro.
  *  5 · Pégala en tu IA: la elegida queda arriba, sube un chat, se escribe la frase, se copia
  *      el prompt de la tarjeta, se pega, la IA trabaja y la animación queda en un video.
- *  6 · El chat pasa por Claude, ChatGPT y Gemini, se va y queda el mensaje final.
+ *  6 · El chat pasa por Claude, ChatGPT y Gemini, se encoge (como el Macbar) y arriba salen
+ *      sus logotipos con «Conéctalo a través de MCP…»; al final queda el mensaje de cierre.
+ * El chat es una sola caja que vive entre las escenas 5 y 6: cambia de tamaño y redondeo con
+ * la curva del Macbar y su contenido sube desde el borde recortado, sin deformarse.
  * Se dibuja en un lienzo fijo (1100 px o 390 px) escalado, para que el cursor caiga exacto.
  */
 
@@ -84,9 +87,10 @@ export default function AiScenes({ stage, username }: { stage: number; username:
         <div className="relative" style={{ width: VW, height: VH, transform: `scale(${scale})`, transformOrigin: "top left" }}>
           <LayoutGroup>
             {stage === 4 && <PickScene t={t} VW={VW} mobile={mobile} />}
-            {stage === 5 && <PasteScene t={t} VW={VW} VH={VH} mobile={mobile} phrase={phrase} username={username} />}
+            {stage === 5 && <PasteScene t={t} VW={VW} VH={VH} mobile={mobile} username={username} />}
             {stage === 6 && <AssistantsScene t={t} VW={VW} VH={VH} mobile={mobile} />}
           </LayoutGroup>
+          {(stage === 5 || stage === 6) && <ChatBox stage={stage} t={t} VW={VW} VH={VH} mobile={mobile} phrase={phrase} />}
         </div>
       )}
     </div>
@@ -192,43 +196,54 @@ function PickScene({ t, VW, mobile }: { t: number; VW: number; mobile: boolean }
   );
 }
 
-/* 5 · Pégala en tu IA */
-function PasteScene({ t, VW, VH, mobile, phrase, username }: { t: number; VW: number; VH: number; mobile: boolean; phrase: string; username: string }) {
-  const pasted = t >= 5000;
-  const sent = t >= 6200;
-  const done = t >= 8600;
+/* La curva del Macbar (MorphNavbar): la caja cambia de tamaño y redondeo; el contenido sube recortado. */
+const MORPH = "cubic-bezier(0.4, 0, 0.2, 1)";
+const RISE = [0.65, 0, 0, 1] as const;
+
+/* 5 · Pégala en tu IA: medidas compartidas por la escena (tarjeta, cursor) y el chat */
+const PASTED_AT = 5000, SENT_AT = 6200, DONE_AT = 8600;
+function pasteLayout(t: number, VW: number, VH: number, mobile: boolean) {
+  const pasted = t >= PASTED_AT, sent = t >= SENT_AT;
+  const w = mobile ? VW - 24 : 680;
+  const h = pasted && !sent ? 158 : 112;
+  const x = (VW - w) / 2;
+  const top = VH - 16 - h;
+  const cardH = Math.max(160, Math.min(mobile ? 240 : 300, VH - 16 - 158 - 40));
+  const cardW = Math.round((cardH * 9) / 16);
+  return { x, top, w, h, cardH, cardW, cardX: (VW - cardW) / 2, cardY: 12 };
+}
+
+/* 6 · Medidas de la escena final: logotipos, texto MCP y el chat ya pequeño, centrados */
+const SHRINK_AT = 2700, LOGOS_AT = 2900, OUT_AT = 6200, FINAL_AT = 6500;
+function assistLayout(VW: number, VH: number, mobile: boolean) {
+  const tile = mobile ? 76 : 104;
+  const block = tile + 26 + 28 + (mobile ? 64 : 64) + 32 + 52;
+  const y0 = Math.max(16, (VH - block) / 2 - 10);
+  const textY = y0 + tile + 26 + 28;
+  const pillY = textY + 64 + 32;
+  return { tile, y0, textY, pillY };
+}
+
+function PasteScene({ t, VW, VH, mobile, username }: { t: number; VW: number; VH: number; mobile: boolean; username: string }) {
+  const L = pasteLayout(t, VW, VH, mobile);
+  const done = t >= DONE_AT;
   const copied = t >= 3700;
   const hoverCard = t >= 3100 && t < 4400;
 
-  const inputW = mobile ? VW - 24 : 680;
-  const inputH = pasted && !sent ? 158 : 112;
-  const inputX = (VW - inputW) / 2;
-  const inputTop = VH - 16 - inputH;
-
-  const cardH = Math.max(160, Math.min(mobile ? 240 : 300, inputTop - 40));
-  const cardW = Math.round((cardH * 9) / 16);
-  const cardX = (VW - cardW) / 2;
-  const cardY = 12;
-
-  const typed = phrase.slice(0, Math.max(0, Math.min(phrase.length, Math.floor((t - 900) / 45))));
-  const typing = t >= 900 && t < 900 + phrase.length * 45 + 300;
-
   let target = { x: VW - 40, y: VH - 40 };
-  if (t >= 2600) target = { x: cardX + cardW / 2, y: cardY + cardH / 2 };
-  if (t >= 4200) target = { x: inputX + inputW / 2, y: inputTop + 44 };
-  if (t >= 5600) target = { x: inputX + inputW - 34, y: inputTop + inputH - 30 };
+  if (t >= 2600) target = { x: L.cardX + L.cardW / 2, y: L.cardY + L.cardH / 2 };
+  if (t >= 4200) target = { x: L.x + L.w / 2, y: L.top + 44 };
+  if (t >= 5600) target = { x: L.x + L.w - 34, y: L.top + L.h - 30 };
   const pressing = (t >= 3600 && t < 3800) || (t >= 4900 && t < 5100) || (t >= 6100 && t < 6300);
-
-  const status = t < 7000 ? "Leyendo el componente" : t < 7700 ? "Creando la composición" : "Integrándola en tu video";
 
   return (
     <motion.div className="absolute inset-0" initial={{ opacity: 1 }} exit={{ opacity: 0 }}>
       {/* La elegida, arriba; al terminar, ya dentro de un video */}
-      <div className="absolute" style={{ left: cardX, top: cardY, width: cardW, height: cardH }}>
+      <div className="absolute" style={{ left: L.cardX, top: L.cardY, width: L.cardW, height: L.cardH }}>
         <AnimatePresence mode="wait">
           {!done ? (
             <motion.div key="card" layoutId="picked-card" className="relative" exit={{ opacity: 0, scale: 0.96 }}>
-              <ComponentCard c={chosen} w={cardW} h={cardH} />
+              <ComponentCard c={chosen} w={L.cardW} h={L.cardH} />
               <AnimatePresence>
                 {hoverCard && (
                   <motion.span
@@ -247,7 +262,7 @@ function PasteScene({ t, VW, VH, mobile, phrase, username }: { t: number; VW: nu
             <motion.div
               key="reel"
               className="relative overflow-hidden rounded-[22px] bg-white ring-1 ring-black/10 dark:ring-white/15"
-              style={{ width: cardW, height: cardH }}
+              style={{ width: L.cardW, height: L.cardH }}
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, ease: EASE }}
@@ -265,63 +280,119 @@ function PasteScene({ t, VW, VH, mobile, phrase, username }: { t: number; VW: nu
           )}
         </AnimatePresence>
       </div>
-
-      {/* Chat de tu IA */}
-      <motion.div
-        layoutId="chat-input"
-        className="absolute rounded-[24px] border border-black/[0.08] dark:border-white/10 bg-[#F7F7F8] dark:bg-white/[0.06] px-4 pt-3 pb-2.5 flex flex-col"
-        style={{ left: inputX, top: inputTop, width: inputW, height: inputH }}
-        initial={{ opacity: 0, y: 60 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: EASE, delay: 0.3 }}
-      >
-        <div className="flex-1 min-h-0">
-          {!sent ? (
-            <>
-              <AnimatePresence>
-                {pasted && (
-                  <motion.div
-                    className="mb-2 inline-flex items-center gap-2.5 rounded-xl bg-white dark:bg-white/10 border border-black/[0.06] dark:border-white/10 px-3 py-2"
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.25 }}
-                  >
-                    <FileCode2 size={18} className="text-black dark:text-white" strokeWidth={1.6} />
-                    <span className="leading-tight">
-                      <span className="block text-[13px] font-medium text-black dark:text-white">{chosenFile}</span>
-                      <span className="block text-[11px] text-neutral-500 dark:text-white/50">Prompt de Miiles · 182 líneas</span>
-                    </span>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-              <p className={`text-[15px] ${typed ? "text-black dark:text-white" : "text-neutral-400 dark:text-white/40"}`}>
-                {typed || "Escríbele a tu IA"}
-                {typing && <span className="ml-0.5 inline-block h-4 w-px translate-y-0.5 bg-black animate-pulse" />}
-              </p>
-            </>
-          ) : (
-            <div className="flex items-center gap-2 pt-1 text-[15px]">
-              {done ? <Check size={16} className="text-black dark:text-white" /> : <Loader2 size={16} className="animate-spin text-neutral-500 dark:text-white/50" />}
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={done ? "done" : status}
-                  className={done ? "text-black dark:text-white" : "text-neutral-500 dark:text-white/50"}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  {done ? `Listo, ${chosen.title} ya está en tu video` : status}
-                </motion.span>
-              </AnimatePresence>
-            </div>
-          )}
-        </div>
-        <ChatFooter label="Tu IA" sending={t >= 6100 && t < 6300} />
-      </motion.div>
-
       <Cursor x={target.x} y={target.y} show={t >= 2400 && t < 6500} press={pressing} />
     </motion.div>
+  );
+}
+
+/* Contenido que sube desde el borde recortado, como las opciones del Macbar */
+function Rise({ id, children, className = "" }: { id: string; children: React.ReactNode; className?: string }) {
+  return (
+    <div className={`overflow-hidden ${className}`}>
+      <motion.div key={id} initial={{ y: "110%" }} animate={{ y: "0%" }} transition={{ duration: 0.6, ease: RISE }}>
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+/* El chat: una sola caja para las escenas 5 y 6 */
+function ChatBox({ stage, t, VW, VH, mobile, phrase }: { stage: number; t: number; VW: number; VH: number; mobile: boolean; phrase: string }) {
+  let x: number, y: number, w: number, h: number, radius = 24;
+  let mode: "paste" | "assist" | "mcp" = "paste";
+  if (stage === 5) {
+    const L = pasteLayout(t, VW, VH, mobile);
+    ({ x, w, h } = L); y = L.top;
+  } else {
+    const A = assistLayout(VW, VH, mobile);
+    if (t < SHRINK_AT) {
+      mode = "assist";
+      w = mobile ? VW - 24 : 680; h = 112; x = (VW - w) / 2; y = VH / 2 - h / 2 - 20;
+    } else {
+      mode = "mcp";
+      w = mobile ? 190 : 210; h = 52; x = (VW - w) / 2; y = A.pillY; radius = 26;
+    }
+  }
+  const gone = stage === 6 && t >= OUT_AT;
+  const sending = stage === 5 && t >= 6100 && t < 6300;
+
+  return (
+    <motion.div
+      className="absolute z-10 border border-black/[0.08] dark:border-white/10 bg-[#F7F7F8] dark:bg-[#1A1A1D] overflow-hidden"
+      style={{
+        left: x, top: y, width: w, height: h, borderRadius: radius,
+        transition: `left 500ms ${MORPH}, top 500ms ${MORPH}, width 500ms ${MORPH}, height 500ms ${MORPH}, border-radius 500ms ${MORPH}`,
+      }}
+      initial={{ opacity: 0, y: 60 }}
+      animate={{ opacity: gone ? 0 : 1, y: gone ? 24 : 0 }}
+      transition={{ duration: 0.6, ease: EASE, delay: gone ? 0 : 0.3 }}
+    >
+      {mode === "paste" && <PasteChat t={t} phrase={phrase} sending={sending} />}
+      {mode === "assist" && <AssistChat t={t} />}
+      {mode === "mcp" && (
+        <Rise id="mcp" className="h-full">
+          <div className="h-[50px] flex items-center justify-center gap-2 text-[14px] font-medium text-black dark:text-white">
+            <Plug size={16} strokeWidth={1.8} /> Conectado por MCP
+          </div>
+        </Rise>
+      )}
+    </motion.div>
+  );
+}
+
+function PasteChat({ t, phrase, sending }: { t: number; phrase: string; sending: boolean }) {
+  const pasted = t >= PASTED_AT, sent = t >= SENT_AT, done = t >= DONE_AT;
+  const typed = phrase.slice(0, Math.max(0, Math.min(phrase.length, Math.floor((t - 900) / 45))));
+  const typing = t >= 900 && t < 900 + phrase.length * 45 + 300;
+  const status = t < 7000 ? "Leyendo el componente" : t < 7700 ? "Creando la composición" : "Integrándola en tu video";
+  return (
+    <div className="h-full px-4 pt-3 pb-2.5 flex flex-col">
+      <div className="flex-1 min-h-0">
+        {!sent ? (
+          <>
+            {pasted && (
+              <Rise id="chip" className="mb-2">
+                <div className="inline-flex items-center gap-2.5 rounded-xl bg-white dark:bg-white/10 border border-black/[0.06] dark:border-white/10 px-3 py-2">
+                  <FileCode2 size={18} className="text-black dark:text-white" strokeWidth={1.6} />
+                  <span className="leading-tight">
+                    <span className="block text-[13px] font-medium text-black dark:text-white">{chosenFile}</span>
+                    <span className="block text-[11px] text-neutral-500 dark:text-white/50">Prompt de Miiles · 182 líneas</span>
+                  </span>
+                </div>
+              </Rise>
+            )}
+            <p className={`text-[15px] ${typed ? "text-black dark:text-white" : "text-neutral-400 dark:text-white/40"}`}>
+              {typed || "Escríbele a tu IA"}
+              {typing && <span className="ml-0.5 inline-block h-4 w-px translate-y-0.5 bg-black dark:bg-white animate-pulse" />}
+            </p>
+          </>
+        ) : (
+          <Rise id={done ? "done" : status}>
+            <div className="flex items-center gap-2 pt-1 text-[15px]">
+              {done ? <Check size={16} className="text-black dark:text-white" /> : <Loader2 size={16} className="animate-spin text-neutral-500 dark:text-white/50" />}
+              <span className={done ? "text-black dark:text-white" : "text-neutral-500 dark:text-white/50"}>
+                {done ? `Listo, ${chosen.title} ya está en tu video` : status}
+              </span>
+            </div>
+          </Rise>
+        )}
+      </div>
+      <ChatFooter label="Tu IA" sending={sending} />
+    </div>
+  );
+}
+
+function AssistChat({ t }: { t: number }) {
+  const idx = Math.max(0, Math.min(ASSISTANTS.length - 1, Math.floor((t - 300) / 800)));
+  const name = ASSISTANTS[idx];
+  return (
+    <div className="h-full px-4 pt-3 pb-2.5 flex flex-col">
+      <div className="flex-1 flex gap-1 text-[15px] text-neutral-400 dark:text-white/40">
+        Escríbele a
+        <Rise id={name}><span className="text-black dark:text-white">{name}</span></Rise>
+      </div>
+      <ChatFooter label={<Rise id={name}>{name}</Rise>} />
+    </div>
   );
 }
 
@@ -343,47 +414,55 @@ function ChatFooter({ label, sending }: { label: React.ReactNode; sending?: bool
   );
 }
 
-/* 6 · Con la IA que ya usas */
+/* 6 · Con la IA que ya usas: el chat se encoge y salen los logotipos, luego el cierre */
+const LOGOS = [
+  { name: "Claude", src: "/logos/claude.svg" },
+  { name: "ChatGPT", src: "/logos/chatgpt.svg" },
+  { name: "Gemini", src: "/logos/gemini.svg" },
+];
+
 function AssistantsScene({ t, VW, VH, mobile }: { t: number; VW: number; VH: number; mobile: boolean }) {
-  const idx = Math.max(0, Math.min(ASSISTANTS.length - 1, Math.floor((t - 300) / 1100)));
-  const name = ASSISTANTS[idx];
-  const gone = t >= 3700;
-  const inputW = mobile ? VW - 24 : 680;
-  const inputH = 112;
+  const A = assistLayout(VW, VH, mobile);
+  const showLogos = t >= LOGOS_AT && t < OUT_AT;
+  const gap = mobile ? 18 : 32;
 
   return (
     <motion.div className="absolute inset-0" exit={{ opacity: 0 }}>
       <AnimatePresence>
-        {!gone && (
-          <motion.div
-            layoutId="chat-input"
-            className="absolute rounded-[24px] border border-black/[0.08] dark:border-white/10 bg-[#F7F7F8] dark:bg-white/[0.06] px-4 pt-3 pb-2.5 flex flex-col"
-            style={{ left: (VW - inputW) / 2, top: VH / 2 - inputH / 2 - 30, width: inputW, height: inputH }}
-            exit={{ opacity: 0, y: 40, transition: { duration: 0.45, ease: EASE } }}
-            transition={{ duration: 0.7, ease: EASE }}
-          >
-            <p className="flex-1 text-[15px] text-neutral-400 dark:text-white/40 flex gap-1 overflow-hidden">
-              Escríbele a
-              <AnimatePresence mode="wait">
-                <motion.span key={name} className="text-black dark:text-white" initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }} transition={{ duration: 0.3 }}>
-                  {name}
-                </motion.span>
-              </AnimatePresence>
-            </p>
-            <ChatFooter
-              label={
-                <AnimatePresence mode="wait">
-                  <motion.span key={name} initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -12, opacity: 0 }} transition={{ duration: 0.3 }}>
-                    {name}
-                  </motion.span>
-                </AnimatePresence>
-              }
-            />
+        {showLogos && (
+          <motion.div key="logos" className="absolute inset-x-0" style={{ top: A.y0 }} exit={{ opacity: 0, y: -16, transition: { duration: 0.35 } }}>
+            <div className="flex justify-center" style={{ gap }}>
+              {LOGOS.map((l, i) => (
+                <div key={l.name} className="overflow-hidden" style={{ width: A.tile, height: A.tile + 26 }}>
+                  <motion.div
+                    initial={{ y: "110%" }}
+                    animate={{ y: "0%" }}
+                    transition={{ duration: 0.6, ease: RISE, delay: i * 0.08 }}
+                    className="flex flex-col items-center"
+                  >
+                    <span className="flex items-center justify-center rounded-[24px] bg-white ring-1 ring-black/[0.08] dark:ring-white/15" style={{ width: A.tile, height: A.tile }}>
+                      <img src={l.src} alt={l.name} className="w-1/2 h-1/2" />
+                    </span>
+                    <span className="mt-2 text-[13px] text-black dark:text-white">{l.name}</span>
+                  </motion.div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-7 overflow-hidden px-6">
+              <motion.p
+                className={`mx-auto max-w-[520px] text-center ${mobile ? "text-[19px]" : "text-[24px]"} leading-snug tracking-tight text-neutral-950 dark:text-white`}
+                initial={{ y: "110%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 0.6, ease: RISE, delay: 0.3 }}
+              >
+                Conéctalo a través de MCP a cualquiera de tus IAs favoritas
+              </motion.p>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {t >= 3900 && (
+      {t >= FINAL_AT && (
         <div className="absolute inset-x-0 text-center px-6" style={{ top: VH / 2 - (mobile ? 90 : 80) }}>
           <motion.p
             className={`${mobile ? "text-[30px]" : "text-5xl"} font-normal tracking-tight text-neutral-950 dark:text-white leading-tight`}

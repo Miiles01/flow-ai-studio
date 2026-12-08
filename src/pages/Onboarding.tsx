@@ -287,6 +287,7 @@ const Onboarding = () => {
           fullName={name.trim()}
           username={username.trim()}
           onNext={next}
+          onJump={(i) => go(steps.indexOf(`tour-${i}` as Step))}
         />
       ) : (
         <div className="flex-1 flex items-center justify-center p-4 sm:p-6 pb-16">

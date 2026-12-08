@@ -18,7 +18,7 @@ export const TOUR_STAGES = 7;
 /** The intro plays its words and then opens the app on its own. */
 const INTRO_MS = 2800;
 /** Each scene stays long enough to read its title and line; Tableros only flashes by. */
-const SCENE_MS: Record<number, number> = { 1: 7000, 2: 3500, 3: 7000, 4: 6000, 5: 10500, 6: 6500 };
+const SCENE_MS: Record<number, number> = { 1: 7000, 2: 3500, 3: 7000, 4: 6000, 5: 10500, 6: 9500 };
 const BARS = [1, 2, 3, 4, 5, 6];
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -62,9 +62,11 @@ type Props = {
   fullName: string;
   username: string;
   onNext: () => void;
+  /** Jump to a scene from its bar. */
+  onJump: (stage: number) => void;
 };
 
-export default function OnboardingTour({ stage, name, fullName, username, onNext }: Props) {
+export default function OnboardingTour({ stage, name, fullName, username, onNext, onJump }: Props) {
   const showApp = stage >= 1 && stage <= 3;
   const showAi = stage >= 4;
   const section: Section = NAV[Math.max(0, Math.min(2, stage - 1))].key;
@@ -80,6 +82,31 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
       {/* Texto de arriba: qué estás viendo */}
       <div className={`relative z-10 flex-none px-5 sm:px-8 transition-[padding] duration-700 ${stage > 0 ? "pt-2 sm:pt-6" : "pt-[14vh] sm:pt-[18vh]"}`}>
         <div className="max-w-3xl mx-auto text-center">
+          {/* Barras arriba del texto: se llenan con el tiempo de cada escena y al tocarlas saltas a esa escena */}
+          {stage > 0 && (
+            <div className="mb-4 sm:mb-6 flex justify-center gap-1" aria-label={`Paso ${stage} de ${BARS.length}`}>
+              {BARS.map((i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => onJump(i)}
+                  aria-label={`Ir al paso ${i}`}
+                  aria-current={i === stage ? "step" : undefined}
+                  className="py-2 px-0.5 group"
+                >
+                  <span className="block h-1 w-7 sm:w-12 rounded-full bg-neutral-200 dark:bg-white/15 overflow-hidden group-hover:bg-neutral-300 dark:group-hover:bg-white/25 transition-colors">
+                    <motion.span
+                      key={i === stage ? `run-${stage}` : `still-${i}`}
+                      className="block h-full bg-neutral-950 dark:bg-white rounded-full"
+                      initial={{ width: i < stage ? "100%" : "0%" }}
+                      animate={{ width: i <= stage ? "100%" : "0%" }}
+                      transition={i === stage ? { duration: SCENE_MS[stage] / 1000, ease: "linear" } : { duration: 0 }}
+                    />
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
           <AnimatePresence mode="wait">
             {stage === 0 ? (
               <motion.div key="intro" exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.3 }}>
@@ -95,8 +122,7 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
                   {["crear,", "editar", "y aprender"].map((w, i) => (
                     <span key={w} className="inline-block overflow-hidden py-1">
                       <motion.span
-                        className="inline-block text-4xl sm:text-6xl text-neutral-950 dark:text-white"
-                        style={{ fontFamily: "'WelthCatritz', serif", fontStyle: "italic" }}
+                        className="inline-block text-4xl sm:text-6xl font-normal tracking-tight text-neutral-950 dark:text-white"
                         initial={{ y: "110%" }}
                         animate={{ y: "0%" }}
                         transition={{ delay: 0.45 + i * 0.28, duration: 0.7, ease: [0.625, 0.05, 0, 1] }}
@@ -129,22 +155,6 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
             )}
           </AnimatePresence>
 
-          {/* Tres barras que se llenan con el tiempo de cada escena */}
-          {stage > 0 && (
-            <div className="mt-5 sm:mt-6 flex justify-center gap-1.5" aria-label={`Paso ${stage} de ${BARS.length}`}>
-              {BARS.map((i) => (
-                <span key={i} className="h-1 w-7 sm:w-12 rounded-full bg-neutral-200 dark:bg-white/15 overflow-hidden">
-                  <motion.span
-                    key={i === stage ? `run-${stage}` : `still-${i}`}
-                    className="block h-full bg-neutral-950 dark:bg-white rounded-full"
-                    initial={{ width: i < stage ? "100%" : "0%" }}
-                    animate={{ width: i <= stage ? "100%" : "0%" }}
-                    transition={i === stage ? { duration: SCENE_MS[stage] / 1000, ease: "linear" } : { duration: 0 }}
-                  />
-                </span>
-              ))}
-            </div>
-          )}
         </div>
       </div>
 
@@ -199,7 +209,8 @@ function ScaledApp({ section, fullName, username }: { section: Section; fullName
   return (
     <div
       ref={frame}
-      className="mx-auto max-w-[1180px] h-[calc(100%+40px)] rounded-t-[24px] sm:rounded-t-[32px] border border-b-0 border-black/[0.08] dark:border-white/10 overflow-hidden bg-background dark:bg-[#0f0f11]"
+      className="mx-auto max-w-[1180px] h-[calc(100%+40px)] rounded-t-[24px] sm:rounded-t-[32px] border-solid border-neutral-300 dark:border-white/25 overflow-hidden bg-background dark:bg-[#0f0f11]"
+      style={{ borderWidth: "1.5px 1.5px 0 1.5px" }}
     >
       {scale > 0 && (
         <div style={{ width: VW, height: VH, transform: `scale(${scale})`, transformOrigin: "top left" }} className="relative">
