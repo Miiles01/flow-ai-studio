@@ -289,7 +289,7 @@ const MorphNavbar = ({ isLanding }: MorphNavbarProps) => {
                     {legalLinks.map((link, i) => (
                       <li key={link.href}>
                         <MenuItem open={open} index={socialLinks.length + i + 1}>
-                          <Link to={link.href} onClick={close} className="text-xs font-light text-white/50 hover:text-white/80 transition-colors">
+                          <Link to={link.href} onClick={close} className="text-xs font-light text-white hover:text-white/70 transition-colors">
                             {link.label}
                           </Link>
                         </MenuItem>
