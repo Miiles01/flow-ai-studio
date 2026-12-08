@@ -40,3 +40,4 @@
 - [x] Convertir detalle de Componentes y Escenas en estudio de tres paneles; verificar búsqueda, selección, video, copia, descarga y móvil en ambos temas.
 - [x] Añadir «Reportar un problema» en Ajustes rápidos con formulario traducido y envío privado.
 - [x] Mostrar los reportes en el panel de administración con estado y eliminación; verificar envío y recepción.
+- [ ] Construir la sección pública Documentación para creadores y desarrolladores; pendiente de aprobar el plan.
