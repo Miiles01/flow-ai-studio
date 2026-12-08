@@ -1,0 +1,48 @@
+{
+  "slug": "crear-una-pagina",
+  "audience": "creators",
+  "category": "pages",
+  "title": "Criar uma página",
+  "description": "Escolha um modelo, transforme-o em seu ponto de partida e prepare uma página adaptada ao seu conteúdo.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Os modelos do Miiles servem como base para portfólios, páginas pessoais e outros projetos criativos. O modelo fornece a estrutura inicial; você decide o conteúdo e o visual final."
+    },
+    {
+      "type": "h2",
+      "text": "Escolha um modelo"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Abra o **Studio** no painel do Miiles.",
+        "Percorra a biblioteca e abra um modelo para ver sua composição de desktop.",
+        "Use a prévia para revisar seções, tipografia, imagens e movimento.",
+        "Ao encontrar a base certa, selecione **Usar este modelo**."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Adapte a base"
+    },
+    {
+      "type": "p",
+      "text": "Diga o que deseja mudar: nome, textos, serviços, projetos, fotografias, links e cores. Com um agente conectado, ele pode consultar o modelo e salvar os arquivos da sua própria página."
+    },
+    {
+      "type": "note",
+      "title": "Conectar não é publicar",
+      "text": "Preparar uma conexão ou ver uma prévia não significa que o agente esteja conectado nem que a página esteja na internet. Autorização e publicação são etapas separadas."
+    },
+    {
+      "type": "h2",
+      "text": "Revise antes de publicar"
+    },
+    {
+      "type": "p",
+      "text": "Confira se os links funcionam, se as imagens aparecem corretamente e se o texto representa o que deseja compartilhar. Depois siga [Publicar e compartilhar](/docs/publicar-y-compartir)."
+    }
+  ]
+}

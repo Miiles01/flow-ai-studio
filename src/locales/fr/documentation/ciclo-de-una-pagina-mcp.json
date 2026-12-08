@@ -1,0 +1,58 @@
+{
+  "slug": "ciclo-de-una-pagina-mcp",
+  "audience": "developers",
+  "category": "mcp-reference",
+  "title": "Cycle d’une page via MCP",
+  "description": "Du premier enregistrement à la publication : fichiers, identifiants et confirmations.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Une page créée via MCP suit un cycle simple : préparer les fichiers, enregistrer un brouillon, vérifier et publier. La dépublication conserve le contenu pour de futures révisions."
+    },
+    {
+      "type": "h2",
+      "text": "Enregistrez un brouillon"
+    },
+    {
+      "type": "p",
+      "text": "L’outil **save_page_files** reçoit des chemins relatifs et du contenu. Les fichiers texte utilisent utf8 ; les images et polices binaires sont envoyées en base64."
+    },
+    {
+      "type": "code",
+      "language": "json",
+      "text": "{\n  \"title\": \"Mon portfolio\",\n  \"page_slug\": \"\",\n  \"files\": [\n    {\n      \"path\": \"index.html\",\n      \"content\": \"<!doctype html>...\",\n      \"encoding\": \"utf8\"\n    }\n  ]\n}"
+    },
+    {
+      "type": "h2",
+      "text": "Publiez lorsque la page est prête"
+    },
+    {
+      "type": "p",
+      "text": "Après avoir vérifié le brouillon, demandez à l’agent d’utiliser **publish_page**. La page principale utilise un page_slug vide ; les pages supplémentaires des comptes Pro utilisent un nom court."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Publie ma page principale sur Miiles et renvoie-moi le lien final."
+    },
+    {
+      "type": "h2",
+      "text": "Limites de chaque appel"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Jusqu’à 50 fichiers par enregistrement.",
+        "Jusqu’à 3 Mo par fichier.",
+        "index.html est obligatoire avant la publication.",
+        "Une page principale avec Free ; des pages supplémentaires avec Pro."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Enregistrer ne publie pas",
+      "text": "save_page_files modifie uniquement le brouillon. La version publique change lorsque publish_page est exécuté après votre confirmation."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "slug": "cuenta-y-planes",
+  "audience": "creators",
+  "category": "account",
+  "title": "Cuenta, preferencias y planes",
+  "description": "Gestiona tu perfil, el idioma, el tema y las posibilidades de las cuentas Free y Pro.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Tu cuenta reúne tu perfil y tus páginas. Desde los ajustes rápidos puedes cambiar preferencias sin salir del recorrido que estés haciendo."
+    },
+    {
+      "type": "h2",
+      "text": "Perfil y preferencias"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Actualiza la información visible de tu perfil desde la sección correspondiente.",
+        "Elige el idioma de la interfaz con el selector disponible.",
+        "Cambia entre tema claro y oscuro en las áreas del panel que lo admiten.",
+        "Usa **Reportar un problema** en los ajustes rápidos si necesitas describir un fallo al equipo."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Free y Pro"
+    },
+    {
+      "type": "p",
+      "text": "Con Free puedes empezar y publicar una página principal. Pro amplía la creación con páginas adicionales. Las condiciones y límites vigentes se muestran en la página de precios y en los controles del producto."
+    },
+    {
+      "type": "h2",
+      "text": "Seguridad de la cuenta"
+    },
+    {
+      "type": "p",
+      "text": "No compartas tu contraseña ni códigos de acceso. Al conectar una herramienta externa, revisa la pantalla de autorización y concede acceso únicamente si reconoces la aplicación que lo solicita."
+    }
+  ]
+}

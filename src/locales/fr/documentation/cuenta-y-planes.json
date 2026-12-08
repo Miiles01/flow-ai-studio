@@ -1,0 +1,43 @@
+{
+  "slug": "cuenta-y-planes",
+  "audience": "creators",
+  "category": "account",
+  "title": "Compte, préférences et offres",
+  "description": "Gérez votre profil, la langue, le thème et les possibilités des comptes Free et Pro.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Votre compte réunit votre profil et vos pages. Les réglages rapides permettent de modifier vos préférences sans quitter votre parcours."
+    },
+    {
+      "type": "h2",
+      "text": "Profil et préférences"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Mettez à jour les informations visibles de votre profil dans la section correspondante.",
+        "Choisissez la langue de l’interface avec le sélecteur disponible.",
+        "Passez du thème clair au thème sombre dans les zones du tableau de bord qui le proposent.",
+        "Utilisez **Signaler un problème** dans les réglages rapides pour décrire un dysfonctionnement à l’équipe."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Free et Pro"
+    },
+    {
+      "type": "p",
+      "text": "Avec Free, vous pouvez commencer et publier une page principale. Pro ajoute des pages supplémentaires. Les conditions et limites actuelles figurent sur la page des tarifs et dans les contrôles du produit."
+    },
+    {
+      "type": "h2",
+      "text": "Sécurité du compte"
+    },
+    {
+      "type": "p",
+      "text": "Ne partagez pas votre mot de passe ni vos codes d’accès. Lorsque vous connectez un outil externe, vérifiez l’écran d’autorisation et n’accordez l’accès que si vous reconnaissez l’application."
+    }
+  ]
+}

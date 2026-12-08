@@ -1,0 +1,47 @@
+{
+  "slug": "studio-y-componentes",
+  "audience": "creators",
+  "category": "studio",
+  "title": "Studio y componentes",
+  "description": "Explora plantillas y animaciones, copia prompts y descarga código para personalizar tus recursos.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Studio reúne plantillas y una biblioteca de componentes organizados por categorías. Puedes buscar por nombre, recorrer las secciones y abrir cada recurso para verlo en movimiento."
+    },
+    {
+      "type": "h2",
+      "text": "Explora la biblioteca"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Usa el buscador para localizar un recurso por su nombre.",
+        "Desplázate por las categorías o utiliza las píldoras superiores para saltar a una sección.",
+        "Abre una tarjeta para ver su vista previa y los detalles de uso."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Copiar prompt y descargar código"
+    },
+    {
+      "type": "p",
+      "text": "**Copiar prompt** prepara instrucciones y el código necesario para trabajar con el recurso. **Descargar código** guarda el archivo del componente en tu dispositivo. Revisa las instrucciones de personalización antes de integrarlo en otro proyecto."
+    },
+    {
+      "type": "h2",
+      "text": "Usar una plantilla como base"
+    },
+    {
+      "type": "p",
+      "text": "En el detalle de una plantilla, la acción principal es **Usar esta plantilla**. La descarga es una acción secundaria para quienes prefieren trabajar directamente con los archivos."
+    },
+    {
+      "type": "note",
+      "title": "La estrella de Miiles",
+      "text": "Los controles relacionados con IA utilizan la estrella de Miiles. Si un paso requiere conectar un agente, sigue la guía [Conectar tu IA mediante MCP](/docs/conectar-mcp)."
+    }
+  ]
+}

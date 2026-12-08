@@ -1,0 +1,61 @@
+{
+  "slug": "solucion-de-problemas-mcp",
+  "audience": "developers",
+  "category": "troubleshooting",
+  "title": "Résolution des problèmes de connexion",
+  "description": "Que vérifier lorsque le connecteur n’apparaît pas, que l’autorisation échoue ou qu’une page ne se publie pas.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Les problèmes peuvent survenir dans le client d’IA, pendant l’autorisation ou lors de l’exécution d’un outil. Examinez chaque étape séparément."
+    },
+    {
+      "type": "h2",
+      "text": "Je ne peux pas ajouter le serveur"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Vérifiez que votre client accepte les serveurs MCP distants via HTTP.",
+        "Vérifiez si votre offre, espace de travail ou administrateur autorise l’ajout de connexions.",
+        "Copiez à nouveau la configuration depuis [Connectez votre IA](/conecta-tu-ia).",
+        "Dans ChatGPT, rappelez-vous que la disponibilité dépend de l’offre et du type de plugin ou de connexion."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "L’autorisation ne se termine pas"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Ouvrez l’autorisation dans le navigateur où vous avez commencé la connexion.",
+        "Connectez-vous avec le compte Miiles que vous souhaitez autoriser.",
+        "Si un code ou un lien de retour apparaît, conservez-le pendant la connexion.",
+        "Annulez et recommencez si la demande a expiré ou si vous ne reconnaissez pas le client."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Un outil renvoie une erreur"
+    },
+    {
+      "type": "p",
+      "text": "Demandez à l’agent de consulter à nouveau le catalogue ou vos pages pour obtenir des identifiants valides. Lors de l’enregistrement, vérifiez que index.html est inclus et que les limites sont respectées."
+    },
+    {
+      "type": "h2",
+      "text": "La page ne se publie pas"
+    },
+    {
+      "type": "p",
+      "text": "Vérifiez que le bon brouillon est enregistré, que index.html existe et que votre offre permet cette page. Demandez ensuite une nouvelle publication et vérifiez le lien renvoyé."
+    },
+    {
+      "type": "note",
+      "title": "Dites-nous ce qui s’est passé",
+      "text": "Depuis Réglages rapides → Signaler un problème, vous pouvez envoyer une description. Indiquez la page et le message visible, mais jamais de mots de passe ou de jetons."
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "slug": "herramientas-mcp",
+  "audience": "developers",
+  "category": "mcp-reference",
+  "title": "Référence des outils MCP",
+  "description": "Découvrez les six outils disponibles, leurs principaux paramètres et des exemples d’instructions.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "L’agent utilise des noms d’outils stables pour communiquer avec Miiles. Vous n’avez normalement pas besoin de les saisir, mais les connaître aide à vérifier les permissions et à diagnostiquer les erreurs."
+    },
+    {
+      "type": "h2",
+      "text": "Catalogue Studio"
+    },
+    {
+      "type": "h3",
+      "text": "list_studio_templates"
+    },
+    {
+      "type": "p",
+      "text": "Renvoie les modèles disponibles avec leur identifiant et leurs liens d’aperçu. Aucun paramètre n’est requis."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Quels modèles de portfolio Miiles Studio propose-t-il ?"
+    },
+    {
+      "type": "h3",
+      "text": "get_studio_template"
+    },
+    {
+      "type": "p",
+      "text": "Obtient les informations d’un modèle. Le paramètre **slug** est requis, de préférence celui renvoyé par l’outil précédent."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Montre-moi les détails du modèle avec le slug \"aura\"."
+    },
+    {
+      "type": "h2",
+      "text": "Pages de votre compte"
+    },
+    {
+      "type": "h3",
+      "text": "list_my_pages"
+    },
+    {
+      "type": "p",
+      "text": "Liste vos pages, leur état de brouillon ou publiée et leurs liens. Aucun paramètre n’est requis."
+    },
+    {
+      "type": "h3",
+      "text": "save_page_files"
+    },
+    {
+      "type": "p",
+      "text": "Crée ou met à jour un brouillon. Il accepte un **page_slug** facultatif, un titre, un modèle source et une liste de **files**. index.html est obligatoire ; jusqu’à 50 fichiers par appel et 3 Mo par fichier."
+    },
+    {
+      "type": "h3",
+      "text": "publish_page"
+    },
+    {
+      "type": "p",
+      "text": "Publie un brouillon contenant index.html et renvoie son lien. Un **page_slug** vide ou omis identifie la page principale."
+    },
+    {
+      "type": "h3",
+      "text": "unpublish_page"
+    },
+    {
+      "type": "p",
+      "text": "Retire la version publique et conserve les fichiers comme brouillon. Il utilise le même identifiant de page."
+    },
+    {
+      "type": "note",
+      "title": "Paramètres précis",
+      "text": "Si l’agent a besoin d’un slug, demandez-lui d’abord de consulter le catalogue ou vos pages plutôt que d’inventer des identifiants."
+    }
+  ]
+}

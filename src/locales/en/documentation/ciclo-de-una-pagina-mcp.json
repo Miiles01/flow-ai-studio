@@ -1,0 +1,58 @@
+{
+  "slug": "ciclo-de-una-pagina-mcp",
+  "audience": "developers",
+  "category": "mcp-reference",
+  "title": "Page lifecycle through MCP",
+  "description": "From the first save call to publishing: files, identifiers and confirmations.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "A page created through MCP follows a simple lifecycle: prepare files, save a draft, review and publish. Unpublishing keeps the content for future revisions."
+    },
+    {
+      "type": "h2",
+      "text": "Save a draft"
+    },
+    {
+      "type": "p",
+      "text": "The **save_page_files** tool receives relative paths and content. Text files use utf8 encoding; binary images and fonts are sent as base64."
+    },
+    {
+      "type": "code",
+      "language": "json",
+      "text": "{\n  \"title\": \"My portfolio\",\n  \"page_slug\": \"\",\n  \"files\": [\n    {\n      \"path\": \"index.html\",\n      \"content\": \"<!doctype html>...\",\n      \"encoding\": \"utf8\"\n    }\n  ]\n}"
+    },
+    {
+      "type": "h2",
+      "text": "Publish when ready"
+    },
+    {
+      "type": "p",
+      "text": "After reviewing the draft, ask the agent to use **publish_page**. The main page uses an empty page_slug; additional pages for Pro accounts use a short name."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Publish my main page on Miiles and return the final link."
+    },
+    {
+      "type": "h2",
+      "text": "Limits for each call"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Up to 50 files per save call.",
+        "Up to 3 MB per file.",
+        "index.html is required before publishing.",
+        "One main page for Free; additional pages for Pro."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Saving does not publish",
+      "text": "save_page_files only modifies the draft. The public version changes when publish_page runs after your confirmation."
+    }
+  ]
+}

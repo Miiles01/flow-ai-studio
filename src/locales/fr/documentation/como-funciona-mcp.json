@@ -1,0 +1,52 @@
+{
+  "slug": "como-funciona-mcp",
+  "audience": "developers",
+  "category": "mcp-reference",
+  "title": "Comment fonctionne MCP",
+  "description": "Comprenez comment votre assistant et Miiles communiquent et ce qui se passe entre une instruction et une action.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Model Context Protocol (MCP)** est un protocole ouvert qui expose des outils aux applications d’IA. L’assistant décide quand proposer un appel ; Miiles vérifie l’autorisation et exécute uniquement l’action demandée."
+    },
+    {
+      "type": "h2",
+      "text": "Le parcours d’une demande"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Vous écrivez une instruction dans votre agent compatible.",
+        "L’agent choisit un outil et envoie ses paramètres au serveur MCP de Miiles.",
+        "Miiles vérifie le jeton OAuth et applique les permissions de votre compte.",
+        "L’outil renvoie un résultat que l’agent utilise pour vous répondre."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Lecture et écriture"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Consultation :** lister les modèles, obtenir leurs détails et voir vos pages.",
+        "**Écriture :** enregistrer des fichiers dans un brouillon qui vous appartient.",
+        "**Publication :** publier ou dépublier une page lorsque vous le demandez explicitement."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "L’agent n’a pas un accès illimité"
+    },
+    {
+      "type": "p",
+      "text": "L’agent utilise les outils exposés et les données autorisées pour votre compte. Il ne reçoit pas votre mot de passe ni un accès général aux autres données ou pages Miiles."
+    },
+    {
+      "type": "note",
+      "title": "Confirmez les actions publiques",
+      "text": "Avant de publier, vérifiez le brouillon et demandez explicitement la publication. La réponse de l’assistant ne remplace pas la vérification du lien final."
+    }
+  ]
+}

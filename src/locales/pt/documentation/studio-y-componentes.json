@@ -1,0 +1,47 @@
+{
+  "slug": "studio-y-componentes",
+  "audience": "creators",
+  "category": "studio",
+  "title": "Studio e componentes",
+  "description": "Explore modelos e animações, copie prompts e baixe código para personalizar seus recursos.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "O Studio reúne modelos e uma biblioteca de componentes organizados por categoria. Busque por nome, percorra as seções e abra cada recurso para vê-lo em movimento."
+    },
+    {
+      "type": "h2",
+      "text": "Explore a biblioteca"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Use a busca para localizar um recurso pelo nome.",
+        "Percorra as categorias ou use as pílulas superiores para ir a uma seção.",
+        "Abra um cartão para ver a prévia e os detalhes de uso."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Copiar prompt e baixar código"
+    },
+    {
+      "type": "p",
+      "text": "**Copiar prompt** prepara instruções e o código necessário para trabalhar com o recurso. **Baixar código** salva o arquivo do componente no dispositivo. Revise as instruções antes de integrá-lo a outro projeto."
+    },
+    {
+      "type": "h2",
+      "text": "Usar um modelo como base"
+    },
+    {
+      "type": "p",
+      "text": "No detalhe de um modelo, a ação principal é **Usar este modelo**. O download é secundário para quem prefere trabalhar diretamente com os arquivos."
+    },
+    {
+      "type": "note",
+      "title": "A estrela do Miiles",
+      "text": "Os controles relacionados à IA usam a estrela do Miiles. Se uma etapa exigir um agente, siga [Conectar sua IA por MCP](/docs/conectar-mcp)."
+    }
+  ]
+}

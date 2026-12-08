@@ -273,6 +273,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/blog"/>
   </url>
   <url>
+    <loc>https://miiles.app/es/docs</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/docs</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/pt/docs</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/fr/docs</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs"/>
+  </url>
+  <url>
     <loc>https://miiles.app/es/marca</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/marca"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/marca"/>
@@ -523,5 +555,437 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/blog/mcp-crear-publicar-paginas-web-claude-cursor"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/blog/mcp-build-publish-websites-claude-cursor"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/blog/mcp-crear-publicar-paginas-web-claude-cursor"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/docs/ciclo-de-una-pagina-mcp</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/ciclo-de-una-pagina-mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/ciclo-de-una-pagina-mcp"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/ciclo-de-una-pagina-mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/ciclo-de-una-pagina-mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/ciclo-de-una-pagina-mcp"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/docs/ciclo-de-una-pagina-mcp</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/ciclo-de-una-pagina-mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/ciclo-de-una-pagina-mcp"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/ciclo-de-una-pagina-mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/ciclo-de-una-pagina-mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/ciclo-de-una-pagina-mcp"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/pt/docs/ciclo-de-una-pagina-mcp</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/ciclo-de-una-pagina-mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/ciclo-de-una-pagina-mcp"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/ciclo-de-una-pagina-mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/ciclo-de-una-pagina-mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/ciclo-de-una-pagina-mcp"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/fr/docs/ciclo-de-una-pagina-mcp</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/ciclo-de-una-pagina-mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/ciclo-de-una-pagina-mcp"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/ciclo-de-una-pagina-mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/ciclo-de-una-pagina-mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/ciclo-de-una-pagina-mcp"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/docs/como-funciona-mcp</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/como-funciona-mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/como-funciona-mcp"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/como-funciona-mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/como-funciona-mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/como-funciona-mcp"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/docs/como-funciona-mcp</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/como-funciona-mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/como-funciona-mcp"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/como-funciona-mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/como-funciona-mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/como-funciona-mcp"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/pt/docs/como-funciona-mcp</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/como-funciona-mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/como-funciona-mcp"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/como-funciona-mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/como-funciona-mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/como-funciona-mcp"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/fr/docs/como-funciona-mcp</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/como-funciona-mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/como-funciona-mcp"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/como-funciona-mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/como-funciona-mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/como-funciona-mcp"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/docs/conectar-mcp</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/conectar-mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/conectar-mcp"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/conectar-mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/conectar-mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/conectar-mcp"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/docs/conectar-mcp</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/conectar-mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/conectar-mcp"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/conectar-mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/conectar-mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/conectar-mcp"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/pt/docs/conectar-mcp</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/conectar-mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/conectar-mcp"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/conectar-mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/conectar-mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/conectar-mcp"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/fr/docs/conectar-mcp</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/conectar-mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/conectar-mcp"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/conectar-mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/conectar-mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/conectar-mcp"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/docs/crear-una-pagina</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/crear-una-pagina"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/crear-una-pagina"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/crear-una-pagina"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/crear-una-pagina"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/crear-una-pagina"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/docs/crear-una-pagina</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/crear-una-pagina"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/crear-una-pagina"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/crear-una-pagina"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/crear-una-pagina"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/crear-una-pagina"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/pt/docs/crear-una-pagina</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/crear-una-pagina"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/crear-una-pagina"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/crear-una-pagina"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/crear-una-pagina"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/crear-una-pagina"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/fr/docs/crear-una-pagina</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/crear-una-pagina"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/crear-una-pagina"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/crear-una-pagina"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/crear-una-pagina"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/crear-una-pagina"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/docs/cuenta-y-planes</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/cuenta-y-planes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/cuenta-y-planes"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/cuenta-y-planes"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/cuenta-y-planes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/cuenta-y-planes"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/docs/cuenta-y-planes</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/cuenta-y-planes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/cuenta-y-planes"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/cuenta-y-planes"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/cuenta-y-planes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/cuenta-y-planes"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/pt/docs/cuenta-y-planes</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/cuenta-y-planes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/cuenta-y-planes"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/cuenta-y-planes"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/cuenta-y-planes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/cuenta-y-planes"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/fr/docs/cuenta-y-planes</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/cuenta-y-planes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/cuenta-y-planes"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/cuenta-y-planes"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/cuenta-y-planes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/cuenta-y-planes"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/docs/editar-y-guardar</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/editar-y-guardar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/editar-y-guardar"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/editar-y-guardar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/editar-y-guardar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/editar-y-guardar"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/docs/editar-y-guardar</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/editar-y-guardar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/editar-y-guardar"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/editar-y-guardar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/editar-y-guardar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/editar-y-guardar"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/pt/docs/editar-y-guardar</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/editar-y-guardar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/editar-y-guardar"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/editar-y-guardar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/editar-y-guardar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/editar-y-guardar"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/fr/docs/editar-y-guardar</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/editar-y-guardar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/editar-y-guardar"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/editar-y-guardar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/editar-y-guardar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/editar-y-guardar"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/docs/herramientas-mcp</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/herramientas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/herramientas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/herramientas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/herramientas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/herramientas-mcp"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/docs/herramientas-mcp</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/herramientas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/herramientas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/herramientas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/herramientas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/herramientas-mcp"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/pt/docs/herramientas-mcp</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/herramientas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/herramientas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/herramientas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/herramientas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/herramientas-mcp"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/fr/docs/herramientas-mcp</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/herramientas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/herramientas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/herramientas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/herramientas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/herramientas-mcp"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/docs/oauth-y-permisos</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/oauth-y-permisos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/oauth-y-permisos"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/oauth-y-permisos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/oauth-y-permisos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/oauth-y-permisos"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/docs/oauth-y-permisos</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/oauth-y-permisos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/oauth-y-permisos"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/oauth-y-permisos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/oauth-y-permisos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/oauth-y-permisos"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/pt/docs/oauth-y-permisos</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/oauth-y-permisos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/oauth-y-permisos"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/oauth-y-permisos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/oauth-y-permisos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/oauth-y-permisos"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/fr/docs/oauth-y-permisos</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/oauth-y-permisos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/oauth-y-permisos"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/oauth-y-permisos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/oauth-y-permisos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/oauth-y-permisos"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/docs/primeros-pasos</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/primeros-pasos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/primeros-pasos"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/primeros-pasos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/primeros-pasos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/primeros-pasos"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/docs/primeros-pasos</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/primeros-pasos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/primeros-pasos"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/primeros-pasos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/primeros-pasos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/primeros-pasos"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/pt/docs/primeros-pasos</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/primeros-pasos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/primeros-pasos"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/primeros-pasos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/primeros-pasos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/primeros-pasos"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/fr/docs/primeros-pasos</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/primeros-pasos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/primeros-pasos"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/primeros-pasos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/primeros-pasos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/primeros-pasos"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/docs/publicar-y-compartir</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/publicar-y-compartir"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/publicar-y-compartir"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/publicar-y-compartir"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/publicar-y-compartir"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/publicar-y-compartir"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/docs/publicar-y-compartir</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/publicar-y-compartir"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/publicar-y-compartir"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/publicar-y-compartir"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/publicar-y-compartir"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/publicar-y-compartir"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/pt/docs/publicar-y-compartir</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/publicar-y-compartir"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/publicar-y-compartir"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/publicar-y-compartir"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/publicar-y-compartir"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/publicar-y-compartir"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/fr/docs/publicar-y-compartir</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/publicar-y-compartir"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/publicar-y-compartir"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/publicar-y-compartir"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/publicar-y-compartir"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/publicar-y-compartir"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/docs/solucion-de-problemas-mcp</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/solucion-de-problemas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/solucion-de-problemas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/solucion-de-problemas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/solucion-de-problemas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/solucion-de-problemas-mcp"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/docs/solucion-de-problemas-mcp</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/solucion-de-problemas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/solucion-de-problemas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/solucion-de-problemas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/solucion-de-problemas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/solucion-de-problemas-mcp"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/pt/docs/solucion-de-problemas-mcp</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/solucion-de-problemas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/solucion-de-problemas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/solucion-de-problemas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/solucion-de-problemas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/solucion-de-problemas-mcp"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/fr/docs/solucion-de-problemas-mcp</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/solucion-de-problemas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/solucion-de-problemas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/solucion-de-problemas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/solucion-de-problemas-mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/solucion-de-problemas-mcp"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/docs/studio-y-componentes</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/studio-y-componentes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/studio-y-componentes"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/studio-y-componentes"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/studio-y-componentes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/studio-y-componentes"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/docs/studio-y-componentes</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/studio-y-componentes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/studio-y-componentes"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/studio-y-componentes"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/studio-y-componentes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/studio-y-componentes"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/pt/docs/studio-y-componentes</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/studio-y-componentes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/studio-y-componentes"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/studio-y-componentes"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/studio-y-componentes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/studio-y-componentes"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/fr/docs/studio-y-componentes</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/studio-y-componentes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/studio-y-componentes"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/studio-y-componentes"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/studio-y-componentes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/studio-y-componentes"/>
   </url>
 </urlset>

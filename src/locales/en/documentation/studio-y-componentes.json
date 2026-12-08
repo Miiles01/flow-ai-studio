@@ -1,0 +1,47 @@
+{
+  "slug": "studio-y-componentes",
+  "audience": "creators",
+  "category": "studio",
+  "title": "Studio and components",
+  "description": "Explore templates and animations, copy prompts and download code to customize your resources.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Studio brings together templates and a component library organized by category. You can search by name, browse sections and open each resource to see it in motion."
+    },
+    {
+      "type": "h2",
+      "text": "Explore the library"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Use search to find a resource by name.",
+        "Scroll through the categories or use the pills above to jump to a section.",
+        "Open a card to see its preview and usage details."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Copy prompts and download code"
+    },
+    {
+      "type": "p",
+      "text": "**Copy prompt** prepares instructions and the code needed to work with the resource. **Download code** saves the component file to your device. Review the customization instructions before integrating it into another project."
+    },
+    {
+      "type": "h2",
+      "text": "Use a template as a foundation"
+    },
+    {
+      "type": "p",
+      "text": "On a template detail page, the main action is **Use this template**. Downloading is a secondary action for people who prefer to work directly with the files."
+    },
+    {
+      "type": "note",
+      "title": "The Miiles star",
+      "text": "AI-related controls use the Miiles star. If a step requires connecting an agent, follow [Connect your AI through MCP](/docs/conectar-mcp)."
+    }
+  ]
+}

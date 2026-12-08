@@ -1,0 +1,48 @@
+{
+  "slug": "conectar-mcp",
+  "audience": "developers",
+  "category": "integrations",
+  "title": "Conectar tu IA mediante MCP",
+  "description": "Conecta Claude, Cursor, Codex u otro agente compatible y autoriza el acceso con tu cuenta de Miiles.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "El servidor MCP de Miiles permite que un asistente consulte plantillas y trabaje con tus páginas mediante herramientas autorizadas. La conexión se realiza con un enlace HTTPS y un inicio de sesión de Miiles."
+    },
+    {
+      "type": "h2",
+      "text": "Elige tu agente"
+    },
+    {
+      "type": "p",
+      "text": "La guía [Conecta tu IA](/conecta-tu-ia) muestra el enlace vigente y la configuración para Claude, Cursor y otros clientes. Copia siempre el valor presentado allí: es la referencia actualizada y evita usar direcciones antiguas."
+    },
+    {
+      "type": "h2",
+      "text": "Configura la conexión"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Abre los ajustes de conectores o servidores MCP de tu agente.",
+        "Añade una conexión remota mediante enlace HTTP y pega la configuración copiada.",
+        "Cuando se abra Miiles, entra con tu cuenta y revisa la autorización.",
+        "Acepta para volver al agente y comprueba que las herramientas estén disponibles."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "ChatGPT y otros servicios"
+    },
+    {
+      "type": "p",
+      "text": "La posibilidad de añadir o instalar una conexión depende del plan, el tipo de cuenta, la región y la superficie del servicio. La publicación de Miiles en un directorio oficial puede cambiar esa disponibilidad; no hay que confundirla con las conexiones MCP manuales."
+    },
+    {
+      "type": "note",
+      "title": "Una dirección de marca",
+      "text": "Cuando la dirección corta de MCP esté activa y verificada, aparecerá en la guía de conexión. No sustituyas una conexión que ya funcione hasta confirmar el cambio."
+    }
+  ]
+}

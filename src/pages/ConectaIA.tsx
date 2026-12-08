@@ -176,6 +176,11 @@ const EXAMPLES = [
               </div>
             ))}
           </div>
+          <div className="text-center">
+            <Link to={localePath("/docs/conectar-mcp")} className="inline-flex items-center gap-2 text-sm font-normal text-black underline decoration-miiles-gray-200 underline-offset-4 transition-colors hover:decoration-black">
+              {t("documentation.fullGuide")}
+            </Link>
+          </div>
         </motion.section>
 
         <motion.section

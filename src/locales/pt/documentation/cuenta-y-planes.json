@@ -1,0 +1,43 @@
+{
+  "slug": "cuenta-y-planes",
+  "audience": "creators",
+  "category": "account",
+  "title": "Conta, preferências e planos",
+  "description": "Gerencie seu perfil, idioma, tema e as possibilidades das contas Free e Pro.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Sua conta reúne seu perfil e suas páginas. Nos ajustes rápidos você muda preferências sem sair do que está fazendo."
+    },
+    {
+      "type": "h2",
+      "text": "Perfil e preferências"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Atualize as informações visíveis do perfil na seção correspondente.",
+        "Escolha o idioma da interface com o seletor disponível.",
+        "Alterne entre tema claro e escuro nas áreas do painel que oferecem essa opção.",
+        "Use **Relatar um problema** nos ajustes rápidos para descrever uma falha à equipe."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Free e Pro"
+    },
+    {
+      "type": "p",
+      "text": "Com o Free você pode começar e publicar uma página principal. O Pro amplia a criação com páginas adicionais. As condições e os limites atuais aparecem na página de preços e nos controles do produto."
+    },
+    {
+      "type": "h2",
+      "text": "Segurança da conta"
+    },
+    {
+      "type": "p",
+      "text": "Não compartilhe sua senha nem códigos de acesso. Ao conectar uma ferramenta externa, revise a autorização e conceda acesso somente se reconhecer o aplicativo solicitante."
+    }
+  ]
+}

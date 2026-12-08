@@ -1,0 +1,53 @@
+{
+  "slug": "editar-y-guardar",
+  "audience": "creators",
+  "category": "pages",
+  "title": "Editar y guardar tu página",
+  "description": "Trabaja sobre un borrador, organiza los archivos y conserva el control de cada cambio.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Tu página se guarda como un conjunto de archivos. El archivo principal debe llamarse **index.html**; puede ir acompañado de estilos, scripts e imágenes."
+    },
+    {
+      "type": "h2",
+      "text": "Trabaja siempre sobre tu borrador"
+    },
+    {
+      "type": "p",
+      "text": "Guardar cambios no equivale a publicarlos. Primero puedes preparar el contenido y revisarlo; la versión visible en internet solo cambia cuando pides la publicación."
+    },
+    {
+      "type": "h2",
+      "text": "Archivos habituales"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**index.html:** estructura y contenido principal.",
+        "**CSS:** colores, tipografía, espacios y adaptación a distintas pantallas.",
+        "**JavaScript:** interacciones necesarias para la página.",
+        "**Imágenes y fuentes:** archivos relacionados con el diseño, organizados en rutas relativas."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Buenas prácticas"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Pide cambios concretos y revisa el resultado después de cada grupo de modificaciones.",
+        "Usa imágenes con tamaño razonable para evitar cargas lentas.",
+        "Conserva enlaces relativos entre los archivos para que funcionen al publicar.",
+        "No incluyas contraseñas, claves privadas ni información sensible en el código."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Solo tus propias páginas",
+      "text": "Cada cuenta puede editar únicamente sus páginas. Ni el agente ni otras personas pueden modificar páginas ajenas mediante las herramientas autorizadas."
+    }
+  ]
+}

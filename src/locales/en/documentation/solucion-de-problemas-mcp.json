@@ -1,0 +1,61 @@
+{
+  "slug": "solucion-de-problemas-mcp",
+  "audience": "developers",
+  "category": "troubleshooting",
+  "title": "Connection troubleshooting",
+  "description": "What to check when the connector does not appear, authorization fails or a page does not publish.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Problems can occur in the AI client, during authorization or when running a tool. It helps to review each stage separately."
+    },
+    {
+      "type": "h2",
+      "text": "I cannot add the server"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Check that your client supports remote MCP servers over HTTP.",
+        "Check whether your plan, workspace or administrator allows connections to be added.",
+        "Copy the configuration again from [Connect your AI](/conecta-tu-ia).",
+        "In ChatGPT, remember that availability depends on the plan and the type of plugin or connection."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Authorization does not finish"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Open authorization in the same browser where you started the connection.",
+        "Sign in with the Miiles account you want to authorize.",
+        "If a code or return link appears, keep it during sign-in.",
+        "Cancel and start again if the request expired or you do not recognize the client."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "A tool returns an error"
+    },
+    {
+      "type": "p",
+      "text": "Ask the agent to query the catalogue or your pages again first to get valid identifiers. If it is saving files, check that index.html is included and size limits are respected."
+    },
+    {
+      "type": "h2",
+      "text": "The page does not publish"
+    },
+    {
+      "type": "p",
+      "text": "Verify that you saved the correct draft, index.html exists and your plan allows the page. Then request publishing again and check the returned link."
+    },
+    {
+      "type": "note",
+      "title": "Tell us what happened",
+      "text": "From Quick settings → Report a problem you can send a description. Include the page where it happened and the visible message, but never passwords or tokens."
+    }
+  ]
+}

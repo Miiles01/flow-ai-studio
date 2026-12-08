@@ -1,0 +1,53 @@
+{
+  "slug": "editar-y-guardar",
+  "audience": "creators",
+  "category": "pages",
+  "title": "Modifier et enregistrer votre page",
+  "description": "Travaillez sur un brouillon, organisez les fichiers et gardez le contrôle de chaque modification.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Votre page est enregistrée comme un ensemble de fichiers. Le fichier principal doit s’appeler **index.html** ; il peut être accompagné de styles, de scripts et d’images."
+    },
+    {
+      "type": "h2",
+      "text": "Travaillez toujours sur votre brouillon"
+    },
+    {
+      "type": "p",
+      "text": "Enregistrer des modifications ne revient pas à les publier. Vous pouvez d’abord préparer et vérifier le contenu ; la version visible en ligne ne change que lorsque vous demandez la publication."
+    },
+    {
+      "type": "h2",
+      "text": "Fichiers courants"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**index.html :** structure et contenu principal.",
+        "**CSS :** couleurs, typographie, espacements et adaptation aux différents écrans.",
+        "**JavaScript :** interactions nécessaires à la page.",
+        "**Images et polices :** fichiers liés au design, organisés avec des chemins relatifs."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Bonnes pratiques"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Demandez des modifications précises et vérifiez le résultat après chaque groupe de changements.",
+        "Utilisez des images de taille raisonnable pour éviter un chargement lent.",
+        "Conservez des liens relatifs entre les fichiers pour qu’ils fonctionnent après publication.",
+        "N’incluez jamais de mots de passe, clés privées ou informations sensibles dans le code."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Uniquement vos propres pages",
+      "text": "Chaque compte peut modifier uniquement ses pages. Ni l’agent ni d’autres personnes ne peuvent modifier les pages d’autrui avec les outils autorisés."
+    }
+  ]
+}

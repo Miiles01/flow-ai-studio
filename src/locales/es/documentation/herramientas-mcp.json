@@ -1,0 +1,85 @@
+{
+  "slug": "herramientas-mcp",
+  "audience": "developers",
+  "category": "mcp-reference",
+  "title": "Referencia de herramientas MCP",
+  "description": "Conoce las seis herramientas disponibles, sus parámetros principales y ejemplos de instrucciones.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "El agente utiliza nombres de herramientas estables para comunicarse con Miiles. Normalmente no necesitas escribir estos nombres, pero conocerlos ayuda a revisar permisos y diagnosticar errores."
+    },
+    {
+      "type": "h2",
+      "text": "Catálogo de Studio"
+    },
+    {
+      "type": "h3",
+      "text": "list_studio_templates"
+    },
+    {
+      "type": "p",
+      "text": "Devuelve las plantillas disponibles con su identificador y enlaces de vista previa. No requiere parámetros."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "¿Qué plantillas de portafolio tiene Miiles Estudio?"
+    },
+    {
+      "type": "h3",
+      "text": "get_studio_template"
+    },
+    {
+      "type": "p",
+      "text": "Obtiene la información de una plantilla. Requiere el parámetro **slug**, preferiblemente uno devuelto por la herramienta anterior."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Muéstrame los detalles de la plantilla con slug \"aura\"."
+    },
+    {
+      "type": "h2",
+      "text": "Páginas de tu cuenta"
+    },
+    {
+      "type": "h3",
+      "text": "list_my_pages"
+    },
+    {
+      "type": "p",
+      "text": "Lista tus páginas, su estado de borrador o publicada y sus enlaces. No requiere parámetros."
+    },
+    {
+      "type": "h3",
+      "text": "save_page_files"
+    },
+    {
+      "type": "p",
+      "text": "Crea o actualiza un borrador. Acepta un **page_slug** opcional, un título, una plantilla de origen y una lista de **files**. Debe incluir index.html; admite hasta 50 archivos por llamada y 3 MB por archivo."
+    },
+    {
+      "type": "h3",
+      "text": "publish_page"
+    },
+    {
+      "type": "p",
+      "text": "Publica un borrador con index.html y devuelve su enlace. El **page_slug** vacío u omitido identifica la página principal."
+    },
+    {
+      "type": "h3",
+      "text": "unpublish_page"
+    },
+    {
+      "type": "p",
+      "text": "Retira la versión pública y conserva los archivos como borrador. Usa el mismo identificador de página."
+    },
+    {
+      "type": "note",
+      "title": "Parámetros concretos",
+      "text": "Si el agente necesita un slug, pídele que consulte primero el catálogo o tus páginas en lugar de inventar identificadores."
+    }
+  ]
+}

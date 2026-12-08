@@ -1,0 +1,58 @@
+{
+  "slug": "ciclo-de-una-pagina-mcp",
+  "audience": "developers",
+  "category": "mcp-reference",
+  "title": "Ciclo de uma página por MCP",
+  "description": "Da primeira chamada de salvamento à publicação: arquivos, identificadores e confirmações.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Uma página criada por MCP segue um ciclo simples: preparar arquivos, salvar um rascunho, revisar e publicar. A despublicação conserva o conteúdo para futuras revisões."
+    },
+    {
+      "type": "h2",
+      "text": "Salve um rascunho"
+    },
+    {
+      "type": "p",
+      "text": "A ferramenta **save_page_files** recebe caminhos relativos e conteúdo. Arquivos de texto usam utf8; imagens e fontes binárias são enviadas em base64."
+    },
+    {
+      "type": "code",
+      "language": "json",
+      "text": "{\n  \"title\": \"Meu portfólio\",\n  \"page_slug\": \"\",\n  \"files\": [\n    {\n      \"path\": \"index.html\",\n      \"content\": \"<!doctype html>...\",\n      \"encoding\": \"utf8\"\n    }\n  ]\n}"
+    },
+    {
+      "type": "h2",
+      "text": "Publique quando estiver pronto"
+    },
+    {
+      "type": "p",
+      "text": "Depois de revisar o rascunho, peça ao agente que use **publish_page**. A página principal usa page_slug vazio; páginas adicionais de contas Pro usam um nome curto."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Publique minha página principal no Miiles e devolva o link final."
+    },
+    {
+      "type": "h2",
+      "text": "Limites de cada chamada"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Até 50 arquivos por chamada de salvamento.",
+        "Até 3 MB por arquivo.",
+        "index.html é obrigatório antes de publicar.",
+        "Uma página principal no Free; páginas adicionais no Pro."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Salvar não publica",
+      "text": "save_page_files só modifica o rascunho. A versão pública muda quando publish_page é executado após sua confirmação."
+    }
+  ]
+}

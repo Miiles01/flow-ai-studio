@@ -1,0 +1,48 @@
+{
+  "slug": "conectar-mcp",
+  "audience": "developers",
+  "category": "integrations",
+  "title": "Connecter votre IA via MCP",
+  "description": "Connectez Claude, Cursor, Codex ou un autre agent compatible et autorisez l’accès avec votre compte Miiles.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Le serveur MCP de Miiles permet à un assistant de consulter les modèles et de travailler avec vos pages grâce à des outils autorisés. La connexion utilise un lien HTTPS et une connexion Miiles."
+    },
+    {
+      "type": "h2",
+      "text": "Choisissez votre agent"
+    },
+    {
+      "type": "p",
+      "text": "Le guide [Connectez votre IA](/conecta-tu-ia) affiche le lien actuel et la configuration pour Claude, Cursor et d’autres clients. Copiez toujours la valeur présentée : il s’agit de la référence à jour, qui évite les anciennes adresses."
+    },
+    {
+      "type": "h2",
+      "text": "Configurez la connexion"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Ouvrez les réglages des connecteurs ou serveurs MCP de votre agent.",
+        "Ajoutez une connexion distante par lien HTTP et collez la configuration copiée.",
+        "Quand Miiles s’ouvre, connectez-vous et vérifiez l’autorisation.",
+        "Acceptez pour revenir à l’agent et vérifier que les outils sont disponibles."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "ChatGPT et autres services"
+    },
+    {
+      "type": "p",
+      "text": "La possibilité d’ajouter ou d’installer une connexion dépend de l’offre, du type de compte, de la région et de l’interface. La publication de Miiles dans un répertoire officiel peut changer cette disponibilité ; elle ne correspond pas à une connexion MCP manuelle."
+    },
+    {
+      "type": "note",
+      "title": "Une adresse de marque",
+      "text": "Lorsque l’adresse MCP courte sera active et vérifiée, elle apparaîtra dans le guide de connexion. Ne remplacez pas une connexion qui fonctionne avant d’avoir confirmé le changement."
+    }
+  ]
+}

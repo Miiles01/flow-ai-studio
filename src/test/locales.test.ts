@@ -15,7 +15,7 @@ describe("translations", () => {
       expect(keys(load(join(root, `${lang}.json`))).sort()).toEqual(keys(load(join(root, "es.json"))).sort());
     });
   }
-  const files = existsSync(join(root, "es")) ? readdirSync(join(root, "es")) : [];
+  const files = existsSync(join(root, "es")) ? readdirSync(join(root, "es")).filter((f) => f.endsWith(".json")) : [];
   for (const f of files) {
     for (const lang of ["en", "pt"]) {
       it(`${f} exists in ${lang} with the same keys`, () => {

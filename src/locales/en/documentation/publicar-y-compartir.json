@@ -1,0 +1,48 @@
+{
+  "slug": "publicar-y-compartir",
+  "audience": "creators",
+  "category": "pages",
+  "title": "Publish and share",
+  "description": "Move from a draft to a public page, learn its address and unpublish it without losing your files.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "When the draft is ready, you can ask your agent to publish the page. Publishing requires an **index.html** file to have been saved first."
+    },
+    {
+      "type": "h2",
+      "text": "Publish your page"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Save the version you want to show.",
+        "Review the content and confirm that you want to make it public.",
+        "Explicitly ask: **Publish my page on Miiles**.",
+        "Open the returned link and check the result in a new window."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Address and limits"
+    },
+    {
+      "type": "p",
+      "text": "The main page is shared at **wearemiiles.com/your-username**. Free accounts can have one published page of their own; Pro accounts can publish additional pages with short names under their address."
+    },
+    {
+      "type": "h2",
+      "text": "Unpublish"
+    },
+    {
+      "type": "p",
+      "text": "Unpublishing removes the page from its public address and returns the content to draft status. Your files are kept so you can review and publish again later."
+    },
+    {
+      "type": "warning",
+      "title": "A published page is public",
+      "text": "Anyone with the link can visit it. Review text, images and links before confirming, and never publish private information."
+    }
+  ]
+}

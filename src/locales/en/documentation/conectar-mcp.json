@@ -1,0 +1,48 @@
+{
+  "slug": "conectar-mcp",
+  "audience": "developers",
+  "category": "integrations",
+  "title": "Connect your AI through MCP",
+  "description": "Connect Claude, Cursor, Codex or another compatible agent and authorize access with your Miiles account.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "The Miiles MCP server lets an assistant consult templates and work with your pages through authorized tools. The connection uses an HTTPS link and a Miiles sign-in."
+    },
+    {
+      "type": "h2",
+      "text": "Choose your agent"
+    },
+    {
+      "type": "p",
+      "text": "The [Connect your AI](/conecta-tu-ia) guide shows the current link and configuration for Claude, Cursor and other clients. Always copy the value shown there: it is the updated reference and prevents old addresses from being used."
+    },
+    {
+      "type": "h2",
+      "text": "Set up the connection"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Open your agent’s connector or MCP server settings.",
+        "Add a remote connection through an HTTP link and paste the copied configuration.",
+        "When Miiles opens, sign in and review the authorization.",
+        "Accept to return to the agent and check that the tools are available."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "ChatGPT and other services"
+    },
+    {
+      "type": "p",
+      "text": "The ability to add or install a connection depends on the service plan, account type, region and interface. Publishing Miiles in an official directory can change that availability; it is not the same as a manual MCP connection."
+    },
+    {
+      "type": "note",
+      "title": "A branded address",
+      "text": "When the short MCP address is active and verified, it will appear in the connection guide. Do not replace a working connection until the change is confirmed."
+    }
+  ]
+}

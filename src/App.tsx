@@ -22,6 +22,7 @@ import Marca from "./pages/Marca";
 import { BlogArticle, BlogIndex } from "./pages/Blog";
 import Privacy from "./pages/Privacy";
 import ConectaIA from "./pages/ConectaIA";
+import { DocumentationArticlePage, DocumentationIndex } from "./pages/Documentation";
 import ShopifyTutorial from "./pages/ShopifyTutorial";
 import Agentes from "./pages/Agentes";
 import Clinicas from "./pages/Clinicas";
@@ -186,6 +187,8 @@ const App = () => (
               <Route path="/propuesta" element={<Navigate to="/es/afiliados" replace />} />
               <Route path="/blog" element={<LangRedirect />} />
               <Route path="/blog/:slug" element={<LangRedirect />} />
+              <Route path="/docs" element={<LangRedirect />} />
+              <Route path="/docs/:slug" element={<LangRedirect />} />
               <Route path="/shopify-tutorial" element={<LangRedirect />} />
               <Route path="/conecta-tu-ia" element={<LangRedirect />} />
               <Route path="/agentes" element={<LangRedirect />} />
@@ -212,6 +215,8 @@ const App = () => (
                 <Route path="propuesta" element={<Navigate to="../afiliados" replace />} />
                 <Route path="blog" element={<BlogIndex />} />
                 <Route path="blog/:slug" element={<BlogArticle />} />
+                <Route path="docs" element={<DocumentationIndex />} />
+                <Route path="docs/:slug" element={<DocumentationArticlePage />} />
               </Route>
 
               <Route path="*" element={<NotFound />} />

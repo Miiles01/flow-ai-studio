@@ -1,0 +1,48 @@
+{
+  "slug": "conectar-mcp",
+  "audience": "developers",
+  "category": "integrations",
+  "title": "Conectar sua IA por MCP",
+  "description": "Conecte Claude, Cursor, Codex ou outro agente compatível e autorize o acesso com sua conta do Miiles.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "O servidor MCP do Miiles permite que um assistente consulte modelos e trabalhe com suas páginas por ferramentas autorizadas. A conexão usa um link HTTPS e o login do Miiles."
+    },
+    {
+      "type": "h2",
+      "text": "Escolha seu agente"
+    },
+    {
+      "type": "p",
+      "text": "O guia [Conecte sua IA](/conecta-tu-ia) mostra o link atual e a configuração para Claude, Cursor e outros clientes. Copie sempre o valor apresentado ali: é a referência atualizada e evita endereços antigos."
+    },
+    {
+      "type": "h2",
+      "text": "Configure a conexão"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Abra os ajustes de conectores ou servidores MCP do agente.",
+        "Adicione uma conexão remota por link HTTP e cole a configuração copiada.",
+        "Quando o Miiles abrir, entre com sua conta e revise a autorização.",
+        "Aceite para voltar ao agente e confira se as ferramentas estão disponíveis."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "ChatGPT e outros serviços"
+    },
+    {
+      "type": "p",
+      "text": "A possibilidade de adicionar ou instalar uma conexão depende do plano, do tipo de conta, da região e da interface. A publicação do Miiles em um diretório oficial pode mudar essa disponibilidade; não é o mesmo que uma conexão MCP manual."
+    },
+    {
+      "type": "note",
+      "title": "Um endereço de marca",
+      "text": "Quando o endereço curto de MCP estiver ativo e verificado, ele aparecerá no guia de conexão. Não substitua uma conexão que funcione antes de confirmar a mudança."
+    }
+  ]
+}

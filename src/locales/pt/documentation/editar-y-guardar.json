@@ -1,0 +1,53 @@
+{
+  "slug": "editar-y-guardar",
+  "audience": "creators",
+  "category": "pages",
+  "title": "Editar e salvar sua página",
+  "description": "Trabalhe em um rascunho, organize os arquivos e mantenha o controle de cada mudança.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Sua página é salva como um conjunto de arquivos. O arquivo principal deve se chamar **index.html** e pode ser acompanhado por estilos, scripts e imagens."
+    },
+    {
+      "type": "h2",
+      "text": "Trabalhe sempre no rascunho"
+    },
+    {
+      "type": "p",
+      "text": "Salvar mudanças não é o mesmo que publicá-las. Você pode preparar e revisar o conteúdo primeiro; a versão visível na internet só muda quando você pede a publicação."
+    },
+    {
+      "type": "h2",
+      "text": "Arquivos comuns"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**index.html:** estrutura e conteúdo principal.",
+        "**CSS:** cores, tipografia, espaços e adaptação a diferentes telas.",
+        "**JavaScript:** interações necessárias para a página.",
+        "**Imagens e fontes:** arquivos de design organizados em caminhos relativos."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Boas práticas"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Peça mudanças específicas e revise o resultado depois de cada grupo de edições.",
+        "Use imagens de tamanho razoável para evitar carregamento lento.",
+        "Mantenha links relativos entre os arquivos para que funcionem ao publicar.",
+        "Não inclua senhas, chaves privadas ou informações sensíveis no código."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Somente suas próprias páginas",
+      "text": "Cada conta pode editar apenas suas páginas. Nem o agente nem outras pessoas podem modificar páginas de terceiros pelas ferramentas autorizadas."
+    }
+  ]
+}

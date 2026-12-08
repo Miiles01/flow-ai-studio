@@ -1,0 +1,52 @@
+{
+  "slug": "primeros-pasos",
+  "audience": "creators",
+  "category": "getting-started",
+  "title": "Primeros pasos con Miiles",
+  "description": "Conoce las piezas principales y completa tu primer recorrido, desde una plantilla hasta una página propia.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Miiles reúne plantillas, componentes y agentes para ayudarte a crear, organizar y compartir tu trabajo. Puedes empezar con una base visual y adaptarla a tu estilo sin construir todo desde cero."
+    },
+    {
+      "type": "h2",
+      "text": "Antes de empezar"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Una cuenta de Miiles. Puedes crearla o entrar desde la página de acceso.",
+        "Una idea del contenido: tu nombre, servicios, proyectos, enlaces y las imágenes que quieras usar.",
+        "Una plantilla que se acerque a lo que necesitas. Después podrás cambiar textos, imágenes, colores y estructura."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Tu primer recorrido"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Entra en **Studio** y explora las plantillas.",
+        "Abre la que te interese para ver su vista previa y sus detalles.",
+        "Selecciona **Usar esta plantilla** y sigue las instrucciones para trabajar con tu agente.",
+        "Revisa el resultado como borrador antes de pedir que se publique."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Dónde continuar"
+    },
+    {
+      "type": "p",
+      "text": "Si todavía no has elegido una base, consulta [Crear una página](/docs/crear-una-pagina). Si quieres conocer la biblioteca de recursos, visita [Studio y componentes](/docs/studio-y-componentes)."
+    },
+    {
+      "type": "note",
+      "title": "No necesitas saber programar",
+      "text": "Puedes describir los cambios con tus propias palabras. Las opciones de código están disponibles cuando quieras personalizar algo por tu cuenta."
+    }
+  ]
+}

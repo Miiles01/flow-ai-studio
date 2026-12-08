@@ -1,0 +1,48 @@
+{
+  "slug": "publicar-y-compartir",
+  "audience": "creators",
+  "category": "pages",
+  "title": "Publicar e compartilhar",
+  "description": "Passe do rascunho a uma página pública, conheça seu endereço e despublique sem perder os arquivos.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Quando o rascunho estiver pronto, peça ao agente que publique a página. A publicação exige que um arquivo **index.html** tenha sido salvo antes."
+    },
+    {
+      "type": "h2",
+      "text": "Publique sua página"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Salve a versão que deseja mostrar.",
+        "Revise o conteúdo e confirme que deseja torná-la pública.",
+        "Peça expressamente: **Publique minha página no Miiles**.",
+        "Abra o link devolvido e confira o resultado em uma nova janela."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Endereço e limites"
+    },
+    {
+      "type": "p",
+      "text": "A página principal é compartilhada em **wearemiiles.com/seu-usuario**. Contas Free podem ter uma página própria publicada; contas Pro podem publicar páginas adicionais com nomes curtos dentro do seu endereço."
+    },
+    {
+      "type": "h2",
+      "text": "Despublicar"
+    },
+    {
+      "type": "p",
+      "text": "Ao despublicar, o endereço deixa de mostrar a página e o conteúdo volta a ser rascunho. Seus arquivos são preservados para revisão e nova publicação."
+    },
+    {
+      "type": "warning",
+      "title": "Uma página publicada é pública",
+      "text": "Qualquer pessoa com o link pode visitá-la. Revise textos, imagens e links antes de confirmar e não publique informações privadas."
+    }
+  ]
+}

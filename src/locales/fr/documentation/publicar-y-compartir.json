@@ -1,0 +1,48 @@
+{
+  "slug": "publicar-y-compartir",
+  "audience": "creators",
+  "category": "pages",
+  "title": "Publier et partager",
+  "description": "Passez du brouillon à une page publique, découvrez son adresse et dépubliez-la sans perdre vos fichiers.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Lorsque le brouillon est prêt, vous pouvez demander à votre agent de publier la page. La publication exige qu’un fichier **index.html** ait été enregistré au préalable."
+    },
+    {
+      "type": "h2",
+      "text": "Publiez votre page"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Enregistrez la version que vous souhaitez présenter.",
+        "Vérifiez le contenu et confirmez que vous voulez la rendre publique.",
+        "Demandez explicitement : **Publie ma page sur Miiles**.",
+        "Ouvrez le lien renvoyé et vérifiez le résultat dans une nouvelle fenêtre."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Adresse et limites"
+    },
+    {
+      "type": "p",
+      "text": "La page principale se partage à **wearemiiles.com/votre-utilisateur**. Les comptes Free peuvent avoir une page propre publiée ; les comptes Pro peuvent publier des pages supplémentaires avec des noms courts sous leur adresse."
+    },
+    {
+      "type": "h2",
+      "text": "Dépublier"
+    },
+    {
+      "type": "p",
+      "text": "La dépublication retire la page de son adresse publique et fait repasser le contenu en brouillon. Vos fichiers sont conservés pour être vérifiés et publiés à nouveau."
+    },
+    {
+      "type": "warning",
+      "title": "Une page publiée est publique",
+      "text": "Toute personne disposant du lien peut la visiter. Vérifiez les textes, images et liens avant de confirmer et ne publiez pas d’informations privées."
+    }
+  ]
+}

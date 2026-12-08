@@ -1,0 +1,85 @@
+{
+  "slug": "herramientas-mcp",
+  "audience": "developers",
+  "category": "mcp-reference",
+  "title": "Referência das ferramentas MCP",
+  "description": "Conheça as seis ferramentas disponíveis, seus principais parâmetros e exemplos de instruções.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "O agente usa nomes estáveis de ferramentas para se comunicar com o Miiles. Normalmente você não precisa digitá-los, mas conhecê-los ajuda a revisar permissões e diagnosticar erros."
+    },
+    {
+      "type": "h2",
+      "text": "Catálogo do Studio"
+    },
+    {
+      "type": "h3",
+      "text": "list_studio_templates"
+    },
+    {
+      "type": "p",
+      "text": "Devolve os modelos disponíveis com identificador e links de prévia. Não exige parâmetros."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Quais modelos de portfólio o Miiles Studio tem?"
+    },
+    {
+      "type": "h3",
+      "text": "get_studio_template"
+    },
+    {
+      "type": "p",
+      "text": "Obtém informações de um modelo. Exige o parâmetro **slug**, de preferência um devolvido pela ferramenta anterior."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Mostre os detalhes do modelo com slug \"aura\"."
+    },
+    {
+      "type": "h2",
+      "text": "Páginas da sua conta"
+    },
+    {
+      "type": "h3",
+      "text": "list_my_pages"
+    },
+    {
+      "type": "p",
+      "text": "Lista suas páginas, o estado de rascunho ou publicada e seus links. Não exige parâmetros."
+    },
+    {
+      "type": "h3",
+      "text": "save_page_files"
+    },
+    {
+      "type": "p",
+      "text": "Cria ou atualiza um rascunho. Aceita **page_slug** opcional, título, modelo de origem e uma lista de **files**. Deve incluir index.html; admite até 50 arquivos por chamada e 3 MB por arquivo."
+    },
+    {
+      "type": "h3",
+      "text": "publish_page"
+    },
+    {
+      "type": "p",
+      "text": "Publica um rascunho com index.html e devolve seu link. O **page_slug** vazio ou omitido identifica a página principal."
+    },
+    {
+      "type": "h3",
+      "text": "unpublish_page"
+    },
+    {
+      "type": "p",
+      "text": "Retira a versão pública e mantém os arquivos como rascunho. Usa o mesmo identificador de página."
+    },
+    {
+      "type": "note",
+      "title": "Parâmetros específicos",
+      "text": "Se o agente precisar de um slug, peça que consulte primeiro o catálogo ou suas páginas em vez de inventar identificadores."
+    }
+  ]
+}

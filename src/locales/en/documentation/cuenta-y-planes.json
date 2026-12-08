@@ -1,0 +1,43 @@
+{
+  "slug": "cuenta-y-planes",
+  "audience": "creators",
+  "category": "account",
+  "title": "Account, preferences and plans",
+  "description": "Manage your profile, language, theme and the possibilities of Free and Pro accounts.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Your account brings together your profile and pages. Quick settings let you change preferences without leaving what you are doing."
+    },
+    {
+      "type": "h2",
+      "text": "Profile and preferences"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Update your visible profile information in the corresponding section.",
+        "Choose the interface language with the available selector.",
+        "Switch between light and dark themes in the dashboard areas that support them.",
+        "Use **Report a problem** in quick settings if you need to describe an issue to the team."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Free and Pro"
+    },
+    {
+      "type": "p",
+      "text": "With Free you can get started and publish one main page. Pro expands creation with additional pages. Current terms and limits are shown on the pricing page and in the product controls."
+    },
+    {
+      "type": "h2",
+      "text": "Account security"
+    },
+    {
+      "type": "p",
+      "text": "Do not share your password or access codes. When connecting an external tool, review the authorization screen and grant access only if you recognize the requesting application."
+    }
+  ]
+}

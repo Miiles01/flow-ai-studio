@@ -1,0 +1,53 @@
+{
+  "slug": "editar-y-guardar",
+  "audience": "creators",
+  "category": "pages",
+  "title": "Edit and save your page",
+  "description": "Work on a draft, organize files and stay in control of every change.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Your page is saved as a set of files. The main file must be named **index.html**; it can be accompanied by styles, scripts and images."
+    },
+    {
+      "type": "h2",
+      "text": "Always work on your draft"
+    },
+    {
+      "type": "p",
+      "text": "Saving changes is not the same as publishing them. You can prepare and review content first; the version visible online only changes when you request publishing."
+    },
+    {
+      "type": "h2",
+      "text": "Common files"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**index.html:** main structure and content.",
+        "**CSS:** colors, typography, spacing and adaptation to different screens.",
+        "**JavaScript:** interactions needed by the page.",
+        "**Images and fonts:** design-related files organized in relative paths."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Good practices"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Ask for specific changes and review the result after each group of edits.",
+        "Use reasonably sized images to avoid slow loading.",
+        "Keep relative links between files so they work when published.",
+        "Never include passwords, private keys or sensitive information in the code."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Only your own pages",
+      "text": "Each account can edit only its own pages. Neither the agent nor other people can modify someone else’s pages through the authorized tools."
+    }
+  ]
+}

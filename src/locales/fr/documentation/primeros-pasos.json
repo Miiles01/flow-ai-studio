@@ -1,0 +1,52 @@
+{
+  "slug": "primeros-pasos",
+  "audience": "creators",
+  "category": "getting-started",
+  "title": "Premiers pas avec Miiles",
+  "description": "Découvrez les éléments principaux et réalisez votre premier parcours, d’un modèle à votre propre page.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Miiles réunit des modèles, des composants et des agents pour vous aider à créer, organiser et partager votre travail. Partez d’une base visuelle et adaptez-la à votre style sans tout construire de zéro."
+    },
+    {
+      "type": "h2",
+      "text": "Avant de commencer"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Un compte Miiles. Vous pouvez en créer un ou vous connecter depuis la page d’accès.",
+        "Une idée du contenu : votre nom, vos services, vos projets, vos liens et les images à utiliser.",
+        "Un modèle proche de vos besoins. Vous pourrez ensuite modifier les textes, les images, les couleurs et la structure."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Votre premier parcours"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Ouvrez **Studio** et explorez les modèles.",
+        "Ouvrez celui qui vous intéresse pour voir son aperçu et ses détails.",
+        "Sélectionnez **Utiliser ce modèle** et suivez les instructions pour travailler avec votre agent.",
+        "Vérifiez le résultat comme brouillon avant de demander sa publication."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Pour continuer"
+    },
+    {
+      "type": "p",
+      "text": "Si vous n’avez pas encore choisi de base, consultez [Créer une page](/docs/crear-una-pagina). Pour découvrir la bibliothèque, visitez [Studio et composants](/docs/studio-y-componentes)."
+    },
+    {
+      "type": "note",
+      "title": "Aucune programmation nécessaire",
+      "text": "Décrivez les changements avec vos propres mots. Les options de code sont disponibles lorsque vous souhaitez personnaliser quelque chose vous-même."
+    }
+  ]
+}

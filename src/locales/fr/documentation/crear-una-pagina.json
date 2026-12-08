@@ -1,0 +1,48 @@
+{
+  "slug": "crear-una-pagina",
+  "audience": "creators",
+  "category": "pages",
+  "title": "Créer une page",
+  "description": "Choisissez un modèle, faites-en votre point de départ et préparez une page adaptée à votre contenu.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Les modèles Miiles servent de base aux portfolios, pages personnelles et autres projets créatifs. Le modèle fournit la structure initiale ; vous décidez du contenu et de l’aspect final."
+    },
+    {
+      "type": "h2",
+      "text": "Choisissez un modèle"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Ouvrez **Studio** depuis le tableau de bord Miiles.",
+        "Parcourez la bibliothèque et ouvrez un modèle pour voir sa composition de bureau.",
+        "Utilisez l’aperçu pour examiner les sections, la typographie, les images et les animations.",
+        "Quand vous trouvez la bonne base, sélectionnez **Utiliser ce modèle**."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Adaptez la base"
+    },
+    {
+      "type": "p",
+      "text": "Indiquez ce que vous souhaitez modifier : nom, textes, services, projets, photographies, liens et couleurs. Avec un agent connecté, celui-ci peut consulter le modèle et enregistrer les fichiers de votre propre page."
+    },
+    {
+      "type": "note",
+      "title": "Connecter ne signifie pas publier",
+      "text": "Préparer une connexion ou voir un aperçu ne signifie ni que l’agent est connecté ni que votre page est en ligne. L’autorisation et la publication sont des étapes distinctes."
+    },
+    {
+      "type": "h2",
+      "text": "Vérifiez avant de publier"
+    },
+    {
+      "type": "p",
+      "text": "Assurez-vous que les liens fonctionnent, que les images s’affichent correctement et que le texte représente ce que vous voulez partager. Consultez ensuite [Publier et partager](/docs/publicar-y-compartir)."
+    }
+  ]
+}

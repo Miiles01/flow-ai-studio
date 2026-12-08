@@ -1,0 +1,48 @@
+{
+  "slug": "crear-una-pagina",
+  "audience": "creators",
+  "category": "pages",
+  "title": "Crear una página",
+  "description": "Elige una plantilla, conviértela en tu punto de partida y prepara una página adaptada a tu contenido.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Las plantillas de Miiles sirven como base para portafolios, páginas personales y otros proyectos creativos. La plantilla aporta la estructura inicial; tú decides el contenido y el aspecto final."
+    },
+    {
+      "type": "h2",
+      "text": "Elige una plantilla"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Abre **Studio** desde el panel de Miiles.",
+        "Recorre la biblioteca y abre una plantilla para ver su composición de escritorio.",
+        "Usa la vista previa para revisar secciones, tipografía, imágenes y movimiento.",
+        "Cuando encuentres la base adecuada, selecciona **Usar esta plantilla**."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Adapta la base"
+    },
+    {
+      "type": "p",
+      "text": "Indica qué quieres cambiar: nombre, textos, servicios, proyectos, fotografías, enlaces y colores. Si trabajas con un agente conectado, este puede consultar la plantilla y guardar los archivos de tu propia página."
+    },
+    {
+      "type": "note",
+      "title": "Conectar no es publicar",
+      "text": "Preparar una conexión o ver una vista previa no significa que el agente ya esté conectado ni que tu página esté en internet. La autorización y la publicación son pasos separados."
+    },
+    {
+      "type": "h2",
+      "text": "Revisa antes de publicar"
+    },
+    {
+      "type": "p",
+      "text": "Comprueba que los enlaces funcionen, que las imágenes se vean correctamente y que el texto represente lo que quieres compartir. Después sigue la guía [Publicar y compartir](/docs/publicar-y-compartir)."
+    }
+  ]
+}

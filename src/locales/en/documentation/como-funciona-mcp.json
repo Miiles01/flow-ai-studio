@@ -1,0 +1,52 @@
+{
+  "slug": "como-funciona-mcp",
+  "audience": "developers",
+  "category": "mcp-reference",
+  "title": "How MCP works",
+  "description": "Understand how your assistant and Miiles communicate, and what happens between an instruction and an action.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Model Context Protocol (MCP)** is an open protocol for exposing tools to AI applications. The assistant decides when to propose a call; Miiles validates authorization and performs only the requested action."
+    },
+    {
+      "type": "h2",
+      "text": "The journey of a request"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "You write an instruction in your compatible agent.",
+        "The agent chooses a tool and sends its parameters to the Miiles MCP server.",
+        "Miiles verifies the OAuth token and applies your account permissions.",
+        "The tool returns a result that the agent uses to answer you."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Read and write"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Read:** list templates, get their details and view your pages.",
+        "**Write:** save files in a draft you own.",
+        "**Publishing:** publish or unpublish a page when you explicitly request it."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "The agent does not have unlimited access"
+    },
+    {
+      "type": "p",
+      "text": "The agent works with the exposed tools and data allowed for your account. It does not receive your password or general access to other Miiles data or pages."
+    },
+    {
+      "type": "note",
+      "title": "Confirm public actions",
+      "text": "Before publishing, review the draft and explicitly request publication. An assistant response does not replace checking the final link."
+    }
+  ]
+}

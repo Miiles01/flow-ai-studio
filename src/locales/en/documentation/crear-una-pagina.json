@@ -1,0 +1,48 @@
+{
+  "slug": "crear-una-pagina",
+  "audience": "creators",
+  "category": "pages",
+  "title": "Create a page",
+  "description": "Choose a template, turn it into your starting point and prepare a page adapted to your content.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Miiles templates provide a foundation for portfolios, personal pages and other creative projects. The template supplies the initial structure; you decide the final content and appearance."
+    },
+    {
+      "type": "h2",
+      "text": "Choose a template"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Open **Studio** from the Miiles dashboard.",
+        "Browse the library and open a template to see its desktop composition.",
+        "Use the preview to review sections, typography, images and motion.",
+        "When you find the right foundation, select **Use this template**."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Adapt the foundation"
+    },
+    {
+      "type": "p",
+      "text": "Say what you want to change: name, text, services, projects, photographs, links and colors. If you work with a connected agent, it can consult the template and save files to your own page."
+    },
+    {
+      "type": "note",
+      "title": "Connecting is not publishing",
+      "text": "Preparing a connection or seeing a preview does not mean the agent is connected or your page is online. Authorization and publishing are separate steps."
+    },
+    {
+      "type": "h2",
+      "text": "Review before publishing"
+    },
+    {
+      "type": "p",
+      "text": "Check that links work, images display correctly and the text represents what you want to share. Then follow [Publish and share](/docs/publicar-y-compartir)."
+    }
+  ]
+}

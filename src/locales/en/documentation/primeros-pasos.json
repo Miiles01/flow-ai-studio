@@ -1,0 +1,52 @@
+{
+  "slug": "primeros-pasos",
+  "audience": "creators",
+  "category": "getting-started",
+  "title": "Getting started with Miiles",
+  "description": "Learn the main pieces and complete your first journey, from a template to your own page.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Miiles brings together templates, components and agents to help you create, organize and share your work. You can start with a visual foundation and adapt it to your style without building everything from scratch."
+    },
+    {
+      "type": "h2",
+      "text": "Before you start"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "A Miiles account. You can create one or sign in from the access page.",
+        "An idea of your content: your name, services, projects, links and the images you want to use.",
+        "A template close to what you need. You can then change its text, images, colors and structure."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Your first journey"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Open **Studio** and explore the templates.",
+        "Open one you like to see its preview and details.",
+        "Select **Use this template** and follow the instructions to work with your agent.",
+        "Review the result as a draft before asking for it to be published."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Where to go next"
+    },
+    {
+      "type": "p",
+      "text": "If you have not chosen a foundation yet, read [Create a page](/docs/crear-una-pagina). To explore the resource library, visit [Studio and components](/docs/studio-y-componentes)."
+    },
+    {
+      "type": "note",
+      "title": "You do not need to code",
+      "text": "You can describe changes in your own words. Code options are available whenever you want to customize something yourself."
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "slug": "herramientas-mcp",
+  "audience": "developers",
+  "category": "mcp-reference",
+  "title": "MCP tools reference",
+  "description": "Learn the six available tools, their main parameters and example instructions.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "The agent uses stable tool names to communicate with Miiles. You normally do not need to type these names, but knowing them helps when reviewing permissions and diagnosing errors."
+    },
+    {
+      "type": "h2",
+      "text": "Studio catalogue"
+    },
+    {
+      "type": "h3",
+      "text": "list_studio_templates"
+    },
+    {
+      "type": "p",
+      "text": "Returns available templates with their identifier and preview links. It requires no parameters."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Which portfolio templates does Miiles Studio have?"
+    },
+    {
+      "type": "h3",
+      "text": "get_studio_template"
+    },
+    {
+      "type": "p",
+      "text": "Gets information about a template. It requires the **slug** parameter, preferably one returned by the previous tool."
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Show me the details of the template with slug \"aura\"."
+    },
+    {
+      "type": "h2",
+      "text": "Your account pages"
+    },
+    {
+      "type": "h3",
+      "text": "list_my_pages"
+    },
+    {
+      "type": "p",
+      "text": "Lists your pages, their draft or published status and their links. It requires no parameters."
+    },
+    {
+      "type": "h3",
+      "text": "save_page_files"
+    },
+    {
+      "type": "p",
+      "text": "Creates or updates a draft. It accepts an optional **page_slug**, a title, a source template and a list of **files**. It must include index.html; it accepts up to 50 files per call and 3 MB per file."
+    },
+    {
+      "type": "h3",
+      "text": "publish_page"
+    },
+    {
+      "type": "p",
+      "text": "Publishes a draft with index.html and returns its link. An empty or omitted **page_slug** identifies the main page."
+    },
+    {
+      "type": "h3",
+      "text": "unpublish_page"
+    },
+    {
+      "type": "p",
+      "text": "Removes the public version and keeps the files as a draft. It uses the same page identifier."
+    },
+    {
+      "type": "note",
+      "title": "Specific parameters",
+      "text": "If the agent needs a slug, ask it to consult the catalogue or your pages first instead of inventing identifiers."
+    }
+  ]
+}

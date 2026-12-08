@@ -1,0 +1,61 @@
+{
+  "slug": "solucion-de-problemas-mcp",
+  "audience": "developers",
+  "category": "troubleshooting",
+  "title": "Solução de problemas de conexão",
+  "description": "O que revisar quando o conector não aparece, a autorização falha ou uma página não é publicada.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Os problemas podem ocorrer no cliente de IA, durante a autorização ou ao executar uma ferramenta. Revise cada etapa separadamente."
+    },
+    {
+      "type": "h2",
+      "text": "Não consigo adicionar o servidor"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Confira se o cliente aceita servidores MCP remotos por HTTP.",
+        "Verifique se seu plano, espaço de trabalho ou administrador permite adicionar conexões.",
+        "Copie novamente a configuração em [Conecte sua IA](/conecta-tu-ia).",
+        "No ChatGPT, lembre que a disponibilidade depende do plano e do tipo de plugin ou conexão."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "A autorização não termina"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Abra a autorização no mesmo navegador em que iniciou a conexão.",
+        "Entre com a conta do Miiles que deseja autorizar.",
+        "Se aparecer um código ou link de retorno, mantenha-o durante o login.",
+        "Cancele e recomece se a solicitação expirou ou se você não reconhece o cliente."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Uma ferramenta devolve erro"
+    },
+    {
+      "type": "p",
+      "text": "Peça ao agente que consulte novamente o catálogo ou suas páginas para obter identificadores válidos. Ao salvar arquivos, confira se index.html está incluído e se os limites são respeitados."
+    },
+    {
+      "type": "h2",
+      "text": "A página não é publicada"
+    },
+    {
+      "type": "p",
+      "text": "Verifique se salvou o rascunho correto, se index.html existe e se seu plano permite a página. Depois peça a publicação novamente e confira o link devolvido."
+    },
+    {
+      "type": "note",
+      "title": "Conte o que aconteceu",
+      "text": "Em Ajustes rápidos → Relatar um problema você pode enviar uma descrição. Inclua a página e a mensagem visível, mas nunca senhas ou tokens."
+    }
+  ]
+}

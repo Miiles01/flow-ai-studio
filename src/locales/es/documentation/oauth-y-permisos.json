@@ -1,0 +1,57 @@
+{
+  "slug": "oauth-y-permisos",
+  "audience": "developers",
+  "category": "mcp-reference",
+  "title": "Autorización, OAuth y permisos",
+  "description": "Qué autorizas al conectar un agente, cómo se protege tu cuenta y qué límites siguen aplicando.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Miiles utiliza OAuth para que un agente actúe en tu nombre sin que compartas tu contraseña. La autorización vincula la conexión con tu cuenta y permite validar cada llamada a las herramientas."
+    },
+    {
+      "type": "h2",
+      "text": "Qué ocurre al autorizar"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "El agente abre la pantalla de autorización de Miiles.",
+        "Entras con tu cuenta si todavía no lo has hecho.",
+        "Revisas el nombre del cliente y las acciones que podrá solicitar.",
+        "Aceptas o cancelas. Al terminar, vuelves al agente para completar la conexión."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Qué puede hacer"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Consultar el catálogo público de plantillas.",
+        "Ver las páginas asociadas a tu propia cuenta.",
+        "Guardar borradores y publicar o despublicar tus páginas cuando se lo pidas."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Qué no puede hacer"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Ver tu contraseña ni tu método de inicio de sesión.",
+        "Consultar o modificar páginas de otras personas.",
+        "Saltarse los permisos y límites de tu cuenta.",
+        "Publicar una página nueva sin que hayas preparado y confirmado esa acción."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Nunca pegues tokens de sesión",
+      "text": "La conexión debe completarse mediante la pantalla OAuth. No compartas contraseñas, tokens copiados del navegador ni claves privadas en un chat."
+    }
+  ]
+}

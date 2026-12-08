@@ -31,6 +31,7 @@ const LandingFooter = ({ themed = false }: { themed?: boolean }) => {
                 <Link to={localePath("/terminos")} className="hover:opacity-50 transition-opacity">{t("home.footer.terms")}</Link>
                 <Link to={localePath("/privacidad")} className="hover:opacity-50 transition-opacity">{t("home.footer.privacy")}</Link>
                 <Link to={localePath("/blog")} className="hover:opacity-50 transition-opacity">Blog</Link>
+                <Link to={localePath("/docs")} className="hover:opacity-50 transition-opacity">{t("documentation.navLabel")}</Link>
                 <Link to={localePath("/marca")} className="hover:opacity-50 transition-opacity">{pickLang({ es: "Kit de marca", en: "Brand kit", pt: "Kit de marca", fr: "Kit de marque" }, i18n.language)}</Link>
               </div>
             </div>

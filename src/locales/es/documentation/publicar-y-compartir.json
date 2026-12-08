@@ -1,0 +1,48 @@
+{
+  "slug": "publicar-y-compartir",
+  "audience": "creators",
+  "category": "pages",
+  "title": "Publicar y compartir",
+  "description": "Pasa del borrador a una página pública, conoce su dirección y aprende a despublicarla sin perder tus archivos.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Cuando el borrador esté listo, puedes pedir a tu agente que publique la página. La publicación requiere que exista un archivo **index.html** guardado previamente."
+    },
+    {
+      "type": "h2",
+      "text": "Publica tu página"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Guarda la versión que quieres mostrar.",
+        "Revisa el contenido y confirma que quieres hacerla pública.",
+        "Pide expresamente: **Publica mi página en Miiles**.",
+        "Abre el enlace devuelto y comprueba el resultado en una ventana nueva."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Dirección y límites"
+    },
+    {
+      "type": "p",
+      "text": "La página principal se comparte en **wearemiiles.com/tu-usuario**. Las cuentas Free pueden tener una página propia publicada; las cuentas Pro pueden publicar páginas adicionales con nombres cortos dentro de su dirección."
+    },
+    {
+      "type": "h2",
+      "text": "Despublicar"
+    },
+    {
+      "type": "p",
+      "text": "Al despublicar, la dirección deja de mostrar la página y el contenido vuelve al estado de borrador. Tus archivos se conservan para que puedas revisarlos y volver a publicar más adelante."
+    },
+    {
+      "type": "warning",
+      "title": "Una página publicada es pública",
+      "text": "Cualquier persona con el enlace puede visitarla. Revisa textos, imágenes y enlaces antes de confirmar, y no publiques información privada."
+    }
+  ]
+}

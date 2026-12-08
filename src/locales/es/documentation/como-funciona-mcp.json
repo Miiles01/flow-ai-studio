@@ -1,0 +1,52 @@
+{
+  "slug": "como-funciona-mcp",
+  "audience": "developers",
+  "category": "mcp-reference",
+  "title": "Cómo funciona MCP",
+  "description": "Entiende cómo se comunican tu asistente y Miiles, y qué ocurre entre una instrucción y una acción.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "**Model Context Protocol (MCP)** es un protocolo abierto para exponer herramientas a aplicaciones de IA. El asistente decide cuándo proponer una llamada; Miiles valida la autorización y ejecuta únicamente la acción solicitada."
+    },
+    {
+      "type": "h2",
+      "text": "El recorrido de una solicitud"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Escribes una instrucción en tu agente compatible.",
+        "El agente elige una herramienta y envía sus parámetros al servidor MCP de Miiles.",
+        "Miiles verifica el token OAuth y aplica los permisos de tu cuenta.",
+        "La herramienta devuelve un resultado que el agente utiliza para responderte."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Lectura y escritura"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Consulta:** listar plantillas, obtener sus detalles y ver tus páginas.",
+        "**Escritura:** guardar archivos en un borrador propio.",
+        "**Publicación:** publicar o despublicar una página cuando se lo pides expresamente."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "El agente no tiene acceso ilimitado"
+    },
+    {
+      "type": "p",
+      "text": "El agente trabaja con las herramientas expuestas y con los datos permitidos para tu cuenta. No recibe tu contraseña y no obtiene acceso general a otros datos o páginas de Miiles."
+    },
+    {
+      "type": "note",
+      "title": "Confirma las acciones públicas",
+      "text": "Antes de publicar, revisa el borrador y pide la publicación de forma expresa. Una respuesta del asistente no sustituye la comprobación del enlace final."
+    }
+  ]
+}

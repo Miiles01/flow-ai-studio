@@ -1,0 +1,57 @@
+{
+  "slug": "oauth-y-permisos",
+  "audience": "developers",
+  "category": "mcp-reference",
+  "title": "Autorização, OAuth e permissões",
+  "description": "O que você autoriza ao conectar um agente, como sua conta é protegida e quais limites continuam valendo.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "O Miiles usa OAuth para que um agente aja em seu nome sem compartilhar sua senha. A autorização vincula a conexão à sua conta e valida cada chamada de ferramenta."
+    },
+    {
+      "type": "h2",
+      "text": "O que acontece ao autorizar"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "O agente abre a tela de autorização do Miiles.",
+        "Entre com sua conta se ainda não tiver feito login.",
+        "Revise o nome do cliente e as ações que ele poderá solicitar.",
+        "Aceite ou cancele. Ao terminar, volte ao agente para concluir a conexão."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "O que ele pode fazer"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Consultar o catálogo público de modelos.",
+        "Ver as páginas associadas à sua própria conta.",
+        "Salvar rascunhos e publicar ou despublicar suas páginas quando você pedir."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "O que ele não pode fazer"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Ver sua senha ou método de login.",
+        "Consultar ou modificar páginas de outras pessoas.",
+        "Ignorar as permissões e os limites da sua conta.",
+        "Publicar uma nova página sem que você prepare e confirme essa ação."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Nunca cole tokens de sessão",
+      "text": "A conexão deve ser concluída pela tela OAuth. Não compartilhe senhas, tokens copiados do navegador ou chaves privadas em um chat."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "studio-y-componentes",
+  "audience": "creators",
+  "category": "studio",
+  "title": "Studio et composants",
+  "description": "Explorez les modèles et animations, copiez des prompts et téléchargez du code pour personnaliser vos ressources.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Studio réunit des modèles et une bibliothèque de composants organisés par catégorie. Recherchez par nom, parcourez les sections et ouvrez chaque ressource pour la voir en mouvement."
+    },
+    {
+      "type": "h2",
+      "text": "Explorez la bibliothèque"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Utilisez la recherche pour trouver une ressource par son nom.",
+        "Parcourez les catégories ou utilisez les pastilles supérieures pour aller à une section.",
+        "Ouvrez une carte pour voir son aperçu et les détails d’utilisation."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Copier le prompt et télécharger le code"
+    },
+    {
+      "type": "p",
+      "text": "**Copier le prompt** prépare les instructions et le code nécessaires pour travailler avec la ressource. **Télécharger le code** enregistre le fichier du composant sur votre appareil. Lisez les instructions avant de l’intégrer à un autre projet."
+    },
+    {
+      "type": "h2",
+      "text": "Utiliser un modèle comme base"
+    },
+    {
+      "type": "p",
+      "text": "Sur la page de détail, l’action principale est **Utiliser ce modèle**. Le téléchargement est secondaire pour les personnes qui préfèrent travailler directement avec les fichiers."
+    },
+    {
+      "type": "note",
+      "title": "L’étoile Miiles",
+      "text": "Les contrôles liés à l’IA utilisent l’étoile Miiles. Si une étape exige de connecter un agent, suivez [Connecter votre IA via MCP](/docs/conectar-mcp)."
+    }
+  ]
+}

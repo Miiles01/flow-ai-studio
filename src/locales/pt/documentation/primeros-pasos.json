@@ -1,0 +1,52 @@
+{
+  "slug": "primeros-pasos",
+  "audience": "creators",
+  "category": "getting-started",
+  "title": "Primeiros passos com o Miiles",
+  "description": "Conheça as principais peças e complete seu primeiro percurso, de um modelo a uma página própria.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "O Miiles reúne modelos, componentes e agentes para ajudar você a criar, organizar e compartilhar seu trabalho. Comece com uma base visual e adapte-a ao seu estilo sem construir tudo do zero."
+    },
+    {
+      "type": "h2",
+      "text": "Antes de começar"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Uma conta do Miiles. Você pode criá-la ou entrar pela página de acesso.",
+        "Uma ideia do conteúdo: seu nome, serviços, projetos, links e as imagens que deseja usar.",
+        "Um modelo próximo do que você precisa. Depois poderá mudar textos, imagens, cores e estrutura."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Seu primeiro percurso"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Abra o **Studio** e explore os modelos.",
+        "Abra o que mais gostar para ver a prévia e os detalhes.",
+        "Selecione **Usar este modelo** e siga as instruções para trabalhar com seu agente.",
+        "Revise o resultado como rascunho antes de pedir a publicação."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Para onde continuar"
+    },
+    {
+      "type": "p",
+      "text": "Se ainda não escolheu uma base, consulte [Criar uma página](/docs/crear-una-pagina). Para conhecer a biblioteca, visite [Studio e componentes](/docs/studio-y-componentes)."
+    },
+    {
+      "type": "note",
+      "title": "Você não precisa programar",
+      "text": "Descreva as mudanças com suas próprias palavras. As opções de código estão disponíveis quando quiser personalizar algo por conta própria."
+    }
+  ]
+}

@@ -118,6 +118,7 @@ const MorphNavbar = ({ isLanding }: MorphNavbarProps) => {
   ];
   const legalLinks = [
     { label: "Blog", href: localePath("/blog") },
+    { label: t("documentation.navLabel"), href: localePath("/docs") },
     { label: t("home.navbar.terms"), href: localePath("/terminos") },
     { label: t("home.navbar.privacy"), href: localePath("/privacidad") },
   ];

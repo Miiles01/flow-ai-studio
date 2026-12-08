@@ -1,0 +1,57 @@
+{
+  "slug": "oauth-y-permisos",
+  "audience": "developers",
+  "category": "mcp-reference",
+  "title": "Authorization, OAuth and permissions",
+  "description": "What you authorize when connecting an agent, how your account is protected and which limits still apply.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Miiles uses OAuth so an agent can act on your behalf without sharing your password. Authorization links the connection to your account and validates every tool call."
+    },
+    {
+      "type": "h2",
+      "text": "What happens when you authorize"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "The agent opens the Miiles authorization screen.",
+        "Sign in if you have not already done so.",
+        "Review the client name and the actions it will be able to request.",
+        "Accept or cancel. When finished, return to the agent to complete the connection."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "What it can do"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Consult the public template catalogue.",
+        "View pages associated with your own account.",
+        "Save drafts and publish or unpublish your pages when you ask."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "What it cannot do"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "See your password or sign-in method.",
+        "Consult or modify other people’s pages.",
+        "Bypass your account permissions and limits.",
+        "Publish a new page without you preparing and confirming that action."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Never paste session tokens",
+      "text": "Complete the connection through the OAuth screen. Never share passwords, tokens copied from the browser or private keys in a chat."
+    }
+  ]
+}

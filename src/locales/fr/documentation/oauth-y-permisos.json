@@ -1,0 +1,57 @@
+{
+  "slug": "oauth-y-permisos",
+  "audience": "developers",
+  "category": "mcp-reference",
+  "title": "Autorisation, OAuth et permissions",
+  "description": "Ce que vous autorisez en connectant un agent, comment votre compte est protégé et quelles limites restent appliquées.",
+  "updatedAt": "2026-12-08",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Miiles utilise OAuth pour qu’un agent agisse en votre nom sans partager votre mot de passe. L’autorisation lie la connexion à votre compte et valide chaque appel d’outil."
+    },
+    {
+      "type": "h2",
+      "text": "Ce qui se passe lors de l’autorisation"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "L’agent ouvre l’écran d’autorisation Miiles.",
+        "Connectez-vous si ce n’est pas déjà fait.",
+        "Vérifiez le nom du client et les actions qu’il pourra demander.",
+        "Acceptez ou annulez. Revenez ensuite à l’agent pour terminer la connexion."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Ce qu’il peut faire"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Consulter le catalogue public de modèles.",
+        "Voir les pages associées à votre propre compte.",
+        "Enregistrer des brouillons et publier ou dépublier vos pages lorsque vous le demandez."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Ce qu’il ne peut pas faire"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Voir votre mot de passe ou votre méthode de connexion.",
+        "Consulter ou modifier les pages d’autres personnes.",
+        "Contourner les permissions et les limites de votre compte.",
+        "Publier une nouvelle page sans que vous ayez préparé et confirmé cette action."
+      ]
+    },
+    {
+      "type": "warning",
+      "title": "Ne collez jamais de jetons de session",
+      "text": "La connexion doit se faire par l’écran OAuth. Ne partagez jamais de mots de passe, jetons copiés dans le navigateur ou clés privées dans un chat."
+    }
+  ]
+}
