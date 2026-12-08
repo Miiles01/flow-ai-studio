@@ -5,7 +5,8 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Check, Copy, ShieldCheck, X } from "lucide-react";
 
-const MCP_URL = `https://${import.meta.env["VITE_SUPABASE_PROJECT_ID"]}.supabase.co/functions/v1/mcp`;
+// Dirección pública del MCP de Miiles (proxy en Hostinger hacia la función de Supabase)
+const MCP_URL = "https://mcp.miiles.app/mcp";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },

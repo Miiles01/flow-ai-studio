@@ -14,7 +14,8 @@ import codexLogo from "@/assets/ai-logos/codex.png.asset.json";
 import cursorLogo from "@/assets/ai-logos/cursor.png.asset.json";
 
 const dt = (key: string, options?: Record<string, unknown>): string => dashboardI18n.t(key, options) as string;
-const MCP_URL = `https://${import.meta.env.VITE_SUPABASE_PROJECT_ID}.supabase.co/functions/v1/mcp`;
+// Dirección pública del MCP de Miiles (proxy en Hostinger hacia la función de Supabase)
+const MCP_URL = "https://mcp.miiles.app/mcp";
 
 // Los pasos son los mismos en Claude, Cursor y cualquier agente compatible con MCP
 const CONNECT_STEPS = ["step1", "step2", "step3", "step4"] as const;
