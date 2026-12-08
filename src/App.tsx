@@ -34,6 +34,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Profile from "./pages/Profile";
 import Onboarding from "./pages/Onboarding";
+import Tutorial from "./pages/Tutorial";
 import NotFound from "./pages/NotFound";
 import ContractPublic from "./pages/ContractPublic";
 import JoinFlow from "./pages/JoinFlow";
@@ -175,6 +176,7 @@ const App = () => (
               {/* <Route path="/flows" element={<DashboardRoute><Index /></DashboardRoute>} /> */}
               <Route path="/profile" element={<DashboardRoute><Profile /></DashboardRoute>} />
               <Route path="/onboarding" element={<ProtectedOnboardingRoute><Onboarding /></ProtectedOnboardingRoute>} />
+              <Route path="/tutorial" element={<ProtectedRoute><Tutorial /></ProtectedRoute>} />
               <Route element={<AuthLayout />}>
                 <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
                 <Route path="/register" element={<PublicRoute><Register /></PublicRoute>} />
