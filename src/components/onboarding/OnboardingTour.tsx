@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Home, LayoutDashboard, Palette, Blocks, LayoutTemplate, Bell, Settings, Gift, Plus, PanelLeft, ArrowRight } from "lucide-react";
 import logoImg from "@/assets/logo.webp";
@@ -26,7 +26,7 @@ const COPY = [
   { title: "", text: "" },
   { title: "Todo el kit para creadores", text: "Todo lo que necesitas para crear, en un solo lugar." },
   { title: "Tableros para organizar tu espacio", text: "Un canvas para ordenar ideas, armar mood boards, planificadores y lo que necesites." },
-  { title: "Estudio, tu librería para editar más rápido", text: "Plantillas, componentes y escenas diseñadas para que edites en minutos." },
+  { title: "Estudio, tu librería para crear más rápido", text: "Páginas, portafolios y elementos listos para editar en minutos." },
   { title: "Elige una animación", text: "Explora la librería del Estudio y escoge la que va con tu video." },
   { title: "Pégala en tu IA", text: "Copia el prompt, pégalo en tu asistente y la integra en tu video." },
   { title: "", text: "" },
@@ -161,16 +161,20 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
 
       <div className="relative flex-1 min-h-0 mt-8 sm:mt-14">
         {/* La app real, asomada desde abajo */}
-        <motion.div
+        {/* Sube con una transición CSS en la GPU (translate3d + will-change): fluida aunque React esté ocupado */}
+        <div
           className="absolute inset-0 px-3 sm:px-8"
-          initial={false}
-          animate={{ y: showApp ? "0%" : "105%", opacity: showApp ? 1 : 0 }}
-          transition={{ duration: 0.9, ease: EASE }}
+          style={{
+            transform: showApp ? "translate3d(0, 0, 0)" : "translate3d(0, 105%, 0)",
+            opacity: showApp ? 1 : 0,
+            transition: "transform 900ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease",
+            willChange: "transform, opacity",
+          }}
         >
           <ScaledApp section={section} fullName={fullName} username={username} />
           {/* Se desvanece hacia abajo al color de la página, con todo y el borde del marco */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-b from-transparent via-white/70 to-white dark:via-[#0f0f11]/70 dark:to-[#0f0f11]" />
-        </motion.div>
+        </div>
         {/* Elegir una animación, pegarla en tu IA y verla en tu video */}
         <AnimatePresence>
           {showAi && (
@@ -192,7 +196,8 @@ export default function OnboardingTour({ stage, name, fullName, username, onNext
 }
 
 /** Draws the app at its real width and scales it down to the frame, cut at the bottom. */
-function ScaledApp({ section, fullName, username }: { section: Section; fullName: string; username: string }) {
+/** Memo: changing scene does not redraw the whole app mock unless its section changes. */
+const ScaledApp = memo(function ScaledApp({ section, fullName, username }: { section: Section; fullName: string; username: string }) {
   const frame = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
 
@@ -212,7 +217,7 @@ function ScaledApp({ section, fullName, username }: { section: Section; fullName
   return (
     <div
       ref={frame}
-      className="relative mx-auto max-w-[1180px] h-[calc(100%+40px)] rounded-t-[24px] sm:rounded-t-[32px] border-solid border-neutral-300 dark:border-white/25 overflow-hidden bg-background dark:bg-[#0f0f11]"
+      className="relative mx-auto max-w-[1180px] h-[calc(100%+40px)] [contain:layout_paint] rounded-t-[24px] sm:rounded-t-[32px] border-solid border-neutral-300 dark:border-white/25 overflow-hidden bg-background dark:bg-[#0f0f11]"
       style={{ borderWidth: "1.5px 1.5px 0 1.5px" }}
     >
       {scale > 0 && (
@@ -223,7 +228,7 @@ function ScaledApp({ section, fullName, username }: { section: Section; fullName
 
     </div>
   );
-}
+});
 
 const sectionVariants = {
   hidden: { opacity: 0, y: 20 },
