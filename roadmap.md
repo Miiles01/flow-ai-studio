@@ -41,3 +41,4 @@
 - [x] Añadir «Reportar un problema» en Ajustes rápidos con formulario traducido y envío privado.
 - [x] Mostrar los reportes en el panel de administración con estado y eliminación; verificar envío y recepción.
 - [ ] Construir la sección pública Documentación para creadores y desarrolladores; pendiente de aprobar el plan.
+- [ ] Publicar una URL MCP de marca para ChatGPT, conservando OAuth y la conexión actual.
