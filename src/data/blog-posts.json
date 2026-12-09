@@ -1478,8 +1478,8 @@
     "cover": "/__l5e/assets-v1/14b538d4-1073-44db-8432-de4f34abd2a5/search-miiles-connector.webp",
     "es": {
       "slug": "nuevo-conector-miiles-para-claude",
-      "title": "Nuevo conector de Miiles para Claude: crea y publica tu portafolio desde el chat",
-      "metaTitle": "Nuevo conector de Miiles para Claude",
+      "title": "Nuevo conector de Claude: Miiles",
+      "metaTitle": "Nuevo conector de Claude: Miiles",
       "description": "Lanzamos el conector de Miiles para Claude: elige una plantilla de Studio, crea tu portafolio en el chat, guárdalo como borrador y publícalo en wearemiiles.com.",
       "author": "Equipo Miiles",
       "body": [
@@ -1547,8 +1547,8 @@
     },
     "en": {
       "slug": "new-miiles-connector-for-claude",
-      "title": "New Miiles connector for Claude: build and publish your portfolio from the chat",
-      "metaTitle": "New Miiles connector for Claude",
+      "title": "New Claude connector: Miiles",
+      "metaTitle": "New Claude connector: Miiles",
       "description": "We launched the Miiles connector for Claude: pick a Studio template, build your portfolio in the chat, save it as a draft and publish it on wearemiiles.com.",
       "author": "Miiles Team",
       "body": [
