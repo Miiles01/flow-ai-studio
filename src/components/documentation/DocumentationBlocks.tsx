@@ -3,12 +3,13 @@ import { Check, ChevronDown, Copy, Info, TriangleAlert } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { isLang } from "@/i18n";
 import type { DocumentationBlock } from "@/lib/documentation";
-import { documentationImage } from "@/lib/documentationImages";
+import { documentationImage, documentationImageSize } from "@/lib/documentationImages";
 
 function Screenshot({ image, alt }: { image?: string; alt?: string }) {
   const src = documentationImage(image);
   if (!src) return null;
-  return <img src={src} alt={alt || ""} loading="lazy" className="mt-4 w-full rounded-2xl border border-miiles-gray-200" />;
+  const size = documentationImageSize(image);
+  return <img src={src} alt={alt || ""} width={size?.[0]} height={size?.[1]} loading="lazy" decoding="async" className="mt-4 h-auto w-full rounded-2xl border border-miiles-gray-200"  />;
 }
 
 function DocumentationInline({ text }: { text: string }) {

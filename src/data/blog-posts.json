@@ -1475,7 +1475,7 @@
     "id": "conector-miiles-claude",
     "date": "2026-12-09",
     "published": true,
-    "cover": "/__l5e/assets-v1/e5fe79de-21b8-4050-96bb-a08edbc71beb/search-miiles-connector.png",
+    "cover": "/__l5e/assets-v1/14b538d4-1073-44db-8432-de4f34abd2a5/search-miiles-connector.webp",
     "es": {
       "slug": "nuevo-conector-miiles-para-claude",
       "title": "Nuevo conector de Miiles para Claude: crea y publica tu portafolio desde el chat",
@@ -1497,7 +1497,7 @@
         },
         {
           "type": "img",
-          "src": "/__l5e/assets-v1/e5fe79de-21b8-4050-96bb-a08edbc71beb/search-miiles-connector.png",
+          "src": "/__l5e/assets-v1/14b538d4-1073-44db-8432-de4f34abd2a5/search-miiles-connector.webp",
           "alt": "Buscar el conector de Miiles en el directorio de Claude",
           "caption": "Busca «Miiles» en el directorio de conectores de Claude."
         },
@@ -1528,7 +1528,7 @@
         },
         {
           "type": "img",
-          "src": "/__l5e/assets-v1/ce0da3bd-41ba-4555-9487-5e930d384df3/revisar-que-esta-activo.png",
+          "src": "/__l5e/assets-v1/6646c5fb-c9d5-471d-aa68-548615694e8f/revisar-que-esta-activo.webp",
           "alt": "Conector de Miiles activo en Claude",
           "caption": "Cuando Miiles aparece encendido, ya está listo."
         },
@@ -1566,7 +1566,7 @@
         },
         {
           "type": "img",
-          "src": "/__l5e/assets-v1/e5fe79de-21b8-4050-96bb-a08edbc71beb/search-miiles-connector.png",
+          "src": "/__l5e/assets-v1/14b538d4-1073-44db-8432-de4f34abd2a5/search-miiles-connector.webp",
           "alt": "Searching for the Miiles connector in Claude's directory",
           "caption": "Search for “Miiles” in Claude's connector directory."
         },
@@ -1597,7 +1597,7 @@
         },
         {
           "type": "img",
-          "src": "/__l5e/assets-v1/ce0da3bd-41ba-4555-9487-5e930d384df3/revisar-que-esta-activo.png",
+          "src": "/__l5e/assets-v1/6646c5fb-c9d5-471d-aa68-548615694e8f/revisar-que-esta-activo.webp",
           "alt": "Miiles connector enabled in Claude",
           "caption": "When Miiles shows as enabled, you are ready."
         },
