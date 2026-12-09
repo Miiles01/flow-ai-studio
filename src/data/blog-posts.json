@@ -1475,7 +1475,7 @@
     "id": "conector-miiles-claude",
     "date": "2026-12-09",
     "published": true,
-    "cover": "/__l5e/assets-v1/d3dab508-da07-4668-bffb-1e18489a7aa4/miiles-claude-cover.webp",
+    "cover": "/__l5e/assets-v1/3780516f-6710-4fbe-a523-8ca2f880b955/miiles-claude-portada.webp",
     "es": {
       "slug": "nuevo-conector-miiles-para-claude",
       "title": "Nuevo conector de Claude: Miiles",
@@ -1485,7 +1485,7 @@
       "body": [
         {
           "type": "img",
-          "src": "/__l5e/assets-v1/d3dab508-da07-4668-bffb-1e18489a7aa4/miiles-claude-cover.webp",
+          "src": "/__l5e/assets-v1/3780516f-6710-4fbe-a523-8ca2f880b955/miiles-claude-portada.webp",
           "alt": "Miiles × Claude"
         },
         {
@@ -1559,7 +1559,7 @@
       "body": [
         {
           "type": "img",
-          "src": "/__l5e/assets-v1/d3dab508-da07-4668-bffb-1e18489a7aa4/miiles-claude-cover.webp",
+          "src": "/__l5e/assets-v1/3780516f-6710-4fbe-a523-8ca2f880b955/miiles-claude-portada.webp",
           "alt": "Miiles × Claude"
         },
         {
