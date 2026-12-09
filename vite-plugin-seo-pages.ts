@@ -92,6 +92,47 @@ const resolver = (t: Texto, textos: Record<string, unknown>, lang: Lang): string
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const url = (lang: string, ruta: string) => `${SITE}/${lang}/${ruta}`.replace(/\/$/, ruta ? "" : "/");
 
+type RutaLegal = "privacidad" | "terminos";
+const CONTENIDO_LEGAL: Record<RutaLegal, { clave: "privacy" | "terms"; secciones: { titulo: number; parrafos: number[] }[] }> = {
+  privacidad: {
+    clave: "privacy",
+    secciones: [
+      { titulo: 1, parrafos: [11, 12] },
+      { titulo: 2, parrafos: [13, 14] },
+      { titulo: 3, parrafos: [15, 16, 23] },
+      { titulo: 4, parrafos: [17, 18, 24] },
+      { titulo: 5, parrafos: [19, 20] },
+      { titulo: 6, parrafos: [21, 22] },
+    ],
+  },
+  terminos: {
+    clave: "terms",
+    secciones: [
+      { titulo: 1, parrafos: [11, 12] },
+      { titulo: 2, parrafos: [13, 14] },
+      { titulo: 3, parrafos: [15, 16] },
+      { titulo: 4, parrafos: [17, 18] },
+      { titulo: 5, parrafos: [19, 20] },
+      { titulo: 6, parrafos: [21, 22] },
+    ],
+  },
+};
+
+// Texto disponible sin JavaScript. createRoot lo reemplaza al montar la página normal de React.
+const htmlLegal = (ruta: RutaLegal, textos: Record<string, unknown>): string => {
+  const { clave, secciones } = CONTENIDO_LEGAL[ruta];
+  const texto = (n: number): string => {
+    const valor = leer(textos, `legal.${clave}.text${n}`);
+    if (!valor) throw new Error(`[seo-pages] Falta legal.${clave}.text${n}`);
+    return esc(valor);
+  };
+  const indice = secciones.map(({ titulo }) => `<li>${texto(titulo)}</li>`).join("");
+  const cuerpo = secciones
+    .map(({ titulo, parrafos }) => `<section><h2>${texto(titulo)}</h2>${parrafos.map((n) => `<p>${texto(n)}</p>`).join("")}</section>`)
+    .join("");
+  return `<main data-prerender="legal"><p>${texto(7)}</p><h1>${texto(8)}</h1><p>${texto(9)}</p><nav aria-label="${texto(10)}"><h2>${texto(10)}</h2><ul>${indice}</ul></nav>${cuerpo}</main>`;
+};
+
 export default function seoPages(): Plugin {
   let raiz = process.cwd();
   let salida = "dist";
@@ -115,7 +156,7 @@ export default function seoPages(): Plugin {
           const titulo = esc(resolver(p.titulo, textos[l], l)!);
           const desc = esc(resolver(p.descripcion, textos[l], l)!);
           const canon = url(l, p.ruta);
-          const out = html
+          let out = html
             .replace(/<html lang="[^"]*"/, `<html lang="${l}"`)
             .replace(/<title>[^<]*<\/title>/, `<title>${titulo}</title>`)
             .replace(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${desc}" />`)
@@ -126,11 +167,23 @@ export default function seoPages(): Plugin {
             .replace(/<meta property="og:locale" content="[^"]*"\s*\/?>/, `<meta property="og:locale" content="${OG_LOCALE[l]}" />`)
             .replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${titulo}" />`)
             .replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${desc}" />`);
+          if (p.ruta === "privacidad" || p.ruta === "terminos") {
+            const contenido = htmlLegal(p.ruta, textos[l]);
+            const conContenido = out.replace('<div id="root"></div>', `<div id="root">${contenido}</div>`);
+            if (conContenido === out) throw new Error(`[seo-pages] No se encontró #root para ${l}/${p.ruta}`);
+            out = conContenido;
+          }
           // /es/precios/index.html y /es/precios.html (según cómo sirva el hosting la dirección sin "/")
           const dir = path.join(salida, l, p.ruta);
           fs.mkdirSync(dir, { recursive: true });
           fs.writeFileSync(path.join(dir, "index.html"), out);
           if (p.ruta) fs.writeFileSync(path.join(salida, l, `${p.ruta}.html`), out);
+          if (l === "es" && (p.ruta === "privacidad" || p.ruta === "terminos")) {
+            const dirSinIdioma = path.join(salida, p.ruta);
+            fs.mkdirSync(dirSinIdioma, { recursive: true });
+            fs.writeFileSync(path.join(dirSinIdioma, "index.html"), out);
+            fs.writeFileSync(path.join(salida, `${p.ruta}.html`), out);
+          }
           n++;
         }
       }
