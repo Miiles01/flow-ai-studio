@@ -12,6 +12,14 @@
     },
     {
       "type": "h2",
+      "text": "Before you start"
+    },
+    {
+      "type": "p",
+      "text": "You need a [Miiles account](https://miiles.app/register) and a username set in your [Profile](https://miiles.app/profile). It forms part of your page address: wearemiiles.com/your-username. You can chat with Claude in Spanish or English."
+    },
+    {
+      "type": "h2",
       "text": "Installation and publishing process"
     },
     {
@@ -121,6 +129,45 @@
     },
     {
       "type": "h2",
+      "text": "Example instructions for Claude"
+    },
+    {
+      "type": "p",
+      "text": "Clover is a fictional creator used as an example. Replace her details with yours and remove sections for which you have no information; do not ask for invented brands, testimonials or prices."
+    },
+    {
+      "type": "h3",
+      "text": "Explore templates"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Show me the portfolio templates available in Miiles Studio. Then tell me more about the Bloom template."
+    },
+    {
+      "type": "h3",
+      "text": "Create and review a portfolio"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Use the Miiles connector to create my portfolio with the Bloom template.\n\nMy profile:\n- Name: Clover\n- Role: UGC content creator\n- Based in: Mexico City\n- Languages: Spanish and English\n- Niches: beauty, lifestyle, food and technology\n- Content: unboxings, tutorials, product photos and voiceovers\n\nKeep Bloom’s design and structure and replace the sample text with my details. Remove sections with missing information instead of inventing content.\nSave a draft titled \"Clover UGC\" and summarize each section.\nAsk for my confirmation before publishing. Once I approve, publish and provide the wearemiiles.com link."
+    },
+    {
+      "type": "h3",
+      "text": "Publish, list and unpublish"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Publish: Yes, publish my page \"Clover UGC\" and give me the link.\nList: Which of my Miiles pages are published and which are drafts? Give me their available links.\nUnpublish: Unpublish my Miiles page \"Clover UGC\"."
+    },
+    {
+      "type": "p",
+      "text": "Unpublishing returns the page to draft and keeps its files. You can publish it again whenever you decide. Check the published link before sharing it."
+    },
+    {
+      "type": "h2",
       "text": "Common cases and solutions"
     },
     {
@@ -140,7 +187,7 @@
     {
       "type": "details",
       "title": "The address shows a page not found",
-      "text": "The page is still a draft, and drafts are not public. Ask Claude to publish it and open the address again.",
+      "text": "The page may still be a draft, the username in the link may be incorrect, or publication may be recent. Ask Claude for your page links and check their status. Authorize publication if it is still a draft; if it was just published, wait a minute and reopen the link.",
       "image": "claude/error-ver-una-pagina-pero-que-no-esta-publicada-sino-en-borrador",
       "alt": "Screenshot: The address shows a page not found"
     },
@@ -154,9 +201,37 @@
     {
       "type": "details",
       "title": "Claude asks you to upload a ZIP file",
-      "text": "This is not necessary. Ask it to save only index.html through the connector, using full links to the published template for styles, fonts and images.",
+      "text": "You do not need a ZIP. Ask Claude to save only index.html and convert relative CSS, JavaScript, font, image and video paths into absolute URLs from the published template. For Bloom, use https://wearemiiles.com/ugc-v25/: ./assets/app.js becomes https://wearemiiles.com/ugc-v25/assets/app.js. For another template, use its preview address. Ask Claude to keep your text and request confirmation before publishing. Check that all assets load correctly.",
       "image": "claude/en-caso-de-que-te-pida-zip",
       "alt": "Screenshot: Claude asks you to upload a ZIP file"
+    },
+    {
+      "type": "details",
+      "title": "Miiles cannot retrieve the authorization",
+      "text": "The connection request may have expired. Close that tab, sign in at https://miiles.app/login and start the connection again from Claude."
+    },
+    {
+      "type": "details",
+      "title": "An image or animation is missing",
+      "text": "A template asset may not have loaded. Tell Claude which element is missing and ask it to check its absolute URLs. Review the result before sharing the page."
+    },
+    {
+      "type": "details",
+      "title": "Claude suggests a page “inspired by” the template",
+      "text": "Ask it to use the actual Miiles template and preserve its design and structure. If it cannot save all assets, use the index.html solution and absolute URLs from the published preview."
+    },
+    {
+      "type": "h2",
+      "text": "Connector scope"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "The connector works with pages in your account, not other people’s pages.",
+        "Authorization does not give Claude your password.",
+        "Always request a draft and explicitly confirm before publication.",
+        "Video editing, motion and insights tools are used in the Miiles app, not through the connector."
+      ]
     },
     {
       "type": "h2",

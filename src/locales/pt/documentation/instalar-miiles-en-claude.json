@@ -12,6 +12,14 @@
     },
     {
       "type": "h2",
+      "text": "Antes de começar"
+    },
+    {
+      "type": "p",
+      "text": "Você precisa de uma [conta Miiles](https://miiles.app/register) e de um nome de usuário definido no [Perfil](https://miiles.app/profile). Ele faz parte do endereço da página: wearemiiles.com/seu-usuario. Você pode conversar com o Claude em espanhol ou inglês."
+    },
+    {
+      "type": "h2",
       "text": "Processo de instalação e publicação"
     },
     {
@@ -121,6 +129,45 @@
     },
     {
       "type": "h2",
+      "text": "Exemplos de instruções para o Claude"
+    },
+    {
+      "type": "p",
+      "text": "Clover é uma criadora fictícia usada como exemplo. Substitua os dados pelos seus e remova seções sem informações; não solicite marcas, depoimentos ou preços inventados."
+    },
+    {
+      "type": "h3",
+      "text": "Consultar modelos"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Mostre os modelos de portfólio disponíveis no Miiles Studio. Depois, conte mais sobre o modelo Bloom."
+    },
+    {
+      "type": "h3",
+      "text": "Criar e revisar um portfólio"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Use o conector Miiles para criar meu portfólio com o modelo Bloom.\n\nMeu perfil:\n- Nome: Clover\n- Função: criadora de conteúdo UGC\n- Cidade: Cidade do México\n- Idiomas: espanhol e inglês\n- Nichos: beleza, lifestyle, gastronomia e tecnologia\n- Conteúdo: unboxings, tutoriais, fotos de produto e narração\n\nPreserve o design e a estrutura de Bloom e substitua os textos de exemplo pelos meus dados. Remova seções sem informações em vez de inventá-las.\nSalve como rascunho com o título \"Clover UGC\" e resuma cada seção.\nPeça minha confirmação antes de publicar. Após minha aprovação, publique e forneça o link do wearemiiles.com."
+    },
+    {
+      "type": "h3",
+      "text": "Publicar, consultar e despublicar"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Publicar: Sim, publique minha página \"Clover UGC\" e envie o link.\nConsultar: Quais páginas do Miiles estão publicadas e quais são rascunhos? Envie os links disponíveis.\nDespublicar: Despublique minha página \"Clover UGC\" do Miiles."
+    },
+    {
+      "type": "p",
+      "text": "Ao despublicar, a página volta a ser rascunho e mantém seus arquivos. Você pode publicá-la novamente quando decidir. Confira o link publicado antes de compartilhá-lo."
+    },
+    {
+      "type": "h2",
       "text": "Casos frequentes e soluções"
     },
     {
@@ -140,7 +187,7 @@
     {
       "type": "details",
       "title": "O endereço mostra uma página não encontrada",
-      "text": "A página ainda é um rascunho: rascunhos não são públicos. Peça ao Claude para publicar e abra o link de novo.",
+      "text": "A página pode continuar como rascunho, o usuário do link pode estar incorreto ou a publicação pode ser recente. Peça ao Claude os links das suas páginas e verifique o estado. Autorize a publicação se ainda for rascunho; se acabou de publicar, aguarde um minuto e reabra o link.",
       "image": "claude/error-ver-una-pagina-pero-que-no-esta-publicada-sino-en-borrador",
       "alt": "Captura: O endereço mostra uma página não encontrada"
     },
@@ -154,9 +201,37 @@
     {
       "type": "details",
       "title": "O Claude solicita o envio de um arquivo ZIP",
-      "text": "Não é necessário. Peça para salvar só o index.html pelo conector, usando links completos do modelo publicado para estilos, fontes e imagens.",
+      "text": "Não é necessário um ZIP. Peça ao Claude para salvar apenas index.html e converter caminhos relativos de CSS, JavaScript, fontes, imagens e vídeos em endereços completos do modelo publicado. Para Bloom, use https://wearemiiles.com/ugc-v25/: ./assets/app.js vira https://wearemiiles.com/ugc-v25/assets/app.js. Para outro modelo, use o endereço da prévia. Peça para preservar seus textos e solicitar confirmação antes de publicar. Confira se todos os recursos carregam corretamente.",
       "image": "claude/en-caso-de-que-te-pida-zip",
       "alt": "Captura: O Claude solicita o envio de um arquivo ZIP"
+    },
+    {
+      "type": "details",
+      "title": "O Miiles não consegue recuperar a autorização",
+      "text": "A solicitação de conexão pode ter expirado. Feche a aba, entre em https://miiles.app/login e reinicie a conexão pelo Claude."
+    },
+    {
+      "type": "details",
+      "title": "Falta uma imagem ou animação",
+      "text": "Um recurso do modelo pode não ter carregado. Informe ao Claude o elemento ausente e peça que confira seus endereços completos. Revise o resultado antes de compartilhar a página."
+    },
+    {
+      "type": "details",
+      "title": "O Claude propõe uma página «inspirada em» um modelo",
+      "text": "Peça para usar o modelo real do Miiles e preservar o design e a estrutura. Se não conseguir salvar todos os recursos, use a solução de index.html com endereços completos da prévia publicada."
+    },
+    {
+      "type": "h2",
+      "text": "Alcance do conector"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "O conector trabalha com páginas da sua conta, não de outras pessoas.",
+        "A autorização não entrega sua senha ao Claude.",
+        "Solicite sempre um rascunho e confirme expressamente antes de publicar.",
+        "Ferramentas de edição de vídeo, motion e insights são usadas no app Miiles, não pelo conector."
+      ]
     },
     {
       "type": "h2",

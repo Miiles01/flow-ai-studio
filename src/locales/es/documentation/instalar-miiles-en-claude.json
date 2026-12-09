@@ -12,6 +12,14 @@
     },
     {
       "type": "h2",
+      "text": "Antes de empezar"
+    },
+    {
+      "type": "p",
+      "text": "Necesitas una [cuenta de Miiles](https://miiles.app/register) y un nombre de usuario definido en tu [Perfil](https://miiles.app/profile). Ese nombre forma parte de la dirección de tu página: wearemiiles.com/tu-usuario. Puedes conversar con Claude en español o en inglés."
+    },
+    {
+      "type": "h2",
       "text": "Proceso de instalación y publicación"
     },
     {
@@ -121,6 +129,45 @@
     },
     {
       "type": "h2",
+      "text": "Ejemplos de instrucciones para Claude"
+    },
+    {
+      "type": "p",
+      "text": "Clover es una creadora ficticia utilizada como ejemplo. Sustituye sus datos por los tuyos y elimina las secciones para las que no tengas información; no solicites que se inventen marcas, testimonios ni precios."
+    },
+    {
+      "type": "h3",
+      "text": "Consultar las plantillas"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Muéstrame las plantillas de portafolio disponibles en Miiles Studio. Después, cuéntame más sobre la plantilla Bloom."
+    },
+    {
+      "type": "h3",
+      "text": "Crear y revisar un portafolio"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Usa el conector de Miiles para crear mi portafolio con la plantilla Bloom.\n\nMi perfil:\n- Nombre: Clover\n- Rol: creadora de contenido UGC\n- Ciudad: Ciudad de México\n- Idiomas: español e inglés\n- Nichos: belleza, lifestyle, comida y tecnología\n- Contenido: unboxings, tutoriales, fotos de producto y voz en off\n\nConserva el diseño y la estructura de Bloom y sustituye los textos de ejemplo por mis datos. Si falta información en una sección, elimínala en lugar de inventarla.\nGuarda la página como borrador con el título \"Clover UGC\" y presenta un resumen de cada sección.\nPide mi confirmación antes de publicar. Cuando la apruebe, publica y entrega el enlace de wearemiiles.com."
+    },
+    {
+      "type": "h3",
+      "text": "Publicar, consultar y despublicar"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Publicar: Sí, publica mi página \"Clover UGC\" y dame el enlace.\nConsultar: ¿Cuáles de mis páginas de Miiles están publicadas y cuáles son borradores? Dame sus enlaces disponibles.\nDespublicar: Despublica mi página de Miiles \"Clover UGC\"."
+    },
+    {
+      "type": "p",
+      "text": "Al despublicar, la página vuelve a ser borrador y conserva sus archivos. Puedes publicarla de nuevo cuando lo decidas. Revisa el enlace publicado antes de compartirlo."
+    },
+    {
+      "type": "h2",
       "text": "Casos frecuentes y su solución"
     },
     {
@@ -140,7 +187,7 @@
     {
       "type": "details",
       "title": "La dirección muestra una página no encontrada",
-      "text": "La página continúa en borrador y los borradores no son públicos. Solicita a Claude que la publique y vuelve a abrir la dirección.",
+      "text": "La página puede continuar en borrador, el nombre de usuario del enlace puede ser incorrecto o la publicación puede ser reciente. Solicita a Claude los enlaces de tus páginas y comprueba su estado. Si sigue en borrador, autoriza su publicación; si acaba de publicarse, espera un minuto y vuelve a abrir el enlace.",
       "image": "claude/error-ver-una-pagina-pero-que-no-esta-publicada-sino-en-borrador",
       "alt": "Captura: La dirección muestra una página no encontrada"
     },
@@ -154,9 +201,37 @@
     {
       "type": "details",
       "title": "Claude solicita subir un archivo ZIP",
-      "text": "No es necesario. Indica a Claude que guarde únicamente el archivo index.html mediante el conector y que utilice direcciones completas de la plantilla publicada para estilos, fuentes e imágenes.",
+      "text": "No necesitas un ZIP. Solicita a Claude que guarde solo index.html y convierta las rutas relativas de CSS, JavaScript, fuentes, imágenes y videos en direcciones completas de la plantilla publicada. Para Bloom, la base es https://wearemiiles.com/ugc-v25/: por ejemplo, ./assets/app.js pasa a https://wearemiiles.com/ugc-v25/assets/app.js. Para otra plantilla, utiliza la dirección de su vista previa. Pide que conserve tus textos y solicite confirmación antes de publicar. Revisa que todos los recursos se carguen correctamente.",
       "image": "claude/en-caso-de-que-te-pida-zip",
       "alt": "Captura: Claude solicita subir un archivo ZIP"
+    },
+    {
+      "type": "details",
+      "title": "Miiles no puede recuperar la autorización",
+      "text": "La solicitud de conexión puede haber caducado. Cierra esa pestaña, inicia sesión en https://miiles.app/login y vuelve a iniciar la conexión desde Claude."
+    },
+    {
+      "type": "details",
+      "title": "Falta una imagen o una animación en la página",
+      "text": "Puede que algún recurso de la plantilla no se haya cargado. Indica a Claude qué elemento falta y solicita que revise sus direcciones completas. Comprueba el resultado antes de compartir la página."
+    },
+    {
+      "type": "details",
+      "title": "Claude propone una página «inspirada en» la plantilla",
+      "text": "Solicita que utilice la plantilla real de Miiles y conserve su diseño y estructura. Si no puede guardar todos sus recursos, utiliza la solución de index.html y las direcciones completas de la vista previa publicada."
+    },
+    {
+      "type": "h2",
+      "text": "Alcance del conector"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "El conector trabaja con las páginas de tu cuenta, no con las de otras personas.",
+        "La autorización no entrega tu contraseña a Claude.",
+        "Solicita siempre un borrador y confirma expresamente antes de publicar.",
+        "Las herramientas de edición de video, motion e insights se utilizan en la app de Miiles, no desde el conector."
+      ]
     },
     {
       "type": "h2",

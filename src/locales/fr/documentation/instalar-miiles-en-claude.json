@@ -12,6 +12,14 @@
     },
     {
       "type": "h2",
+      "text": "Avant de commencer"
+    },
+    {
+      "type": "p",
+      "text": "Vous avez besoin d’un [compte Miiles](https://miiles.app/register) et d’un nom d’utilisateur défini dans votre [Profil](https://miiles.app/profile). Il fait partie de l’adresse : wearemiiles.com/votre-nom. Vous pouvez discuter avec Claude en espagnol ou en anglais."
+    },
+    {
+      "type": "h2",
       "text": "Processus d'installation et de publication"
     },
     {
@@ -121,6 +129,45 @@
     },
     {
       "type": "h2",
+      "text": "Exemples d’instructions pour Claude"
+    },
+    {
+      "type": "p",
+      "text": "Clover est une créatrice fictive utilisée comme exemple. Remplacez ses données par les vôtres et supprimez les sections sans informations ; ne demandez pas de marques, témoignages ou tarifs inventés."
+    },
+    {
+      "type": "h3",
+      "text": "Consulter les modèles"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Montre-moi les modèles de portfolio disponibles dans Miiles Studio. Ensuite, présente le modèle Bloom plus en détail."
+    },
+    {
+      "type": "h3",
+      "text": "Créer et vérifier un portfolio"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Utilise le connecteur Miiles pour créer mon portfolio avec le modèle Bloom.\n\nMon profil :\n- Nom : Clover\n- Métier : créatrice de contenu UGC\n- Ville : Mexico\n- Langues : espagnol et anglais\n- Niches : beauté, lifestyle, gastronomie et technologie\n- Contenu : unboxings, tutoriels, photos de produit et voix off\n\nConserve le design et la structure de Bloom et remplace les exemples par mes données. Supprime les sections sans informations au lieu d’en inventer.\nEnregistre un brouillon intitulé \"Clover UGC\" et résume chaque section.\nDemande ma confirmation avant de publier. Après mon accord, publie et donne le lien wearemiiles.com."
+    },
+    {
+      "type": "h3",
+      "text": "Publier, consulter et dépublier"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Publier : Oui, publie ma page \"Clover UGC\" et donne-moi le lien.\nConsulter : Quelles pages Miiles sont publiées et lesquelles sont des brouillons ? Donne les liens disponibles.\nDépublier : Dépublie ma page Miiles \"Clover UGC\"."
+    },
+    {
+      "type": "p",
+      "text": "La dépublication remet la page en brouillon et conserve ses fichiers. Vous pouvez la republier quand vous le souhaitez. Vérifiez le lien publié avant de le partager."
+    },
+    {
+      "type": "h2",
       "text": "Cas fréquents et solutions"
     },
     {
@@ -140,7 +187,7 @@
     {
       "type": "details",
       "title": "L'adresse affiche une page introuvable",
-      "text": "La page est encore un brouillon : les brouillons ne sont pas publics. Demandez à Claude de la publier et rouvrez le lien.",
+      "text": "La page peut être un brouillon, le nom d’utilisateur du lien peut être incorrect ou la publication peut être récente. Demandez à Claude les liens de vos pages et vérifiez leur état. Autorisez la publication si elle est en brouillon ; si elle vient d’être publiée, attendez une minute et rouvrez le lien.",
       "image": "claude/error-ver-una-pagina-pero-que-no-esta-publicada-sino-en-borrador",
       "alt": "Capture : L'adresse affiche une page introuvable"
     },
@@ -154,9 +201,37 @@
     {
       "type": "details",
       "title": "Claude demande l'envoi d'un fichier ZIP",
-      "text": "Ce n'est pas nécessaire. Demandez-lui d'enregistrer seulement index.html via le connecteur, avec des liens complets vers le modèle publié pour les styles, polices et images.",
+      "text": "Un ZIP n’est pas nécessaire. Demandez à Claude d’enregistrer uniquement index.html et de convertir les chemins relatifs CSS, JavaScript, polices, images et vidéos en adresses complètes du modèle publié. Pour Bloom, utilisez https://wearemiiles.com/ugc-v25/ : ./assets/app.js devient https://wearemiiles.com/ugc-v25/assets/app.js. Pour un autre modèle, utilisez son adresse de prévisualisation. Demandez de conserver vos textes et de solliciter votre confirmation avant de publier. Vérifiez le chargement de toutes les ressources.",
       "image": "claude/en-caso-de-que-te-pida-zip",
       "alt": "Capture : Claude demande l'envoi d'un fichier ZIP"
+    },
+    {
+      "type": "details",
+      "title": "Miiles ne peut pas récupérer l’autorisation",
+      "text": "La demande de connexion a peut-être expiré. Fermez cet onglet, connectez-vous sur https://miiles.app/login et relancez la connexion depuis Claude."
+    },
+    {
+      "type": "details",
+      "title": "Une image ou une animation manque",
+      "text": "Une ressource du modèle ne s’est peut-être pas chargée. Indiquez à Claude l’élément manquant et demandez de vérifier ses adresses complètes. Vérifiez le résultat avant de partager la page."
+    },
+    {
+      "type": "details",
+      "title": "Claude propose une page « inspirée du » modèle",
+      "text": "Demandez d’utiliser le véritable modèle Miiles et de conserver son design et sa structure. Si toutes les ressources ne peuvent pas être enregistrées, utilisez la solution index.html avec les adresses complètes de la prévisualisation publiée."
+    },
+    {
+      "type": "h2",
+      "text": "Périmètre du connecteur"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Le connecteur travaille avec les pages de votre compte, pas celles des autres.",
+        "L’autorisation ne communique pas votre mot de passe à Claude.",
+        "Demandez toujours un brouillon et confirmez explicitement avant la publication.",
+        "Les outils de montage vidéo, motion et insights s’utilisent dans l’app Miiles, pas via le connecteur."
+      ]
     },
     {
       "type": "h2",
