@@ -3,160 +3,160 @@
   "audience": "creators",
   "category": "integrations",
   "title": "Instalar Miiles en Claude",
-  "description": "Guía con capturas para conectar Miiles a Claude, crear tu página con una plantilla y publicarla. Incluye los casos que pueden salir en el camino.",
+  "description": "Guía paso a paso para conectar Miiles con Claude, crear una página a partir de una plantilla de Studio y publicarla. Incluye la resolución de los casos más frecuentes.",
   "updatedAt": "2026-12-09",
   "blocks": [
     {
       "type": "p",
-      "text": "Con el conector de Miiles, Claude puede tomar una plantilla de Studio, armar tu página, guardarla como borrador y publicarla en tu enlace de wearemiiles.com cuando se lo pidas. Estos son los pasos."
+      "text": "El conector de Miiles permite que Claude utilice las plantillas de Studio para crear tu página, guardarla como borrador y publicarla en tu dirección de wearemiiles.com, siempre con tu aprobación. A continuación se describe el proceso completo."
     },
     {
       "type": "h2",
-      "text": "El proceso"
+      "text": "Proceso de instalación y publicación"
     },
     {
       "type": "step",
       "title": "Inicia sesión en Claude",
-      "text": "Entra a claude.ai con tu cuenta.",
+      "text": "Accede a claude.ai con tu cuenta.",
       "image": "claude/open-log-in-claude",
       "alt": "Captura: Inicia sesión en Claude"
     },
     {
       "type": "step",
-      "title": "Abre un chat",
-      "text": "Empieza una conversación nueva.",
+      "title": "Abre una conversación",
+      "text": "Inicia una conversación nueva en Claude.",
       "image": "claude/open-chat-claude",
-      "alt": "Captura: Abre un chat"
+      "alt": "Captura: Abre una conversación"
     },
     {
       "type": "step",
       "title": "Abre el menú de conectores",
-      "text": "Toca el botón **+** del chat y elige la opción para agregar o administrar conectores.",
+      "text": "Selecciona el botón **+** del área de mensajes y elige la opción para agregar o administrar conectores.",
       "image": "claude/add-or-manage-plugins",
       "alt": "Captura: Abre el menú de conectores"
     },
     {
       "type": "step",
-      "title": "Entra al directorio",
-      "text": "Abre el directorio de conectores de Claude.",
+      "title": "Accede al directorio de conectores",
+      "text": "Abre el directorio de conectores disponibles en Claude.",
       "image": "claude/open-plugins-marketplace",
-      "alt": "Captura: Entra al directorio"
+      "alt": "Captura: Accede al directorio de conectores"
     },
     {
       "type": "step",
       "title": "Busca Miiles",
-      "text": "Escribe «Miiles» en el buscador.",
+      "text": "Escribe «Miiles» en el campo de búsqueda.",
       "image": "claude/search-miiles-connector",
       "alt": "Captura: Busca Miiles"
     },
     {
       "type": "step",
       "title": "Agrega el conector",
-      "text": "Abre Miiles y toca para agregarlo.",
+      "text": "Selecciona Miiles en los resultados y agrégalo a tu cuenta.",
       "image": "claude/add-miiles-conector",
       "alt": "Captura: Agrega el conector"
     },
     {
       "type": "step",
       "title": "Autoriza la conexión",
-      "text": "Claude te pide permiso para conectarse; acepta para continuar.",
+      "text": "Claude solicitará tu autorización para establecer la conexión. Confírmala para continuar.",
       "image": "claude/authorize-connection",
       "alt": "Captura: Autoriza la conexión"
     },
     {
       "type": "step",
-      "title": "Inicia sesión en Miiles y acepta",
-      "text": "Se abre Miiles: entra con tu cuenta y acepta los permisos. Vuelves a Claude automáticamente.",
+      "title": "Inicia sesión en Miiles y concede los permisos",
+      "text": "Se abrirá la pantalla de acceso de Miiles. Inicia sesión con tu cuenta y acepta los permisos solicitados; después regresarás a Claude automáticamente.",
       "image": "claude/auth-miiles",
-      "alt": "Captura: Inicia sesión en Miiles y acepta"
+      "alt": "Captura: Inicia sesión en Miiles y concede los permisos"
     },
     {
       "type": "step",
-      "title": "Revisa que esté activo",
-      "text": "En el menú de conectores, Miiles debe aparecer encendido.",
+      "title": "Verifica que el conector esté activo",
+      "text": "En el menú de conectores, Miiles debe aparecer habilitado.",
       "image": "claude/revisar-que-esta-activo",
-      "alt": "Captura: Revisa que esté activo"
+      "alt": "Captura: Verifica que el conector esté activo"
     },
     {
       "type": "step",
       "title": "Aprueba las acciones de Miiles",
-      "text": "La primera vez que Claude use una herramienta de Miiles te pedirá permiso. Puedes permitirla una vez o siempre.",
+      "text": "La primera vez que Claude utilice una herramienta de Miiles solicitará tu aprobación. Puedes autorizarla una sola vez o de forma permanente.",
       "image": "claude/aprove-miiles-actions",
       "alt": "Captura: Aprueba las acciones de Miiles"
     },
     {
       "type": "step",
-      "title": "Pide tu página",
-      "text": "Dile qué quieres y con qué plantilla. Por ejemplo: «Diseña mi portafolio UGC con la plantilla Bloom de Miiles».",
+      "title": "Solicita tu página",
+      "text": "Describe la página que necesitas e indica la plantilla que deseas usar. Por ejemplo: «Diseña mi portafolio UGC con la plantilla Bloom de Miiles».",
       "image": "claude/the-instruction-design-a-portafolio",
-      "alt": "Captura: Pide tu página"
+      "alt": "Captura: Solicita tu página"
     },
     {
       "type": "step",
-      "title": "Guárdala como borrador",
-      "text": "Pide que la guarde como borrador para revisarla antes de que sea pública.",
+      "title": "Guarda la página como borrador",
+      "text": "Solicita que la página se guarde como borrador para revisarla antes de hacerla pública.",
       "image": "claude/subir-como-draft",
-      "alt": "Captura: Guárdala como borrador"
+      "alt": "Captura: Guarda la página como borrador"
     },
     {
       "type": "step",
       "title": "Revisa el borrador",
-      "text": "Claude confirma que el borrador quedó guardado y te muestra qué contiene.",
+      "text": "Claude confirmará que el borrador se guardó correctamente y te presentará un resumen de su contenido.",
       "image": "claude/se-logro-subir-el-draft",
       "alt": "Captura: Revisa el borrador"
     },
     {
       "type": "step",
-      "title": "Pide que la publique",
-      "text": "Cuando te guste, dile que la publique.",
+      "title": "Solicita la publicación",
+      "text": "Cuando el resultado sea de tu agrado, indica a Claude que publique la página.",
       "image": "claude/para-decir-que-lo-publique",
-      "alt": "Captura: Pide que la publique"
+      "alt": "Captura: Solicita la publicación"
     },
     {
       "type": "step",
-      "title": "Listo",
-      "text": "Claude te da el enlace de tu página publicada en wearemiiles.com.",
+      "title": "Página publicada",
+      "text": "Claude te proporcionará la dirección de tu página publicada en wearemiiles.com.",
       "image": "claude/completado-se-logra-visualizar-el-resultado-final",
-      "alt": "Captura: Listo"
+      "alt": "Captura: Página publicada"
     },
     {
       "type": "h2",
-      "text": "Casos que pueden salir"
+      "text": "Casos frecuentes y su solución"
     },
     {
       "type": "details",
-      "title": "¿Te dice «Define tu nombre de usuario antes de crear una página»?",
-      "text": "Miiles necesita tu nombre de usuario porque forma parte de tu enlace (wearemiiles.com/tu-usuario). Nada se guardó todavía.",
+      "title": "Aparece el mensaje «Define tu nombre de usuario antes de crear una página»",
+      "text": "Miiles requiere un nombre de usuario porque forma parte de la dirección de tu página (wearemiiles.com/tu-usuario). Mientras no esté definido, no se guarda ningún contenido.",
       "image": "claude/error-por-no-haber-definido-usuario",
-      "alt": "Captura: ¿Te dice «Define tu nombre de usuario antes de crear una página»?"
+      "alt": "Captura: Aparece el mensaje «Define tu nombre de usuario antes de crear una página»"
     },
     {
       "type": "details",
-      "title": "¿Cómo pongo mi nombre de usuario?",
-      "text": "En Miiles, abre tu Perfil, escribe tu nombre de usuario y guarda. Luego dile a Claude que lo intente de nuevo.",
+      "title": "Cómo definir tu nombre de usuario",
+      "text": "En Miiles, abre tu Perfil, introduce el nombre de usuario y guarda los cambios. Después, solicita a Claude que repita la operación.",
       "image": "claude/completar-username",
-      "alt": "Captura: ¿Cómo pongo mi nombre de usuario?"
+      "alt": "Captura: Cómo definir tu nombre de usuario"
     },
     {
       "type": "details",
-      "title": "¿Abres el enlace y no se ve tu página?",
-      "text": "La página sigue en borrador: los borradores no son públicos. Pídele a Claude que la publique y vuelve a abrir el enlace.",
+      "title": "La dirección muestra una página no encontrada",
+      "text": "La página continúa en borrador y los borradores no son públicos. Solicita a Claude que la publique y vuelve a abrir la dirección.",
       "image": "claude/error-ver-una-pagina-pero-que-no-esta-publicada-sino-en-borrador",
-      "alt": "Captura: ¿Abres el enlace y no se ve tu página?"
+      "alt": "Captura: La dirección muestra una página no encontrada"
     },
     {
       "type": "details",
-      "title": "¿Claude pide permiso para guardar archivos de tu página?",
-      "text": "Es normal: Claude te pregunta antes de usar cada herramienta de Miiles. Elige «Allow once» para esa vez o «Always allow» para no volver a verlo.",
+      "title": "Claude solicita permiso para guardar los archivos de tu página",
+      "text": "Es el comportamiento esperado: Claude solicita aprobación antes de utilizar cada herramienta de Miiles. Selecciona «Allow once» para autorizarla en esa ocasión o «Always allow» para hacerlo de forma permanente.",
       "image": "claude/cuando-se-le-sube-un-archivo-externo-te-pide-permisos",
-      "alt": "Captura: ¿Claude pide permiso para guardar archivos de tu página?"
+      "alt": "Captura: Claude solicita permiso para guardar los archivos de tu página"
     },
     {
       "type": "details",
-      "title": "¿Claude te pide subir un ZIP?",
-      "text": "No hace falta. Pídele que guarde solo el index.html con el conector y que use enlaces completos a la plantilla publicada para estilos, fuentes e imágenes.",
+      "title": "Claude solicita subir un archivo ZIP",
+      "text": "No es necesario. Indica a Claude que guarde únicamente el archivo index.html mediante el conector y que utilice direcciones completas de la plantilla publicada para estilos, fuentes e imágenes.",
       "image": "claude/en-caso-de-que-te-pida-zip",
-      "alt": "Captura: ¿Claude te pide subir un ZIP?"
+      "alt": "Captura: Claude solicita subir un archivo ZIP"
     },
     {
       "type": "h2",
@@ -164,7 +164,7 @@
     },
     {
       "type": "p",
-      "text": "Dirección del conector y orden recomendado:"
+      "text": "Dirección del conector y secuencia de trabajo recomendada:"
     },
     {
       "type": "code",

@@ -3,16 +3,16 @@
   "audience": "creators",
   "category": "integrations",
   "title": "Install Miiles in Claude",
-  "description": "Step-by-step guide with screenshots to connect Miiles to Claude, build your page from a template and publish it. Includes the cases you may run into.",
+  "description": "Step-by-step guide to connecting Miiles with Claude, creating a page from a Studio template and publishing it. Includes solutions to the most common cases.",
   "updatedAt": "2026-12-09",
   "blocks": [
     {
       "type": "p",
-      "text": "With the Miiles connector, Claude can take a Studio template, build your page, save it as a draft and publish it to your wearemiiles.com link when you ask. Here are the steps."
+      "text": "The Miiles connector allows Claude to use Studio templates to create your page, save it as a draft and publish it at your wearemiiles.com address, always with your approval. The complete process is described below."
     },
     {
       "type": "h2",
-      "text": "The process"
+      "text": "Installation and publishing process"
     },
     {
       "type": "step",
@@ -23,10 +23,10 @@
     },
     {
       "type": "step",
-      "title": "Open a chat",
-      "text": "Start a new conversation.",
+      "title": "Open a conversation",
+      "text": "Start a new conversation in Claude.",
       "image": "claude/open-chat-claude",
-      "alt": "Screenshot: Open a chat"
+      "alt": "Screenshot: Open a conversation"
     },
     {
       "type": "step",
@@ -59,7 +59,7 @@
     {
       "type": "step",
       "title": "Authorize the connection",
-      "text": "Claude asks permission to connect; accept to continue.",
+      "text": "Claude will request your authorization to establish the connection. Confirm it to continue.",
       "image": "claude/authorize-connection",
       "alt": "Screenshot: Authorize the connection"
     },
@@ -86,10 +86,10 @@
     },
     {
       "type": "step",
-      "title": "Ask for your page",
-      "text": "Say what you want and which template. For example: “Design my UGC portfolio with the Miiles Bloom template”.",
+      "title": "Request your page",
+      "text": "Describe the page you need and specify the template. For example: “Design my UGC portfolio with the Miiles Bloom template”.",
       "image": "claude/the-instruction-design-a-portafolio",
-      "alt": "Screenshot: Ask for your page"
+      "alt": "Screenshot: Request your page"
     },
     {
       "type": "step",
@@ -107,56 +107,56 @@
     },
     {
       "type": "step",
-      "title": "Ask it to publish",
-      "text": "When you like it, tell Claude to publish it.",
+      "title": "Request publication",
+      "text": "Once you are satisfied with the result, ask Claude to publish the page.",
       "image": "claude/para-decir-que-lo-publique",
-      "alt": "Screenshot: Ask it to publish"
+      "alt": "Screenshot: Request publication"
     },
     {
       "type": "step",
-      "title": "Done",
-      "text": "Claude gives you the link to your published page on wearemiiles.com.",
+      "title": "Page published",
+      "text": "Claude will provide the address of your published page on wearemiiles.com.",
       "image": "claude/completado-se-logra-visualizar-el-resultado-final",
-      "alt": "Screenshot: Done"
+      "alt": "Screenshot: Page published"
     },
     {
       "type": "h2",
-      "text": "Cases you may run into"
+      "text": "Common cases and solutions"
     },
     {
       "type": "details",
-      "title": "Does it say “Set your username before creating a page”?",
-      "text": "Miiles needs your username because it is part of your link (wearemiiles.com/your-username). Nothing was saved yet.",
+      "title": "The message “Set your username before creating a page” appears",
+      "text": "Miiles requires a username because it is part of your page address (wearemiiles.com/your-username). No content is saved until it is set.",
       "image": "claude/error-por-no-haber-definido-usuario",
-      "alt": "Screenshot: Does it say “Set your username before creating a page”?"
+      "alt": "Screenshot: The message “Set your username before creating a page” appears"
     },
     {
       "type": "details",
-      "title": "How do I set my username?",
-      "text": "In Miiles, open your Profile, type your username and save. Then ask Claude to try again.",
+      "title": "How to set your username",
+      "text": "In Miiles, open your Profile, enter your username and save the changes. Then ask Claude to repeat the operation.",
       "image": "claude/completar-username",
-      "alt": "Screenshot: How do I set my username?"
+      "alt": "Screenshot: How to set your username"
     },
     {
       "type": "details",
-      "title": "You open the link and your page does not show?",
-      "text": "The page is still a draft: drafts are not public. Ask Claude to publish it and open the link again.",
+      "title": "The address shows a page not found",
+      "text": "The page is still a draft, and drafts are not public. Ask Claude to publish it and open the address again.",
       "image": "claude/error-ver-una-pagina-pero-que-no-esta-publicada-sino-en-borrador",
-      "alt": "Screenshot: You open the link and your page does not show?"
+      "alt": "Screenshot: The address shows a page not found"
     },
     {
       "type": "details",
-      "title": "Claude asks permission to save your page files?",
-      "text": "That is normal: Claude asks before using each Miiles tool. Choose “Allow once” for that time or “Always allow” to stop seeing it.",
+      "title": "Claude requests permission to save your page files",
+      "text": "This is expected behavior: Claude asks before using each Miiles tool. Choose “Allow once” for that time or “Always allow” to stop seeing it.",
       "image": "claude/cuando-se-le-sube-un-archivo-externo-te-pide-permisos",
-      "alt": "Screenshot: Claude asks permission to save your page files?"
+      "alt": "Screenshot: Claude requests permission to save your page files"
     },
     {
       "type": "details",
-      "title": "Claude asks you to upload a ZIP?",
-      "text": "You do not need to. Ask it to save only index.html through the connector, using full links to the published template for styles, fonts and images.",
+      "title": "Claude asks you to upload a ZIP file",
+      "text": "This is not necessary. Ask it to save only index.html through the connector, using full links to the published template for styles, fonts and images.",
       "image": "claude/en-caso-de-que-te-pida-zip",
-      "alt": "Screenshot: Claude asks you to upload a ZIP?"
+      "alt": "Screenshot: Claude asks you to upload a ZIP file"
     },
     {
       "type": "h2",

@@ -12,7 +12,7 @@
     },
     {
       "type": "h2",
-      "text": "O processo"
+      "text": "Processo de instalação e publicação"
     },
     {
       "type": "step",
@@ -114,49 +114,49 @@
     },
     {
       "type": "step",
-      "title": "Pronto",
-      "text": "O Claude entrega o link da sua página publicada no wearemiiles.com.",
+      "title": "Página publicada",
+      "text": "O Claude fornecerá o endereço da sua página publicada no wearemiiles.com.",
       "image": "claude/completado-se-logra-visualizar-el-resultado-final",
-      "alt": "Captura: Pronto"
+      "alt": "Captura: Página publicada"
     },
     {
       "type": "h2",
-      "text": "Casos que podem aparecer"
+      "text": "Casos frequentes e soluções"
     },
     {
       "type": "details",
-      "title": "Aparece «Defina seu nome de usuário antes de criar uma página»?",
+      "title": "Aparece a mensagem «Defina seu nome de usuário antes de criar uma página»",
       "text": "O Miiles precisa do seu nome de usuário porque ele faz parte do seu link (wearemiiles.com/seu-usuario). Nada foi salvo ainda.",
       "image": "claude/error-por-no-haber-definido-usuario",
-      "alt": "Captura: Aparece «Defina seu nome de usuário antes de criar uma página»?"
+      "alt": "Captura: Aparece a mensagem «Defina seu nome de usuário antes de criar uma página»"
     },
     {
       "type": "details",
-      "title": "Como defino meu nome de usuário?",
+      "title": "Como definir seu nome de usuário",
       "text": "No Miiles, abra seu Perfil, escreva o nome de usuário e salve. Depois peça ao Claude para tentar de novo.",
       "image": "claude/completar-username",
-      "alt": "Captura: Como defino meu nome de usuário?"
+      "alt": "Captura: Como definir seu nome de usuário"
     },
     {
       "type": "details",
-      "title": "Você abre o link e a página não aparece?",
+      "title": "O endereço mostra uma página não encontrada",
       "text": "A página ainda é um rascunho: rascunhos não são públicos. Peça ao Claude para publicar e abra o link de novo.",
       "image": "claude/error-ver-una-pagina-pero-que-no-esta-publicada-sino-en-borrador",
-      "alt": "Captura: Você abre o link e a página não aparece?"
+      "alt": "Captura: O endereço mostra uma página não encontrada"
     },
     {
       "type": "details",
-      "title": "O Claude pede permissão para salvar arquivos da sua página?",
-      "text": "É normal: o Claude pergunta antes de usar cada ferramenta do Miiles. Escolha «Allow once» para essa vez ou «Always allow» para não ver mais.",
+      "title": "O Claude solicita permissão para salvar os arquivos da página",
+      "text": "É o comportamento esperado: o Claude pergunta antes de usar cada ferramenta do Miiles. Escolha «Allow once» para essa vez ou «Always allow» para não ver mais.",
       "image": "claude/cuando-se-le-sube-un-archivo-externo-te-pide-permisos",
-      "alt": "Captura: O Claude pede permissão para salvar arquivos da sua página?"
+      "alt": "Captura: O Claude solicita permissão para salvar os arquivos da página"
     },
     {
       "type": "details",
-      "title": "O Claude pede para enviar um ZIP?",
+      "title": "O Claude solicita o envio de um arquivo ZIP",
       "text": "Não é necessário. Peça para salvar só o index.html pelo conector, usando links completos do modelo publicado para estilos, fontes e imagens.",
       "image": "claude/en-caso-de-que-te-pida-zip",
-      "alt": "Captura: O Claude pede para enviar um ZIP?"
+      "alt": "Captura: O Claude solicita o envio de um arquivo ZIP"
     },
     {
       "type": "h2",

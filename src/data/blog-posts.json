@@ -1485,7 +1485,7 @@
       "body": [
         {
           "type": "p",
-          "text": "Ya está aquí: **Miiles tiene un nuevo conector para Claude**. Ahora puedes pedirle a Claude que arme tu portafolio con una plantilla de Miiles Studio y lo publique en tu enlace de wearemiiles.com, sin salir del chat."
+          "text": "Presentamos el **nuevo conector de Miiles para Claude**. A partir de hoy, Claude puede crear tu portafolio con una plantilla de Miiles Studio y publicarlo en tu dirección de wearemiiles.com sin salir de la conversación."
         },
         {
           "type": "h2",
@@ -1493,7 +1493,7 @@
         },
         {
           "type": "p",
-          "text": "Es una conexión segura entre tu cuenta de Miiles y Claude. Inicias sesión una vez con Miiles, aceptas los permisos y Claude puede trabajar con tus plantillas y tus páginas, siempre pidiéndote aprobación."
+          "text": "Es una integración segura entre tu cuenta de Miiles y Claude. Tras iniciar sesión y conceder los permisos, Claude puede trabajar con las plantillas y tus páginas, solicitando siempre tu aprobación antes de cada acción."
         },
         {
           "type": "img",
@@ -1503,7 +1503,7 @@
         },
         {
           "type": "h2",
-          "text": "Qué trae"
+          "text": "Funcionalidades principales"
         },
         {
           "type": "ul",
@@ -1530,11 +1530,11 @@
           "type": "img",
           "src": "/__l5e/assets-v1/6646c5fb-c9d5-471d-aa68-548615694e8f/revisar-que-esta-activo.webp",
           "alt": "Conector de Miiles activo en Claude",
-          "caption": "Cuando Miiles aparece encendido, ya está listo."
+          "caption": "Cuando Miiles aparece habilitado, el conector está listo para usarse."
         },
         {
           "type": "p",
-          "text": "¿Quieres el paso a paso con todas las capturas y los casos que pueden salir? Revisa la guía [Instalar Miiles en Claude](https://miiles.app/es/docs/instalar-miiles-en-claude)."
+          "text": "Para consultar el proceso completo, con capturas y la solución a los casos más frecuentes, revisa la guía [Instalar Miiles en Claude](https://miiles.app/es/docs/instalar-miiles-en-claude)."
         },
         {
           "type": "cta",
@@ -1554,7 +1554,7 @@
       "body": [
         {
           "type": "p",
-          "text": "It is here: **Miiles has a new connector for Claude**. Ask Claude to build your portfolio from a Miiles Studio template and publish it to your wearemiiles.com link, without leaving the chat."
+          "text": "Introducing the **new Miiles connector for Claude**. Starting today, Claude can create your portfolio from a Miiles Studio template and publish it at your wearemiiles.com address without leaving the conversation."
         },
         {
           "type": "h2",
@@ -1562,7 +1562,7 @@
         },
         {
           "type": "p",
-          "text": "A secure connection between your Miiles account and Claude. Sign in once with Miiles, accept the permissions, and Claude can work with your templates and pages, always asking for your approval."
+          "text": "It is a secure integration between your Miiles account and Claude. Once you sign in and grant permissions, Claude can work with templates and your pages, always requesting your approval before each action."
         },
         {
           "type": "img",
@@ -1572,7 +1572,7 @@
         },
         {
           "type": "h2",
-          "text": "What it brings"
+          "text": "Key features"
         },
         {
           "type": "ul",
@@ -1599,11 +1599,11 @@
           "type": "img",
           "src": "/__l5e/assets-v1/6646c5fb-c9d5-471d-aa68-548615694e8f/revisar-que-esta-activo.webp",
           "alt": "Miiles connector enabled in Claude",
-          "caption": "When Miiles shows as enabled, you are ready."
+          "caption": "When Miiles appears enabled, the connector is ready to use."
         },
         {
           "type": "p",
-          "text": "Want the full walkthrough with every screenshot and the cases you may run into? Read [Install Miiles in Claude](https://miiles.app/en/docs/instalar-miiles-en-claude)."
+          "text": "For the complete process, with screenshots and solutions to the most common cases, see [Install Miiles in Claude](https://miiles.app/en/docs/instalar-miiles-en-claude)."
         },
         {
           "type": "cta",

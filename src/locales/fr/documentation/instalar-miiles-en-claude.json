@@ -12,7 +12,7 @@
     },
     {
       "type": "h2",
-      "text": "Le processus"
+      "text": "Processus d'installation et de publication"
     },
     {
       "type": "step",
@@ -114,49 +114,49 @@
     },
     {
       "type": "step",
-      "title": "C'est prêt",
-      "text": "Claude vous donne le lien de votre page publiée sur wearemiiles.com.",
+      "title": "Page publiée",
+      "text": "Claude vous communiquera l'adresse de votre page publiée sur wearemiiles.com.",
       "image": "claude/completado-se-logra-visualizar-el-resultado-final",
-      "alt": "Capture : C'est prêt"
+      "alt": "Capture : Page publiée"
     },
     {
       "type": "h2",
-      "text": "Cas que vous pourriez rencontrer"
+      "text": "Cas fréquents et solutions"
     },
     {
       "type": "details",
-      "title": "Il affiche « Définissez votre nom d'utilisateur avant de créer une page » ?",
+      "title": "Le message « Définissez votre nom d'utilisateur avant de créer une page » s'affiche",
       "text": "Miiles a besoin de votre nom d'utilisateur car il fait partie de votre lien (wearemiiles.com/votre-nom). Rien n'a encore été enregistré.",
       "image": "claude/error-por-no-haber-definido-usuario",
-      "alt": "Capture : Il affiche « Définissez votre nom d'utilisateur avant de créer une page » ?"
+      "alt": "Capture : Le message « Définissez votre nom d'utilisateur avant de créer une page » s'affiche"
     },
     {
       "type": "details",
-      "title": "Comment définir mon nom d'utilisateur ?",
+      "title": "Définir votre nom d'utilisateur",
       "text": "Dans Miiles, ouvrez votre Profil, saisissez votre nom d'utilisateur et enregistrez. Puis demandez à Claude de réessayer.",
       "image": "claude/completar-username",
-      "alt": "Capture : Comment définir mon nom d'utilisateur ?"
+      "alt": "Capture : Définir votre nom d'utilisateur"
     },
     {
       "type": "details",
-      "title": "Vous ouvrez le lien et la page n'apparaît pas ?",
+      "title": "L'adresse affiche une page introuvable",
       "text": "La page est encore un brouillon : les brouillons ne sont pas publics. Demandez à Claude de la publier et rouvrez le lien.",
       "image": "claude/error-ver-una-pagina-pero-que-no-esta-publicada-sino-en-borrador",
-      "alt": "Capture : Vous ouvrez le lien et la page n'apparaît pas ?"
+      "alt": "Capture : L'adresse affiche une page introuvable"
     },
     {
       "type": "details",
-      "title": "Claude demande l'autorisation d'enregistrer les fichiers de votre page ?",
-      "text": "C'est normal : Claude demande avant d'utiliser chaque outil Miiles. Choisissez « Allow once » pour cette fois ou « Always allow » pour ne plus le voir.",
+      "title": "Claude demande l'autorisation d'enregistrer les fichiers de votre page",
+      "text": "C'est le comportement attendu : Claude demande avant d'utiliser chaque outil Miiles. Choisissez « Allow once » pour cette fois ou « Always allow » pour ne plus le voir.",
       "image": "claude/cuando-se-le-sube-un-archivo-externo-te-pide-permisos",
-      "alt": "Capture : Claude demande l'autorisation d'enregistrer les fichiers de votre page ?"
+      "alt": "Capture : Claude demande l'autorisation d'enregistrer les fichiers de votre page"
     },
     {
       "type": "details",
-      "title": "Claude vous demande d'envoyer un ZIP ?",
+      "title": "Claude demande l'envoi d'un fichier ZIP",
       "text": "Ce n'est pas nécessaire. Demandez-lui d'enregistrer seulement index.html via le connecteur, avec des liens complets vers le modèle publié pour les styles, polices et images.",
       "image": "claude/en-caso-de-que-te-pida-zip",
-      "alt": "Capture : Claude vous demande d'envoyer un ZIP ?"
+      "alt": "Capture : Claude demande l'envoi d'un fichier ZIP"
     },
     {
       "type": "h2",
