@@ -9,7 +9,7 @@ function Screenshot({ image, alt }: { image?: string; alt?: string }) {
   const src = documentationImage(image);
   if (!src) return null;
   const size = documentationImageSize(image);
-  return <img src={src} alt={alt || ""} width={size?.[0]} height={size?.[1]} loading="lazy" decoding="async" className="mt-4 h-auto w-full rounded-2xl border border-miiles-gray-200"  />;
+  return <img src={src} alt={alt || ""} width={size?.[0]} height={size?.[1]} loading="lazy" decoding="async" className="mt-6 h-auto w-full rounded-2xl border border-miiles-gray-200"  />;
 }
 
 function DocumentationInline({ text }: { text: string }) {
@@ -86,11 +86,11 @@ export function DocumentationBlocks({ blocks, copyLabel, copiedLabel }: { blocks
         if (block.type === "step") {
           step += 1;
           return (
-            <section key={index} className="flex gap-4">
+            <section key={index} className="flex gap-5 border-b border-miiles-gray-100 py-10 first:pt-0 last:border-b-0">
               <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black text-sm font-normal text-white">{step}</span>
               <div className="min-w-0 flex-1">
                 <h3 className="text-lg font-normal leading-tight text-black">{block.title}</h3>
-                <p className="mt-1 text-base font-light leading-relaxed text-miiles-gray-600"><DocumentationInline text={block.text} /></p>
+                <p className="mt-2 text-base font-light leading-relaxed text-miiles-gray-600"><DocumentationInline text={block.text} /></p>
                 <Screenshot image={block.image} alt={block.alt} />
               </div>
             </section>
