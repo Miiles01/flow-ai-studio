@@ -97,7 +97,18 @@
       "title": "Request your page",
       "text": "Describe the page you need and specify the template. For example: “Design my UGC portfolio with the Miiles Bloom template”.",
       "image": "claude/the-instruction-design-a-portafolio",
-      "alt": "Screenshot: Request your page"
+      "alt": "Screenshot: Request your page",
+      "promptIntro": "Clover is a fictional creator used as an example. Replace her details with yours and remove sections for which you have no information; do not ask for invented brands, testimonials or prices.",
+      "prompts": [
+        {
+          "title": "Explore templates",
+          "text": "Show me the portfolio templates available in Miiles Studio. Then tell me more about the Bloom template."
+        },
+        {
+          "title": "Create and review a portfolio",
+          "text": "Use the Miiles connector to create my portfolio with the Bloom template.\n\nMy profile:\n- Name: Clover\n- Role: UGC content creator\n- Based in: Mexico City\n- Languages: Spanish and English\n- Niches: beauty, lifestyle, food and technology\n- Content: unboxings, tutorials, product photos and voiceovers\n\nKeep Bloom’s design and structure and replace the sample text with my details. Remove sections with missing information instead of inventing content.\nSave a draft titled \"Clover UGC\" and summarize each section.\nAsk for my confirmation before publishing. Once I approve, publish and provide the wearemiiles.com link."
+        }
+      ]
     },
     {
       "type": "step",
@@ -118,53 +129,27 @@
       "title": "Request publication",
       "text": "Once you are satisfied with the result, ask Claude to publish the page.",
       "image": "claude/para-decir-que-lo-publique",
-      "alt": "Screenshot: Request publication"
+      "alt": "Screenshot: Request publication",
+      "prompts": [
+        {
+          "title": "Request publication",
+          "text": "Yes, publish my page \"Clover UGC\" and give me the link."
+        }
+      ]
     },
     {
       "type": "step",
       "title": "Page published",
       "text": "Claude will provide the address of your published page on wearemiiles.com.",
       "image": "claude/completado-se-logra-visualizar-el-resultado-final",
-      "alt": "Screenshot: Page published"
-    },
-    {
-      "type": "h2",
-      "text": "Example instructions for Claude"
-    },
-    {
-      "type": "p",
-      "text": "Clover is a fictional creator used as an example. Replace her details with yours and remove sections for which you have no information; do not ask for invented brands, testimonials or prices."
-    },
-    {
-      "type": "h3",
-      "text": "Explore templates"
-    },
-    {
-      "type": "code",
-      "language": "text",
-      "text": "Show me the portfolio templates available in Miiles Studio. Then tell me more about the Bloom template."
-    },
-    {
-      "type": "h3",
-      "text": "Create and review a portfolio"
-    },
-    {
-      "type": "code",
-      "language": "text",
-      "text": "Use the Miiles connector to create my portfolio with the Bloom template.\n\nMy profile:\n- Name: Clover\n- Role: UGC content creator\n- Based in: Mexico City\n- Languages: Spanish and English\n- Niches: beauty, lifestyle, food and technology\n- Content: unboxings, tutorials, product photos and voiceovers\n\nKeep Bloom’s design and structure and replace the sample text with my details. Remove sections with missing information instead of inventing content.\nSave a draft titled \"Clover UGC\" and summarize each section.\nAsk for my confirmation before publishing. Once I approve, publish and provide the wearemiiles.com link."
-    },
-    {
-      "type": "h3",
-      "text": "Publish, list and unpublish"
-    },
-    {
-      "type": "code",
-      "language": "text",
-      "text": "Publish: Yes, publish my page \"Clover UGC\" and give me the link.\nList: Which of my Miiles pages are published and which are drafts? Give me their available links.\nUnpublish: Unpublish my Miiles page \"Clover UGC\"."
-    },
-    {
-      "type": "p",
-      "text": "Unpublishing returns the page to draft and keeps its files. You can publish it again whenever you decide. Check the published link before sharing it."
+      "alt": "Screenshot: Page published",
+      "promptIntro": "Unpublishing returns the page to draft and keeps its files. You can publish it again whenever you decide. Check the published link before sharing it.",
+      "prompts": [
+        {
+          "title": "List and unpublish",
+          "text": "List: Which of my Miiles pages are published and which are drafts? Give me their available links.\nUnpublish: Unpublish my Miiles page \"Clover UGC\"."
+        }
+      ]
     },
     {
       "type": "h2",

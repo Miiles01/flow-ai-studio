@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Check, ChevronDown, Copy, Info, TriangleAlert } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { isLang } from "@/i18n";
@@ -46,6 +47,21 @@ function DocumentationInline({ text }: { text: string }) {
 
 function CodeBlock({ text, language, copyLabel, copiedLabel }: { text: string; language?: string; copyLabel: string; copiedLabel: string }) {
   const [copied, setCopied] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [long, setLong] = useState(false);
+  const content = useRef<HTMLPreElement>(null);
+  const id = useId();
+  const { t } = useTranslation();
+
+  useEffect(() => {
+    const element = content.current;
+    if (!element) return;
+    const measure = () => setLong(element.scrollHeight > 200);
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    measure();
+    return () => observer.disconnect();
+  }, [text]);
 
   const copy = async () => {
     try {
@@ -73,7 +89,15 @@ function CodeBlock({ text, language, copyLabel, copiedLabel }: { text: string; l
           {copied ? copiedLabel : copyLabel}
         </button>
       </div>
-      <pre className="overflow-x-auto p-5 text-sm leading-relaxed text-miiles-gray-800"><code>{text}</code></pre>
+      <div className={`relative overflow-hidden ${long && !expanded ? 'max-h-[200px]' : ''}`}>
+        <pre ref={content} id={id} className="whitespace-pre-wrap break-words p-5 text-sm leading-relaxed text-miiles-gray-800 [overflow-wrap:anywhere]"><code>{text}</code></pre>
+        {long && !expanded && <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white to-white/0" />}
+      </div>
+      {long && <div className="flex justify-center bg-white pb-3 pt-2">
+        <button type="button" aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded(!expanded)} className="rounded-full border border-miiles-gray-200 px-5 py-2 text-sm font-normal text-black hover:bg-miiles-gray-50">
+          {t(expanded ? 'documentation.showLess' : 'documentation.showMore')}
+        </button>
+      </div>}
     </div>
   );
 }
@@ -92,6 +116,11 @@ export function DocumentationBlocks({ blocks, copyLabel, copiedLabel }: { blocks
                 <h3 className="text-lg font-normal leading-tight text-black">{block.title}</h3>
                 <p className="mt-2 text-base font-light leading-relaxed text-miiles-gray-600"><DocumentationInline text={block.text} /></p>
                 <Screenshot image={block.image} alt={block.alt} />
+                {block.promptIntro && <p className="mt-6 text-sm font-light leading-relaxed text-miiles-gray-600"><DocumentationInline text={block.promptIntro} /></p>}
+                {block.prompts?.map((prompt, i) => <div key={i} className="mt-6 space-y-3">
+                  <h4 className="text-base font-normal text-black">{prompt.title}</h4>
+                  <CodeBlock text={prompt.text} language="text" copyLabel={copyLabel} copiedLabel={copiedLabel} />
+                </div>)}
               </div>
             </section>
           );

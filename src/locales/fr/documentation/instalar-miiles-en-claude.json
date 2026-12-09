@@ -97,7 +97,18 @@
       "title": "Demandez votre page",
       "text": "Dites ce que vous voulez et avec quel modèle. Par exemple : « Crée mon portfolio UGC avec le modèle Bloom de Miiles ».",
       "image": "claude/the-instruction-design-a-portafolio",
-      "alt": "Capture : Demandez votre page"
+      "alt": "Capture : Demandez votre page",
+      "promptIntro": "Clover est une créatrice fictive utilisée comme exemple. Remplacez ses données par les vôtres et supprimez les sections sans informations ; ne demandez pas de marques, témoignages ou tarifs inventés.",
+      "prompts": [
+        {
+          "title": "Consulter les modèles",
+          "text": "Montre-moi les modèles de portfolio disponibles dans Miiles Studio. Ensuite, présente le modèle Bloom plus en détail."
+        },
+        {
+          "title": "Créer et vérifier un portfolio",
+          "text": "Utilise le connecteur Miiles pour créer mon portfolio avec le modèle Bloom.\n\nMon profil :\n- Nom : Clover\n- Métier : créatrice de contenu UGC\n- Ville : Mexico\n- Langues : espagnol et anglais\n- Niches : beauté, lifestyle, gastronomie et technologie\n- Contenu : unboxings, tutoriels, photos de produit et voix off\n\nConserve le design et la structure de Bloom et remplace les exemples par mes données. Supprime les sections sans informations au lieu d’en inventer.\nEnregistre un brouillon intitulé \"Clover UGC\" et résume chaque section.\nDemande ma confirmation avant de publier. Après mon accord, publie et donne le lien wearemiiles.com."
+        }
+      ]
     },
     {
       "type": "step",
@@ -118,53 +129,27 @@
       "title": "Demandez la publication",
       "text": "Quand elle vous plaît, demandez à Claude de la publier.",
       "image": "claude/para-decir-que-lo-publique",
-      "alt": "Capture : Demandez la publication"
+      "alt": "Capture : Demandez la publication",
+      "prompts": [
+        {
+          "title": "Demandez la publication",
+          "text": "Oui, publie ma page \"Clover UGC\" et donne-moi le lien."
+        }
+      ]
     },
     {
       "type": "step",
       "title": "Page publiée",
       "text": "Claude vous communiquera l'adresse de votre page publiée sur wearemiiles.com.",
       "image": "claude/completado-se-logra-visualizar-el-resultado-final",
-      "alt": "Capture : Page publiée"
-    },
-    {
-      "type": "h2",
-      "text": "Exemples d’instructions pour Claude"
-    },
-    {
-      "type": "p",
-      "text": "Clover est une créatrice fictive utilisée comme exemple. Remplacez ses données par les vôtres et supprimez les sections sans informations ; ne demandez pas de marques, témoignages ou tarifs inventés."
-    },
-    {
-      "type": "h3",
-      "text": "Consulter les modèles"
-    },
-    {
-      "type": "code",
-      "language": "text",
-      "text": "Montre-moi les modèles de portfolio disponibles dans Miiles Studio. Ensuite, présente le modèle Bloom plus en détail."
-    },
-    {
-      "type": "h3",
-      "text": "Créer et vérifier un portfolio"
-    },
-    {
-      "type": "code",
-      "language": "text",
-      "text": "Utilise le connecteur Miiles pour créer mon portfolio avec le modèle Bloom.\n\nMon profil :\n- Nom : Clover\n- Métier : créatrice de contenu UGC\n- Ville : Mexico\n- Langues : espagnol et anglais\n- Niches : beauté, lifestyle, gastronomie et technologie\n- Contenu : unboxings, tutoriels, photos de produit et voix off\n\nConserve le design et la structure de Bloom et remplace les exemples par mes données. Supprime les sections sans informations au lieu d’en inventer.\nEnregistre un brouillon intitulé \"Clover UGC\" et résume chaque section.\nDemande ma confirmation avant de publier. Après mon accord, publie et donne le lien wearemiiles.com."
-    },
-    {
-      "type": "h3",
-      "text": "Publier, consulter et dépublier"
-    },
-    {
-      "type": "code",
-      "language": "text",
-      "text": "Publier : Oui, publie ma page \"Clover UGC\" et donne-moi le lien.\nConsulter : Quelles pages Miiles sont publiées et lesquelles sont des brouillons ? Donne les liens disponibles.\nDépublier : Dépublie ma page Miiles \"Clover UGC\"."
-    },
-    {
-      "type": "p",
-      "text": "La dépublication remet la page en brouillon et conserve ses fichiers. Vous pouvez la republier quand vous le souhaitez. Vérifiez le lien publié avant de le partager."
+      "alt": "Capture : Page publiée",
+      "promptIntro": "La dépublication remet la page en brouillon et conserve ses fichiers. Vous pouvez la republier quand vous le souhaitez. Vérifiez le lien publié avant de le partager.",
+      "prompts": [
+        {
+          "title": "Consulter et dépublier",
+          "text": "Consulter : Quelles pages Miiles sont publiées et lesquelles sont des brouillons ? Donne les liens disponibles.\nDépublier : Dépublie ma page Miiles \"Clover UGC\"."
+        }
+      ]
     },
     {
       "type": "h2",

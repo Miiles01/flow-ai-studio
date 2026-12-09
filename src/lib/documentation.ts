@@ -24,7 +24,7 @@ export type DocumentationCalloutBlock = {
   text: string;
 };
 // Paso visible de una guía con captura; image es una clave de documentationImages.
-export type DocumentationStepBlock = { type: "step"; title: string; text: string; image?: string; alt?: string };
+export type DocumentationStepBlock = { type: "step"; title: string; text: string; image?: string; alt?: string; promptIntro?: string; prompts?: { title: string; text: string }[] };
 // Caso o error que se muestra cerrado y se despliega al tocarlo.
 export type DocumentationDetailsBlock = { type: "details"; title: string; text: string; image?: string; alt?: string };
 export type DocumentationBlock =
@@ -117,7 +117,8 @@ export function documentationAlternates(slug?: string) {
 
 export function documentationBlockText(block: DocumentationBlock): string {
   if ("items" in block) return block.items.join(" ");
-  if (block.type === "note" || block.type === "warning" || block.type === "step" || block.type === "details") return `${block.title} ${block.text}`;
+  if (block.type === "step") return `${block.title} ${block.text} ${block.promptIntro || ""} ${(block.prompts || []).map(prompt => `${prompt.title} ${prompt.text}`).join(" ")}`;
+  if (block.type === "note" || block.type === "warning" || block.type === "details") return `${block.title} ${block.text}`;
   return block.text;
 }
 

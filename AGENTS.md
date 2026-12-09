@@ -20,3 +20,4 @@
 - Brand program applicant share tokens live only in the admin-only brand_program_tokens table, and avatars are shown through signed URLs; catalogue rows and storage reads must not expose tokens or other users' files.
 - Free Pro trials live in the pro_trials table and are granted only by the claim_pro_trial database function with a valid code from the private pro_trial_codes table (once per account); is_pro counts active trials, and profiles.plan is changed only by trusted functions that set the miiles.plan_sync flag, so clients can never grant themselves Pro.
 - Documentation screenshots are CDN asset pointers under src/assets/docs/ referenced by key from article JSON (step/details blocks), so articles stay plain data in all four languages.
+- Tutorial steps own their translated prompt examples; the shared code viewer wraps text and measures overflow for expandable previews while copying the full text.

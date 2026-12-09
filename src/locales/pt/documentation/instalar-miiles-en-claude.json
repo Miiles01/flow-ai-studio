@@ -97,7 +97,18 @@
       "title": "Peça sua página",
       "text": "Diga o que quer e com qual modelo. Por exemplo: «Crie meu portfólio UGC com o modelo Bloom do Miiles».",
       "image": "claude/the-instruction-design-a-portafolio",
-      "alt": "Captura: Peça sua página"
+      "alt": "Captura: Peça sua página",
+      "promptIntro": "Clover é uma criadora fictícia usada como exemplo. Substitua os dados pelos seus e remova seções sem informações; não solicite marcas, depoimentos ou preços inventados.",
+      "prompts": [
+        {
+          "title": "Consultar modelos",
+          "text": "Mostre os modelos de portfólio disponíveis no Miiles Studio. Depois, conte mais sobre o modelo Bloom."
+        },
+        {
+          "title": "Criar e revisar um portfólio",
+          "text": "Use o conector Miiles para criar meu portfólio com o modelo Bloom.\n\nMeu perfil:\n- Nome: Clover\n- Função: criadora de conteúdo UGC\n- Cidade: Cidade do México\n- Idiomas: espanhol e inglês\n- Nichos: beleza, lifestyle, gastronomia e tecnologia\n- Conteúdo: unboxings, tutoriais, fotos de produto e narração\n\nPreserve o design e a estrutura de Bloom e substitua os textos de exemplo pelos meus dados. Remova seções sem informações em vez de inventá-las.\nSalve como rascunho com o título \"Clover UGC\" e resuma cada seção.\nPeça minha confirmação antes de publicar. Após minha aprovação, publique e forneça o link do wearemiiles.com."
+        }
+      ]
     },
     {
       "type": "step",
@@ -118,53 +129,27 @@
       "title": "Peça para publicar",
       "text": "Quando gostar, diga para publicar.",
       "image": "claude/para-decir-que-lo-publique",
-      "alt": "Captura: Peça para publicar"
+      "alt": "Captura: Peça para publicar",
+      "prompts": [
+        {
+          "title": "Peça para publicar",
+          "text": "Sim, publique minha página \"Clover UGC\" e envie o link."
+        }
+      ]
     },
     {
       "type": "step",
       "title": "Página publicada",
       "text": "O Claude fornecerá o endereço da sua página publicada no wearemiiles.com.",
       "image": "claude/completado-se-logra-visualizar-el-resultado-final",
-      "alt": "Captura: Página publicada"
-    },
-    {
-      "type": "h2",
-      "text": "Exemplos de instruções para o Claude"
-    },
-    {
-      "type": "p",
-      "text": "Clover é uma criadora fictícia usada como exemplo. Substitua os dados pelos seus e remova seções sem informações; não solicite marcas, depoimentos ou preços inventados."
-    },
-    {
-      "type": "h3",
-      "text": "Consultar modelos"
-    },
-    {
-      "type": "code",
-      "language": "text",
-      "text": "Mostre os modelos de portfólio disponíveis no Miiles Studio. Depois, conte mais sobre o modelo Bloom."
-    },
-    {
-      "type": "h3",
-      "text": "Criar e revisar um portfólio"
-    },
-    {
-      "type": "code",
-      "language": "text",
-      "text": "Use o conector Miiles para criar meu portfólio com o modelo Bloom.\n\nMeu perfil:\n- Nome: Clover\n- Função: criadora de conteúdo UGC\n- Cidade: Cidade do México\n- Idiomas: espanhol e inglês\n- Nichos: beleza, lifestyle, gastronomia e tecnologia\n- Conteúdo: unboxings, tutoriais, fotos de produto e narração\n\nPreserve o design e a estrutura de Bloom e substitua os textos de exemplo pelos meus dados. Remova seções sem informações em vez de inventá-las.\nSalve como rascunho com o título \"Clover UGC\" e resuma cada seção.\nPeça minha confirmação antes de publicar. Após minha aprovação, publique e forneça o link do wearemiiles.com."
-    },
-    {
-      "type": "h3",
-      "text": "Publicar, consultar e despublicar"
-    },
-    {
-      "type": "code",
-      "language": "text",
-      "text": "Publicar: Sim, publique minha página \"Clover UGC\" e envie o link.\nConsultar: Quais páginas do Miiles estão publicadas e quais são rascunhos? Envie os links disponíveis.\nDespublicar: Despublique minha página \"Clover UGC\" do Miiles."
-    },
-    {
-      "type": "p",
-      "text": "Ao despublicar, a página volta a ser rascunho e mantém seus arquivos. Você pode publicá-la novamente quando decidir. Confira o link publicado antes de compartilhá-lo."
+      "alt": "Captura: Página publicada",
+      "promptIntro": "Ao despublicar, a página volta a ser rascunho e mantém seus arquivos. Você pode publicá-la novamente quando decidir. Confira o link publicado antes de compartilhá-lo.",
+      "prompts": [
+        {
+          "title": "Consultar e despublicar",
+          "text": "Consultar: Quais páginas do Miiles estão publicadas e quais são rascunhos? Envie os links disponíveis.\nDespublicar: Despublique minha página \"Clover UGC\" do Miiles."
+        }
+      ]
     },
     {
       "type": "h2",
