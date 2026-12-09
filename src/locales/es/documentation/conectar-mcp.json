@@ -11,6 +11,10 @@
       "text": "El servidor MCP de Miiles permite que un asistente consulte plantillas y trabaje con tus páginas mediante herramientas autorizadas. La conexión se realiza con un enlace HTTPS y un inicio de sesión de Miiles."
     },
     {
+      "type": "p",
+      "text": "¿Usas Claude? Sigue la guía con capturas [Instalar Miiles en Claude](/docs/instalar-miiles-en-claude)."
+    },
+    {
       "type": "h2",
       "text": "Elige tu agente"
     },

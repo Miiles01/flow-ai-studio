@@ -1,8 +1,15 @@
 import React, { useState } from "react";
-import { Check, Copy, Info, TriangleAlert } from "lucide-react";
+import { Check, ChevronDown, Copy, Info, TriangleAlert } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { isLang } from "@/i18n";
 import type { DocumentationBlock } from "@/lib/documentation";
+import { documentationImage } from "@/lib/documentationImages";
+
+function Screenshot({ image, alt }: { image?: string; alt?: string }) {
+  const src = documentationImage(image);
+  if (!src) return null;
+  return <img src={src} alt={alt || ""} loading="lazy" className="mt-4 w-full rounded-2xl border border-miiles-gray-200" />;
+}
 
 function DocumentationInline({ text }: { text: string }) {
   const { lang: rawLang } = useParams();
@@ -71,9 +78,37 @@ function CodeBlock({ text, language, copyLabel, copiedLabel }: { text: string; l
 }
 
 export function DocumentationBlocks({ blocks, copyLabel, copiedLabel }: { blocks: DocumentationBlock[]; copyLabel: string; copiedLabel: string }) {
+  let step = 0;
   return (
     <div className="space-y-6">
       {blocks.map((block, index) => {
+        if (block.type === "step") {
+          step += 1;
+          return (
+            <section key={index} className="flex gap-4">
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black text-sm font-normal text-white">{step}</span>
+              <div className="min-w-0 flex-1">
+                <h3 className="text-lg font-normal leading-tight text-black">{block.title}</h3>
+                <p className="mt-1 text-base font-light leading-relaxed text-miiles-gray-600"><DocumentationInline text={block.text} /></p>
+                <Screenshot image={block.image} alt={block.alt} />
+              </div>
+            </section>
+          );
+        }
+        if (block.type === "details") {
+          return (
+            <details key={index} className="group rounded-2xl border border-miiles-gray-200 bg-miiles-gray-50">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5 text-base font-normal text-black [&::-webkit-details-marker]:hidden">
+                {block.title}
+                <ChevronDown className="h-5 w-5 shrink-0 text-miiles-gray-400 transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="px-5 pb-5">
+                <p className="text-sm font-light leading-relaxed text-miiles-gray-600"><DocumentationInline text={block.text} /></p>
+                <Screenshot image={block.image} alt={block.alt} />
+              </div>
+            </details>
+          );
+        }
         if (block.type === "h2") {
           return <h2 key={index} id={`seccion-${index + 1}`} className="scroll-mt-32 pt-7 text-2xl font-normal leading-tight text-black md:text-3xl">{block.text}</h2>;
         }

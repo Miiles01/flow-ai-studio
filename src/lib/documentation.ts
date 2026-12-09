@@ -23,7 +23,13 @@ export type DocumentationCalloutBlock = {
   title: string;
   text: string;
 };
+// Paso visible de una guía con captura; image es una clave de documentationImages.
+export type DocumentationStepBlock = { type: "step"; title: string; text: string; image?: string; alt?: string };
+// Caso o error que se muestra cerrado y se despliega al tocarlo.
+export type DocumentationDetailsBlock = { type: "details"; title: string; text: string; image?: string; alt?: string };
 export type DocumentationBlock =
+  | DocumentationStepBlock
+  | DocumentationDetailsBlock
   | DocumentationInlineBlock
   | DocumentationListBlock
   | DocumentationCodeBlock
@@ -58,6 +64,7 @@ export const DOCUMENTATION_ARTICLE_ORDER = [
   "studio-y-componentes",
   "cuenta-y-planes",
   "conectar-mcp",
+  "instalar-miiles-en-claude",
   "como-funciona-mcp",
   "oauth-y-permisos",
   "herramientas-mcp",
@@ -110,7 +117,7 @@ export function documentationAlternates(slug?: string) {
 
 export function documentationBlockText(block: DocumentationBlock): string {
   if ("items" in block) return block.items.join(" ");
-  if (block.type === "note" || block.type === "warning") return `${block.title} ${block.text}`;
+  if (block.type === "note" || block.type === "warning" || block.type === "step" || block.type === "details") return `${block.title} ${block.text}`;
   return block.text;
 }
 

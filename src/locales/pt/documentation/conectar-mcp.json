@@ -11,6 +11,10 @@
       "text": "O servidor MCP do Miiles permite que um assistente consulte modelos e trabalhe com suas páginas por ferramentas autorizadas. A conexão usa um link HTTPS e o login do Miiles."
     },
     {
+      "type": "p",
+      "text": "Usa o Claude? Siga o guia com capturas [Instalar o Miiles no Claude](/docs/instalar-miiles-en-claude)."
+    },
+    {
       "type": "h2",
       "text": "Escolha seu agente"
     },

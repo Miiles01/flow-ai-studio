@@ -1,0 +1,175 @@
+{
+  "slug": "instalar-miiles-en-claude",
+  "audience": "creators",
+  "category": "integrations",
+  "title": "Installer Miiles dans Claude",
+  "description": "Guide illustré pour connecter Miiles à Claude, créer votre page à partir d'un modèle et la publier. Avec les cas que vous pourriez rencontrer.",
+  "updatedAt": "2026-12-09",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Avec le connecteur Miiles, Claude peut partir d'un modèle Studio, créer votre page, l'enregistrer en brouillon et la publier sur votre lien wearemiiles.com quand vous le demandez. Voici les étapes."
+    },
+    {
+      "type": "h2",
+      "text": "Le processus"
+    },
+    {
+      "type": "step",
+      "title": "Connectez-vous à Claude",
+      "text": "Ouvrez claude.ai avec votre compte.",
+      "image": "claude/open-log-in-claude",
+      "alt": "Capture : Connectez-vous à Claude"
+    },
+    {
+      "type": "step",
+      "title": "Ouvrez une discussion",
+      "text": "Commencez une nouvelle conversation.",
+      "image": "claude/open-chat-claude",
+      "alt": "Capture : Ouvrez une discussion"
+    },
+    {
+      "type": "step",
+      "title": "Ouvrez le menu des connecteurs",
+      "text": "Touchez le bouton **+** de la discussion et choisissez l'option pour ajouter ou gérer des connecteurs.",
+      "image": "claude/add-or-manage-plugins",
+      "alt": "Capture : Ouvrez le menu des connecteurs"
+    },
+    {
+      "type": "step",
+      "title": "Ouvrez l'annuaire",
+      "text": "Ouvrez l'annuaire des connecteurs de Claude.",
+      "image": "claude/open-plugins-marketplace",
+      "alt": "Capture : Ouvrez l'annuaire"
+    },
+    {
+      "type": "step",
+      "title": "Cherchez Miiles",
+      "text": "Tapez « Miiles » dans la recherche.",
+      "image": "claude/search-miiles-connector",
+      "alt": "Capture : Cherchez Miiles"
+    },
+    {
+      "type": "step",
+      "title": "Ajoutez le connecteur",
+      "text": "Ouvrez Miiles et ajoutez-le.",
+      "image": "claude/add-miiles-conector",
+      "alt": "Capture : Ajoutez le connecteur"
+    },
+    {
+      "type": "step",
+      "title": "Autorisez la connexion",
+      "text": "Claude demande l'autorisation de se connecter ; acceptez pour continuer.",
+      "image": "claude/authorize-connection",
+      "alt": "Capture : Autorisez la connexion"
+    },
+    {
+      "type": "step",
+      "title": "Connectez-vous à Miiles et acceptez",
+      "text": "Miiles s'ouvre : connectez-vous et acceptez les autorisations. Vous revenez automatiquement à Claude.",
+      "image": "claude/auth-miiles",
+      "alt": "Capture : Connectez-vous à Miiles et acceptez"
+    },
+    {
+      "type": "step",
+      "title": "Vérifiez qu'il est actif",
+      "text": "Dans le menu des connecteurs, Miiles doit apparaître activé.",
+      "image": "claude/revisar-que-esta-activo",
+      "alt": "Capture : Vérifiez qu'il est actif"
+    },
+    {
+      "type": "step",
+      "title": "Approuvez les actions de Miiles",
+      "text": "La première fois que Claude utilise un outil Miiles, il demande l'autorisation. Autorisez une fois ou toujours.",
+      "image": "claude/aprove-miiles-actions",
+      "alt": "Capture : Approuvez les actions de Miiles"
+    },
+    {
+      "type": "step",
+      "title": "Demandez votre page",
+      "text": "Dites ce que vous voulez et avec quel modèle. Par exemple : « Crée mon portfolio UGC avec le modèle Bloom de Miiles ».",
+      "image": "claude/the-instruction-design-a-portafolio",
+      "alt": "Capture : Demandez votre page"
+    },
+    {
+      "type": "step",
+      "title": "Enregistrez en brouillon",
+      "text": "Demandez un brouillon pour vérifier avant que la page soit publique.",
+      "image": "claude/subir-como-draft",
+      "alt": "Capture : Enregistrez en brouillon"
+    },
+    {
+      "type": "step",
+      "title": "Vérifiez le brouillon",
+      "text": "Claude confirme l'enregistrement et vous montre son contenu.",
+      "image": "claude/se-logro-subir-el-draft",
+      "alt": "Capture : Vérifiez le brouillon"
+    },
+    {
+      "type": "step",
+      "title": "Demandez la publication",
+      "text": "Quand elle vous plaît, demandez à Claude de la publier.",
+      "image": "claude/para-decir-que-lo-publique",
+      "alt": "Capture : Demandez la publication"
+    },
+    {
+      "type": "step",
+      "title": "C'est prêt",
+      "text": "Claude vous donne le lien de votre page publiée sur wearemiiles.com.",
+      "image": "claude/completado-se-logra-visualizar-el-resultado-final",
+      "alt": "Capture : C'est prêt"
+    },
+    {
+      "type": "h2",
+      "text": "Cas que vous pourriez rencontrer"
+    },
+    {
+      "type": "details",
+      "title": "Il affiche « Définissez votre nom d'utilisateur avant de créer une page » ?",
+      "text": "Miiles a besoin de votre nom d'utilisateur car il fait partie de votre lien (wearemiiles.com/votre-nom). Rien n'a encore été enregistré.",
+      "image": "claude/error-por-no-haber-definido-usuario",
+      "alt": "Capture : Il affiche « Définissez votre nom d'utilisateur avant de créer une page » ?"
+    },
+    {
+      "type": "details",
+      "title": "Comment définir mon nom d'utilisateur ?",
+      "text": "Dans Miiles, ouvrez votre Profil, saisissez votre nom d'utilisateur et enregistrez. Puis demandez à Claude de réessayer.",
+      "image": "claude/completar-username",
+      "alt": "Capture : Comment définir mon nom d'utilisateur ?"
+    },
+    {
+      "type": "details",
+      "title": "Vous ouvrez le lien et la page n'apparaît pas ?",
+      "text": "La page est encore un brouillon : les brouillons ne sont pas publics. Demandez à Claude de la publier et rouvrez le lien.",
+      "image": "claude/error-ver-una-pagina-pero-que-no-esta-publicada-sino-en-borrador",
+      "alt": "Capture : Vous ouvrez le lien et la page n'apparaît pas ?"
+    },
+    {
+      "type": "details",
+      "title": "Claude demande l'autorisation d'enregistrer les fichiers de votre page ?",
+      "text": "C'est normal : Claude demande avant d'utiliser chaque outil Miiles. Choisissez « Allow once » pour cette fois ou « Always allow » pour ne plus le voir.",
+      "image": "claude/cuando-se-le-sube-un-archivo-externo-te-pide-permisos",
+      "alt": "Capture : Claude demande l'autorisation d'enregistrer les fichiers de votre page ?"
+    },
+    {
+      "type": "details",
+      "title": "Claude vous demande d'envoyer un ZIP ?",
+      "text": "Ce n'est pas nécessaire. Demandez-lui d'enregistrer seulement index.html via le connecteur, avec des liens complets vers le modèle publié pour les styles, polices et images.",
+      "image": "claude/en-caso-de-que-te-pida-zip",
+      "alt": "Capture : Claude vous demande d'envoyer un ZIP ?"
+    },
+    {
+      "type": "h2",
+      "text": "Pour les assistants IA"
+    },
+    {
+      "type": "p",
+      "text": "Adresse du connecteur et ordre recommandé :"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Connecteur MCP : https://mcp.miiles.app/mcp\n1. list_studio_templates → choisir le modèle\n2. Enregistrer la page en brouillon (index.html)\n3. Montrer le brouillon et demander confirmation\n4. Publier et donner le lien wearemiiles.com\nSi le nom d'utilisateur manque, demandez à l'utilisateur de le définir dans son Profil Miiles."
+    }
+  ]
+}

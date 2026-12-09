@@ -1470,5 +1470,149 @@
         }
       ]
     }
+  },
+  {
+    "id": "conector-miiles-claude",
+    "date": "2026-12-09",
+    "published": true,
+    "cover": "/__l5e/assets-v1/e5fe79de-21b8-4050-96bb-a08edbc71beb/search-miiles-connector.png",
+    "es": {
+      "slug": "nuevo-conector-miiles-para-claude",
+      "title": "Nuevo conector de Miiles para Claude: crea y publica tu portafolio desde el chat",
+      "metaTitle": "Nuevo conector de Miiles para Claude",
+      "description": "Lanzamos el conector de Miiles para Claude: elige una plantilla de Studio, crea tu portafolio en el chat, guárdalo como borrador y publícalo en wearemiiles.com.",
+      "author": "Equipo Miiles",
+      "body": [
+        {
+          "type": "p",
+          "text": "Ya está aquí: **Miiles tiene un nuevo conector para Claude**. Ahora puedes pedirle a Claude que arme tu portafolio con una plantilla de Miiles Studio y lo publique en tu enlace de wearemiiles.com, sin salir del chat."
+        },
+        {
+          "type": "h2",
+          "text": "¿Qué es el conector de Miiles para Claude?"
+        },
+        {
+          "type": "p",
+          "text": "Es una conexión segura entre tu cuenta de Miiles y Claude. Inicias sesión una vez con Miiles, aceptas los permisos y Claude puede trabajar con tus plantillas y tus páginas, siempre pidiéndote aprobación."
+        },
+        {
+          "type": "img",
+          "src": "/__l5e/assets-v1/e5fe79de-21b8-4050-96bb-a08edbc71beb/search-miiles-connector.png",
+          "alt": "Buscar el conector de Miiles en el directorio de Claude",
+          "caption": "Busca «Miiles» en el directorio de conectores de Claude."
+        },
+        {
+          "type": "h2",
+          "text": "Qué trae"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Plantillas de Studio**: Claude consulta las plantillas de Miiles y adapta la que elijas con tu información.",
+            "**Borradores**: tu página se guarda primero como borrador para que la revises.",
+            "**Publicación con tu aprobación**: Claude publica solo cuando se lo pides y te da el enlace.",
+            "**Acceso seguro**: entras con tu cuenta de Miiles y puedes desconectar cuando quieras."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Cómo empezar"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "En Claude, abre el menú de conectores y busca Miiles.",
+            "Agrégalo, inicia sesión con tu cuenta de Miiles y acepta.",
+            "Pide tu página: «Diseña mi portafolio UGC con la plantilla Bloom de Miiles»."
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/__l5e/assets-v1/ce0da3bd-41ba-4555-9487-5e930d384df3/revisar-que-esta-activo.png",
+          "alt": "Conector de Miiles activo en Claude",
+          "caption": "Cuando Miiles aparece encendido, ya está listo."
+        },
+        {
+          "type": "p",
+          "text": "¿Quieres el paso a paso con todas las capturas y los casos que pueden salir? Revisa la guía [Instalar Miiles en Claude](https://miiles.app/es/docs/instalar-miiles-en-claude)."
+        },
+        {
+          "type": "cta",
+          "title": "Crea tu portafolio con Claude",
+          "text": "Abre tu cuenta de Miiles y conecta Claude en minutos.",
+          "button": "Empezar gratis",
+          "href": "https://miiles.app/register"
+        }
+      ]
+    },
+    "en": {
+      "slug": "new-miiles-connector-for-claude",
+      "title": "New Miiles connector for Claude: build and publish your portfolio from the chat",
+      "metaTitle": "New Miiles connector for Claude",
+      "description": "We launched the Miiles connector for Claude: pick a Studio template, build your portfolio in the chat, save it as a draft and publish it on wearemiiles.com.",
+      "author": "Miiles Team",
+      "body": [
+        {
+          "type": "p",
+          "text": "It is here: **Miiles has a new connector for Claude**. Ask Claude to build your portfolio from a Miiles Studio template and publish it to your wearemiiles.com link, without leaving the chat."
+        },
+        {
+          "type": "h2",
+          "text": "What is the Miiles connector for Claude?"
+        },
+        {
+          "type": "p",
+          "text": "A secure connection between your Miiles account and Claude. Sign in once with Miiles, accept the permissions, and Claude can work with your templates and pages, always asking for your approval."
+        },
+        {
+          "type": "img",
+          "src": "/__l5e/assets-v1/e5fe79de-21b8-4050-96bb-a08edbc71beb/search-miiles-connector.png",
+          "alt": "Searching for the Miiles connector in Claude's directory",
+          "caption": "Search for “Miiles” in Claude's connector directory."
+        },
+        {
+          "type": "h2",
+          "text": "What it brings"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Studio templates**: Claude browses Miiles templates and adapts the one you pick with your details.",
+            "**Drafts**: your page is saved as a draft first so you can review it.",
+            "**Publishing with your approval**: Claude publishes only when you ask and gives you the link.",
+            "**Secure access**: you sign in with your Miiles account and can disconnect anytime."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "How to start"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "In Claude, open the connectors menu and search for Miiles.",
+            "Add it, sign in with your Miiles account and accept.",
+            "Ask for your page: “Design my UGC portfolio with the Miiles Bloom template”."
+          ]
+        },
+        {
+          "type": "img",
+          "src": "/__l5e/assets-v1/ce0da3bd-41ba-4555-9487-5e930d384df3/revisar-que-esta-activo.png",
+          "alt": "Miiles connector enabled in Claude",
+          "caption": "When Miiles shows as enabled, you are ready."
+        },
+        {
+          "type": "p",
+          "text": "Want the full walkthrough with every screenshot and the cases you may run into? Read [Install Miiles in Claude](https://miiles.app/en/docs/instalar-miiles-en-claude)."
+        },
+        {
+          "type": "cta",
+          "title": "Build your portfolio with Claude",
+          "text": "Open your Miiles account and connect Claude in minutes.",
+          "button": "Start free",
+          "href": "https://miiles.app/register"
+        }
+      ]
+    }
   }
 ]

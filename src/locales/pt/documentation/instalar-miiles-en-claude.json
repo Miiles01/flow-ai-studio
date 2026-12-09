@@ -1,0 +1,175 @@
+{
+  "slug": "instalar-miiles-en-claude",
+  "audience": "creators",
+  "category": "integrations",
+  "title": "Instalar o Miiles no Claude",
+  "description": "Guia com capturas para conectar o Miiles ao Claude, criar sua página com um modelo e publicá-la. Inclui os casos que podem aparecer.",
+  "updatedAt": "2026-12-09",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Com o conector do Miiles, o Claude pode usar um modelo do Studio, montar sua página, salvá-la como rascunho e publicá-la no seu link do wearemiiles.com quando você pedir. Estes são os passos."
+    },
+    {
+      "type": "h2",
+      "text": "O processo"
+    },
+    {
+      "type": "step",
+      "title": "Entre no Claude",
+      "text": "Acesse claude.ai com sua conta.",
+      "image": "claude/open-log-in-claude",
+      "alt": "Captura: Entre no Claude"
+    },
+    {
+      "type": "step",
+      "title": "Abra um chat",
+      "text": "Comece uma nova conversa.",
+      "image": "claude/open-chat-claude",
+      "alt": "Captura: Abra um chat"
+    },
+    {
+      "type": "step",
+      "title": "Abra o menu de conectores",
+      "text": "Toque no botão **+** do chat e escolha a opção para adicionar ou gerenciar conectores.",
+      "image": "claude/add-or-manage-plugins",
+      "alt": "Captura: Abra o menu de conectores"
+    },
+    {
+      "type": "step",
+      "title": "Abra o diretório",
+      "text": "Abra o diretório de conectores do Claude.",
+      "image": "claude/open-plugins-marketplace",
+      "alt": "Captura: Abra o diretório"
+    },
+    {
+      "type": "step",
+      "title": "Pesquise Miiles",
+      "text": "Digite «Miiles» na busca.",
+      "image": "claude/search-miiles-connector",
+      "alt": "Captura: Pesquise Miiles"
+    },
+    {
+      "type": "step",
+      "title": "Adicione o conector",
+      "text": "Abra o Miiles e adicione.",
+      "image": "claude/add-miiles-conector",
+      "alt": "Captura: Adicione o conector"
+    },
+    {
+      "type": "step",
+      "title": "Autorize a conexão",
+      "text": "O Claude pede permissão para conectar; aceite para continuar.",
+      "image": "claude/authorize-connection",
+      "alt": "Captura: Autorize a conexão"
+    },
+    {
+      "type": "step",
+      "title": "Entre no Miiles e aceite",
+      "text": "O Miiles abre: entre com sua conta e aceite as permissões. Você volta ao Claude automaticamente.",
+      "image": "claude/auth-miiles",
+      "alt": "Captura: Entre no Miiles e aceite"
+    },
+    {
+      "type": "step",
+      "title": "Confira se está ativo",
+      "text": "No menu de conectores, o Miiles deve aparecer ligado.",
+      "image": "claude/revisar-que-esta-activo",
+      "alt": "Captura: Confira se está ativo"
+    },
+    {
+      "type": "step",
+      "title": "Aprove as ações do Miiles",
+      "text": "Na primeira vez que o Claude usar uma ferramenta do Miiles, ele pedirá permissão. Permita uma vez ou sempre.",
+      "image": "claude/aprove-miiles-actions",
+      "alt": "Captura: Aprove as ações do Miiles"
+    },
+    {
+      "type": "step",
+      "title": "Peça sua página",
+      "text": "Diga o que quer e com qual modelo. Por exemplo: «Crie meu portfólio UGC com o modelo Bloom do Miiles».",
+      "image": "claude/the-instruction-design-a-portafolio",
+      "alt": "Captura: Peça sua página"
+    },
+    {
+      "type": "step",
+      "title": "Salve como rascunho",
+      "text": "Peça para salvar um rascunho e revisar antes de ficar público.",
+      "image": "claude/subir-como-draft",
+      "alt": "Captura: Salve como rascunho"
+    },
+    {
+      "type": "step",
+      "title": "Revise o rascunho",
+      "text": "O Claude confirma que o rascunho foi salvo e mostra o conteúdo.",
+      "image": "claude/se-logro-subir-el-draft",
+      "alt": "Captura: Revise o rascunho"
+    },
+    {
+      "type": "step",
+      "title": "Peça para publicar",
+      "text": "Quando gostar, diga para publicar.",
+      "image": "claude/para-decir-que-lo-publique",
+      "alt": "Captura: Peça para publicar"
+    },
+    {
+      "type": "step",
+      "title": "Pronto",
+      "text": "O Claude entrega o link da sua página publicada no wearemiiles.com.",
+      "image": "claude/completado-se-logra-visualizar-el-resultado-final",
+      "alt": "Captura: Pronto"
+    },
+    {
+      "type": "h2",
+      "text": "Casos que podem aparecer"
+    },
+    {
+      "type": "details",
+      "title": "Aparece «Defina seu nome de usuário antes de criar uma página»?",
+      "text": "O Miiles precisa do seu nome de usuário porque ele faz parte do seu link (wearemiiles.com/seu-usuario). Nada foi salvo ainda.",
+      "image": "claude/error-por-no-haber-definido-usuario",
+      "alt": "Captura: Aparece «Defina seu nome de usuário antes de criar uma página»?"
+    },
+    {
+      "type": "details",
+      "title": "Como defino meu nome de usuário?",
+      "text": "No Miiles, abra seu Perfil, escreva o nome de usuário e salve. Depois peça ao Claude para tentar de novo.",
+      "image": "claude/completar-username",
+      "alt": "Captura: Como defino meu nome de usuário?"
+    },
+    {
+      "type": "details",
+      "title": "Você abre o link e a página não aparece?",
+      "text": "A página ainda é um rascunho: rascunhos não são públicos. Peça ao Claude para publicar e abra o link de novo.",
+      "image": "claude/error-ver-una-pagina-pero-que-no-esta-publicada-sino-en-borrador",
+      "alt": "Captura: Você abre o link e a página não aparece?"
+    },
+    {
+      "type": "details",
+      "title": "O Claude pede permissão para salvar arquivos da sua página?",
+      "text": "É normal: o Claude pergunta antes de usar cada ferramenta do Miiles. Escolha «Allow once» para essa vez ou «Always allow» para não ver mais.",
+      "image": "claude/cuando-se-le-sube-un-archivo-externo-te-pide-permisos",
+      "alt": "Captura: O Claude pede permissão para salvar arquivos da sua página?"
+    },
+    {
+      "type": "details",
+      "title": "O Claude pede para enviar um ZIP?",
+      "text": "Não é necessário. Peça para salvar só o index.html pelo conector, usando links completos do modelo publicado para estilos, fontes e imagens.",
+      "image": "claude/en-caso-de-que-te-pida-zip",
+      "alt": "Captura: O Claude pede para enviar um ZIP?"
+    },
+    {
+      "type": "h2",
+      "text": "Para assistentes de IA"
+    },
+    {
+      "type": "p",
+      "text": "Endereço do conector e ordem recomendada:"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "Conector MCP: https://mcp.miiles.app/mcp\n1. list_studio_templates → escolha o modelo\n2. Salve a página como rascunho (index.html)\n3. Mostre o rascunho e peça confirmação\n4. Publique e envie o link do wearemiiles.com\nSe faltar o nome de usuário, peça para defini-lo no Perfil do Miiles."
+    }
+  ]
+}

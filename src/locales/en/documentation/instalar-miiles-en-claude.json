@@ -1,0 +1,175 @@
+{
+  "slug": "instalar-miiles-en-claude",
+  "audience": "creators",
+  "category": "integrations",
+  "title": "Install Miiles in Claude",
+  "description": "Step-by-step guide with screenshots to connect Miiles to Claude, build your page from a template and publish it. Includes the cases you may run into.",
+  "updatedAt": "2026-12-09",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "With the Miiles connector, Claude can take a Studio template, build your page, save it as a draft and publish it to your wearemiiles.com link when you ask. Here are the steps."
+    },
+    {
+      "type": "h2",
+      "text": "The process"
+    },
+    {
+      "type": "step",
+      "title": "Sign in to Claude",
+      "text": "Go to claude.ai with your account.",
+      "image": "claude/open-log-in-claude",
+      "alt": "Screenshot: Sign in to Claude"
+    },
+    {
+      "type": "step",
+      "title": "Open a chat",
+      "text": "Start a new conversation.",
+      "image": "claude/open-chat-claude",
+      "alt": "Screenshot: Open a chat"
+    },
+    {
+      "type": "step",
+      "title": "Open the connectors menu",
+      "text": "Tap the **+** button in the chat and choose the option to add or manage connectors.",
+      "image": "claude/add-or-manage-plugins",
+      "alt": "Screenshot: Open the connectors menu"
+    },
+    {
+      "type": "step",
+      "title": "Open the directory",
+      "text": "Open Claude's connector directory.",
+      "image": "claude/open-plugins-marketplace",
+      "alt": "Screenshot: Open the directory"
+    },
+    {
+      "type": "step",
+      "title": "Search for Miiles",
+      "text": "Type “Miiles” in the search box.",
+      "image": "claude/search-miiles-connector",
+      "alt": "Screenshot: Search for Miiles"
+    },
+    {
+      "type": "step",
+      "title": "Add the connector",
+      "text": "Open Miiles and add it.",
+      "image": "claude/add-miiles-conector",
+      "alt": "Screenshot: Add the connector"
+    },
+    {
+      "type": "step",
+      "title": "Authorize the connection",
+      "text": "Claude asks permission to connect; accept to continue.",
+      "image": "claude/authorize-connection",
+      "alt": "Screenshot: Authorize the connection"
+    },
+    {
+      "type": "step",
+      "title": "Sign in to Miiles and accept",
+      "text": "Miiles opens: sign in and accept the permissions. You return to Claude automatically.",
+      "image": "claude/auth-miiles",
+      "alt": "Screenshot: Sign in to Miiles and accept"
+    },
+    {
+      "type": "step",
+      "title": "Check that it is on",
+      "text": "In the connectors menu, Miiles should appear enabled.",
+      "image": "claude/revisar-que-esta-activo",
+      "alt": "Screenshot: Check that it is on"
+    },
+    {
+      "type": "step",
+      "title": "Approve Miiles actions",
+      "text": "The first time Claude uses a Miiles tool it asks for permission. Allow it once or always.",
+      "image": "claude/aprove-miiles-actions",
+      "alt": "Screenshot: Approve Miiles actions"
+    },
+    {
+      "type": "step",
+      "title": "Ask for your page",
+      "text": "Say what you want and which template. For example: “Design my UGC portfolio with the Miiles Bloom template”.",
+      "image": "claude/the-instruction-design-a-portafolio",
+      "alt": "Screenshot: Ask for your page"
+    },
+    {
+      "type": "step",
+      "title": "Save it as a draft",
+      "text": "Ask it to save a draft so you can review before it goes public.",
+      "image": "claude/subir-como-draft",
+      "alt": "Screenshot: Save it as a draft"
+    },
+    {
+      "type": "step",
+      "title": "Review the draft",
+      "text": "Claude confirms the draft was saved and shows you what it contains.",
+      "image": "claude/se-logro-subir-el-draft",
+      "alt": "Screenshot: Review the draft"
+    },
+    {
+      "type": "step",
+      "title": "Ask it to publish",
+      "text": "When you like it, tell Claude to publish it.",
+      "image": "claude/para-decir-que-lo-publique",
+      "alt": "Screenshot: Ask it to publish"
+    },
+    {
+      "type": "step",
+      "title": "Done",
+      "text": "Claude gives you the link to your published page on wearemiiles.com.",
+      "image": "claude/completado-se-logra-visualizar-el-resultado-final",
+      "alt": "Screenshot: Done"
+    },
+    {
+      "type": "h2",
+      "text": "Cases you may run into"
+    },
+    {
+      "type": "details",
+      "title": "Does it say “Set your username before creating a page”?",
+      "text": "Miiles needs your username because it is part of your link (wearemiiles.com/your-username). Nothing was saved yet.",
+      "image": "claude/error-por-no-haber-definido-usuario",
+      "alt": "Screenshot: Does it say “Set your username before creating a page”?"
+    },
+    {
+      "type": "details",
+      "title": "How do I set my username?",
+      "text": "In Miiles, open your Profile, type your username and save. Then ask Claude to try again.",
+      "image": "claude/completar-username",
+      "alt": "Screenshot: How do I set my username?"
+    },
+    {
+      "type": "details",
+      "title": "You open the link and your page does not show?",
+      "text": "The page is still a draft: drafts are not public. Ask Claude to publish it and open the link again.",
+      "image": "claude/error-ver-una-pagina-pero-que-no-esta-publicada-sino-en-borrador",
+      "alt": "Screenshot: You open the link and your page does not show?"
+    },
+    {
+      "type": "details",
+      "title": "Claude asks permission to save your page files?",
+      "text": "That is normal: Claude asks before using each Miiles tool. Choose “Allow once” for that time or “Always allow” to stop seeing it.",
+      "image": "claude/cuando-se-le-sube-un-archivo-externo-te-pide-permisos",
+      "alt": "Screenshot: Claude asks permission to save your page files?"
+    },
+    {
+      "type": "details",
+      "title": "Claude asks you to upload a ZIP?",
+      "text": "You do not need to. Ask it to save only index.html through the connector, using full links to the published template for styles, fonts and images.",
+      "image": "claude/en-caso-de-que-te-pida-zip",
+      "alt": "Screenshot: Claude asks you to upload a ZIP?"
+    },
+    {
+      "type": "h2",
+      "text": "For AI assistants"
+    },
+    {
+      "type": "p",
+      "text": "Connector address and recommended order:"
+    },
+    {
+      "type": "code",
+      "language": "text",
+      "text": "MCP connector: https://mcp.miiles.app/mcp\n1. list_studio_templates → pick the template\n2. Save the page as a draft (index.html)\n3. Show the draft and ask for confirmation\n4. Publish and share the wearemiiles.com link\nIf the username is missing, ask the user to set it in their Miiles Profile."
+    }
+  ]
+}

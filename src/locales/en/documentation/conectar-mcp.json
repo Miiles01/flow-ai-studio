@@ -11,6 +11,10 @@
       "text": "The Miiles MCP server lets an assistant consult templates and work with your pages through authorized tools. The connection uses an HTTPS link and a Miiles sign-in."
     },
     {
+      "type": "p",
+      "text": "Using Claude? Follow the illustrated guide [Install Miiles in Claude](/docs/instalar-miiles-en-claude)."
+    },
+    {
       "type": "h2",
       "text": "Choose your agent"
     },
