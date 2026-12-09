@@ -37,3 +37,17 @@ Al final, un bloque breve en texto con la dirección del conector y el orden de 
 - Nuevo slug `instalar-miiles-en-claude` en DOCUMENTATION_ARTICLE_ORDER, archivo JSON por idioma con slug igual al nombre del archivo, y enlace desde «Conectar MCP».
 - Sitemap y HTML inicial se regeneran; pruebas de locales y catálogo actualizadas; verificación en navegador (pasos visibles, desplegables cerrados por defecto y abriendo con su foto).
 - Fotos en inglés tal como vienen (capturas de Claude); el texto del artículo sí se traduce.
+
+# Artículo de blog: nuevo conector de Miiles para Claude
+
+Un artículo SEO que anuncia el lanzamiento, enfocado en búsquedas como «conector de Miiles para Claude» y «nuevo conector para Claude».
+
+- Qué es: Miiles ya se conecta con Claude; desde el chat eliges una plantilla de Studio, creas tu portafolio, lo guardas como borrador y lo publicas en tu link de Miiles.
+- Qué trae: plantillas de Studio, guardado como borrador, publicación con tu aprobación, inicio de sesión seguro con tu cuenta.
+- Cómo empezar en tres pasos, con las fotos «Search Miiles Connector» y «Revisar que esta activo».
+- Llamado final a la guía completa «Instalar Miiles en Claude» de Documentación.
+- Tono para creadores y creativos (no marketplace), sin mayúsculas sostenidas ni contadores.
+
+## Detalles técnicos (blog)
+- Nueva entrada en src/data/blog-posts.json siguiendo el formato existente, en los idiomas que ese archivo ya maneje, con título, descripción y fecha de hoy; reutiliza las mismas fotos del CDN.
+- Aparece en el listado del blog y en el sitemap; verificación en navegador.
