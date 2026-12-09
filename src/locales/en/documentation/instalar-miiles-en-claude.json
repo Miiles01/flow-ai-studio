@@ -134,7 +134,7 @@
       "type": "details",
       "title": "How to set your username",
       "text": "In Miiles, open your Profile, enter your username and save the changes. Then ask Claude to repeat the operation.",
-      "image": "claude/completar-username",
+      "image": "claude/perfil-nombre-usuario",
       "alt": "Screenshot: How to set your username"
     },
     {

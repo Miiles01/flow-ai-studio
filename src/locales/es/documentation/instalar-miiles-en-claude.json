@@ -134,7 +134,7 @@
       "type": "details",
       "title": "Cómo definir tu nombre de usuario",
       "text": "En Miiles, abre tu Perfil, introduce el nombre de usuario y guarda los cambios. Después, solicita a Claude que repita la operación.",
-      "image": "claude/completar-username",
+      "image": "claude/perfil-nombre-usuario",
       "alt": "Captura: Cómo definir tu nombre de usuario"
     },
     {

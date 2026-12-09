@@ -134,7 +134,7 @@
       "type": "details",
       "title": "Définir votre nom d'utilisateur",
       "text": "Dans Miiles, ouvrez votre Profil, saisissez votre nom d'utilisateur et enregistrez. Puis demandez à Claude de réessayer.",
-      "image": "claude/completar-username",
+      "image": "claude/perfil-nombre-usuario",
       "alt": "Capture : Définir votre nom d'utilisateur"
     },
     {

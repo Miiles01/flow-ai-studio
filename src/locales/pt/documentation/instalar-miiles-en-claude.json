@@ -134,7 +134,7 @@
       "type": "details",
       "title": "Como definir seu nome de usuário",
       "text": "No Miiles, abra seu Perfil, escreva o nome de usuário e salve. Depois peça ao Claude para tentar de novo.",
-      "image": "claude/completar-username",
+      "image": "claude/perfil-nombre-usuario",
       "alt": "Captura: Como definir seu nome de usuário"
     },
     {
