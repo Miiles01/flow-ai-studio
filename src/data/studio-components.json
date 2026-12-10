@@ -460,7 +460,9 @@
     "category": "Galería",
     "description": "Pocas fotos, alternadas a los lados, que suben sin parar en un bucle perfecto.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/galeria-con-profundidad.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/galeria-con-profundidad-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/galeria-con-profundidad.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/galeria-con-profundidad-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/galeria-profundidad.tsx.txt",
     "code_filename": "DepthGallery.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -470,6 +472,26 @@
       "count: cuántas fotos (mejor pocas)",
       "seconds: duración del bucle",
       "size: tamaño de las fotos"
+    ]
+  },
+  {
+    "slug": "cuadricula-que-se-abre",
+    "title": "Cuadrícula que se abre",
+    "category": "Galería",
+    "description": "Las columnas de fotos entran desde arriba y desde abajo; la cuadrícula hace zoom, se abre por el centro y aparece tu frase línea por línea.",
+    "preview_video_url": "https://wearemiiles.com/studio/componentes/cuadricula-que-se-abre.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/cuadricula-que-se-abre-169.mp4",
+    "poster_url": "https://wearemiiles.com/studio/componentes/cuadricula-que-se-abre.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/cuadricula-que-se-abre-169.jpg?v=2",
+    "code_url": "https://wearemiiles.com/studio/componentes/cuadricula-que-se-abre.tsx.txt",
+    "code_filename": "StickyGrid.tsx",
+    "stack": "Remotion + React, 1080×1920 a 30 fps",
+    "instruction": "Las fotos y la tipografía de ejemplo ya cargan solas; cambia items por mis 12 fotos (en public/) y text por mi frase, y usa stickyGridDuration(props) como duración. Sigue el bloque «Cómo usar este componente» del código para personalizarla.",
+    "customize": [
+      "Cambia text por tu frase (líneas con \\n)",
+      "Pon 12 fotos o tarjetas de color con ícono en items",
+      "zoom: cuánto se acerca la cuadrícula; stretch: qué tan lento va",
+      "hold: pausa con la frase sola; loop: true para el bucle"
     ]
   },
   {
@@ -1828,11 +1850,13 @@
   },
   {
     "slug": "columna-de-imagenes",
-    "title": "Columna de imágenes",
+    "title": "Reloj de arena",
     "category": "Galería",
-    "description": "Seis fotos en 16:9 salen del centro por pares y crecen hasta formar una escalera; en medio aparece el logo con dos palabras, todo con un zoom lento, y al final una foto completa empuja la columna.",
+    "description": "Seis fotos en 16:9 salen del centro por pares y crecen hasta formar un reloj de arena; en medio aparece el logo con dos palabras, todo con un zoom lento, y al final una foto completa empuja la columna.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/columna-de-imagenes.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/columna-de-imagenes-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/columna-de-imagenes.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/columna-de-imagenes-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/columna-de-imagenes.tsx.txt",
     "code_filename": "ColumnaImagenes.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",

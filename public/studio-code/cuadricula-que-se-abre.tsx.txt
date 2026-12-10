@@ -1,0 +1,178 @@
+/* ============================================================================
+   CÓMO USAR ESTE COMPONENTE (instrucciones para tu asistente de IA:
+   Claude, Codex, Gemini, Cursor, Antigravity o cualquier otro)
+   ----------------------------------------------------------------------------
+   - Componente de Remotion (React) para video vertical 1080×1920 a 30 fps.
+     Si el proyecto no tiene Remotion, créalo (npx create-video@latest), copia este
+     archivo en src/ y registra una <Composition>. Duración: stickyGridDuration(props).
+   - Las columnas de fotos entran (una desde arriba, la otra desde
+     abajo), luego la cuadrícula hace zoom rápido y con ease: las columnas de los lados se
+     van hacia afuera y la del centro se abre. Cuando ya hay espacio libre al centro, la
+     frase entra línea por línea (sube desde una máscara). Al final regresa (sirve como bucle).
+   - "items": 12 fotos (3 columnas × 4 filas) o tarjetas de color con ícono.
+   - Ajustes:
+     · text: frase (líneas con "\n"), color, background (blanco por defecto)
+     · font: archivo en public/ (Manrope.woff2 por defecto) · fontSize
+     · zoom: cuánto se acerca la cuadrícula (2.05 como el original)
+     · stretch: qué tan lento va (2.6 = cada segundo del original dura 2.6 s)
+     · hold: cuadros de pausa con la frase sola; loop: true para regresar al inicio
+   - Curvas: power1.inOut para la entrada de las fotos y una expo.inOut para el zoom
+     (rápido en medio, suave al arrancar y al frenar); la frase entra con power3.out.
+   - Para renderizar: npx remotion render src/index.ts <Id> out/video.mp4
+   ========================================================================== */
+// Cuadrícula que se abre (Remotion) · Miiles Estudio · inspirado en "Sticky Grid Scroll" de Théo Plawinski (Codrops)
+import React, { useEffect, useState } from "react";
+import { AbsoluteFill, Easing, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig, Img } from "remotion";
+
+// Archivos: si la ruta empieza con http se usa tal cual (los ejemplos viven en wearemiiles.com y funcionan sin copiar nada);
+// si es una ruta local (p. ej. "fotos/mia.jpg"), se busca en la carpeta public/ de tu proyecto.
+const archivo = (p: string) => (/^https?:\/\//.test(p) ? p : staticFile(p));
+
+
+// ---- Tarjetas (foto, o color con ícono SVG) ----
+export type Card = { src?: string; color?: string; icon?: string; iconColor?: string };
+
+/** Contenido de una tarjeta: foto, o color sólido con un ícono SVG de una tinta. */
+export const CardFace: React.FC<{ item: Card; iconSize?: string }> = ({ item, iconSize = "40%" }) => (
+  <>
+    {item.src && <Img src={item.src.startsWith("http") ? item.src : archivo(item.src)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}
+    {item.icon && (
+      <div
+        style={{
+          position: "absolute", left: "50%", top: "50%", width: iconSize, aspectRatio: "1 / 1",
+          transform: "translate(-50%, -50%)", background: item.iconColor ?? "#fff",
+          WebkitMaskImage: `url(${archivo(item.icon)})`, maskImage: `url(${archivo(item.icon)})`,
+          WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat",
+          WebkitMaskPosition: "center", maskPosition: "center",
+        }}
+      />
+    )}
+  </>
+);
+
+export const exampleItems: Card[] = [
+  { src: "https://wearemiiles.com/studio/componentes/assets/foto.jpg" },
+  { color: "#4059F1", icon: "https://wearemiiles.com/studio/componentes/assets/estrella.svg", iconColor: "#FCB5B9" },
+  { src: "https://wearemiiles.com/studio/componentes/assets/rosa.jpg" },
+  { color: "#FCB5B9", icon: "https://wearemiiles.com/studio/componentes/assets/flor.svg", iconColor: "#4059F1" },
+  { src: "https://wearemiiles.com/studio/componentes/assets/azul.jpg" },
+  { color: "#1C1E2A", icon: "https://wearemiiles.com/studio/componentes/assets/miiles.svg", iconColor: "#FCB5B9" },
+  { color: "#4059F1", icon: "https://wearemiiles.com/studio/componentes/assets/flor.svg", iconColor: "#FFFFFF" },
+  { src: "https://wearemiiles.com/studio/componentes/assets/gorra.jpg" },
+  { color: "#FCB5B9", icon: "https://wearemiiles.com/studio/componentes/assets/estrella.svg", iconColor: "#1C1E2A" },
+  { src: "https://wearemiiles.com/studio/componentes/assets/azul.jpg" },
+];
+
+
+export type StickyGridProps = {
+  items: Card[];
+  text: string;
+  color?: string;
+  background?: string;
+  font?: string;
+  fontSize?: number;
+  zoom?: number;
+  stretch?: number;
+  hold?: number;
+  loop?: boolean;
+};
+
+const P1 = Easing.bezier(0.45, 0, 0.55, 1);  // power1.inOut
+const RAPIDO = Easing.bezier(0.83, 0, 0.17, 1);  // expo.inOut: el zoom y la apertura van rápidos con ease
+const SALE = Easing.bezier(0.22, 1, 0.36, 1);     // power3.out: entrada de la frase
+const clamp = (v: number) => Math.max(0, Math.min(1, v));
+const ZOOM_AT = 0.62; // el zoom espera a que la cuadrícula esté completa (en el original se enciman por el scroll)
+const ZD = 0.5;          // duración del zoom (s de la línea de tiempo; × stretch en el video)
+const TEXTO_AT = ZOOM_AT + ZD * 0.95;   // la frase espera a que el centro ya esté abierto
+const TL = TEXTO_AT + 0.55;             // largo de la línea de tiempo (s)
+
+export function stickyGridDuration(p: Partial<StickyGridProps>) {
+  const run = TL * (p.stretch ?? 2.6) * 30, hold = p.hold ?? 50;
+  return Math.ceil(15 + run + hold + (p.loop === false ? 0 : run + 15));
+}
+
+export const StickyGrid: React.FC<StickyGridProps> = ({
+  items, text, color = "#111111", background = "#FFFFFF", font = "https://wearemiiles.com/studio/componentes/assets/Manrope.woff2", fontSize = 96,
+  zoom = 2.05, stretch = 2.6, hold = 50, loop = true,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const [handle] = useState(() => delayRender("Cargando tipografía"));
+  const isFile = /\.(woff2?|otf|ttf)$/.test(font);
+  useEffect(() => {
+    if (!isFile) { continueRender(handle); return; }
+    new FontFace("SG-Font", `url(${archivo(font)})`).load().then((f) => { document.fonts.add(f); continueRender(handle); }).catch(() => continueRender(handle));
+  }, [font, handle, isFile]);
+  const family = `${isFile ? "SG-Font" : font}, Manrope, Helvetica, Arial, sans-serif`;
+
+  // Tiempo de la línea de tiempo original (0 → 1.08 s), hacia adelante y de regreso
+  const run = TL * stretch * fps, start = 15;
+  let f = frame - start;
+  if (loop && f > run + hold) f = Math.max(0, run - (f - run - hold));
+  const t = Math.max(0, Math.min(run, f)) / (stretch * fps);
+
+  // Cuadrícula 3 × 4 cuadrada, centrada. En 16:9 la celda sale del alto (así entra entera y el
+  // zoom la deja grande) y las columnas de los lados se abren un poco menos, para que no se corten.
+  const apaisado = width > height;
+  const cols = 3, rows = 4, colGap = 30, rowGap = 38;
+  const gw = apaisado ? cols * Math.round(((height - rowGap * (rows - 1)) / rows) * 0.91) + colGap * (cols - 1) : width - 80;
+  const cell = (gw - colGap * (cols - 1)) / cols;
+  const gh = rows * cell + rowGap * (rows - 1);
+  const dy = height - (height - gh) / 2; // distancia para empezar fuera de cuadro
+
+  // Zoom rápido con ease; la columna del centro se abre durante la segunda mitad
+  const z = RAPIDO(clamp((t - ZOOM_AT) / ZD));
+  // 16:9: la celda ya es casi el doble de grande que en vertical, así que el zoom final es más corto
+  // (las fotos quedan del mismo tamaño que se ven hoy) y ninguna de las que flanquean la frase se corta.
+  const zoomL = apaisado ? 1.35 : zoom;   // 16:9: zoom final más corto para que la frase respire
+  const scale = 1 + (zoomL - 1) * z;
+  const centerSplit = RAPIDO(clamp((t - ZOOM_AT - ZD * 0.3) / (ZD * 0.6)));
+  const push = apaisado ? 85 : 40;   // cuánto se abren las columnas de los lados (más separación del texto en 16:9)
+  // 16:9: la frase entra acercándose un poco (zoom hacia el texto)
+  const textZoom = apaisado ? 0.94 + 0.08 * SALE(clamp((t - TEXTO_AT) / 0.5)) : 1;
+
+  const lines = text.split("\n");
+  // cada línea sube desde su máscara, escalonada, cuando ya hay espacio libre
+  const lineaIn = (k: number) => SALE(clamp((t - TEXTO_AT - k * 0.07) / 0.32));
+  return (
+    <AbsoluteFill style={{ background, overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: (width - gw) / 2, top: (height - gh) / 2, width: gw, height: gh, transform: `scale(${scale})`, transformOrigin: "50% 50%" }}>
+        {Array.from({ length: cols * rows }, (_, i) => {
+          const c = i % cols, r = Math.floor(i / cols);
+          const fromTop = c % 2 === 0;
+          // entrada: columnas pares desde arriba (de la última a la primera), impares desde abajo; stagger 0.06
+          const order = fromTop ? rows - 1 - r : r;
+          const rt = P1(clamp((t - order * 0.06) / 0.5));
+          let y = (1 - rt) * dy * (fromTop ? -1 : 1) / scale;
+          let xPct = 0, yPct = 0;
+          if (c === 0) xPct = -push * z;
+          if (c === 2) xPct = push * z;
+          if (c === 1) yPct = (r < rows / 2 ? -1 : 1) * (apaisado ? 105 : 70) * centerSplit;
+          return (
+            <div key={i} style={{
+              position: "absolute", left: c * (cell + colGap), top: r * (cell + rowGap), width: cell, height: cell, overflow: "hidden",
+              background: items[i % items.length].color ?? "#EEEFF2",
+              transform: `translate(${xPct}%, ${yPct}%) translateY(${y}px)`,
+            }}>
+              <CardFace item={items[i % items.length]} />
+            </div>
+          );
+        })}
+      </div>
+      {/* La frase va encima, al centro (dentro de la zona segura de Reels / TikTok) */}
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", padding: "0 200px" }}>
+        <div style={{ textAlign: "center", color, fontFamily: family, fontWeight: 600, fontSize, lineHeight: 1.08, letterSpacing: "-0.03em", transform: `scale(${textZoom})` }}>
+          {lines.map((l, i) => {
+            const k = lineaIn(i);
+            return (
+              // máscara con aire arriba y abajo para que no se corten acentos ni letras que bajan
+              <div key={i} style={{ overflow: "hidden", padding: "0.12em 0.05em 0.22em", margin: "-0.12em -0.05em -0.22em" }}>
+                <div style={{ transform: `translateY(${(1 - k) * 115}%)` }}>{l}</div>
+              </div>
+            );
+          })}
+        </div>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};

@@ -19,7 +19,7 @@
    ========================================================================== */
 // Columna de imágenes que se abre (Remotion) · Miiles Estudio
 import React, { useEffect, useState } from "react";
-import { AbsoluteFill, Easing, Img, continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, Img, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
 // Archivos: si la ruta empieza con http se usa tal cual (los ejemplos viven en wearemiiles.com y funcionan sin copiar nada);
 // si es una ruta local (p. ej. "fotos/mia.jpg"), se busca en la carpeta public/ de tu proyecto.
@@ -62,6 +62,8 @@ export const ColumnaImagenes: React.FC<ColumnaImagenesProps> = ({
   logo = "https://wearemiiles.com/studio/componentes/assets/miiles.svg", logoColor = "#FFFFFF", logoBg = "#4059F1", font = "https://wearemiiles.com/studio/componentes/assets/Manrope.woff2",
 }) => {
   const frame = useCurrentFrame();
+  const { width: W, height: H } = useVideoConfig();
+  const apaisado = W > H;   // 16:9: la misma columna de fotos, más grande, con «Crea · logo · libre» en el medio
   const [handle] = useState(() => delayRender("Cargando tipografía"));
   const isFile = /\.(woff2?|otf|ttf)$/.test(font);
   useEffect(() => {
@@ -70,20 +72,47 @@ export const ColumnaImagenes: React.FC<ColumnaImagenesProps> = ({
       .then((f) => { document.fonts.add(f); continueRender(handle); }).catch(() => continueRender(handle));
   }, [font, handle, isFile]);
 
-  // Posiciones finales (centro vertical de cada tira) a partir del renglón del medio
+  // Posiciones finales (centros). En vertical: una columna de 6 tiras alrededor del renglón del
+  // medio. En 16:9 se mantiene la MISMA columna (no se gira): tres tiras arriba y tres abajo, anchas
+  // en los extremos y angostas junto al renglón del logo, encimadas un 30 % como allí; las de afuera
+  // se salen un poco por arriba y por abajo, igual que en vertical. Cambian la escala y la forma:
+  // tiras verticales 4:5 (256/188/126 de ancho) y el renglón del medio, con logo y palabras más grandes.
+  type Slot = { x: number; y: number; w: number; h: number; level: number };
   const cy = 960;
-  const slots: { y: number; w: number; h: number; level: number }[] = [];
-  let up = cy - MID / 2, down = cy + MID / 2;
-  const above: typeof slots = [], below: typeof slots = [];
-  for (let k = STRIPS.length - 1; k >= 0; k--) {      // del centro hacia afuera
-    const s = STRIPS[k];
-    above.unshift({ y: up - s.h / 2, w: s.w, h: s.h, level: k });
-    below.push({ y: down + s.h / 2, w: s.w, h: s.h, level: k });
-    const next = STRIPS[k - 1];
-    const lap = next ? OVERLAP * Math.min(s.h, next.h) : 0;  // la de afuera queda debajo de esta
-    up -= s.h - lap; down += s.h - lap;
+  const slots: Slot[] = [];
+  if (apaisado) {
+    // de afuera hacia el centro: el mismo alto que la vertical escalada a 1080 (304/221/149),
+    // pero más largas a lo ancho para aprovechar la pantalla horizontal
+    const SP = [
+      { w: 920, h: 304 },
+      { w: 670, h: 221 },
+      { w: 450, h: 149 },
+    ];
+    const MIDL = 250;                                  // renglón del logo (con aire arriba y abajo)
+    let up = H / 2 - MIDL / 2, down = H / 2 + MIDL / 2;
+    const above: Slot[] = [], below: Slot[] = [];
+    for (let k = SP.length - 1; k >= 0; k--) {          // del centro hacia afuera
+      const s = SP[k];
+      above.unshift({ x: W / 2, y: up - s.h / 2, w: s.w, h: s.h, level: k });
+      below.push({ x: W / 2, y: down + s.h / 2, w: s.w, h: s.h, level: k });
+      const next = SP[k - 1];
+      const lap = next ? OVERLAP * Math.min(s.h, next.h) : 0;
+      up -= s.h - lap; down += s.h - lap;
+    }
+    slots.push(...above, ...below);
+  } else {
+    let up = cy - MID / 2, down = cy + MID / 2;
+    const above: Slot[] = [], below: Slot[] = [];
+    for (let k = STRIPS.length - 1; k >= 0; k--) {      // del centro hacia afuera
+      const s = STRIPS[k];
+      above.unshift({ x: 540, y: up - s.h / 2, w: s.w, h: s.h, level: k });
+      below.push({ x: 540, y: down + s.h / 2, w: s.w, h: s.h, level: k });
+      const next = STRIPS[k - 1];
+      const lap = next ? OVERLAP * Math.min(s.h, next.h) : 0;  // la de afuera queda debajo de esta
+      up -= s.h - lap; down += s.h - lap;
+    }
+    slots.push(...above, ...below);
   }
-  slots.push(...above, ...below);
 
   // Salida: la foto final entra desde la derecha y empuja la columna hacia la izquierda
   const push = interpolate(frame, [118, 138], [0, 1], { ...cl, easing: INOUT });
@@ -124,44 +153,60 @@ export const ColumnaImagenes: React.FC<ColumnaImagenesProps> = ({
   return (
     <AbsoluteFill style={{ background, overflow: "hidden", fontFamily: `${isFile ? "CI-Font" : font}, Helvetica, Arial, sans-serif` }}>
       {/* Columna: al final la empuja hacia la izquierda la foto que entra */}
-      <AbsoluteFill style={{ background, transform: `translateX(${-push * 1080}px)` }}>
+      <AbsoluteFill style={{ background, transform: `translateX(${-push * W}px)` }}>
         <AbsoluteFill style={{ transform: `scale(${breathe})` }}>
           {slots.map((s, i) => {
             // Salen por pares desde el centro (las de afuera primero): chiquitas, viajan a su
             // lugar y crecen en el camino. La más grande queda encima de las demás, luego la de en medio y abajo la más chica.
-            const delay = s.level * 7;                        // level 0 = la de afuera (la más grande): sale primero
+            const delay = s.level * 7;                        // por filas: primero la de arriba, luego el centro
             const p = interpolate(frame, [2 + delay, 22 + delay], [0, 1], { ...cl, easing: EASE });
             if (p <= 0) return null;
-            const y = cy + (s.y - cy) * p;
-            const w = 64 + (s.w - 64) * p, h = w * 9 / 16;    // siempre 16:9 mientras crece
+            const cx0 = apaisado ? W / 2 : 540, cy0 = apaisado ? H / 2 : cy;
+            const x = cx0 + (s.x - cx0) * p, y = cy0 + (s.y - cy0) * p;
+            const w = 64 + (s.w - 64) * p, h = w * (s.h / s.w);  // crece con la forma de su peldaño
             return (
-              <div key={i} style={{ position: "absolute", left: 540 - w / 2, top: y - h / 2, width: w, height: h, overflow: "hidden", zIndex: 10 - s.level }}>
+              <div key={i} style={{ position: "absolute", left: x - w / 2, top: y - h / 2, width: w, height: h, overflow: "hidden", zIndex: 10 - s.level }}>
                 {face(images[i % images.length], h)}
               </div>
             );
           })}
-          {/* Renglón del medio: palabra · logo · palabra */}
-          <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
-            <div style={{ position: "relative", width: 1080, height: MID, display: "flex", alignItems: "center", justifyContent: "center" }}>
-              {[{ t: left, dir: -1 }, { t: right, dir: 1 }].map(({ t, dir }) => (
-                <div key={dir} style={{
-                  position: "absolute", left: "50%", top: "50%", color, fontWeight: 800, fontSize: 76, letterSpacing: "-0.04em",
-                  transform: `translate(calc(-50% + ${dir * 245 * words}px), -50%)`, opacity: words > 0 ? 1 : 0,
-                }}>{t}</div>
-              ))}
-              <div style={{ position: "relative", transform: `scale(${logoIn})` }}>{chip(150)}</div>
-            </div>
-          </AbsoluteFill>
+          {/* Renglón del medio: palabra · logo · palabra, igual que en vertical pero con el logo
+              y las palabras más grandes */}
+          {apaisado ? (
+            <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+              <div style={{ position: "relative", width: 900, height: 250, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                {[{ t: left, dir: -1 }, { t: right, dir: 1 }].map(({ t, dir }) => (
+                  <div key={dir} style={{
+                    position: "absolute", left: "50%", top: "50%", color, fontWeight: 800, fontSize: 100, letterSpacing: "-0.04em", whiteSpace: "nowrap",
+                    transform: `translate(calc(-50% + ${dir * 245 * words}px), -50%)`, opacity: words > 0 ? 1 : 0,
+                  }}>{t}</div>
+                ))}
+                <div style={{ position: "relative", transform: `scale(${logoIn})` }}>{chip(180)}</div>
+              </div>
+            </AbsoluteFill>
+          ) : (
+            <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+              <div style={{ position: "relative", width: 1080, height: MID, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                {[{ t: left, dir: -1 }, { t: right, dir: 1 }].map(({ t, dir }) => (
+                  <div key={dir} style={{
+                    position: "absolute", left: "50%", top: "50%", color, fontWeight: 800, fontSize: 76, letterSpacing: "-0.04em",
+                    transform: `translate(calc(-50% + ${dir * 245 * words}px), -50%)`, opacity: words > 0 ? 1 : 0,
+                  }}>{t}</div>
+                ))}
+                <div style={{ position: "relative", transform: `scale(${logoIn})` }}>{chip(150)}</div>
+              </div>
+            </AbsoluteFill>
+          )}
         </AbsoluteFill>
       </AbsoluteFill>
 
       {/* Foto final: entra desde la derecha; el logo aparece encima, chiquito */}
-      <AbsoluteFill style={{ overflow: "hidden", transform: `translateX(${(1 - push) * 1080}px)` }}>
+      <AbsoluteFill style={{ overflow: "hidden", transform: `translateX(${(1 - push) * W}px)` }}>
         <AbsoluteFill style={{ transform: `scale(${finalZoom})` }}>
           <Img src={archivo(final)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         </AbsoluteFill>
         <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
-          <div style={{ transform: `scale(${interpolate(frame, [140, 152], [0, 1], { ...cl, easing: POP })})` }}>{chip(130)}</div>
+          <div style={{ transform: `scale(${interpolate(frame, [140, 152], [0, 1], { ...cl, easing: POP })})` }}>{chip(apaisado ? 150 : 130)}</div>
         </AbsoluteFill>
       </AbsoluteFill>
     </AbsoluteFill>

@@ -31,17 +31,21 @@ export const DepthGallery: React.FC<DepthGalleryProps> = ({ items, background = 
   const { fps, width, height } = useVideoConfig();
   const rnd = (k: number) => { const x = Math.sin((k + seed) * 91.345) * 47453.5453; return x - Math.floor(x); };
   const n = count % 2 ? count + 1 : count;      // par: así alternan izquierda/derecha sin repetirse
+  const apaisado = width > height;
+  // 16:9: fotos más chicas que 600 (zoom out: 400) y carriles con más aire de las orillas
+  const S = apaisado ? 400 : size;
+  const mar = apaisado ? 450 : 60;   // 16:9: carriles más cerca del centro, sin hueco en medio
   const loop = (frame / (fps * seconds)) % 1;   // 0 → 1 en cada vuelta
-  const span = height + size * 1.6;             // recorrido completo: sale por arriba antes de volver a entrar por abajo
+  const span = height + S * 1.6;                // recorrido completo: sale por arriba antes de volver a entrar por abajo
   const DEPTHS = [1, 0.72, 0.9, 0.66, 0.84, 0.78];
   const cards = Array.from({ length: n }, (_, i) => {
     const depth = DEPTHS[i % DEPTHS.length];    // pocas, separadas, todas suben a la misma velocidad
-    const s = size * depth;
+    const s = S * depth;
     const left = i % 2 === 0;                   // carriles alternados: nunca se amontonan
     const jitter = rnd(i) * 70;
-    const x = left ? 60 + jitter : width - 60 - s - jitter;
+    const x = left ? mar + jitter : width - mar - s - jitter;
     const y0 = (i / n) * span;                  // separación pareja entre una y otra
-    const y = ((y0 - loop * span) % span + span) % span - size * 1.3; // ya fuera de cuadro cuando reaparece abajo
+    const y = ((y0 - loop * span) % span + span) % span - S * 1.3; // ya fuera de cuadro cuando reaparece abajo
     return { i, depth, s, x, y };
   }).sort((a, b) => a.depth - b.depth);
   return (
