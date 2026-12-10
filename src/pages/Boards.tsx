@@ -201,7 +201,7 @@ export default function Boards() {
               initial={{ y: 10, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: i * 0.05 }}
-              className={`aspect-[4/3] rounded-[24px] overflow-hidden cursor-pointer transition-colors group relative flex flex-col justify-end p-6 ${isDark ? 'bg-black hover:bg-zinc-900 ring-1 ring-white/10' : 'bg-white hover:bg-miiles-gray-50 shadow-md'}`}
+              className={`aspect-[4/3] rounded-[24px] overflow-hidden cursor-pointer transition-colors group relative flex flex-col justify-end p-6 ${isDark ? 'bg-black hover:bg-zinc-900 ring-1 ring-white/10' : 'bg-white hover:bg-miiles-gray-50 ring-1 ring-[#E5E7EB]'}`}
               onClick={() => navigate(`/boards/${flow.id}`)}
             >
               <div className="flex items-center justify-between w-full">
@@ -236,7 +236,7 @@ export default function Boards() {
                 initial={{ y: 10, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: i * 0.05 }}
-                className={`aspect-[4/3] rounded-[24px] overflow-hidden cursor-pointer transition-colors group relative flex flex-col justify-between p-6 ${isDark ? 'bg-black hover:bg-zinc-900 ring-1 ring-white/10' : 'bg-white hover:bg-miiles-gray-50 shadow-md'}`}
+                className={`aspect-[4/3] rounded-[24px] overflow-hidden cursor-pointer transition-colors group relative flex flex-col justify-between p-6 ${isDark ? 'bg-black hover:bg-zinc-900 ring-1 ring-white/10' : 'bg-white hover:bg-miiles-gray-50 ring-1 ring-[#E5E7EB]'}`}
                 onClick={() => navigate(`/boards/${flow.id}`)}
               >
                 <div className="flex items-center justify-between">
