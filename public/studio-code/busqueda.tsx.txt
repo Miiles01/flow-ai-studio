@@ -71,7 +71,9 @@ export const GooeySearch: React.FC<GooeySearchProps> = ({
   textColor = "#DDDDDD", accent = "#4059F1", resultColor = "#111111", scale: S = 3.8, font = "https://wearemiiles.com/studio/componentes/assets/Manrope.woff2", hold = 60,
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  // 16:9: escala ligeramente menor que la de vertical, con aire alrededor (en vertical nada cambia)
+  const Z = width > height ? 0.95 : 1;
   const [handle] = useState(() => delayRender("Cargando tipografía"));
   const isFile = /\.(woff2?|otf|ttf)$/.test(font);
   useEffect(() => {
@@ -97,6 +99,7 @@ export const GooeySearch: React.FC<GooeySearchProps> = ({
   const intro = sp(0, 0.35, 20);
   const lift = frame < exitAt + n * 3 ? sp(loadEnd - 4, 0.15, 24) : 1 - sp(exitAt + n * 3, 0.15, 22); // sube para dejar lugar a los resultados
 
+  S = S * Z;
   const btnW = lerp(100, 180, open) * S, btnX = lerp(0, -30, open) * S, btnH = 44 * S;
   const typedChars = frame < exitAt ? Math.max(0, Math.min(query.length, Math.floor((frame - typed) / T.perChar) + 1)) : query.length;
   const loading = frame >= typeEnd && frame < loadEnd;

@@ -16,7 +16,7 @@
    ========================================================================== */
 // Tarjetas que se apilan (Remotion) · Miiles Estudio · inspirado en "CSS-Only Stacking Cards" de karabharat
 import React, { useEffect, useState } from "react";
-import { AbsoluteFill, Easing, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
 // Archivos: si la ruta empieza con http se usa tal cual (los ejemplos viven en wearemiiles.com y funcionan sin copiar nada);
 // si es una ruta local (p. ej. "fotos/mia.jpg"), se busca en la carpeta public/ de tu proyecto.
@@ -32,6 +32,9 @@ export const stackCardsDuration = (p: StackCardsProps) => p.cards.length * ((p.e
 
 export const StackCards: React.FC<StackCardsProps> = ({ cards, background = "#FFFFFF", font = "https://wearemiiles.com/studio/componentes/assets/Manrope.woff2", enter = 22, hold = 42 }) => {
   const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  // 16:9: zoom — tarjetas 1.35× de ancho, mismo ancho de la derecha, y centradas en el alto
+  const apaisado = width > height;
   const [handle] = useState(() => delayRender("Cargando tipografía"));
   const isFile = /\.(woff2?|otf|ttf)$/.test(font);
   useEffect(() => {
@@ -40,6 +43,7 @@ export const StackCards: React.FC<StackCardsProps> = ({ cards, background = "#FF
   }, [font, handle, isFile]);
   const step = enter + hold;
   const W = 680, H = 760, top = 500; // dentro de la zona segura
+  const CW = apaisado ? W * 1.12 : W, CHh = apaisado ? H * 1.12 : H;
   return (
     <AbsoluteFill style={{ background, fontFamily: `${isFile ? "SC-Font" : font}, Helvetica, Arial, sans-serif` }}>
       {cards.map((c, i) => {
@@ -48,10 +52,10 @@ export const StackCards: React.FC<StackCardsProps> = ({ cards, background = "#FF
         // Al llegar la siguiente tarjeta, esta se va hacia atrás una sola vez y ahí se queda quieta
         const d = i < cards.length - 1 ? EASE(clamp((frame - start - step) / enter)) : 0;
         if (frame < start) return null;
-        const y = top + i * 18 + (1 - inT) * 1500 - d * 60;
+        const y = apaisado ? (height - CHh) / 2 + i * 24 + (1 - inT) * 1500 - d * 80 : top + i * 18 + (1 - inT) * 1500 - d * 60;
         return (
           <div key={i} style={{
-            position: "absolute", left: (1080 - W) / 2, top: y, width: W, height: H, perspective: 1000, zIndex: i,
+            position: "absolute", left: (width - CW) / 2, top: y, width: CW, height: CHh, perspective: 1000, zIndex: i,
           }}>
             <div style={{
               width: "100%", height: "100%", borderRadius: 48 - d * 20, background: c.bg, color: c.color, padding: 60,

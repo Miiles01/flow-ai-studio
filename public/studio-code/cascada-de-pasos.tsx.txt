@@ -68,7 +68,12 @@ export const CardCascade: React.FC<CardCascadeProps> = ({
   const n = steps.length, centro = (n - 1) / 2;
   const mov = 24 + stagger * (n - 1);
   const cierra = hold, abre = hold + mov + hold;               // inicio de cada cascada
-  const esc = cardWidth / 128;                                 // el original mide 128 px de ancho
+  // 16:9: zoom — tarjetas 1.5× y el mazo se abre lo suficiente para que la de atrás no se salga del cuadro
+  const apaisado = width > height;
+  const CW = apaisado ? cardWidth * 1.2 : cardWidth;
+  const CH = apaisado ? cardHeight * 1.2 : cardHeight;
+  // el ancho incluye lo que se corre cada tarjeta en diagonal, para que el mazo abierto quepa en el cuadro
+  const esc = apaisado ? Math.min(CW / 192, (width * 0.9) / ((n - 1) * 14 * spread + CW)) : CW / 128;
 
   return (
     <AbsoluteFill style={{ background, fontFamily: `${isFile ? "CC-Font" : font}, Helvetica, Arial, sans-serif` }}>
@@ -78,19 +83,20 @@ export const CardCascade: React.FC<CardCascadeProps> = ({
         const pc = spring({ frame: frame - cierra - (n - 1 - i) * stagger, fps, config: RESORTE });
         const pa = spring({ frame: frame - abre - i * stagger, fps, config: RESORTE });
         const abierta = 1 - pc + pa;                           // 1 = abierta, 0 = cerrada (puede pasarse un poco)
-        const y = (d * -28 - 14) * esc * spread * abierta + d * 2 * esc * (1 - abierta);
+        // 16:9: el mazo se abre menos en vertical para que ninguna tarjeta se salga por arriba ni por abajo
+        const y = (d * -28 - 14) * (apaisado ? CW / 640 : CW / 128) * spread * abierta + d * 2 * esc * (1 - abierta);
         const x = d * 14 * esc * spread * abierta;
         const rot = d * 6 * abierta;
         const escala = 1 + (i === 0 ? 0.05 : -0.02) * abierta;   // la 01 un poco más grande al abrirse
         return (
           <div key={i} style={{
-            position: "absolute", left: width / 2 - cardWidth / 2, top: height / 2 - cardHeight / 2 + 60, width: cardWidth, height: cardHeight,
-            borderRadius: 44, background: s.color, color: s.text, zIndex: n - i,       // la 01 enfrente
+            position: "absolute", left: width / 2 - CW / 2, top: height / 2 - CH / 2 + (apaisado ? 6 : 60), width: CW, height: CH,
+            borderRadius: apaisado ? 58 : 44, background: s.color, color: s.text, zIndex: n - i,       // la 01 enfrente
             transform: `translate(${x}px, ${y}px) rotate(${rot}deg) scale(${escala})`,
-            padding: "22px 36px 34px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between",
+            padding: `${22 * (CW / cardWidth)}px ${36 * (CW / cardWidth)}px ${34 * (CW / cardWidth)}px`, boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between",
           }}>
-            <span style={{ fontSize: 68, fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1 }}>{String(i + 1).padStart(2, "0")}</span>
-            {s.title && <span style={{ fontSize: 62, fontWeight: 700, letterSpacing: "-0.035em", lineHeight: 1 }}>{s.title}</span>}
+            <span style={{ fontSize: 68 * (CW / cardWidth), fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1 }}>{String(i + 1).padStart(2, "0")}</span>
+            {s.title && <span style={{ fontSize: 62 * (CW / cardWidth), fontWeight: 700, letterSpacing: "-0.035em", lineHeight: 1 }}>{s.title}</span>}
           </div>
         );
       })}

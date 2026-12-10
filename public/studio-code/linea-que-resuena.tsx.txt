@@ -46,6 +46,10 @@ export const ResonantLine: React.FC<ResonantLineProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
+  const apaisado = width > height;
+  // 16:9: el tirón se mide por el alto del cuadro (la línea cruza de lado a lado)
+  const w = width; // en 16:9 la línea va pegada a los dos laterales; en vertical ya cruzaba de lado a lado
+  const tir = apaisado ? pull * (height / 1920) * 1.5 : pull;
   const cy = height * y;
   const PULL = Math.round(fps * 0.35);   // cuadros que tarda en jalarse
   const RELEASE = Math.round(fps * 0.9); // cuadros del rebote (0.9 s, como el original)
@@ -57,19 +61,20 @@ export const ResonantLine: React.FC<ResonantLineProps> = ({
     const start = plucks[i];
     if (frame < start) continue;
     const dir = i % 2 === 0 ? 1 : -1;
-    const amp = pull * (i % 3 === 2 ? 0.6 : 1) * dir;
+    const amp = tir * (i % 3 === 2 ? 0.6 : 1) * dir;
     const t = frame - start;
     if (t < PULL) offset = amp * easeOut(t / PULL);                 // se jala
     else offset = amp * (1 - elasticOut((t - PULL) / RELEASE));     // se suelta y rebota
     break;
   }
   // Curva cuadrática: el punto de control se mueve el doble para que el centro de la línea llegue a "offset"
-  const d = `M0,${cy} Q${width / 2},${cy + offset * 2} ${width},${cy}`;
+  const x0 = (width - w) / 2;
+  const d = `M${x0},${cy} Q${width / 2},${cy + offset * 2} ${x0 + w},${cy}`;
   return (
     <AbsoluteFill style={{ background }}>
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
         <defs>
-          <linearGradient id="rl-grad" x1="0" y1="0" x2={width} y2="0" gradientUnits="userSpaceOnUse">
+          <linearGradient id="rl-grad" x1="0" y1="0" x2={x0 + w} y2="0" gradientUnits="userSpaceOnUse">
             <stop offset="0.2" stopColor={colors[0]} />
             <stop offset="0.8" stopColor={colors[1]} />
           </linearGradient>

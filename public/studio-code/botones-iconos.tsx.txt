@@ -47,7 +47,9 @@ export const IconPills: React.FC<IconPillsProps> = ({
   font = "https://wearemiiles.com/studio/componentes/assets/Manrope.woff2", fontSize = 76, every = 22, keepOpen = false,
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  // 16:9: zoom — el grupo se dibuja a su tamaño de siempre, se mide a cuánto cabe y se amplía: ni se corta ni sale descentrado
+  const apaisado = width > height;
   const [handle] = useState(() => delayRender("Cargando tipografía"));
   const isFile = /\.(woff2?|otf|ttf)$/.test(font);
   useEffect(() => {
@@ -57,7 +59,9 @@ export const IconPills: React.FC<IconPillsProps> = ({
 
   const flat = rows.flat();
   const total = flat.length;
-  const h = fontSize * 2.1, pad = fontSize * 0.75, iconSize = fontSize * 0.95, gapIn = fontSize * 0.45;
+  // el grupo se mide como si ocupara todo el cuadro (1×) y luego se amplía lo que quepa
+  const cw = width, ch = height, FS = fontSize;
+  const h = FS * 2.1, pad = FS * 0.75, iconSize = FS * 0.95, gapIn = FS * 0.45;
   // Qué tan abierto está cada botón (resorte con un poco de rebote, como el original: bounce 0.3)
   const openness = (index: number) => {
     const cycleLen = every * total;
@@ -68,16 +72,22 @@ export const IconPills: React.FC<IconPillsProps> = ({
     const closed = spring({ frame: local - start - every, fps, config: { damping: 14, stiffness: 170, mass: 0.8 } });
     return Math.max(0, opened - closed);
   };
+  // Zoom sólo en 16:9: cuánto cabe el grupo en el cuadro (máximo 1.3×)
+  const altoTotal = h * rows.length + FS * 0.55 * Math.max(0, rows.length - 1);
+  const anchoFila = (row: Pill[]) => row.reduce((a, p) => a + pad * 2 + iconSize + p.label.length * FS * 0.56 + gapIn, 0) + FS * 0.4 * Math.max(0, row.length - 1);
+  const anchoTotal = Math.max(...rows.map(anchoFila));
+  const Z = apaisado ? Math.min(1.3, (cw * 0.84) / anchoTotal, (ch * 0.84) / altoTotal) : 1;
   let k = -1;
   return (
-    <AbsoluteFill style={{ background, alignItems: "center", justifyContent: "center", gap: fontSize * 0.55, fontFamily: `${isFile ? "IP-Font" : font}, Helvetica, Arial, sans-serif` }}>
+    <AbsoluteFill style={{ background, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: `${isFile ? "IP-Font" : font}, Helvetica, Arial, sans-serif` }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: FS * 0.55, flexShrink: 0, transform: `scale(${Z})` }}>
       {rows.map((row, r) => (
-        <div key={r} style={{ display: "flex", gap: fontSize * 0.4, justifyContent: "center" }}>
+        <div key={r} style={{ display: "flex", gap: FS * 0.4, justifyContent: "center" }}>
           {row.map((p) => {
             k++;
             const o = openness(k);
             const Icon = (Icons as unknown as Record<string, React.FC<{ size?: number; strokeWidth?: number }>>)[p.icon] ?? Icons.Sparkles;
-            const labelW = p.label.length * fontSize * 0.56;
+            const labelW = p.label.length * FS * 0.56;
             const mix = Math.max(0, Math.min(1, o));
             return (
               <div key={p.label} style={{
@@ -86,12 +96,13 @@ export const IconPills: React.FC<IconPillsProps> = ({
                 background: mix > 0.5 ? activeBg : idleBg, color: mix > 0.5 ? activeColor : idleColor,
               }}>
                 <span style={{ flexShrink: 0, display: "flex" }}><Icon size={iconSize} strokeWidth={2} /></span>
-                <span style={{ fontSize, fontWeight: 600, letterSpacing: "-0.02em", whiteSpace: "nowrap", opacity: mix }}>{p.label}</span>
+                <span style={{ fontSize: FS, fontWeight: 600, letterSpacing: "-0.02em", whiteSpace: "nowrap", opacity: mix }}>{p.label}</span>
               </div>
             );
           })}
         </div>
       ))}
+      </div>
     </AbsoluteFill>
   );
 };
