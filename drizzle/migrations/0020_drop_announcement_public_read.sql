@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Announcement images public read" ON storage.objects;

@@ -141,6 +141,13 @@
       "when": 1796921963073,
       "tag": "0019_announcement_audience",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796922164373,
+      "tag": "0020_drop_announcement_public_read",
+      "breakpoints": true
     }
   ]
 }
