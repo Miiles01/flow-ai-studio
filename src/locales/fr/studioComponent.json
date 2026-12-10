@@ -35,5 +35,6 @@
     "Collez-le dans votre assistant IA (Claude, Codex, Gemini…).",
     "Demandez les modifications : textes, couleurs, durée.",
     "Faites le rendu de votre vidéo et publiez-la en Reel ou sur TikTok."
-  ]
+  ],
+  "format": "Format de la vidéo"
 }

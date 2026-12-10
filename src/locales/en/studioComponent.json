@@ -35,5 +35,6 @@
     "Paste it into your AI assistant (Claude, Codex, Gemini…).",
     "Ask for changes: texts, colors, duration.",
     "Render your video and post it as a Reel or TikTok."
-  ]
+  ],
+  "format": "Video size"
 }

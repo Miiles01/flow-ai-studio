@@ -152,8 +152,10 @@
 }
 .studio-component-panel { border: 1px solid var(--studio-panel-border); }
 .studio-component-video { width: min(100%, 300px); }
+.studio-component-video-wide { width: min(100%, 960px); }
 @media (min-width: 1024px) {
   .studio-component-video { width: auto; height: min(100% - 68px, 720px); max-width: 100%; }
+  .studio-component-video-wide { width: min(100%, calc((100dvh - 220px) * 16 / 9), 960px); }
 }
 
 .react-flow__background {

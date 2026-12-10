@@ -10,7 +10,7 @@ import { ComponentLibrary } from "@/components/studio/ComponentLibrary";
 import { ComponentPreview } from "@/components/studio/ComponentPreview";
 import { componentKind } from "@/lib/studioComponentLibrary";
 import { usePageSeo } from "@/hooks/usePageSeo";
-import { STUDIO_COMPONENTS, buildComponentPrompt, copyText, fetchComponentCode } from "@/lib/studioComponents";
+import { STUDIO_COMPONENTS, buildComponentPrompt, copyText, fetchComponentCode, type VideoFormat } from "@/lib/studioComponents";
 import antigravityLogo from "@/assets/ai-logos/antigravity.png.asset.json";
 import codexLogo from "@/assets/ai-logos/codex.png.asset.json";
 import cursorLogo from "@/assets/ai-logos/cursor.png.asset.json";
@@ -33,6 +33,7 @@ export default function StudioComponentPage() {
   const label = (key: string) => t(`studioComponent.${key}`);
   const c = STUDIO_COMPONENTS.find(x => x.slug === slug);
   const [busy, setBusy] = useState<"" | "copy" | "download">("");
+  const [format, setFormat] = useState<VideoFormat>("9:16");
   const [copiedSlug, setCopiedSlug] = useState<string>();
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
@@ -60,7 +61,7 @@ export default function StudioComponentPage() {
     setBusy("copy");
     try {
       const comp = c;
-      await copyText(fetchComponentCode(comp).then((code) => buildComponentPrompt(comp, code)));
+      await copyText(fetchComponentCode(comp).then((code) => buildComponentPrompt(comp, code, comp.preview_video_url_169 ? format : "9:16")));
       setCopiedSlug(c.slug);
       toast.success(label("copied"));
       clearTimeout(copiedTimer.current);
@@ -107,7 +108,7 @@ export default function StudioComponentPage() {
     </header>
     <main className="relative z-10 grid flex-1 gap-5 px-4 pb-5 md:px-6 lg:min-h-0 lg:grid-cols-[300px_minmax(0,1fr)_300px] xl:grid-cols-[340px_minmax(0,1fr)_330px]">
       <aside className="studio-component-panel hidden min-h-0 overflow-hidden rounded-lg bg-card/95 lg:block"><ComponentLibrary {...libraryProps} /></aside>
-      <ComponentPreview key={c.slug} component={c} />
+      <ComponentPreview key={c.slug} component={c} format={c.preview_video_url_169 ? format : "9:16"} onFormat={setFormat} />
       <aside className="studio-component-panel relative min-w-0 rounded-lg bg-card/95 lg:min-h-0 lg:overflow-hidden">
       <div ref={detailsRef} onScroll={checkDetailsMore} className="scrollbar-hide space-y-6 p-5 lg:h-full lg:overflow-y-auto xl:p-6">
         <div>
