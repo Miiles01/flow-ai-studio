@@ -37,7 +37,10 @@ export default function StudioComponentPage() {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
   const [libraryOpen, setLibraryOpen] = useState(false);
-  const detailsRef = useRef<HTMLElement>(null);
+  const detailsRef = useRef<HTMLDivElement>(null);
+  const [detailsMore, setDetailsMore] = useState(false);
+  const checkDetailsMore = () => { const el = detailsRef.current; if (el) setDetailsMore(el.scrollHeight - el.scrollTop - el.clientHeight > 4); };
+  useEffect(() => { checkDetailsMore(); const el = detailsRef.current; if (!el || typeof ResizeObserver === "undefined") return; const ro = new ResizeObserver(checkDetailsMore); ro.observe(el); Array.from(el.children).forEach(ch => ro.observe(ch)); return () => ro.disconnect(); });
   const copiedTimer = useRef<ReturnType<typeof setTimeout>>();
 
   usePageSeo({ title: c ? `${c.title} — Miiles ${label("back")}` : "Miiles Studio", description: c?.description || "" });
@@ -105,7 +108,8 @@ export default function StudioComponentPage() {
     <main className="relative z-10 grid flex-1 gap-5 px-4 pb-5 md:px-6 lg:min-h-0 lg:grid-cols-[300px_minmax(0,1fr)_300px] xl:grid-cols-[340px_minmax(0,1fr)_330px]">
       <aside className="studio-component-panel hidden min-h-0 overflow-hidden rounded-lg bg-card/95 lg:block"><ComponentLibrary {...libraryProps} /></aside>
       <ComponentPreview key={c.slug} component={c} />
-      <aside ref={detailsRef} className="studio-component-panel scrollbar-hide min-w-0 space-y-6 rounded-lg bg-card/95 p-5 lg:min-h-0 lg:overflow-y-auto xl:p-6">
+      <aside className="studio-component-panel relative min-w-0 rounded-lg bg-card/95 lg:min-h-0 lg:overflow-hidden">
+      <div ref={detailsRef} onScroll={checkDetailsMore} className="scrollbar-hide space-y-6 p-5 lg:h-full lg:overflow-y-auto xl:p-6">
         <div>
           <span className="text-xs font-light text-muted-foreground">{label(componentKind(c))}</span>
           <h1 className="mt-3 break-words text-2xl font-normal leading-snug text-foreground">{c.title}</h1>
@@ -139,7 +143,8 @@ export default function StudioComponentPage() {
             {c.customize.map((s, i) => <li key={i} className="flex gap-3"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-foreground/40" /><span>{s}</span></li>)}
           </ul>
         </section>}
-        <div aria-hidden className="pointer-events-none sticky bottom-0 -mx-5 -mb-5 hidden h-10 bg-gradient-to-t from-card/90 to-transparent lg:block xl:-mx-6 xl:-mb-6" style={{ marginTop: "-2.5rem" }} />
+      </div>
+        <div aria-hidden className={`pointer-events-none absolute inset-x-0 bottom-0 hidden h-10 rounded-b-lg bg-gradient-to-t from-card/90 to-transparent transition-opacity duration-300 lg:block ${detailsMore ? "opacity-100" : "opacity-0"}`} />
       </aside>
     </main>
     <Sheet open={libraryOpen} onOpenChange={setLibraryOpen}>

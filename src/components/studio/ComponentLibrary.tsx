@@ -21,6 +21,9 @@ export function ComponentLibrary({ selectedSlug, query, filter, onQuery, onFilte
   const label = (key: string) => t(`studioComponent.${key}`);
   const items = useMemo(() => filterComponentLibrary(STUDIO_COMPONENTS, query, filter), [query, filter]);
   const list = useRef<HTMLDivElement>(null);
+  const [listMore, setListMore] = useState(false);
+  const checkListMore = () => { const el = list.current; if (el) setListMore(el.scrollHeight - el.scrollTop - el.clientHeight > 4); };
+  useEffect(() => { checkListMore(); const el = list.current; if (!el || typeof ResizeObserver === "undefined") return; const ro = new ResizeObserver(checkListMore); ro.observe(el); return () => ro.disconnect(); }, [items]);
   useEffect(() => {
     const container = list.current;
     const selected = container?.querySelector<HTMLElement>('[aria-current="true"]');
@@ -61,7 +64,7 @@ export function ComponentLibrary({ selectedSlug, query, filter, onQuery, onFilte
       </div>
     </div>
     <div className="relative min-h-0 flex-1">
-    <div ref={list} onScroll={onScroll} className="scrollbar-hide relative h-full overflow-y-auto px-2 pb-6">
+    <div ref={list} onScroll={() => { onScroll(); checkListMore(); }} className="scrollbar-hide relative h-full overflow-y-auto px-2 pb-6">
       {items.length ? sections.map(sec => <section key={sec.id} data-section={sec.id} className="pb-5">
       <h3 className="px-2 pb-3 pt-1 text-xs font-normal text-muted-foreground">{sec.name}</h3>
       <div className="grid grid-cols-2 gap-2.5 px-1">{sec.items.map(c => <button key={c.slug} type="button" onClick={() => onSelect(c.slug)} aria-current={selectedSlug === c.slug ? "true" : undefined} className={`group rounded-[18px] border p-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${selectedSlug === c.slug ? "border-foreground/70 bg-muted" : "border-border hover:bg-muted/60"}`}>
@@ -73,7 +76,7 @@ export function ComponentLibrary({ selectedSlug, query, filter, onQuery, onFilte
         <span className="block px-1 pb-0.5 pt-0.5 text-[11px] font-light text-muted-foreground">{label(componentKind(c))}</span>
       </button>)}</div></section>) : <div className="py-10 text-center"><p className="text-sm text-muted-foreground">{label("empty")}</p><Button variant="link" onClick={() => { onQuery(""); onFilter("all"); }}>{label("clear")}</Button></div>}
     </div>
-    <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-10 rounded-b-lg bg-gradient-to-t from-card/90 to-transparent" />
+    <div aria-hidden className={`pointer-events-none absolute inset-x-0 bottom-0 h-10 rounded-b-lg bg-gradient-to-t from-card/90 to-transparent transition-opacity duration-300 ${listMore ? "opacity-100" : "opacity-0"}`} />
     </div>
   </div>;
 }
