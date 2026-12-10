@@ -72,7 +72,7 @@ const TrendFlowNode = ({ id, data }: NodeProps) => {
       initial={isDetail ? { opacity: 0, y: 8, scale: 0.94 } : false}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ type: "spring", damping: 22, stiffness: 320 }}
-      className={`relative rounded-2xl border shadow-[0_4px_14px_rgba(0,0,0,0.05)] px-4 font-sans select-none ${
+      className={`relative rounded-2xl border px-4 font-sans select-none ${
         isDetail ? "py-2.5 w-[210px]" : "py-3.5 w-[240px]"
       } ${s.card}`}
     >
@@ -126,7 +126,7 @@ const TrendFlowNode = ({ id, data }: NodeProps) => {
           }}
           title={t(d.expanded ? "architecture.ui.hideDetails" : "architecture.ui.showDetails")}
           aria-label={t(d.expanded ? "architecture.ui.hideDetails" : "architecture.ui.showDetails")}
-          className={`nodrag nopan absolute -bottom-3.5 left-1/2 -translate-x-1/2 w-7 h-7 rounded-full flex items-center justify-center border shadow-md transition-all cursor-pointer z-10 before:absolute before:-inset-2.5 before:content-[''] before:rounded-full ${
+          className={`nodrag nopan absolute -bottom-3.5 left-1/2 -translate-x-1/2 w-7 h-7 rounded-full flex items-center justify-center border transition-all cursor-pointer z-10 before:absolute before:-inset-2.5 before:content-[''] before:rounded-full ${
             d.expanded
               ? "bg-primary text-primary-foreground border-primary hover:bg-primary"
               : "bg-card text-primary border-border hover:scale-110 hover:bg-card"

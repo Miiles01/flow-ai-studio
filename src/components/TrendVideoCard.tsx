@@ -31,7 +31,7 @@ const TrendVideoCard = ({ data }: NodeProps) => {
         }}
         onPointerDown={(event) => event.stopPropagation()}
         aria-label={video.ariaLabel ?? t("architecture.ui.playVideo", { title: video.title })}
-        className="nodrag nopan h-auto w-[280px] flex-col items-stretch gap-0 overflow-hidden rounded-2xl border border-border bg-card p-0 text-left text-card-foreground shadow-md hover:translate-y-0 hover:bg-card"
+        className="nodrag nopan h-auto w-[280px] flex-col items-stretch gap-0 overflow-hidden rounded-2xl border border-border bg-card p-0 text-left text-card-foreground hover:translate-y-0 hover:bg-card"
       >
         <span className="relative block aspect-video w-full overflow-hidden bg-muted">
           {video.thumbnailUrl ? (
@@ -43,7 +43,7 @@ const TrendVideoCard = ({ data }: NodeProps) => {
             />
           ) : null}
           <span className="absolute inset-0 flex items-center justify-center bg-foreground/10">
-            <span className="flex size-12 items-center justify-center rounded-full bg-background text-foreground shadow-lg transition-transform duration-200 group-hover:scale-105">
+            <span className="flex size-12 items-center justify-center rounded-full bg-background text-foreground transition-transform duration-200 group-hover:scale-105">
               <Play size={19} className="ml-0.5" fill="currentColor" />
             </span>
           </span>
