@@ -105,7 +105,7 @@ export default function StudioComponentPage() {
     <main className="relative z-10 grid flex-1 gap-5 px-4 pb-5 md:px-6 lg:min-h-0 lg:grid-cols-[300px_minmax(0,1fr)_300px] xl:grid-cols-[340px_minmax(0,1fr)_330px]">
       <aside className="studio-component-panel hidden min-h-0 overflow-hidden rounded-lg bg-card/95 lg:block"><ComponentLibrary {...libraryProps} /></aside>
       <ComponentPreview key={c.slug} component={c} />
-      <aside ref={detailsRef} className="studio-component-panel panel-scrollbar min-w-0 space-y-6 rounded-lg bg-card/95 p-5 lg:min-h-0 lg:overflow-y-auto xl:p-6">
+      <aside ref={detailsRef} className="studio-component-panel scrollbar-hide min-w-0 space-y-6 rounded-lg bg-card/95 p-5 lg:min-h-0 lg:overflow-y-auto xl:p-6">
         <div>
           <span className="text-xs font-light text-muted-foreground">{label(componentKind(c))}</span>
           <h1 className="mt-3 break-words text-2xl font-normal leading-snug text-foreground">{c.title}</h1>
