@@ -1,8 +1,9 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Camera, Loader2 } from "lucide-react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { uploadAvatar } from "@/lib/avatarUpload";
 import { toast } from "sonner";
+import AvatarCropDialog from "@/components/AvatarCropDialog";
 
 type Props = {
   userId: string;
@@ -13,30 +14,25 @@ type Props = {
 };
 
 export default function AvatarUpload({ userId, avatarUrl, fallback, onUploaded, size = "lg" }: Props) {
-  const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const dim = size === "lg" ? "h-20 w-20" : "h-16 w-16";
 
-  const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      toast.error("Solo se permiten imágenes");
-      return;
-    }
+  const [open, setOpen] = useState(false);
+
+  const handleConfirm = async (blob: Blob) => {
     setUploading(true);
     try {
-      const url = await uploadAvatar(userId, file);
+      const url = await uploadAvatar(userId, blob);
       onUploaded(url);
       toast.success("Foto actualizada");
-    } catch {
-      toast.error("Error al subir la foto");
+    } finally {
+      setUploading(false);
     }
-    setUploading(false);
   };
 
   return (
-    <div className="relative group cursor-pointer" onClick={() => inputRef.current?.click()}>
+    <>
+    <div className="relative group cursor-pointer" onClick={() => setOpen(true)}>
       <Avatar className={dim}>
         {avatarUrl && <AvatarImage src={avatarUrl} alt="Avatar" />}
         <AvatarFallback className="bg-foreground text-background text-lg">{fallback}</AvatarFallback>
@@ -48,7 +44,8 @@ export default function AvatarUpload({ userId, avatarUrl, fallback, onUploaded, 
           <Camera size={18} className="text-background" />
         )}
       </div>
-      <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={handleFile} />
     </div>
+    <AvatarCropDialog open={open} onOpenChange={setOpen} onConfirm={handleConfirm} />
+    </>
   );
 }

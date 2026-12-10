@@ -2,7 +2,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 const MAX_SIZE = 400;
 
-async function resizeImage(file: File): Promise<Blob> {
+async function resizeImage(file: Blob): Promise<Blob> {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => {
@@ -29,7 +29,7 @@ async function resizeImage(file: File): Promise<Blob> {
   });
 }
 
-export async function uploadAvatar(userId: string, file: File): Promise<string> {
+export async function uploadAvatar(userId: string, file: Blob): Promise<string> {
   const blob = await resizeImage(file);
   const path = `${userId}/avatar.webp`;
 
