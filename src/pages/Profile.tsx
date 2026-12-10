@@ -150,7 +150,6 @@ const Profile = () => {
           setOriginalData({
             displayName: data.display_name || "",
             username: (data as any).username || "",
-            avatarUrl: data.avatar_url || "",
             instagramHandle: data.instagram_handle || "",
             tiktokHandle: data.tiktok_handle || "",
             twitterHandle: data.twitter_handle || "",
@@ -199,7 +198,7 @@ const Profile = () => {
   }, [loading, window.location.hash]);
 
   const currentData = {
-    displayName, username, avatarUrl, instagramHandle, tiktokHandle, twitterHandle,
+    displayName, username, instagramHandle, tiktokHandle, twitterHandle,
     youtubeHandle, bio, niche, phone, portfolioUrl, videoUrl1, videoUrl2, videoUrl3
   };
 
@@ -219,7 +218,6 @@ const Profile = () => {
       .update({
         display_name: displayName,
         username: trimmedUsername || null,
-        avatar_url: avatarUrl,
         instagram_handle: instagramHandle,
         tiktok_handle: tiktokHandle,
         twitter_handle: twitterHandle,
