@@ -75,14 +75,23 @@ export const WheelCarousel: React.FC<WheelCarouselProps> = ({
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const n = items.length;
+  // En 16:9 la rueda es más grande para llenar la pantalla; en vertical queda igual.
+  const apaisado = width > height;
+  // En 16:9 las tarjetas van un poco más grandes que en vertical, pero el aro también es
+  // mucho más amplio: así quedan separadas y no amontonadas.
+  const size = apaisado ? height * 0.4 : cardSize;
+  const rad = apaisado ? height * 1.45 : radius;
   const cycle = hold + move;
   const step = Math.floor(frame / cycle);
   const t = frame - step * cycle;
   const p = step + (t < hold ? 0 : EASE(interpolate(t, [hold, cycle], [0, 1], { extrapolateRight: "clamp" })));
   const vertical = direction === "vertical";
   const stepDeg = 360 / n;
-  // Desvanecido arriba y abajo solo en la rueda vertical; la horizontal va sin desvanecer
-  const fadeMask = vertical ? "linear-gradient(to bottom, rgba(0,0,0,.5) 4%, #000 22%, #000 78%, rgba(0,0,0,.5) 96%)" : "none";
+  // Desvanecido muy ligero en el eje por el que pasa la rueda: arriba y abajo en la vertical,
+  // a los lados en la horizontal (como la vertical, pero en su dirección).
+  const fadeMask = vertical
+    ? "linear-gradient(to bottom, rgba(0,0,0,.5) 4%, #000 22%, #000 78%, rgba(0,0,0,.5) 96%)"
+    : "linear-gradient(to right, rgba(0,0,0,.5) 4%, #000 22%, #000 78%, rgba(0,0,0,.5) 96%)";
   return (
     <AbsoluteFill style={{ background, overflow: "hidden" }}>
       <AbsoluteFill style={{ WebkitMaskImage: fadeMask, maskImage: fadeMask }}>
@@ -95,9 +104,9 @@ export const WheelCarousel: React.FC<WheelCarouselProps> = ({
           const rot = vertical ? `rotateX(${-ang}deg)` : `rotateY(${ang}deg)`;
           return (
             <div key={i} style={{
-              position: "absolute", left: width / 2 - cardSize / 2, top: height / 2 - cardSize / 2, width: cardSize, height: cardSize,
+              position: "absolute", left: width / 2 - size / 2, top: height / 2 - size / 2, width: size, height: size,
               borderRadius: "18%", overflow: "hidden", background: item.color ?? "#EEEFF2", zIndex: Math.round(front * 100),
-              transform: `perspective(${perspective}px) translateZ(${-radius}px) ${rot} translateZ(${radius}px)`,
+              transform: `perspective(${perspective}px) translateZ(${-rad}px) ${rot} translateZ(${rad}px)`,
             }}>
               <CardFace item={item} />
             </div>

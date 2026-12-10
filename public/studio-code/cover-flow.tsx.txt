@@ -84,6 +84,11 @@ export const CoverFlow: React.FC<CoverFlowProps> = ({
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const n = items.length;
+  // En 16:9 el cover flow se agranda (zoom in) para llenar la pantalla; en vertical queda igual.
+  const apaisado = width > height;
+  const cw = apaisado ? height * 0.58 : cardWidth;
+  const ch = apaisado ? height * 0.77 : cardHeight;
+  const gp = apaisado ? height * 0.28 : gap;
   const ciclo = hold + move;
 
   // posición continua del carrusel: k pasos completos + el spring del paso actual
@@ -99,7 +104,9 @@ export const CoverFlow: React.FC<CoverFlowProps> = ({
     return d;
   };
 
-  const cx = width / 2, cy = height / 2 - 40;
+  const cx = width / 2;
+  // En 16:9 el cover flow va bien centrado en la pantalla; en vertical queda como estaba.
+  const cy = height / 2 - (apaisado ? 0 : 40);
   const activa = ((Math.round(pos) % n) + n) % n;
 
   return (
@@ -118,8 +125,8 @@ export const CoverFlow: React.FC<CoverFlowProps> = ({
             const opacidad = interpolate(a, [0, 1.5, 2.6], [1, 1, 0], { extrapolateRight: "clamp" });   // sólidas; solo las de la orilla se desvanecen
             return (
               <div key={i} style={{
-                position: "absolute", left: cx - cardWidth / 2, top: cy - cardHeight / 2, width: cardWidth, height: cardHeight,
-                transform: `translateX(${d * gap}px) translateZ(${z}px) rotateY(${rot}deg) scale(${escala})`,
+                position: "absolute", left: cx - cw / 2, top: cy - ch / 2, width: cw, height: ch,
+                transform: `translateX(${d * gp}px) translateZ(${z}px) rotateY(${rot}deg) scale(${escala})`,
               }}>
                 {/* la opacidad va en la cara (si va en el contenedor 3D, el navegador aplana el giro) */}
                 <div style={{ position: "absolute", inset: 0, borderRadius: 34, overflow: "hidden", background: item.color ?? "#EEEFF2", opacity: opacidad }}>
@@ -130,7 +137,7 @@ export const CoverFlow: React.FC<CoverFlowProps> = ({
           })}
       </div>
       {dots && (
-        <div style={{ position: "absolute", left: 0, right: 0, top: cy + cardHeight / 2 + 110, display: "flex", justifyContent: "center" }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: cy + ch / 2 + 110, display: "flex", justifyContent: "center" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "20px 28px", borderRadius: 99, background: "#F1F2F6" }}>
             {items.map((_, i) => {
               const cerca = Math.max(0, 1 - Math.abs(dist(i)));        // se estira suave al volverse la activa

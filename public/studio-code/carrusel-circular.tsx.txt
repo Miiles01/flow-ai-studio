@@ -56,7 +56,15 @@ export const CircularCarousel: React.FC<CircularCarouselProps> = ({
   move = 20,
 }) => {
   const frame = useCurrentFrame();
-  const { width } = useVideoConfig();
+  const { width, height } = useVideoConfig();
+  // En 16:9 la rueda se aplana: tarjetas medidas por el alto y un arco más amplio.
+  // En vertical los valores no cambian (height es 1920 y ninguno de estos reemplazos aplica).
+  const apaisado = width > height;
+  const bw = apaisado ? height * 0.42 : cardWidth;
+  const bh = apaisado ? height * 0.62 : cardHeight;
+  const br = apaisado ? height * 2.35 : radius;
+  const by = apaisado ? height * 0.56 : centerY;
+  const bg = apaisado ? height * 0.1 : gap;
 
   // Paso actual (con decimales mientras gira)
   const cycle = hold + move;
@@ -65,9 +73,9 @@ export const CircularCarousel: React.FC<CircularCarouselProps> = ({
   const progress = step + (t < hold ? 0 : EASE(interpolate(t, [hold, cycle], [0, 1], { extrapolateRight: "clamp" })));
 
   // Ángulo entre tarjetas: el ancho de la tarjeta más el espacio, medido sobre el arco
-  const stepAngle = (cardWidth + gap) / radius;
+  const stepAngle = (bw + bg) / br;
   const cx = width / 2;
-  const cy = centerY + radius;
+  const cy = by + br;
   const n = items.length;
 
   return (
@@ -78,17 +86,17 @@ export const CircularCarousel: React.FC<CircularCarouselProps> = ({
         if (d > n / 2) d -= n;
         const angle = d * stepAngle;
         if (Math.abs(angle) > Math.PI / 2) return null;
-        const x = cx + radius * Math.sin(angle);
-        const y = cy - radius * Math.cos(angle);
+        const x = cx + br * Math.sin(angle);
+        const y = cy - br * Math.cos(angle);
         return (
           <div
             key={i}
             style={{
               position: "absolute",
-              left: x - cardWidth / 2,
-              top: y - cardHeight / 2,
-              width: cardWidth,
-              height: cardHeight,
+              left: x - bw / 2,
+              top: y - bh / 2,
+              width: bw,
+              height: bh,
               borderRadius: 36,
               overflow: "hidden",
               background: item.color ?? "#222",

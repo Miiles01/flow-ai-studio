@@ -114,7 +114,11 @@ export const CardStack: React.FC<CardStackProps> = (props) => {
   const w = c.cardWidth, h = (w * 4) / 3;
   // la escalera completa (≈4 capas a la vista) queda centrada en el cuadro
   const VISIBLES = 4;
-  const cx = width / 2 + (c.front?.x ?? -c.step.x * (VISIBLES - 1) / 2), cy = height / 2 + (c.front?.y ?? -c.step.y * (VISIBLES - 1) / 2);
+  const cx = width / 2 + (c.front?.x ?? -c.step.x * (VISIBLES - 1) / 2);
+  // En 16:9 la tarjeta enfocada va al centro, no pegada al piso (la escalera sube detrás).
+  // En vertical queda igual que siempre (la pila arranca abajo y sube).
+  const apaisado = width > height;
+  const cy = height / 2 + (apaisado ? (c.front?.y ?? 0) : (c.front?.y ?? -c.step.y * (VISIBLES - 1) / 2));
 
   const fichas = Array.from({ length: n }, (_, i) => {
     let d = ((i - p) % n + n) % n;                                 // lugar en el mazo (0 = enfrente)
