@@ -99,22 +99,36 @@ export const GridFlip: React.FC<GridFlipProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
+  const apaisado = width > height;
   const total = flow ? count : Math.max(...layouts.map((l) => l.cols * l.rows));
 
   // Calcula dónde va cada foto en cada paso. La protagonista ocupa la celda central;
   // las demás llenan el resto en orden, así el reacomodo se ve natural.
+  // alto que ocupa cada paso fijo con su ancho de siempre → escala común en 16:9
+  const altoDe = (L: Layout) => { const cw0 = (L.width - gap * (L.cols - 1)) / L.cols; return L.rows * cw0 * ratio + gap * (L.rows - 1); };
+  const fitK = apaisado && !flow ? Math.min(...layouts.map((L) => (height * 0.9) / altoDe(L)), ...layouts.map((L) => (width * 0.9) / L.width)) : 1;
   const place = (L: Layout): Rect[] => {
     if (flow) {
       // como una cuadrícula CSS: las fotos van en orden, fila por fila
       const rows = Math.ceil(total / L.cols);
-      const cw = (L.width - gap * (L.cols - 1)) / L.cols, ch = cw * ratio;
+      // 16:9: SOLO el estado de tres filas por cinco columnas hace zoom in (79 % del ancho). En
+      // cualquier otro orden vuelve a su escala de siempre, ajustada al alto del marco (en vertical
+      // el ancho de siempre ya cabe en 1920 de alto; en 1080 hay que achicarlo para que se vea todo).
+      const fitH = height * 0.95;                      // deja un poco de aire arriba y abajo
+      const fitW = Math.floor((((fitH - gap * (rows - 1)) / rows) / ratio) * L.cols + gap * (L.cols - 1));
+      const zoomIn = apaisado && L.cols === 5 && rows === 3;
+      const lw = zoomIn ? Math.round(width * 0.79) : apaisado ? Math.min(L.width, fitW) : L.width;
+      const cw = (lw - gap * (L.cols - 1)) / L.cols, ch = cw * ratio;
       const gh = rows * ch + gap * (rows - 1);
-      const x0 = (width - L.width) / 2, y0 = (height - gh) / 2;
+      const x0 = (width - lw) / 2, y0 = (height - gh) / 2;
       return Array.from({ length: total }, (_, i) => ({ x: x0 + (i % L.cols) * (cw + gap), y: y0 + Math.floor(i / L.cols) * (ch + gap), w: cw, h: ch, on: true }));
     }
-    const cw = (L.width - gap * (L.cols - 1)) / L.cols, ch = cw * ratio;
-    const gh = L.rows * ch + gap * (L.rows - 1);
-    const x0 = (width - L.width) / 2, y0 = (height - gh) / 2;
+    // 16:9: todos los pasos se escalan igual (fitK) para que el más alto quepa con aire arriba y abajo;
+    // así la cuadrícula aprovecha el alto sin cortarse. En vertical fitK = 1 y queda igual.
+    const g = gap * fitK, lw = L.width * fitK;
+    const cw = (lw - g * (L.cols - 1)) / L.cols, ch = cw * ratio;
+    const gh = L.rows * ch + g * (L.rows - 1);
+    const x0 = (width - lw) / 2, y0 = (height - gh) / 2;
     const fc = Math.floor((L.cols - 1) / 2), fr = Math.floor((L.rows - 1) / 2);
     const cells: [number, number][] = [];
     for (let r = 0; r < L.rows; r++) for (let c = 0; c < L.cols; c++) if (!(r === fr && c === fc)) cells.push([c, r]);
@@ -123,7 +137,7 @@ export const GridFlip: React.FC<GridFlipProps> = ({
     for (let i = 0; i < total; i++) {
       const [c, r] = i === 0 ? [fc, fr] : cells[Math.min(k++, cells.length - 1)] ?? [fc, fr];
       const on = i === 0 || k <= cells.length;
-      out.push({ x: x0 + c * (cw + gap), y: y0 + r * (ch + gap), w: cw, h: ch, on });
+      out.push({ x: x0 + c * (cw + g), y: y0 + r * (ch + g), w: cw, h: ch, on });
     }
     return out;
   };
