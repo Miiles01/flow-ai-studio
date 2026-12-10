@@ -49,7 +49,7 @@ export default function StudioLibraryCard({ t }: { t: StudioTemplate }) {
         }}
       >
         <div
-          className={`relative w-[76%] overflow-hidden rounded-[8px] transition-transform duration-500 ease-out group-hover:scale-[1.03] ${isDark ? "" : "shadow-[0_8px_24px_-10px_rgba(28,30,42,0.10)]"}`}
+          className={`relative w-[76%] overflow-hidden rounded-[8px] transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
         >
           {t.thumbnail_url && (
             <img src={t.thumbnail_url} alt={t.title} className="block aspect-[4/3] h-auto w-full object-cover" loading="lazy" />

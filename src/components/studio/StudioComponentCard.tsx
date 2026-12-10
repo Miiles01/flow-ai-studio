@@ -35,7 +35,7 @@ export default function StudioComponentCard({ c, playing = false }: { c: StudioC
         style={{ background: isDark ? "linear-gradient(180deg, #121212 0%, #0A0A0A 100%)" : "linear-gradient(180deg, #FDFDFD 0%, #F8F9FD 100%)" }}
       >
         {/* Pantalla vertical (Reel 9:16) con el mismo redondeo y sombra que las pantallas de la Librería */}
-        <div className={`relative h-[82%] aspect-[9/16] overflow-hidden rounded-[8px] bg-white transition-transform duration-500 ease-out group-hover:scale-[1.03] ${isDark ? "" : "shadow-[0_8px_24px_-10px_rgba(28,30,42,0.10)]"}`}>
+        <div className={`relative h-[82%] aspect-[9/16] overflow-hidden rounded-[8px] bg-white transition-transform duration-500 ease-out group-hover:scale-[1.03]`}>
           <video
             ref={videoRef}
             src={c.preview_video_url}
