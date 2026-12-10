@@ -17,44 +17,77 @@ export function useLang() {
   return { current, change: (lng: string) => { if (lng !== current) void i18n.changeLanguage(lng); } };
 }
 
-/** Selector de idioma del dashboard (página de perfil): un control segmentado con la opción activa en negro. */
+/** Selector de idioma de la página de perfil: menú desplegable del ancho de la tarjeta. */
 export function LanguageOptions({ isDark, label }: { isDark: boolean; label: string }) {
   const { current, change } = useLang();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const active = LANGS.find((l) => l.value === current) ?? LANGS[0];
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { e.stopPropagation(); setOpen(false); } };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey, true);
+    return () => { document.removeEventListener("mousedown", onDown); document.removeEventListener("keydown", onKey, true); };
+  }, [open]);
+
   return (
-    <div
-      role="radiogroup"
-      aria-label={label}
-      className={`grid grid-cols-2 gap-1 rounded-2xl p-1 sm:grid-cols-4 sm:rounded-full ${isDark ? "bg-white/[0.06]" : "bg-gray-100"}`}
-    >
-      {LANGS.map((l) => {
-        const selected = current === l.value;
-        return (
-          <button
-            key={l.value}
-            type="button"
-            role="radio"
-            aria-checked={selected}
-            onClick={() => change(l.value)}
-            className={`relative flex h-11 items-center justify-center gap-2 rounded-xl px-3 text-sm transition-colors duration-200 sm:rounded-full ${
-              selected
-                ? isDark ? "text-black" : "text-white"
-                : isDark ? "text-white/60 hover:text-white" : "text-black/55 hover:text-black"
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={label}
+        onClick={() => setOpen((o) => !o)}
+        className={`flex h-12 w-full items-center justify-between rounded-full px-5 text-sm transition-colors duration-200 ${
+          isDark ? "bg-white/[0.06] text-white hover:bg-white/[0.09]" : "bg-gray-100 text-black hover:bg-gray-200/70"
+        }`}
+      >
+        {active.label}
+        <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }} className="flex">
+          <ChevronDown size={16} strokeWidth={1.8} className="opacity-60" />
+        </motion.span>
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            role="listbox"
+            aria-label={label}
+            initial={{ opacity: 0, y: -6, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.98 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformOrigin: "top center" }}
+            className={`absolute inset-x-0 top-[calc(100%+8px)] z-50 rounded-[22px] border p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.12)] ${
+              isDark ? "border-white/10 bg-[#1C1C1E]" : "border-black/[0.06] bg-white"
             }`}
           >
-            {selected && (
-              <motion.span
-                layoutId="lang-pill"
-                className={`absolute inset-0 rounded-xl sm:rounded-full ${isDark ? "bg-white" : "bg-black"}`}
-                transition={{ type: "spring", stiffness: 500, damping: 40 }}
-              />
-            )}
-            <span className="relative flex items-center gap-1.5 whitespace-nowrap">
-              {selected && <Check size={14} strokeWidth={2.5} />}
-              {l.label}
-            </span>
-          </button>
-        );
-      })}
+            {LANGS.map((l) => {
+              const selected = l.value === current;
+              return (
+                <li key={l.value}>
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={selected}
+                    onClick={() => { change(l.value); setOpen(false); }}
+                    className={`flex w-full items-center justify-between rounded-2xl px-4 py-2.5 text-left text-sm transition-colors ${
+                      selected
+                        ? isDark ? "bg-white/10 text-white" : "bg-gray-100 text-black"
+                        : isDark ? "text-white/65 hover:bg-white/5 hover:text-white" : "text-black/60 hover:bg-gray-50 hover:text-black"
+                    }`}
+                  >
+                    {l.label}
+                    {selected && <Check size={15} strokeWidth={2.2} />}
+                  </button>
+                </li>
+              );
+            })}
+          </motion.ul>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

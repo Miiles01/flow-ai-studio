@@ -17,7 +17,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import TutorialModal from "@/components/TutorialModal";
 import { UpgradeProDialog } from "@/components/UpgradeProDialog";
-import { NOTIFS_CHANGED } from "@/components/NotificationsBell";
+import { OPEN_NOTIFS, useNotificationsCenter } from "@/lib/notificationsCenter";
 import bannerQuePodemos from "@/assets/dashboard-que-podemos-crear.webp.asset.json";
 
 type Notification = {
@@ -51,8 +51,6 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(!cached);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [notifications, setNotifications] = useState<Notification[]>(cached?.notifications ?? []);
-  const [notifOpen, setNotifOpen] = useState(false);
-  const [selectedNotif, setSelectedNotif] = useState<Notification | null>(null);
   const [isAdmin, setIsAdmin] = useState<boolean>(cached?.isAdmin ?? false);
   const [tutorialTrigger, setTutorialTrigger] = useState(0);
 
@@ -71,7 +69,7 @@ export default function Dashboard() {
   useEffect(() => {
     // la campana de arriba abre la lista de notificaciones aquí
     if (searchParams.get("notificaciones") === "1") {
-      setNotifOpen(true);
+      window.setTimeout(() => window.dispatchEvent(new Event(OPEN_NOTIFS)), 300);
       searchParams.delete("notificaciones");
       setSearchParams(searchParams, { replace: true });
     }
@@ -106,27 +104,8 @@ export default function Dashboard() {
     });
   }, [user]);
 
-  const unreadCount = notifications.filter((n) => !n.read).length;
-
-  // si la campana marca algo como leído, el inicio vuelve a cargar sus notificaciones
-  useEffect(() => {
-    if (!user) return;
-    const on = async () => {
-      const { data } = await supabase.from("notifications").select("*").eq("recipient_id", user.id).order("created_at", { ascending: false }).limit(50);
-      if (data) setNotifications(data as Notification[]);
-    };
-    window.addEventListener(NOTIFS_CHANGED, on);
-    return () => window.removeEventListener(NOTIFS_CHANGED, on);
-  }, [user]);
-
-  async function markAsRead(notif: Notification) {
-    setSelectedNotif(notif);
-    if (!notif.read) {
-      await supabase.from("notifications").update({ read: true }).eq("id", notif.id);
-      setNotifications((prev) => prev.map((n) => (n.id === notif.id ? { ...n, read: true } : n)));
-      window.dispatchEvent(new Event(NOTIFS_CHANGED));   // actualiza el número de la campana
-    }
-  }
+  // mismo conteo que la campana: anuncios + notificaciones sin leer
+  const { unread: unreadCount } = useNotificationsCenter(user?.id, dashboardI18n.language || "es");
 
   async function loadProfiles() {
     const { data } = await supabase.from("profiles").select("user_id, display_name");
@@ -263,7 +242,7 @@ export default function Dashboard() {
           type="button"
           whileHover={{ y: -4, transition: { duration: 0.2 } }}
           className={`col-span-2 md:col-span-1 p-5 rounded-lg shadow-md cursor-pointer text-left ${isDark ? 'bg-white/5' : 'bg-white'}`}
-          onClick={() => setNotifOpen(true)}
+          onClick={() => window.dispatchEvent(new Event(OPEN_NOTIFS))}
         >
           <div className="w-8 h-8 rounded-sm bg-background shadow-sm flex items-center justify-center mb-3 relative">
             <Bell size={16} className={isDark ? "text-white" : "text-black"} />
@@ -300,59 +279,6 @@ export default function Dashboard() {
              {dt("dashboard.text21")} </Button>
         </motion.div>
       )}
-
-      {/* Notifications popup */}
-      <Dialog open={notifOpen} onOpenChange={setNotifOpen}>
-        <DialogContent className="sm:max-w-md max-h-[70vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle className="font-normal">{dt("dashboard.text16")}</DialogTitle>
-          </DialogHeader>
-          {selectedNotif ? (
-            <div className="space-y-4">
-              <button
-                onClick={() => setSelectedNotif(null)}
-                className="text-xs text-miiles-gray-400 hover:text-foreground font-light flex items-center gap-1"
-              >
-                 {dt("dashboard.text22")} </button>
-              <h3 className="font-normal text-sm">{selectedNotif.title}</h3>
-              <p className="text-sm text-miiles-gray-600 font-light leading-relaxed whitespace-pre-wrap">
-                {selectedNotif.body}
-              </p>
-              <p className="text-[10px] text-miiles-gray-400 font-light">
-                {new Date(selectedNotif.created_at).toLocaleDateString(dashboardI18n.language, {
-                  day: "numeric",
-                  month: "short",
-                  year: "numeric",
-                  hour: "2-digit",
-                  minute: "2-digit",
-                })}
-              </p>
-            </div>
-          ) : notifications.length === 0 ? (
-            <p className="text-sm text-miiles-gray-400 font-light py-8 text-center">{dt("dashboard.text23")}</p>
-          ) : (
-            <div className="space-y-1">
-              {notifications.map((n) => (
-                <button
-                  key={n.id}
-                  onClick={() => markAsRead(n)}
-                  className={`w-full text-left p-3 rounded-md transition-colors duration-200 hover:bg-miiles-gray-50 ${
-                    !n.read ? "bg-miiles-blue-light/30" : ""
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <p className={`text-sm ${!n.read ? "font-normal" : "font-light"}`}>{n.title}</p>
-                    {!n.read && <span className="w-2 h-2 rounded-full bg-miiles-blue flex-shrink-0 mt-1.5" />}
-                  </div>
-                  <p className="text-[10px] text-miiles-gray-400 font-light mt-1">
-                    {new Date(n.created_at).toLocaleDateString(dashboardI18n.language, { day: "numeric", month: "short" })}
-                  </p>
-                </button>
-              ))}
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
 
       <Dialog open={sendOpen} onOpenChange={setSendOpen}>
         <DialogContent className="sm:max-w-md">

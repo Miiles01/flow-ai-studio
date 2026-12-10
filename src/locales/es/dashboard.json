@@ -307,5 +307,9 @@
     "success": "Gracias. Recibimos tu reporte.",
     "error": "No se pudo enviar tu reporte. Inténtalo de nuevo.",
     "signIn": "Inicia sesión para enviar un reporte"
-  }
+  },
+  "notifTitle": "Novedades",
+  "notifMarkAll": "Marcar todo como leído",
+  "notifReadMore": "Leer más",
+  "notifShowLess": "Ver menos"
 }

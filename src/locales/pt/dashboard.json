@@ -307,5 +307,9 @@
     "success": "Obrigado. Recebemos seu relatório.",
     "error": "Não foi possível enviar seu relatório. Tente novamente.",
     "signIn": "Entre na sua conta para enviar um relatório"
-  }
+  },
+  "notifTitle": "Novidades",
+  "notifMarkAll": "Marcar tudo como lido",
+  "notifReadMore": "Ler mais",
+  "notifShowLess": "Ver menos"
 }

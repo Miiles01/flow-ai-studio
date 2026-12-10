@@ -307,5 +307,9 @@
     "success": "Merci. Nous avons reçu votre signalement.",
     "error": "Impossible d'envoyer votre signalement. Réessayez.",
     "signIn": "Connectez-vous pour envoyer un signalement"
-  }
+  },
+  "notifTitle": "Nouveautés",
+  "notifMarkAll": "Tout marquer comme lu",
+  "notifReadMore": "Lire la suite",
+  "notifShowLess": "Voir moins"
 }

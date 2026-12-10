@@ -1,67 +1,37 @@
-import { useCallback, useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
-import { Bell, ChevronLeft } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Bell } from "lucide-react";
 import dashboardI18n from "@/i18n";
-import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { NotificationsPanel } from "@/components/notifications/NotificationsPanel";
+import { NOTIFS_CHANGED, OPEN_NOTIFS, useNotificationsCenter } from "@/lib/notificationsCenter";
+
+export { NOTIFS_CHANGED, OPEN_NOTIFS };
 
 const dt = (key: string): string => dashboardI18n.t(key) as string;
 
-/** Evento que avisa que cambió el número de notificaciones sin leer (campana e inicio se actualizan). */
-export const NOTIFS_CHANGED = "miiles:notificaciones";
-
-type Notificacion = { id: string; title: string; body: string; read: boolean; created_at: string };
-
-/** Campana junto al botón de ajustes: un pop-up con las notificaciones, sin cambiar de página. */
+/** Campana junto al botón de ajustes: abre el panel de novedades (anuncios + notificaciones). */
 export function NotificationsBell() {
   const { user } = useAuth();
   const { isDark } = useTheme();
-  const location = useLocation();
+  const lang = dashboardI18n.language || "es";
   const [open, setOpen] = useState(false);
-  const [lista, setLista] = useState<Notificacion[]>([]);
-  const [cargando, setCargando] = useState(false);
-  const [abierta, setAbierta] = useState<Notificacion | null>(null);
+  const { items, loading, unread, reload, markRead } = useNotificationsCenter(user?.id, lang);
 
-  const cargar = useCallback(async () => {
-    if (!user) return;
-    const { data } = await supabase
-      .from("notifications")
-      .select("id, title, body, read, created_at")
-      .eq("recipient_id", user.id)
-      .order("created_at", { ascending: false })
-      .limit(30);
-    setLista((data as Notificacion[]) ?? []);
-  }, [user]);
-
-  useEffect(() => { void cargar(); }, [cargar, location.pathname]);
+  // la tarjeta "Notificaciones" del inicio abre este mismo panel
   useEffect(() => {
-    const on = () => void cargar();
-    window.addEventListener(NOTIFS_CHANGED, on);
-    window.addEventListener("focus", on);
-    return () => { window.removeEventListener(NOTIFS_CHANGED, on); window.removeEventListener("focus", on); };
-  }, [cargar]);
+    const on = () => setOpen(true);
+    window.addEventListener(OPEN_NOTIFS, on);
+    return () => window.removeEventListener(OPEN_NOTIFS, on);
+  }, []);
+  useEffect(() => { if (open) void reload(); }, [open, reload]);
+  // al abrir, los anuncios visibles cuentan como vistos
   useEffect(() => {
-    if (!open) { setAbierta(null); return; }
-    setCargando(true);
-    void cargar().finally(() => setCargando(false));
-  }, [open, cargar]);
-
-  const unread = lista.filter((n) => !n.read).length;
-
-  const leer = async (n: Notificacion) => {
-    setAbierta(n);
-    if (n.read) return;
-    setLista((prev) => prev.map((x) => (x.id === n.id ? { ...x, read: true } : x)));
-    await supabase.from("notifications").update({ read: true }).eq("id", n.id);
-    window.dispatchEvent(new Event(NOTIFS_CHANGED));
-  };
-
-  const fecha = (iso: string, larga = false) =>
-    new Date(iso).toLocaleDateString(dashboardI18n.language, larga
-      ? { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }
-      : { day: "numeric", month: "short" });
+    if (!open) return;
+    const t = window.setTimeout(() => void markRead(items.filter((i) => i.kind === "announcement")), 1200);
+    return () => window.clearTimeout(t);
+  }, [open, items, markRead]);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -82,47 +52,21 @@ export function NotificationsBell() {
           )}
         </button>
       </PopoverTrigger>
-
-      {/* Mismo estilo que el pop-up de ajustes */}
-      <PopoverContent
-        align="end"
-        sideOffset={8}
-        className={`w-80 rounded-[24px] p-4 border border-white/10 text-white shadow-[0_24px_70px_rgba(0,0,0,0.15)] ${isDark ? "bg-[#1C1C1E]" : "bg-black/70 backdrop-blur-2xl"}`}
-      >
-        {abierta ? (
-          <div className="space-y-3">
-            <button type="button" onClick={() => setAbierta(null)} className="flex items-center gap-1 text-[11px] text-white/60 hover:text-white">
-              <ChevronLeft size={14} /> {dt("dashboard.text16")}
-            </button>
-            <h4 className="text-[14px] font-medium leading-snug">{abierta.title}</h4>
-            <p className="max-h-[45vh] overflow-y-auto whitespace-pre-wrap text-[13px] font-light leading-relaxed text-white/80">{abierta.body}</p>
-            <p className="text-[10px] font-light text-white/50">{fecha(abierta.created_at, true)}</p>
-          </div>
-        ) : (
-          <div className="space-y-2">
-            <h4 className="text-[11px] font-semibold tracking-wider opacity-50">{dt("dashboard.text16")}</h4>
-            {lista.length === 0 ? (
-              <p className="py-6 text-center text-[13px] font-light text-white/60">{cargando ? "…" : dt("dashboard.text23")}</p>
-            ) : (
-              <div className="-mx-1 max-h-[55vh] space-y-0.5 overflow-y-auto pr-1">
-                {lista.map((n) => (
-                  <button
-                    key={n.id}
-                    type="button"
-                    onClick={() => void leer(n)}
-                    className={`w-full rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-white/10 ${n.read ? "" : "bg-white/5"}`}
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <p className={`text-[13px] leading-snug ${n.read ? "font-light text-white/70" : "font-normal"}`}>{n.title}</p>
-                      {!n.read && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-miiles-blue" />}
-                    </div>
-                    <p className="mt-1 text-[10px] font-light text-white/50">{fecha(n.created_at)}</p>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
+      <PopoverContent align="end" sideOffset={10} collisionPadding={12} className="w-auto border-0 bg-transparent p-0 shadow-none">
+        <NotificationsPanel
+          items={items}
+          loading={loading}
+          isDark={isDark}
+          lang={lang}
+          onRead={(list) => void markRead(list)}
+          labels={{
+            title: dt("dashboard.notifTitle"),
+            empty: dt("dashboard.text23"),
+            markAll: dt("dashboard.notifMarkAll"),
+            readMore: dt("dashboard.notifReadMore"),
+            showLess: dt("dashboard.notifShowLess"),
+          }}
+        />
       </PopoverContent>
     </Popover>
   );

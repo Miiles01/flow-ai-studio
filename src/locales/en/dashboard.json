@@ -307,5 +307,9 @@
     "success": "Thanks. We received your report.",
     "error": "Your report couldn't be sent. Please try again.",
     "signIn": "Sign in to send a report"
-  }
+  },
+  "notifTitle": "What's new",
+  "notifMarkAll": "Mark all as read",
+  "notifReadMore": "Read more",
+  "notifShowLess": "Show less"
 }
