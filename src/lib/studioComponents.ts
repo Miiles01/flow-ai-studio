@@ -94,6 +94,7 @@ export function buildComponentPrompt(c: StudioComponent, code: string, format: V
       `3. Register it in src/Root.tsx with a <Composition> of ${format === "16:9" ? "1920×1080 (landscape 16:9)" : "1080×1920"} at 30 fps (the "how to use" block in the code says which props and duration to use).\n` +
       `4. Check it first without changes with \`npx remotion studio\`: the example photos, icons and fonts load from wearemiiles.com, so it works as is.\n` +
       `5. Then replace the examples with my texts and photos (put my files in public/ and use their path, e.g. "photos/mine.jpg").\n` +
+      `${format === "16:9" ? "This is the landscape 16:9 version: the code already adapts its layout when the composition is wider than it is tall (width > height), so keep that logic and don't resize anything by hand.\n" : ""}` +
       `${c.instruction}\nKeep the timing and easing; adapt texts, colors and sizes to what I ask you.`
     : `Implementa esta animación de video («${c.title}») en mi proyecto${c.stack ? ` (${c.stack})` : ""}.\n` +
       `Pasos:\n` +
@@ -102,6 +103,7 @@ export function buildComponentPrompt(c: StudioComponent, code: string, format: V
       `3. Regístralo en src/Root.tsx con una <Composition> de ${format === "16:9" ? "1920×1080 (horizontal 16:9)" : "1080×1920"} a 30 fps (el bloque «Cómo usar este componente» del código dice qué props y qué duración usar).\n` +
       `4. Pruébalo primero sin cambios con \`npx remotion studio\`: las fotos, íconos y tipografías de ejemplo cargan desde wearemiiles.com, así que funciona tal cual.\n` +
       `5. Después cambia los ejemplos por mis textos y fotos (pon mis archivos en public/ y usa su ruta, p. ej. "fotos/mia.jpg").\n` +
+      `${format === "16:9" ? "Es la versión horizontal 16:9: el código ya acomoda todo solo cuando la composición es más ancha que alta (width > height); conserva esa lógica y no reescales nada a mano.\n" : ""}` +
       `${c.instruction}\nRespeta los tiempos y las curvas de movimiento; adapta textos, colores y tamaños a lo que te pida.`;
   return `${head}\n\n\`\`\`${c.code_filename.split(".").pop() || ""}\n// ${c.code_filename}\n${code.trim()}\n\`\`\`\n`;
 }

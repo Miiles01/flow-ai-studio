@@ -1,0 +1,156 @@
+/* ============================================================================
+   CÓMO USAR ESTE COMPONENTE (instrucciones para tu asistente de IA:
+   Claude, Codex, Gemini, Cursor, Antigravity o cualquier otro)
+   ----------------------------------------------------------------------------
+   - Componente de Remotion (React) para video vertical 1080×1920 a 30 fps.
+     Si el proyecto no tiene Remotion, créalo (npx create-video@latest), copia este
+     archivo en src/ y registra una <Composition> de tagCloudDuration(props) cuadros.
+   - Nube de etiquetas: un botón (una palabra + ícono) ya está al centro. Luego llegan los
+     demás de uno en uno desde todos los lados; una gravedad al centro jala a todos, incluido
+     el primero (más en vertical que en horizontal, así la bola queda ancha), y al chocar se
+     pegan y se mueven juntos. Misma física que la escena "Nube de etiquetas". Al final se van y queda solo el del centro, así
+     el bucle es perfecto. Es una pequeña simulación física (siempre da el mismo resultado).
+   - "tags": botones en orden ({ text, icon, bg, fg }); el primero es el del centro.
+     "icon" es el nombre de un ícono de ICONOS (de lucide-react); agrega los que quieras.
+   - Ajustes: background, font (archivo en public/ o nombre), fontSize, every (cuadros
+     entre un botón y el siguiente), hold (cuadros con todos juntos).
+   - Para renderizar: npx remotion render src/index.ts TagCloud out/video.mp4
+   ========================================================================== */
+// Nube de etiquetas (Remotion) · Miiles Estudio · inspirado en "Magnetic Tag Cloud"
+import React, { useEffect, useMemo, useState } from "react";
+import { AbsoluteFill, continueRender, delayRender, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { BookOpen, ChartColumn, CircleHelp, Sparkles, TrendingUp, type LucideIcon } from "lucide-react";
+
+// Archivos: si la ruta empieza con http se usa tal cual (los ejemplos viven en wearemiiles.com y funcionan sin copiar nada);
+// si es una ruta local (p. ej. "fotos/mia.jpg"), se busca en la carpeta public/ de tu proyecto.
+const archivo = (p: string) => (/^https?:\/\//.test(p) ? p : staticFile(p));
+
+
+// Íconos disponibles (las props de Remotion se guardan como JSON, así que el ícono va por nombre)
+const ICONOS: Record<string, LucideIcon> = { pregunta: CircleHelp, sorpresa: Sparkles, resultado: TrendingUp, dato: ChartColumn, historia: BookOpen };
+export type Tag = { text: string; icon: keyof typeof ICONOS | string; bg: string; fg: string };
+export type TagCloudProps = { tags: Tag[]; background?: string; font?: string; fontSize?: number; every?: number; hold?: number };
+
+export const exampleTags: Tag[] = [
+  { text: "Pregunta", icon: "pregunta", bg: "#4059F1", fg: "#FFFFFF" },
+  { text: "Sorpresa", icon: "sorpresa", bg: "#111111", fg: "#FFFFFF" },
+  { text: "Resultado", icon: "resultado", bg: "#FCB5B9", fg: "#111111" },
+  { text: "Dato", icon: "dato", bg: "#E8ECFE", fg: "#111111" },
+  { text: "Historia", icon: "historia", bg: "#E4E4E7", fg: "#111111" },
+];
+
+const LLEGA = 16;   // primer botón que llega (cuadros)
+const SALE = 14;    // cuadros que tardan en irse al final
+export function tagCloudDuration(p: Partial<TagCloudProps>) {
+  const n = (p.tags ?? exampleTags).length;
+  return LLEGA + (n - 1) * (p.every ?? 24) + (p.hold ?? 50) + SALE + 10;
+}
+
+export const TagCloud: React.FC<TagCloudProps> = ({ tags, background = "#FFFFFF", font = "https://wearemiiles.com/studio/componentes/assets/Manrope.woff2", fontSize = 64, every = 24, hold = 50 }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height, durationInFrames } = useVideoConfig();
+  const [handle] = useState(() => delayRender("Cargando tipografía"));
+  const isFile = /\.(woff2?|otf|ttf)$/.test(font);
+  useEffect(() => {
+    if (!isFile) { continueRender(handle); return; }
+    new FontFace("TC-Font", `url(${archivo(font)})`, { weight: "200 800" }).load().then((f) => { document.fonts.add(f); continueRender(handle); }).catch(() => continueRender(handle));
+  }, [font, handle, isFile]);
+  const family = `${isFile ? "TC-Font" : font}, Helvetica, Arial, sans-serif`;
+
+  // 16:9: la física está en px verticales; todo se agranda con el alto del cuadro para que se lea igual
+  const K = width > height ? Math.min((height / 1920) * 1.5, 1.2) : 1;
+  const FS = fontSize * K, ALTO = Math.round(FS * 2.2), PADX = Math.round(FS * 0.8), ICONO = Math.round(FS * 0.95), HUECO = Math.round(FS * 0.3);
+  const ancho = (t: string) => Math.round(t.length * FS * 0.56 + PADX * 2 + ICONO + HUECO);
+  const suelta = (i: number) => (i === 0 ? 0 : LLEGA + (i - 1) * every);
+  const salida = durationInFrames - SALE - 10;
+
+  // Simulación cuadro por cuadro: el primero empieza al centro; los demás entran desde fuera del cuadro
+  // (izquierda, derecha, arriba, abajo). La gravedad jala a TODOS al centro, incluido el primero, y los
+  // choques se reparten: el que llega empuja al que ya estaba y todos se reacomodan (nada se ve fijo).
+  const sim = useMemo(() => {
+    const n = tags.length;
+    const W = tags.map((t) => ancho(t.text));
+    // Misma física que la escena "Nube de etiquetas": entran desde fuera del cuadro hacia el centro,
+    // la gravedad jala más en vertical que en horizontal (la bola queda ancha, no en columna),
+    // y al chocar no se enciman y se pasan la velocidad (se mueven juntos).
+    const lejano = K > 1 ? 820 : 1150, lejanoY = K > 1 ? 900 : 1250;
+    const lados = tags.map((_, i) => (i / n) * Math.PI * 2 + (i % 2 ? 0.35 : -0.2));
+    const p = tags.map((_, i) => (i === 0 ? { x: 0, y: 0 } : { x: Math.cos(lados[i]) * lejano, y: Math.sin(lados[i]) * lejanoY }));
+    const v = p.map(({ x, y }, i) => { if (i === 0) return { x: 0, y: 0 }; const d = Math.hypot(x, y) || 1; return { x: (-x / d) * 34 * K, y: (-y / d) * 34 * K }; });
+    const out: { x: number; y: number; r: number }[][] = [];
+    const giro = [-4, 3, -2, 5, -3, 2, -5, 4];
+    const activo = (i: number, f: number) => f >= suelta(i);
+    const dentro = tags.map((_, i) => i === 0);                          // ya entró al cuadro
+    const borde = (i: number) => width / 2 - W[i] / 2 - 36 * K;              // pared suave a los lados
+    for (let f = 0; f < durationInFrames; f++) {
+      for (let i = 0; i < n; i++) {
+        if (!activo(i, f)) continue;
+        if (f >= salida && i > 0) {                          // al final se van hacia fuera
+          const d = Math.hypot(p[i].x, p[i].y) || 1;
+          v[i].x += (p[i].x / d) * 7; v[i].y += (p[i].y / d) * 7;
+        } else {
+          v[i].x = (v[i].x - p[i].x * 0.025) * 0.86;          // gravedad hacia el centro + freno
+          v[i].y = (v[i].y - p[i].y * 0.05) * 0.86;
+        }
+        p[i].x += v[i].x; p[i].y += v[i].y;
+      }
+      if (f < salida) {
+        for (let it = 0; it < 6; it++) {                      // choques: los rectángulos no se enciman
+          for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+            if (!activo(i, f) || !activo(j, f)) continue;
+            const dx = p[j].x - p[i].x, dy = p[j].y - p[i].y;
+            const ox = (W[i] + W[j]) / 2 - Math.abs(dx), oy = ALTO - Math.abs(dy);
+            if (ox <= 0 || oy <= 0) continue;
+            if (ox < oy) { const s = (dx >= 0 ? 1 : -1) * ox / 2; p[i].x -= s; p[j].x += s; const m = (v[i].x + v[j].x) / 2; v[i].x = v[j].x = m; }
+            else { const s = (dy >= 0 ? 1 : -1) * oy / 2; p[i].y -= s; p[j].y += s; const m = (v[i].y + v[j].y) / 2; v[i].y = v[j].y = m; }
+          }
+        }
+      }
+      // paredes a los lados: una vez dentro, si se acerca a la orilla rebota un poco (no se sale del cuadro)
+      if (f < salida) for (let i = 0; i < n; i++) {
+        if (!activo(i, f)) continue;
+        const b = borde(i);
+        if (!dentro[i]) { if (Math.abs(p[i].x) < b) dentro[i] = true; else continue; }
+        if (p[i].x > b) { p[i].x = b; v[i].x = -Math.abs(v[i].x) * 0.3; }
+        if (p[i].x < -b) { p[i].x = -b; v[i].x = Math.abs(v[i].x) * 0.3; }
+      }
+      out.push(p.map(({ x, y }, i) => ({ x, y, r: giro[i % giro.length] + Math.max(-14, Math.min(14, v[i].x * 0.5)) })));
+    }
+    // bucle perfecto: en los últimos cuadros el del centro vuelve exacto a su lugar
+    const ultimos = SALE + 10;
+    for (let f = durationInFrames - ultimos; f < durationInFrames; f++) {
+      const k = (durationInFrames - 1 - f) / ultimos;
+      out[f][0] = { x: out[f][0].x * k, y: out[f][0].y * k, r: out[f][0].r * k };
+    }
+    return { out, W };
+  }, [tags, durationInFrames, every, FS, K, width]);
+
+  const pos = sim.out[Math.min(frame, sim.out.length - 1)];
+  return (
+    <AbsoluteFill style={{ background, overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: width / 2, top: height / 2 }}>
+        {tags.map((t, i) => {
+          if (frame < suelta(i)) return null;
+          const { x, y, r } = pos[i];
+          const w = sim.W[i];
+          // el del centro da un pequeño salto cada vez que le llega uno
+          const golpes = tags.slice(1).map((_, k) => suelta(k + 1) + 10).filter((g) => frame >= g);
+          const ultimo = golpes.length ? golpes[golpes.length - 1] : -100;
+          const salto = i === 0 ? Math.sin(Math.PI * Math.min(1, spring({ frame: frame - ultimo, fps, config: { damping: 10, stiffness: 240, mass: 0.6 } }))) * 0.06 : 0;
+          const Icono = ICONOS[t.icon] ?? Sparkles;
+          return (
+            <div key={i} style={{
+              position: "absolute", left: x - w / 2, top: y - ALTO / 2, width: w, height: ALTO, borderRadius: 999,
+              background: t.bg, color: t.fg, fontFamily: family, fontWeight: 500, fontSize: FS, letterSpacing: "-0.03em",
+              display: "flex", alignItems: "center", justifyContent: "center", gap: HUECO, whiteSpace: "nowrap",
+              transform: `rotate(${r}deg) scale(${1 + salto})`, zIndex: i === 0 ? 0 : i,
+            }}>
+              <Icono size={ICONO} strokeWidth={2.2} />
+              {t.text}
+            </div>
+          );
+        })}
+      </div>
+    </AbsoluteFill>
+  );
+};
