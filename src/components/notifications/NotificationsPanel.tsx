@@ -25,8 +25,8 @@ export function NotificationsPanel({ items, loading, isDark, lang, labels, onRea
   const unread = items.filter((i) => !i.read);
 
   const c = isDark
-    ? { panel: "bg-[#161618] border-white/15 text-white", soft: "bg-white/[0.06]", muted: "text-white/55", faint: "text-white/40", hover: "hover:bg-white/[0.04]", line: "border-white/10", fade: "from-[#161618]", dot: "bg-white" }
-    : { panel: "bg-white border-[#E5E7EB] text-[#111]", soft: "bg-[#f5f5f4]", muted: "text-black/55", faint: "text-black/40", hover: "hover:bg-black/[0.025]", line: "border-black/[0.06]", fade: "from-white", dot: "bg-miiles-blue" };
+    ? { panel: "bg-[#161618] ring-1 ring-white/10 text-white", soft: "bg-white/[0.06]", muted: "text-white/55", faint: "text-white/40", hover: "hover:bg-white/[0.04]", line: "border-white/10", fade: "from-[#161618]", dot: "bg-white" }
+    : { panel: "bg-white ring-1 ring-[#E5E7EB] text-[#111]", soft: "bg-[#f5f5f4]", muted: "text-black/55", faint: "text-black/40", hover: "hover:bg-black/[0.025]", line: "border-black/[0.06]", fade: "from-white", dot: "bg-miiles-blue" };
 
   const open = (item: CenterItem) => {
     onRead([item]);
@@ -40,7 +40,7 @@ export function NotificationsPanel({ items, loading, isDark, lang, labels, onRea
   };
 
   return (
-    <div className={`relative flex max-h-[min(78vh,720px)] w-[min(420px,calc(100vw-24px))] flex-col overflow-hidden rounded-[28px] border ${c.panel}`}>
+    <div className={`relative flex max-h-[min(78vh,720px)] w-[min(420px,calc(100vw-24px))] flex-col overflow-hidden rounded-[28px] ${c.panel}`}>
       <div className={`flex shrink-0 items-center justify-between px-6 pb-3 pt-5`}>
         <h3 className="text-[15px] font-medium">{labels.title}</h3>
         {unread.length > 0 && (
