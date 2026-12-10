@@ -10,6 +10,7 @@ import CouponsTab from "@/components/admin/CouponsTab";
 import StudioTab from "@/components/admin/StudioTab";
 import SuggestionsTab from "@/components/admin/SuggestionsTab";
 import IssueReportsTab from "@/components/admin/IssueReportsTab";
+import DirectMessagesTab from "@/components/admin/DirectMessagesTab";
 import AnnouncementsTab from "@/components/admin/AnnouncementsTab";
 import { LogOut, FileCode, Loader2, Briefcase, Brain, Ticket, Lightbulb, Palette, Users, Sun, Moon, MessageSquareWarning, Megaphone } from "lucide-react";
 import CustomersTab from "@/components/admin/CustomersTab";
@@ -53,7 +54,7 @@ export default function Admin() {
               <Users className="h-4 w-4" /> Clientes
             </TabsTrigger>
             <TabsTrigger value="announcements" className="data-[state=active]:bg-white data-[state=active]:text-black">
-              <Megaphone className="h-4 w-4" /> Anuncios
+              <Megaphone className="h-4 w-4" /> Mensajes
             </TabsTrigger>
             <TabsTrigger value="templates" className="data-[state=active]:bg-white data-[state=active]:text-black">
               <FileCode className="h-4 w-4" /> Plantillas
@@ -82,7 +83,10 @@ export default function Admin() {
             <CustomersTab />
           </TabsContent>
           <TabsContent value="announcements" className="mt-6">
-            <AnnouncementsTab />
+            <div className="space-y-10">
+              <AnnouncementsTab />
+              <DirectMessagesTab />
+            </div>
           </TabsContent>
           <TabsContent value="templates" className="mt-6">
             <TemplatesTab />

@@ -25,13 +25,14 @@ export type Announcement = {
   link_url: string | null;
   link_label: string | null;
   featured: boolean;
+  audience: "all" | "current";
   lang: string | null;
   published_at: string | null;
   expires_at: string | null;
   created_at?: string;
 };
 
-const EMPTY: Announcement = { title: "", body: "", image_url: null, link_url: null, link_label: null, featured: false, lang: null, published_at: null, expires_at: null };
+const EMPTY: Announcement = { title: "", body: "", image_url: null, link_url: null, link_label: null, featured: false, audience: "all", lang: null, published_at: null, expires_at: null };
 const LANGS = [{ v: "", l: "Todos los idiomas" }, { v: "es", l: "Español" }, { v: "en", l: "English" }, { v: "pt", l: "Português" }, { v: "fr", l: "Français" }];
 
 // datetime-local <-> ISO
@@ -45,6 +46,11 @@ const status = (a: Announcement) => {
   if (a.published_at > now) return { label: "Programado", cls: "bg-amber-400/15 text-amber-200" };
   return { label: "Publicado", cls: "bg-emerald-400/15 text-emerald-200" };
 };
+
+const AUDIENCES = [
+  { v: "all" as const, l: "Permanente", d: "Queda en el historial: lo ven todos, también quienes se registren después." },
+  { v: "current" as const, l: "Solo usuarios actuales", d: "Llega a quienes ya tienen cuenta al publicarse. Los nuevos no lo verán." },
+];
 
 export default function AnnouncementsTab() {
   const [items, setItems] = useState<Announcement[]>([]);
@@ -113,8 +119,8 @@ export default function AnnouncementsTab() {
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="flex items-center gap-2 text-lg font-normal"><Megaphone className="h-4 w-4" /> Anuncios</h2>
-            <p className="text-xs font-light text-white/50">Los ven todos los usuarios en la campana de notificaciones.</p>
+            <h2 className="flex items-center gap-2 text-lg font-normal"><Megaphone className="h-4 w-4" /> Mensajes para todos</h2>
+            <p className="text-xs font-light text-white/50">Permanentes o solo para los usuarios actuales. Aparecen en la campana.</p>
           </div>
           <Button size="sm" onClick={() => setDraft({ ...EMPTY })} className="gap-1.5 rounded-full bg-white text-black hover:bg-white/90"><Plus className="h-4 w-4" /> Nuevo</Button>
         </div>
@@ -135,6 +141,7 @@ export default function AnnouncementsTab() {
                       <span className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] font-light text-white/45">
                         <span className={`rounded-full px-2 py-0.5 ${st.cls}`}>{st.label}</span>
                         {a.featured && <span className="rounded-full bg-white/10 px-2 py-0.5 text-white/70">Destacado</span>}
+                        <span className="rounded-full bg-white/5 px-2 py-0.5">{a.audience === "current" ? "Solo actuales" : "Permanente"}</span>
                         <span>{a.lang ? a.lang.toUpperCase() : "Todos"}</span>
                       </span>
                     </span>
@@ -155,6 +162,15 @@ export default function AnnouncementsTab() {
           </div>
 
           <div className="space-y-3">
+            <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="A quién llega">
+              {AUDIENCES.map((o) => (
+                <button key={o.v} type="button" role="radio" aria-checked={(draft.audience ?? "all") === o.v} onClick={() => set("audience", o.v)}
+                  className={`rounded-2xl border p-3 text-left transition-colors ${(draft.audience ?? "all") === o.v ? "border-white/40 bg-white/10" : "border-white/10 hover:bg-white/5"}`}>
+                  <span className="block text-sm">{o.l}</span>
+                  <span className="mt-1 block text-[11px] font-light leading-snug text-white/50">{o.d}</span>
+                </button>
+              ))}
+            </div>
             <Input value={draft.title} onChange={(e) => set("title", e.target.value)} placeholder="Título (ej. Presentamos los nuevos portafolios)" className={field} maxLength={120} />
             <textarea value={draft.body} onChange={(e) => set("body", e.target.value)} placeholder="Texto del anuncio" rows={4} maxLength={1200} className={`w-full resize-y rounded-md border px-3 py-2 text-sm font-light outline-none focus-visible:ring-1 focus-visible:ring-white/30 ${field}`} />
 

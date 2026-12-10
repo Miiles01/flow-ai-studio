@@ -123,6 +123,7 @@ export type Database = {
       }
       announcements: {
         Row: {
+          audience: string
           body: string
           created_at: string
           expires_at: string | null
@@ -138,6 +139,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          audience?: string
           body?: string
           created_at?: string
           expires_at?: string | null
@@ -152,6 +154,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          audience?: string
           body?: string
           created_at?: string
           expires_at?: string | null

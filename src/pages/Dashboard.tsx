@@ -257,22 +257,6 @@ export default function Dashboard() {
         </motion.button>
       </motion.div>
 
-      {/* Admin: send notification button */}
-      {isAdmin && (
-        <motion.div variants={sectionVariants}>
-          <Button
-            size="sm"
-            className={`gap-1.5 ${isDark ? 'bg-white/10 text-white border border-white/10 hover:bg-white/15' : ''}`}
-            onClick={() => {
-              loadProfiles();
-              setSendOpen(true);
-            }}
-          >
-            <Send size={14} />
-             {dt("dashboard.text20")} </Button>
-        </motion.div>
-      )}
-
       {user?.email === "contmanuel@gmail.com" && (
         <motion.div variants={sectionVariants}>
           <Button onClick={generateTestBoard} className="bg-miiles-blue text-white w-full md:w-auto">
@@ -280,70 +264,6 @@ export default function Dashboard() {
         </motion.div>
       )}
 
-      <Dialog open={sendOpen} onOpenChange={setSendOpen}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle className="font-normal">{dt("dashboard.text20")}</DialogTitle>
-          </DialogHeader>
-          <form onSubmit={handleSendNotification} className="space-y-4 mt-2">
-            <div className="space-y-2">
-              <Label className="font-light">{dt("dashboard.text32")}</Label>
-              <Input value={sendTitle} onChange={(e) => setSendTitle(e.target.value)} required />
-            </div>
-            <div className="space-y-2">
-              <Label className="font-light">{dt("dashboard.text33")}</Label>
-              <textarea
-                value={sendBody}
-                onChange={(e) => setSendBody(e.target.value)}
-                className="w-full rounded-md bg-background shadow-sm px-3 py-2 text-sm font-light min-h-[80px] resize-none focus:outline-none"
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <Label className="font-light">{dt("dashboard.text34")}</Label>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setSendTo("all")}
-                  className={`px-4 py-2 rounded-full text-xs font-light transition-all duration-200 ${
-                    sendTo === "all" ? "bg-foreground text-background" : "bg-background shadow-sm text-miiles-gray-400"
-                  }`}
-                >
-                   {dt("dashboard.text35")} </button>
-                <button
-                  type="button"
-                  onClick={() => setSendTo("specific")}
-                  className={`px-4 py-2 rounded-full text-xs font-light transition-all duration-200 ${
-                    sendTo === "specific" ? "bg-foreground text-background" : "bg-background shadow-sm text-miiles-gray-400"
-                  }`}
-                >
-                   {dt("dashboard.text36")} </button>
-              </div>
-            </div>
-            {sendTo === "specific" && (
-              <div className="max-h-40 overflow-y-auto space-y-1">
-                {profiles.map((p) => (
-                  <button
-                    key={p.user_id}
-                    type="button"
-                    onClick={() => toggleUser(p.user_id)}
-                    className={`w-full text-left px-3 py-2 rounded-md text-xs font-light transition-colors ${
-                      selectedUsers.has(p.user_id)
-                        ? "bg-miiles-blue-light text-miiles-blue"
-                        : "hover:bg-miiles-gray-50"
-                    }`}
-                  >
-                    {p.display_name || p.user_id.slice(0, 8)}
-                  </button>
-                ))}
-              </div>
-            )}
-            <Button type="submit" className="w-full" disabled={sending}>
-              {sending ? <Loader2 size={14} className="animate-spin mr-2" /> : null}
-               {dt("dashboard.text37")} </Button>
-          </form>
-        </DialogContent>
-      </Dialog>
 
 
       {/* Tutorial banner */}

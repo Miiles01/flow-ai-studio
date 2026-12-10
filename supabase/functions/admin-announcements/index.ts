@@ -28,6 +28,7 @@ const Announcement = z.object({
   link_url: nullable(link),
   link_label: nullable(z.string().trim().max(60)),
   featured: z.boolean().optional().default(false),
+  audience: z.enum(["all", "current"]).optional().default("all"),
   lang: nullable(z.enum(["es", "en", "pt", "fr"])),
   published_at: nullable(z.string().datetime({ offset: true })),
   expires_at: nullable(z.string().datetime({ offset: true })),
@@ -78,6 +79,31 @@ Deno.serve(async (req) => {
       const { data: signed, error: sErr } = await db.storage.from("announcements").createSignedUrl(path, 60 * 60 * 24 * 3650);
       if (sErr) throw sErr;
       return json({ url: signed.signedUrl });
+    }
+    if (action === "search_users") {
+      const q = z.string().trim().min(2).max(80).safeParse(body.query);
+      if (!q.success) return json({ users: [] });
+      const term = `%${q.data.replace(/[%_,()]/g, "")}%`;
+      const { data, error } = await db.from("profiles").select("user_id, display_name, username, contact_email, avatar_url")
+        .or(`display_name.ilike.${term},username.ilike.${term},contact_email.ilike.${term}`).limit(15);
+      if (error) throw error;
+      return json({ users: data ?? [] });
+    }
+    if (action === "send_direct") {
+      const p = z.object({ user_ids: z.array(z.string().uuid()).min(1).max(200), title: z.string().trim().min(1).max(120), body: z.string().trim().min(1).max(1200) }).safeParse(body);
+      if (!p.success) return json({ error: p.error.flatten().fieldErrors }, 400);
+      const rows = p.data.user_ids.map((id) => ({ recipient_id: id, title: p.data.title, body: p.data.body, sender_id: null }));
+      const { error } = await db.from("notifications").insert(rows);
+      if (error) throw error;
+      return json({ ok: true });
+    }
+    if (action === "list_direct") {
+      const { data, error } = await db.from("notifications").select("id, title, body, read, created_at, recipient_id").is("sender_id", null).order("created_at", { ascending: false }).limit(50);
+      if (error) throw error;
+      const ids = [...new Set((data ?? []).map((n) => n.recipient_id))];
+      const { data: profs } = ids.length ? await db.from("profiles").select("user_id, display_name, username").in("user_id", ids) : { data: [] };
+      const by = new Map((profs ?? []).map((x) => [x.user_id, x]));
+      return json({ messages: (data ?? []).map((n) => ({ ...n, recipient_name: by.get(n.recipient_id)?.display_name ?? by.get(n.recipient_id)?.username ?? null })) });
     }
     return json({ error: "Acción desconocida" }, 400);
   } catch (e) {
