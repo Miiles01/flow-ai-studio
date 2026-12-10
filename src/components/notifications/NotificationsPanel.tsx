@@ -25,8 +25,8 @@ export function NotificationsPanel({ items, loading, isDark, lang, labels, onRea
   const unread = items.filter((i) => !i.read);
 
   const c = isDark
-    ? { panel: "bg-[#161618] border-white/10 text-white", soft: "bg-white/[0.06]", muted: "text-white/55", faint: "text-white/40", hover: "hover:bg-white/[0.04]", line: "border-white/10", fade: "from-[#161618]", dot: "bg-white" }
-    : { panel: "bg-white border-[hsl(233_10%_63%/0.16)] text-[#111]", soft: "bg-[#f5f5f4]", muted: "text-black/55", faint: "text-black/40", hover: "hover:bg-black/[0.025]", line: "border-black/[0.06]", fade: "from-white", dot: "bg-miiles-blue" };
+    ? { panel: "bg-[#161618] border-white/15 text-white", soft: "bg-white/[0.06]", muted: "text-white/55", faint: "text-white/40", hover: "hover:bg-white/[0.04]", line: "border-white/10", fade: "from-[#161618]", dot: "bg-white" }
+    : { panel: "bg-white border-[#E5E7EB] text-[#111]", soft: "bg-[#f5f5f4]", muted: "text-black/55", faint: "text-black/40", hover: "hover:bg-black/[0.025]", line: "border-black/[0.06]", fade: "from-white", dot: "bg-miiles-blue" };
 
   const open = (item: CenterItem) => {
     onRead([item]);
