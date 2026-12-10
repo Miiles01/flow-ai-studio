@@ -129,7 +129,7 @@ const mainNav = [
                         } transition-all duration-300 border ${
                           isDark
                             ? `border-white/10 text-white ${isActive ? "bg-white/10 font-normal" : "bg-transparent font-light hover:bg-white/5"}`
-                            : `border-[#F3F4F6] text-black ${isActive ? "bg-white font-normal shadow-sm" : "bg-transparent font-light hover:bg-white"}`
+                            : `border-[#F3F4F6] text-black ${isActive ? "bg-white font-normal" : "bg-transparent font-light hover:bg-white"}`
                         }`}
                         activeClassName=""
                         title={collapsed ? item.title : undefined}
@@ -163,7 +163,7 @@ const mainNav = [
             <button
               type="button"
               className={`mx-6 mb-3 px-3 py-3 rounded-[20px] flex items-center gap-3 text-left transition-all hover:scale-[1.01] ${
-                isDark ? "bg-white/5 hover:bg-white/10 border border-white/10" : "bg-white hover:bg-miiles-gray-50 border border-[#F3F4F6] shadow-sm"
+                isDark ? "bg-white/5 hover:bg-white/10 border border-white/10" : "bg-white hover:bg-miiles-gray-50 border border-[#F3F4F6]"
               }`}
             >
               <div className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 ${isDark ? "bg-white/10" : "bg-zinc-100"}`}>
