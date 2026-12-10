@@ -550,11 +550,13 @@
   },
   {
     "slug": "transicion-escala",
-    "title": "Transición: escala",
+    "title": "Escala",
     "category": "Transición",
     "description": "La escena se aleja y la nueva se descubre de abajo hacia arriba y crece.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/transicion-escala.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/transicion-escala-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/transicion-escala.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/transicion-escala-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/transiciones-pagina.tsx.txt",
     "code_filename": "PageTransition.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -563,15 +565,18 @@
       "Cambia from y to (texto, color o foto)",
       "stage: color detrás de las escenas",
       "speed para la velocidad"
-    ]
+    ],
+    "kind": "transition"
   },
   {
     "slug": "transicion-cortina-curva",
-    "title": "Transición: cortina curva",
+    "title": "Cortina curva",
     "category": "Transición",
     "description": "Una cortina con curva sube, cubre todo y se va hacia arriba mostrando la nueva escena.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/transicion-cortina-curva.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/transicion-cortina-curva-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/transicion-cortina-curva.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/transicion-cortina-curva-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/transiciones-pagina.tsx.txt",
     "code_filename": "PageTransition.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -580,15 +585,18 @@
       "Cambia from y to",
       "overlayColor: color de la cortina",
       "speed para la velocidad"
-    ]
+    ],
+    "kind": "transition"
   },
   {
     "slug": "transicion-disolver",
-    "title": "Transición: disolver",
+    "title": "Disolver",
     "category": "Transición",
     "description": "La escena se deshace con un ruido orgánico y un borde de color.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/transicion-disolver.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/transicion-disolver-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/transicion-disolver.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/transicion-disolver-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/transiciones-pagina.tsx.txt",
     "code_filename": "PageTransition.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -597,15 +605,18 @@
       "Cambia from y to",
       "overlayColor: color del borde",
       "speed para la velocidad"
-    ]
+    ],
+    "kind": "transition"
   },
   {
     "slug": "transicion-espiral",
-    "title": "Transición: espiral",
+    "title": "Espiral",
     "category": "Transición",
     "description": "Una espiral se dibuja con un trazo que engorda hasta cubrir la pantalla.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/transicion-espiral.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/transicion-espiral-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/transicion-espiral.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/transicion-espiral-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/transiciones-pagina.tsx.txt",
     "code_filename": "PageTransition.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -614,7 +625,8 @@
       "Cambia from y to",
       "overlayColor: color de la espiral",
       "speed para la velocidad"
-    ]
+    ],
+    "kind": "transition"
   },
   {
     "slug": "foto-repeticion-capsula",
@@ -754,11 +766,13 @@
   },
   {
     "slug": "cambio-de-pagina-channel",
-    "title": "Cambio de página: cambio de canal",
+    "title": "Cambio de canal",
     "category": "Transición",
     "description": "La página cambia como un canal de TV: interferencia de color y aparece la siguiente.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-channel.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-channel-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-channel.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-channel-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina.tsx.txt",
     "code_filename": "PageChange.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -768,15 +782,18 @@
       "variant elige la transición (20 en el mismo archivo)",
       "Cambia cover y accent para los colores de la transición",
       "holdFrom y holdTo: cuánto se ve cada página"
-    ]
+    ],
+    "kind": "page_change"
   },
   {
     "slug": "cambio-de-pagina-velvet",
-    "title": "Cambio de página: telón de terciopelo",
+    "title": "Telón de terciopelo",
     "category": "Transición",
     "description": "Un telón de terciopelo de color cae suave y deja ver la nueva página.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-velvet.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-velvet-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-velvet.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-velvet-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina.tsx.txt",
     "code_filename": "PageChange.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -786,15 +803,18 @@
       "variant elige la transición (20 en el mismo archivo)",
       "Cambia cover y accent para los colores de la transición",
       "holdFrom y holdTo: cuánto se ve cada página"
-    ]
+    ],
+    "kind": "page_change"
   },
   {
     "slug": "cambio-de-pagina-spiral",
-    "title": "Cambio de página: espiral",
+    "title": "Espiral",
     "category": "Transición",
     "description": "Una espiral de color gira, cubre la pantalla y descubre la nueva página.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-spiral.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-spiral-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-spiral.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-spiral-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina.tsx.txt",
     "code_filename": "PageChange.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -804,15 +824,18 @@
       "variant elige la transición (20 en el mismo archivo)",
       "Cambia cover y accent para los colores de la transición",
       "holdFrom y holdTo: cuánto se ve cada página"
-    ]
+    ],
+    "kind": "page_change"
   },
   {
     "slug": "cambio-de-pagina-ink",
-    "title": "Cambio de página: tinta",
+    "title": "Tinta",
     "category": "Transición",
     "description": "Una mancha de tinta crece y se lleva la página para mostrar la siguiente.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-ink.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-ink-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-ink.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-ink-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina.tsx.txt",
     "code_filename": "PageChange.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -822,15 +845,18 @@
       "variant elige la transición (20 en el mismo archivo)",
       "Cambia cover y accent para los colores de la transición",
       "holdFrom y holdTo: cuánto se ve cada página"
-    ]
+    ],
+    "kind": "page_change"
   },
   {
     "slug": "cambio-de-pagina-dissolve",
-    "title": "Cambio de página: quemado",
+    "title": "Quemado",
     "category": "Transición",
     "description": "La página se quema desde adentro con un borde de color y aparece la siguiente.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-dissolve.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-dissolve-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-dissolve.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-dissolve-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina.tsx.txt",
     "code_filename": "PageChange.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -840,15 +866,18 @@
       "variant elige la transición (20 en el mismo archivo)",
       "Cambia cover y accent para los colores de la transición",
       "holdFrom y holdTo: cuánto se ve cada página"
-    ]
+    ],
+    "kind": "page_change"
   },
   {
     "slug": "cambio-de-pagina-dither",
-    "title": "Cambio de página: pixeles",
+    "title": "Píxeles",
     "category": "Transición",
     "description": "La página se deshace en pixeles y se arma la siguiente.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-dither.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-dither-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-dither.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-dither-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina.tsx.txt",
     "code_filename": "PageChange.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -858,15 +887,18 @@
       "variant elige la transición (20 en el mismo archivo)",
       "Cambia cover y accent para los colores de la transición",
       "holdFrom y holdTo: cuánto se ve cada página"
-    ]
+    ],
+    "kind": "page_change"
   },
   {
     "slug": "cambio-de-pagina-tear",
-    "title": "Cambio de página: hoja rota",
+    "title": "Hoja rota",
     "category": "Transición",
     "description": "La página se rompe como papel y deja ver la siguiente.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-tear.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-tear-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-tear.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-tear-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina.tsx.txt",
     "code_filename": "PageChange.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -876,15 +908,60 @@
       "variant elige la transición (20 en el mismo archivo)",
       "Cambia cover y accent para los colores de la transición",
       "holdFrom y holdTo: cuánto se ve cada página"
-    ]
+    ],
+    "kind": "page_change"
+  },
+  {
+    "slug": "cambio-de-pagina-carousel",
+    "title": "Carrusel",
+    "category": "Transición",
+    "description": "La página actual se aleja y pasa de lado como una tarjeta de carrusel; la nueva llega detrás.",
+    "preview_video_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-carousel.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-carousel-169.mp4",
+    "poster_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-carousel.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-carousel-169.jpg?v=2",
+    "code_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina.tsx.txt",
+    "code_filename": "PageChange.tsx",
+    "stack": "Remotion + React, 1080×1920 a 30 fps",
+    "instruction": "Usa variant: \"carousel\"; la tipografía de ejemplo ya carga sola; cambia from y to por mis textos y fotos (en public/). Sigue el bloque «Cómo usar este componente» del código para personalizarla.",
+    "customize": [
+      "Cambia título y foto de cada página en from y to",
+      "variant elige la transición (20 en el mismo archivo)",
+      "Cambia cover y accent para los colores de la transición",
+      "holdFrom y holdTo: cuánto se ve cada página"
+    ],
+    "kind": "page_change"
+  },
+  {
+    "slug": "cambio-de-pagina-cube",
+    "title": "Cubo",
+    "category": "Transición",
+    "description": "Las dos páginas son caras de un cubo que gira para mostrar la siguiente.",
+    "preview_video_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-cube.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-cube-169.mp4",
+    "poster_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-cube.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-cube-169.jpg?v=2",
+    "code_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina.tsx.txt",
+    "code_filename": "PageChange.tsx",
+    "stack": "Remotion + React, 1080×1920 a 30 fps",
+    "instruction": "Usa variant: \"cube\"; la tipografía de ejemplo ya carga sola; cambia from y to por mis textos y fotos (en public/). Sigue el bloque «Cómo usar este componente» del código para personalizarla.",
+    "customize": [
+      "Cambia título y foto de cada página en from y to",
+      "variant elige la transición (20 en el mismo archivo)",
+      "Cambia cover y accent para los colores de la transición",
+      "holdFrom y holdTo: cuánto se ve cada página"
+    ],
+    "kind": "page_change"
   },
   {
     "slug": "cambio-de-pagina-corner",
-    "title": "Cambio de página: esquina",
+    "title": "Esquina",
     "category": "Transición",
     "description": "La página se dobla desde una esquina y da paso a la siguiente.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-corner.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-corner-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-corner.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-corner-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina.tsx.txt",
     "code_filename": "PageChange.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -894,15 +971,18 @@
       "variant elige la transición (20 en el mismo archivo)",
       "Cambia cover y accent para los colores de la transición",
       "holdFrom y holdTo: cuánto se ve cada página"
-    ]
+    ],
+    "kind": "page_change"
   },
   {
     "slug": "cambio-de-pagina-slices",
-    "title": "Cambio de página: rebanadas",
+    "title": "Rebanadas",
     "category": "Transición",
     "description": "La página se corta en rebanadas que se deslizan y muestran la siguiente.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-slices.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-slices-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-slices.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-slices-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina.tsx.txt",
     "code_filename": "PageChange.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -912,15 +992,18 @@
       "variant elige la transición (20 en el mismo archivo)",
       "Cambia cover y accent para los colores de la transición",
       "holdFrom y holdTo: cuánto se ve cada página"
-    ]
+    ],
+    "kind": "page_change"
   },
   {
     "slug": "cambio-de-pagina-frame",
-    "title": "Cambio de página: marco",
+    "title": "Marco",
     "category": "Transición",
     "description": "La página se encoge dentro de un marco de color y entra la siguiente.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-frame.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-frame-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-frame.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-frame-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina.tsx.txt",
     "code_filename": "PageChange.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -930,15 +1013,18 @@
       "variant elige la transición (20 en el mismo archivo)",
       "Cambia cover y accent para los colores de la transición",
       "holdFrom y holdTo: cuánto se ve cada página"
-    ]
+    ],
+    "kind": "page_change"
   },
   {
     "slug": "cambio-de-pagina-stack",
-    "title": "Cambio de página: pila",
+    "title": "Pila",
     "category": "Transición",
     "description": "La página se va al fondo de una pila y la siguiente queda encima.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-stack.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-stack-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-stack.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-stack-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina.tsx.txt",
     "code_filename": "PageChange.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -948,15 +1034,18 @@
       "variant elige la transición (20 en el mismo archivo)",
       "Cambia cover y accent para los colores de la transición",
       "holdFrom y holdTo: cuánto se ve cada página"
-    ]
+    ],
+    "kind": "page_change"
   },
   {
     "slug": "cambio-de-pagina-slide-over",
-    "title": "Cambio de página: deslizar encima",
+    "title": "Deslizar encima",
     "category": "Transición",
     "description": "La nueva página se desliza encima de la anterior.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-slide-over.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-slide-over-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-slide-over.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-slide-over-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina.tsx.txt",
     "code_filename": "PageChange.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -966,15 +1055,18 @@
       "variant elige la transición (20 en el mismo archivo)",
       "Cambia cover y accent para los colores de la transición",
       "holdFrom y holdTo: cuánto se ve cada página"
-    ]
+    ],
+    "kind": "page_change"
   },
   {
     "slug": "cambio-de-pagina-peel",
-    "title": "Cambio de página: hoja que se voltea",
+    "title": "Hoja que se voltea",
     "category": "Transición",
     "description": "La página se voltea como una hoja y muestra la siguiente.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-peel.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-peel-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-peel.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-peel-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina.tsx.txt",
     "code_filename": "PageChange.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -984,15 +1076,18 @@
       "variant elige la transición (20 en el mismo archivo)",
       "Cambia cover y accent para los colores de la transición",
       "holdFrom y holdTo: cuánto se ve cada página"
-    ]
+    ],
+    "kind": "page_change"
   },
   {
     "slug": "cambio-de-pagina-columns",
-    "title": "Cambio de página: columnas",
+    "title": "Columnas",
     "category": "Transición",
     "description": "Columnas de color cubren la pantalla y se retiran con la nueva página.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-columns.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-columns-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-columns.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-columns-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina.tsx.txt",
     "code_filename": "PageChange.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -1002,15 +1097,18 @@
       "variant elige la transición (20 en el mismo archivo)",
       "Cambia cover y accent para los colores de la transición",
       "holdFrom y holdTo: cuánto se ve cada página"
-    ]
+    ],
+    "kind": "page_change"
   },
   {
     "slug": "cambio-de-pagina-circle",
-    "title": "Cambio de página: círculo",
+    "title": "Círculo",
     "category": "Transición",
     "description": "Un círculo crece desde el centro y se abre con la nueva página.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-circle.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-circle-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-circle.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-circle-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina.tsx.txt",
     "code_filename": "PageChange.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -1020,15 +1118,18 @@
       "variant elige la transición (20 en el mismo archivo)",
       "Cambia cover y accent para los colores de la transición",
       "holdFrom y holdTo: cuánto se ve cada página"
-    ]
+    ],
+    "kind": "page_change"
   },
   {
     "slug": "cambio-de-pagina-typewriter",
-    "title": "Cambio de página: máquina de escribir",
+    "title": "Máquina de escribir",
     "category": "Transición",
     "description": "Entre una página y otra se escribe una frase letra por letra.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-typewriter.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-typewriter-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-typewriter.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-typewriter-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina.tsx.txt",
     "code_filename": "PageChange.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -1038,15 +1139,18 @@
       "variant elige la transición (20 en el mismo archivo)",
       "Cambia cover y accent para los colores de la transición",
       "holdFrom y holdTo: cuánto se ve cada página"
-    ]
+    ],
+    "kind": "page_change"
   },
   {
     "slug": "cambio-de-pagina-curtain",
-    "title": "Cambio de página: telón",
+    "title": "Telón",
     "category": "Transición",
     "description": "Un telón de color sube, cubre todo y deja ver la nueva página.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-curtain.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-curtain-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-curtain.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-curtain-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina.tsx.txt",
     "code_filename": "PageChange.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -1056,15 +1160,18 @@
       "variant elige la transición (20 en el mismo archivo)",
       "Cambia cover y accent para los colores de la transición",
       "holdFrom y holdTo: cuánto se ve cada página"
-    ]
+    ],
+    "kind": "page_change"
   },
   {
     "slug": "cambio-de-pagina-wipe",
-    "title": "Cambio de página: barrido",
+    "title": "Barrido",
     "category": "Transición",
     "description": "Un barrido de color cruza la pantalla y cambia de página.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-wipe.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-wipe-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-wipe.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-wipe-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/cambio-de-pagina.tsx.txt",
     "code_filename": "PageChange.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -1074,7 +1181,8 @@
       "variant elige la transición (20 en el mismo archivo)",
       "Cambia cover y accent para los colores de la transición",
       "holdFrom y holdTo: cuánto se ve cada página"
-    ]
+    ],
+    "kind": "page_change"
   },
   {
     "slug": "letras-con-scroll-arco",
@@ -1484,11 +1592,13 @@
   },
   {
     "slug": "transicion-linea",
-    "title": "Transición: línea",
+    "title": "Línea",
     "category": "Transición",
     "description": "Una línea gruesa cruza la pantalla con un título adentro y deja ver la nueva escena.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/transicion-linea.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/transicion-linea-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/transicion-linea.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/transicion-linea-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/transiciones-pagina.tsx.txt",
     "code_filename": "PageTransition.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -1498,15 +1608,18 @@
       "Cambia overlayColor para el color de la línea",
       "Cambia las escenas en from y to",
       "speed: velocidad de la transición"
-    ]
+    ],
+    "kind": "transition"
   },
   {
     "slug": "transicion-ventana",
-    "title": "Transición: ventana",
+    "title": "Ventana",
     "category": "Transición",
     "description": "Una franja de color cruza el centro, se abre como una ventana y deja ver la nueva escena con tu foto.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/transicion-ventana.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/transicion-ventana-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/transicion-ventana.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/transicion-ventana-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/transiciones-pagina.tsx.txt",
     "code_filename": "PageTransition.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -1515,7 +1628,8 @@
       "Cambia from (texto, color o foto) y to.image por tu foto",
       "overlayColor: color de la franja",
       "speed para la velocidad"
-    ]
+    ],
+    "kind": "transition"
   },
   {
     "slug": "barra-que-revela",
@@ -1523,7 +1637,9 @@
     "category": "Transición",
     "description": "Una línea fina cruza el centro, se abre hasta cubrir la pantalla y revela el texto nuevo línea por línea; al final se cierra y se va.",
     "preview_video_url": "https://wearemiiles.com/studio/componentes/barra-que-revela.mp4",
+    "preview_video_url_169": "https://wearemiiles.com/studio/componentes/barra-que-revela-169.mp4",
     "poster_url": "https://wearemiiles.com/studio/componentes/barra-que-revela.jpg",
+    "poster_url_169": "https://wearemiiles.com/studio/componentes/barra-que-revela-169.jpg?v=2",
     "code_url": "https://wearemiiles.com/studio/componentes/barra-que-revela.tsx.txt",
     "code_filename": "BarReveal.tsx",
     "stack": "Remotion + React, 1080×1920 a 30 fps",
@@ -1533,7 +1649,8 @@
       "barColor y revealColor: color de la barra y del texto revelado",
       "barHeight: grosor de la línea (1 px por defecto)",
       "step y hold para el ritmo; reverse: false para que no regrese"
-    ]
+    ],
+    "kind": "transition"
   },
   {
     "slug": "escena-split-rebote",

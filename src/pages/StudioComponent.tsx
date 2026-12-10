@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { ComponentLibrary } from "@/components/studio/ComponentLibrary";
 import { ComponentPreview } from "@/components/studio/ComponentPreview";
-import { componentKind } from "@/lib/studioComponentLibrary";
+import { componentKind, componentKindLabel } from "@/lib/studioComponentLibrary";
 import { usePageSeo } from "@/hooks/usePageSeo";
 import { STUDIO_COMPONENTS, buildComponentPrompt, copyText, fetchComponentCode, type VideoFormat } from "@/lib/studioComponents";
 import antigravityLogo from "@/assets/ai-logos/antigravity.png.asset.json";
@@ -112,7 +112,7 @@ export default function StudioComponentPage() {
       <aside className="studio-component-panel relative min-w-0 rounded-lg bg-card/95 lg:min-h-0 lg:overflow-hidden">
       <div ref={detailsRef} onScroll={checkDetailsMore} className="scrollbar-hide space-y-6 p-5 lg:h-full lg:overflow-y-auto xl:p-6">
         <div>
-          <span className="text-xs font-light text-muted-foreground">{label(componentKind(c))}</span>
+          <span className="text-xs font-light text-muted-foreground">{label(componentKindLabel(c))}</span>
           <h1 className="mt-3 break-words text-2xl font-normal leading-snug text-foreground">{c.title}</h1>
           <p className="mt-3 whitespace-pre-line text-sm font-light leading-6 text-muted-foreground">{c.description}</p>
         </div>

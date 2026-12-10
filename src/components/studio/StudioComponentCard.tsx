@@ -64,7 +64,7 @@ export default function StudioComponentCard({ c, playing = false }: { c: StudioC
       <div className="mt-3 flex min-h-10 items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="truncate text-base font-normal text-foreground">{c.title}</p>
-          <p className="truncate text-xs font-light text-muted-foreground">{c.category}</p>
+          <p className="truncate text-xs font-light text-muted-foreground">{c.kind ? String(i18n.t(`studioComponent.${c.kind}`)) : c.category}</p>
         </div>
         <button
           type="button"

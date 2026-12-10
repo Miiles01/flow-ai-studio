@@ -36,5 +36,7 @@
     "Peça as mudanças: textos, cores, duração.",
     "Renderize seu vídeo e publique como Reel ou TikTok."
   ],
-  "format": "Formato do vídeo"
+  "format": "Formato do vídeo",
+  "transition": "Transição",
+  "page_change": "Mudança de página"
 }

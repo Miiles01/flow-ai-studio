@@ -7,6 +7,7 @@ export type StudioComponent = {
   slug: string;
   title: string;
   category: string; // uno de COMPONENT_CATEGORIES (Carrusel, Galería, Texto, Elemento, Transición)
+  kind?: "transition" | "page_change"; // subtítulo de las transiciones: Transición o Cambio de página
   description: string;
   preview_video_url: string; // formato vertical 9:16
   preview_video_url_169?: string | null; // versión horizontal 16:9 (si existe, aparece el selector de medida)

@@ -72,8 +72,8 @@ const TIMING: Record<PageChangeVariant, { leave: number; gap: number; enter: num
   typewriter: { leave: 1.65, gap: 0.5, enter: 1.55 },
   stack: { leave: 1.4, gap: 0.2, enter: 0.6 }, "slide-over": { leave: 0, gap: 0, enter: 1.1 },
   peel: { leave: 0, gap: 0, enter: 1.2 }, slices: { leave: 0, gap: 0, enter: 0.9 + 0.32 },
-  frame: { leave: 0, gap: 0, enter: 1.35 }, carousel: { leave: 0.9, gap: 0.3, enter: 0.9 + 0.37 },
-  cube: { leave: 0.5, gap: 0.3, enter: 1.4 }, corner: { leave: 0, gap: 0, enter: 0.9 + 0.24 },
+  frame: { leave: 0, gap: 0, enter: 1.35 }, carousel: { leave: 1.3, gap: 0.15, enter: 0.55 + 1.25 },
+  cube: { leave: 0.9, gap: 0.2, enter: 1.1 + 1.2 }, corner: { leave: 0, gap: 0, enter: 0.9 + 0.24 },
   tear: { leave: 0.7, gap: 0.3, enter: 1.2 },
   dither: { leave: 1.1, gap: 0.3, enter: 1.1 }, dissolve: { leave: 1.2, gap: 0.3, enter: 1.2 },
   ink: { leave: 1.1, gap: 0.3, enter: 1.1 }, spiral: { leave: 1.4, gap: 0.3, enter: 1.2 },
@@ -92,20 +92,46 @@ const ORIGIN = { x: 540, y: 1100 }; // de dónde nacen circle, ink y spiral: el 
 const src = (s: string) => (s.startsWith("http") ? s : archivo(s));
 const rnd = (k: number) => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
+// Medidas de la página: en 16:9 el título y la foto van lado a lado y llenan el marco;
+// en vertical se queda todo como siempre (apilado, 112 px de letra y foto 660×760).
+function pageFrame(W: number, H: number) {
+  const apaisado = W > H;
+  const padX = apaisado ? Math.round(W * 0.075) : 0;
+  const imgW = apaisado ? Math.round(Math.min(W * 0.29, H * 0.56)) : 660;
+  const imgH = apaisado ? Math.round(Math.min(H * 0.64, imgW * 1.28)) : 760;
+  return { apaisado, padX, imgW, imgH, gap: apaisado ? 96 : 56 };
+}
+
 // ---------------------------------------------------------------- la página decorada
 const Page: React.FC<{ d: PageData; family: string; content?: React.CSSProperties }> = ({ d, family, content }) => {
+  const { width: W, height: H } = useVideoConfig();
+  const { apaisado, padX, imgW, imgH, gap } = pageFrame(W, H);
   const c = d.color ?? "#111111";
+  const lines = d.title.split("\n");
+  const longest = Math.max(1, ...lines.map((l) => l.length));
+  // 16:9: la letra se mide contra el hueco que deja la foto, con tope por alto
+  const fs = apaisado
+    ? Math.max(56, Math.min(Math.round(H * 0.115), Math.floor((W - 2 * padX - imgW - gap) / (longest * 0.56))))
+    : 112;
   const title = (
-    <div style={{ textAlign: "center", fontSize: 112, fontWeight: 600, lineHeight: 1.02, letterSpacing: "-0.045em" }}>
-      {d.title.split("\n").map((l, i) => <div key={i}>{l}</div>)}
+    <div style={{
+      textAlign: apaisado ? "left" : "center", fontSize: fs, fontWeight: 600, lineHeight: 1.02, letterSpacing: "-0.045em",
+      whiteSpace: apaisado ? "nowrap" : undefined,
+    }}>
+      {lines.map((l, i) => <div key={i}>{l}</div>)}
     </div>
   );
   const image = d.image && (
-    <div style={{ width: 660, height: 760, borderRadius: 24, overflow: "hidden" }}><Img src={src(d.image)} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div>
+    <div style={{ width: imgW, height: imgH, borderRadius: apaisado ? 28 : 24, overflow: "hidden", flexShrink: 0 }}>
+      <Img src={src(d.image)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+    </div>
   );
   return (
     <AbsoluteFill style={{ background: d.background ?? "#fff", fontFamily: family, color: c, overflow: "hidden" }}>
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: 56, ...content }}>
+      <AbsoluteFill style={{
+        flexDirection: apaisado ? "row" : "column", alignItems: "center", justifyContent: "center", gap,
+        padding: apaisado ? `0 ${padX}px` : undefined, ...content,
+      }}>
         {d.layout !== "b" ? <>{title}{image}</> : <>{image}{title}</>}
       </AbsoluteFill>
     </AbsoluteFill>
@@ -211,7 +237,7 @@ const VERT = `#version 300 es
 in vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}`;
 const hex = (h: string) => { const n = parseInt(h.replace("#", ""), 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; };
 
-const ShaderCover: React.FC<{ variant: PageChangeVariant; progress: number; reveal: number; time: number; cover: string; accent: string }> = ({ variant, progress, reveal, time, cover, accent }) => {
+const ShaderCover: React.FC<{ variant: PageChangeVariant; progress: number; reveal: number; time: number; cover: string; accent: string; origin: { x: number; y: number } }> = ({ variant, progress, reveal, time, cover, accent, origin }) => {
   const { width, height } = useVideoConfig();
   const ref = useRef<HTMLCanvasElement>(null);
   const glRef = useRef<{ gl: WebGL2RenderingContext; prog: WebGLProgram } | null>(null);
@@ -236,7 +262,7 @@ const ShaderCover: React.FC<{ variant: PageChangeVariant; progress: number; reve
     gl.useProgram(prog);
     const u = (n: string) => gl.getUniformLocation(prog, n);
     gl.uniform1f(u("uProgress"), progress); gl.uniform1f(u("uReveal"), reveal); gl.uniform1f(u("uTime"), time);
-    gl.uniform1f(u("uAspect"), width / height); gl.uniform2f(u("uOrigin"), ORIGIN.x / height, ORIGIN.y / height);
+    gl.uniform1f(u("uAspect"), width / height); gl.uniform2f(u("uOrigin"), origin.x / height, origin.y / height);
     gl.uniform2f(u("uRes"), canvas.width, canvas.height);
     gl.uniform3fv(u("uColor"), hex(cover)); gl.uniform3fv(u("uAccent"), hex(accent));
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 6); gl.finish();
@@ -273,6 +299,12 @@ export const PageChange: React.FC<PageChangeProps> = ({
     new FontFace("PC-Font", `url(${archivo(font)})`).load().then((f) => { document.fonts.add(f); continueRender(handle); }).catch(() => continueRender(handle));
   }, [font, handle, isFile]);
   const family = `${isFile ? "PC-Font" : font}, Helvetica, Arial, sans-serif`;
+
+  const { apaisado, padX: padPage, imgW: pageImgW } = pageFrame(W, H);
+  // 16:9: circle, ink, spiral y tear nacen en el centro de la foto de la página que cubre
+  const origin = apaisado
+    ? { x: from.layout !== "b" ? W - padPage - pageImgW / 2 : padPage + pageImgW / 2, y: H / 2 }
+    : ORIGIN;
 
   const T = TIMING[variant];
   const t = frame / fps;
@@ -322,13 +354,13 @@ export const PageChange: React.FC<PageChangeProps> = ({
       );
     }
     case "circle": {
-      const far = Math.max(Math.hypot(ORIGIN.x, ORIGIN.y), Math.hypot(W - ORIGIN.x, ORIGIN.y), Math.hypot(ORIGIN.x, H - ORIGIN.y), Math.hypot(W - ORIGIN.x, H - ORIGIN.y));
+      const far = Math.max(Math.hypot(origin.x, origin.y), Math.hypot(W - origin.x, origin.y), Math.hypot(origin.x, H - origin.y), Math.hypot(W - origin.x, H - origin.y));
       if (!entering) {
         const r = far * seg(ls, 0, 0.7, pInOut(2));
-        return <AbsoluteFill>{A()}{ls >= 0 && panel({ clipPath: `circle(${r}px at ${ORIGIN.x}px ${ORIGIN.y}px)` })}</AbsoluteFill>;
+        return <AbsoluteFill>{A()}{ls >= 0 && panel({ clipPath: `circle(${r}px at ${origin.x}px ${origin.y}px)` })}</AbsoluteFill>;
       }
       const hole = far * seg(es, 0, 0.7, pOut(2));
-      const mask = `radial-gradient(circle at ${ORIGIN.x}px ${ORIGIN.y}px, transparent ${hole}px, #000 ${hole + 1}px)`;
+      const mask = `radial-gradient(circle at ${origin.x}px ${origin.y}px, transparent ${hole}px, #000 ${hole + 1}px)`;
       return <AbsoluteFill>{B()}{panel({ WebkitMaskImage: mask, maskImage: mask })}</AbsoluteFill>;
     }
     case "typewriter": {
@@ -456,19 +488,22 @@ export const PageChange: React.FC<PageChangeProps> = ({
     case "carousel": {
       if (ls < 0) return A();
       const gap = W * 0.04, spacing = W + gap, here = 1, target = 2;
-      const zoomOut = seg(ls, 0, 0.9, E.xio);
-      const slideDur = 0.37;
-      const slide = entering ? seg(es, 0, slideDur, pInOut(0)) : 0;
-      const zoomIn = entering ? seg(es, Math.max(0, slideDur - 0.6), 0.9, E.xio) : 0;
-      const scale = lerp(1, 1 / 1.5, zoomOut) + (1 - 1 / 1.5) * zoomIn;
+      // Más lento y con más movimiento: se aleja más, desliza más largo y el carril se ladea al moverse
+      const zoomOut = seg(ls, 0, 1.3, E.xio);
+      const slideDur = 1.0;
+      const slide = entering ? seg(es, 0, slideDur, pInOut(1)) : 0;
+      const zoomIn = entering ? seg(es, 0.55, 1.25, E.xio) : 0;
+      const far = 1 / 2.1;
+      const scale = lerp(1, far, zoomOut) + (1 - far) * zoomIn;
       const camX = lerp(here, target, slide) * spacing + W / 2;
+      const tilt = Math.sin(Math.PI * slide) * -4;
       const nameCard = (label: string) => (
         <AbsoluteFill style={{ background: from.background, display: "grid", placeItems: "center", fontFamily: family, fontSize: W * 0.11, fontWeight: 600, letterSpacing: "-0.045em", color: from.color }}>{label}</AbsoluteFill>
       );
       const cards = [nameCard(labels[0]), A(), <AbsoluteFill key="b" style={{ opacity: entering ? clamp(es / 0.3) : 0 }}>{B()}</AbsoluteFill>, nameCard(labels[1])];
       return (
         <AbsoluteFill style={{ background: cover, overflow: "hidden" }}>
-          <div style={{ position: "absolute", left: 0, top: 0, width: 4 * spacing, height: H, transformOrigin: "0 0", transform: `translate(${W / 2 - scale * camX}px, ${(H / 2) * (1 - scale)}px) scale(${scale})` }}>
+          <div style={{ position: "absolute", left: 0, top: 0, width: 4 * spacing, height: H, transformOrigin: "0 0", transform: `translate(${W / 2 - scale * camX}px, ${(H / 2) * (1 - scale)}px) scale(${scale}) rotate(${tilt}deg)` }}>
             {cards.map((c, i) => <div key={i} style={{ position: "absolute", left: i * spacing, top: 0, width: W, height: H, overflow: "hidden" }}>{c}</div>)}
           </div>
         </AbsoluteFill>
@@ -476,13 +511,15 @@ export const PageChange: React.FC<PageChangeProps> = ({
     }
     case "cube": {
       if (ls < 0) return A();
-      const half = H / 2, back = H * 1.8 * (1 / 0.38 - 1);
-      let lift = seg(ls, 0, 0.5, E.xi), turn = 0;
-      if (entering) { turn = seg(es, 0, 0.5, pInOut(2)); lift = 1 - seg(es, 0.5, 0.9, E.xo); }
+      // Más lento y con más movimiento: se aleja más, el giro tarda más y el cubo se ladea al girar
+      const half = H / 2, back = H * 1.8 * (1 / 0.3 - 1);
+      let lift = seg(ls, 0, 0.9, E.xio), turn = 0;
+      if (entering) { turn = seg(es, 0, 1.1, pInOut(2)); lift = 1 - seg(es, 1.1, 1.2, E.xio); }
+      const sway = Math.sin(Math.PI * turn);
       return (
         <AbsoluteFill style={{ background: cover, overflow: "hidden" }}>
           <AbsoluteFill style={{ perspective: H * 1.8 }}>
-            <AbsoluteFill style={{ transformStyle: "preserve-3d", transform: `translateZ(${-half - back * lift}px) rotateX(${-90 * turn}deg)` }}>
+            <AbsoluteFill style={{ transformStyle: "preserve-3d", transform: `translateZ(${-half - back * lift}px) rotateY(${-22 * sway}deg) rotateZ(${4 * sway}deg) rotateX(${-90 * turn}deg)` }}>
               <AbsoluteFill style={{ transform: `translateZ(${half}px)`, backfaceVisibility: "hidden" }}>{A()}<AbsoluteFill style={{ background: cover, opacity: 0.55 * turn }} /></AbsoluteFill>
               <AbsoluteFill style={{ transform: `rotateX(90deg) translateZ(${half}px)`, backfaceVisibility: "hidden" }}>{B()}<AbsoluteFill style={{ background: cover, opacity: 0.55 * (1 - turn) }} /></AbsoluteFill>
             </AbsoluteFill>
@@ -491,7 +528,7 @@ export const PageChange: React.FC<PageChangeProps> = ({
       );
     }
     case "tear":
-      return <Tear A={A} B={B} ls={ls} es={es} W={W} H={H} />;
+      return <Tear A={A} B={B} ls={ls} es={es} W={W} H={H} origin={origin} />;
     default: {
       // shaders: dither, dissolve, ink, spiral, velvet, channel
       if (ls < 0) return A();
@@ -508,7 +545,7 @@ export const PageChange: React.FC<PageChangeProps> = ({
       return (
         <AbsoluteFill style={{ background: cover }}>
           {entering ? <AbsoluteFill style={jump(es, T.enter * 0.8, false, 7)}>{B()}</AbsoluteFill> : <AbsoluteFill style={jump(ls, T.leave, true, 3)}>{A()}</AbsoluteFill>}
-          <ShaderCover variant={variant} progress={covered && lp >= 1 ? 1 : progress} reveal={reveal} time={t} cover={cover} accent={accent} />
+          <ShaderCover variant={variant} progress={covered && lp >= 1 ? 1 : progress} reveal={reveal} time={t} cover={cover} accent={accent} origin={origin} />
         </AbsoluteFill>
       );
     }
@@ -516,10 +553,10 @@ export const PageChange: React.FC<PageChangeProps> = ({
 };
 
 // ---------------------------------------------------------------- tear: la hoja se rompe en dos
-const Tear: React.FC<{ A: (s?: React.CSSProperties) => React.ReactNode; B: (s?: React.CSSProperties) => React.ReactNode; ls: number; es: number; W: number; H: number }> = ({ A, B, ls, es, W, H }) => {
+const Tear: React.FC<{ A: (s?: React.CSSProperties) => React.ReactNode; B: (s?: React.CSSProperties) => React.ReactNode; ls: number; es: number; W: number; H: number; origin: { x: number; y: number } }> = ({ A, B, ls, es, W, H, origin }) => {
   const ROWS = 80;
   const line = useMemo(() => {
-    const x = clamp(ORIGIN.x, W * 0.25, W * 0.75);
+    const x = clamp(origin.x, W * 0.25, W * 0.75);
     const waves = [1, 2.3, 5.1].map((f, i) => ({ f, ph: rnd(i + 4) * Math.PI * 2, size: (W * 0.09) / (i + 1) / 1.6 }));
     const xs: number[] = [], rims: number[] = [];
     for (let i = 0; i <= ROWS; i++) {
@@ -528,7 +565,7 @@ const Tear: React.FC<{ A: (s?: React.CSSProperties) => React.ReactNode; B: (s?: 
       rims.push(3 + rnd(i * 5.1) * 4 + (rnd(i * 8.7) < 0.12 ? 6 + rnd(i) * 6 : 0));
     }
     return { xs, rims };
-  }, [W]);
+  }, [W, origin.x]);
   if (ls < 0) return <>{A()}</>;
   const px = (x: number, y: number) => `${x.toFixed(1)}px ${y.toFixed(1)}px`;
   const rowY = (i: number) => (i / ROWS) * H;
@@ -542,9 +579,9 @@ const Tear: React.FC<{ A: (s?: React.CSSProperties) => React.ReactNode; B: (s?: 
   const k = es >= 0 ? pInOut(2)(clamp(es / 1.2)) : 0;
   const apart = Math.max(Math.max(...line.xs) + 80, W - Math.min(...line.xs) + 80);
   const sh = es >= 0 ? clamp(es / 0.36) : 0;
-  const origin = px(line.xs[ROWS], H);
+  const pivot = px(line.xs[ROWS], H);
   const half = (side: -1 | 1) => (
-    <AbsoluteFill style={{ transformOrigin: origin, transform: `translateX(${side * apart * k}px) rotate(${side * 4 * k}deg)`, filter: `drop-shadow(0 ${18 * sh}px ${30 * sh}px rgba(0,0,0,${0.3 * sh}))` }}>
+    <AbsoluteFill style={{ transformOrigin: pivot, transform: `translateX(${side * apart * k}px) rotate(${side * 4 * k}deg)`, filter: `drop-shadow(0 ${18 * sh}px ${30 * sh}px rgba(0,0,0,${0.3 * sh}))` }}>
       <AbsoluteFill style={{ clipPath: halfPoly(side) }}>{A()}</AbsoluteFill>
       <AbsoluteFill style={{ filter: "drop-shadow(0 0 1px rgba(0,0,0,0.35))" }}><AbsoluteFill style={{ background: "#f6f3ec", clipPath: rim(side === -1 ? 1 : -1) }} /></AbsoluteFill>
     </AbsoluteFill>

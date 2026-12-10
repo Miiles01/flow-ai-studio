@@ -36,5 +36,7 @@
     "Pídele los cambios que quieras en textos, colores o duración.",
     "Renderiza tu video y súbelo como Reel o TikTok."
   ],
-  "format": "Medida del video"
+  "format": "Medida del video",
+  "transition": "Transición",
+  "page_change": "Cambio de página"
 }

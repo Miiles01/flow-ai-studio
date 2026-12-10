@@ -9,6 +9,11 @@ export function componentKind(c: StudioComponent): "scene" | "component" | "anim
   return isScene(c) ? "scene" : c.category === "Elemento" ? "component" : "animation";
 }
 
+/** Subtítulo visible: las transiciones dicen si son transición o cambio de página; el resto, su tipo. */
+export function componentKindLabel(c: StudioComponent): "scene" | "component" | "animation" | "transition" | "page_change" {
+  return c.kind ?? componentKind(c);
+}
+
 const normalize = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
 export function filterComponentLibrary(items: StudioComponent[], query: string, filter: LibraryFilter) {

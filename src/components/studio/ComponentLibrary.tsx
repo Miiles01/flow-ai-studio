@@ -4,7 +4,7 @@ import { Film, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { COMPONENT_CATEGORIES, STUDIO_COMPONENTS } from "@/lib/studioComponents";
-import { componentKind, filterComponentLibrary } from "@/lib/studioComponentLibrary";
+import { componentKind, componentKindLabel, filterComponentLibrary } from "@/lib/studioComponentLibrary";
 import { langOf } from "@/i18n";
 
 type Props = {
@@ -73,7 +73,7 @@ export function ComponentLibrary({ selectedSlug, query, filter, onQuery, onFilte
           {c.poster_url && <img src={c.poster_url} alt="" loading="lazy" className="relative h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" onError={e => { e.currentTarget.hidden = true; }} />}
         </span>
         <span className="block px-1 pt-2 text-sm font-normal leading-tight text-foreground line-clamp-2">{c.title}</span>
-        <span className="block px-1 pb-0.5 pt-0.5 text-[11px] font-light text-muted-foreground">{label(componentKind(c))}</span>
+        <span className="block px-1 pb-0.5 pt-0.5 text-[11px] font-light text-muted-foreground">{label(componentKindLabel(c))}</span>
       </button>)}</div></section>) : <div className="py-10 text-center"><p className="text-sm text-muted-foreground">{label("empty")}</p><Button variant="link" onClick={() => { onQuery(""); onFilter("all"); }}>{label("clear")}</Button></div>}
     </div>
     <div aria-hidden className={`pointer-events-none absolute inset-x-0 bottom-0 h-10 rounded-b-lg bg-gradient-to-t from-card/90 to-transparent transition-opacity duration-300 ${listMore ? "opacity-100" : "opacity-0"}`} />

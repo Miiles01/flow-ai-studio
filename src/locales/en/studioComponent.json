@@ -36,5 +36,7 @@
     "Ask for changes: texts, colors, duration.",
     "Render your video and post it as a Reel or TikTok."
   ],
-  "format": "Video size"
+  "format": "Video size",
+  "transition": "Transition",
+  "page_change": "Page change"
 }
