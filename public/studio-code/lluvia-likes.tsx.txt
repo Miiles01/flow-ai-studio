@@ -47,6 +47,10 @@ export const FallingItems: React.FC<FallingItemsProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
+  // 16:9: la letra y las piezas van más grandes (letra 120, piezas 260) y la lluvia cae por todos
+  // lados, igual que en la versión mobile. En vertical queda igual que siempre.
+  const apaisado = width > height;
+  if (apaisado) { size = 260; fontSize = 120; }
   const [handle] = useState(() => delayRender("Cargando tipografía"));
   const isFile = /\.(woff2?|otf|ttf)$/.test(font);
   useEffect(() => {
@@ -61,7 +65,17 @@ export const FallingItems: React.FC<FallingItemsProps> = ({
     const s = f / fps;
     if (fromTop) {
       const lane = (j + 0.5) / sources;
+      if (apaisado) {
+        // 16:9: las fuentes caen junto a las orillas (izquierda y derecha), alrededor de la frase
+        const x0 = sources > 1 ? 0.12 + 0.76 * (j / (sources - 1)) : 0.5;
+        return { x: width * x0 + Math.sin(s * 1.3 + j * 2.1) * width * 0.045, y: -size * 0.6 };
+      }
       return { x: width * (0.12 + 0.76 * lane) + Math.sin(s * (1.3 + j * 0.4) + j * 2.1) * width * (0.3 / sources), y: -size * 0.6 };
+    }
+    if (apaisado) {
+      // 16:9: la misma lluvia de la versión mobile — el cursor invisible barre todo el ancho, así
+      // las piezas caen por todos lados y no sólo por dos carriles a los lados de la frase
+      return { x: width / 2 + Math.sin(s * 1.7) * width * 0.36, y: height * 0.34 + Math.sin(s * 1.1 + 0.6) * height * 0.16 };
     }
     return { x: width / 2 + Math.sin(s * 1.7) * width * 0.36, y: height * 0.42 + Math.sin(s * 1.1 + 0.6) * height * 0.26 };
   };
@@ -74,9 +88,9 @@ export const FallingItems: React.FC<FallingItemsProps> = ({
     if (born > frame) break;
     const t = frame - born;
     if (t > life1 + life2) continue;
-    const j = k % Math.max(1, sources);
+    const j = fromTop ? k % Math.max(1, sources) : 0;
     const a = cursor(born, j), b = cursor(born - 2, j);
-    const dx = (a.x - b.x) * 1.5;
+    const dx = (a.x - b.x) * (apaisado ? 1.2 : 1.5);   // 16:9: mismo vaivén que en la versión mobile
     const d = drops[k % drops.length];
     const ox = (rnd(k) - 0.5) * 0.8 * size, rot0 = (rnd(k + 9) - 0.5) * 20, rot1 = (rnd(k + 17) - 0.5) * 40;
     let x: number, y: number, sc: number, rot: number;

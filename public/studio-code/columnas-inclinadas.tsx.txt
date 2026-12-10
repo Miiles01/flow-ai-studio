@@ -20,7 +20,7 @@
 // Cinco columnas de tarjetas sobre un plano inclinado; las columnas pares suben y las impares bajan, sin parar.
 // Va sobre negro: la oscuridad hace que las tarjetas resalten. Se desvanece arriba y abajo.
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, Img, staticFile } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig, Img, staticFile } from "remotion";
 
 // Archivos: si la ruta empieza con http se usa tal cual (los ejemplos viven en wearemiiles.com y funcionan sin copiar nada);
 // si es una ruta local (p. ej. "fotos/mia.jpg"), se busca en la carpeta public/ de tu proyecto.
@@ -66,8 +66,14 @@ export type TiltedColumnsProps = { items: Card[]; background?: string; shadeColo
 
 export const TiltedColumns: React.FC<TiltedColumnsProps> = ({ items, background = "#000000", shadeColor, shadeReach = 0.62, columns = 5, cardSize = 360, gap = 22, speed = 2.2 }) => {
   const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const apaisado = width > height;
+  // 16:9: el plano se abre a nueve columnas (así se construyen los laterales, que en vertical no
+  // existen) y las tarjetas crecen un poco. En vertical, cinco columnas de 360 como siempre.
+  const cols = apaisado ? 9 : columns;
+  const CS = apaisado ? 380 : cardSize;
   const rows = 9;
-  const pitch = cardSize + gap;
+  const pitch = CS + gap;
   const loop = pitch * items.length;
   const fade = "linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%)";
   return (
@@ -75,21 +81,21 @@ export const TiltedColumns: React.FC<TiltedColumnsProps> = ({ items, background 
       {/* La máscara va solo sobre las columnas; el fondo queda sólido, así el desvanecido toma el color del fondo */}
       <AbsoluteFill style={{ WebkitMaskImage: fade, maskImage: fade }}>
       <div style={{
-        position: "absolute", left: "50%", top: "50%", width: columns * pitch, height: rows * pitch,
-        marginLeft: -(columns * pitch) / 2, marginTop: -(rows * pitch) / 2,
+        position: "absolute", left: "50%", top: "50%", width: cols * pitch, height: rows * pitch,
+        marginLeft: -(cols * pitch) / 2, marginTop: -(rows * pitch) / 2,
         transform: "perspective(1800px) rotateX(40deg) rotateY(14deg) rotate(-22deg)", transformStyle: "preserve-3d",
         display: "flex", gap,
       }}>
-        {Array.from({ length: columns }, (_, c) => {
+        {Array.from({ length: cols }, (_, c) => {
           const dir = c % 2 === 0 ? -1 : 1;
           const offset = (((frame * speed * dir) % loop) + loop) % loop - loop;
           return (
-            <div key={c} style={{ position: "relative", width: cardSize, height: "100%", overflow: "visible", paddingTop: c % 2 ? pitch / 2 : 0 }}>
+            <div key={c} style={{ position: "relative", width: CS, height: "100%", overflow: "visible", paddingTop: c % 2 ? pitch / 2 : 0 }}>
               <div style={{ transform: `translateY(${offset}px)`, display: "flex", flexDirection: "column", gap }}>
                 {Array.from({ length: items.length * 3 }, (_, k) => {
                   const item = items[(k + c * 3) % items.length];
                   return (
-                    <div key={k} style={{ position: "relative", width: cardSize, height: cardSize, borderRadius: 18, overflow: "hidden", background: item.color ?? "#222" }}>
+                    <div key={k} style={{ position: "relative", width: CS, height: CS, borderRadius: 18, overflow: "hidden", background: item.color ?? "#222" }}>
                       <CardFace item={item} iconSize="44%" />
                     </div>
                   );

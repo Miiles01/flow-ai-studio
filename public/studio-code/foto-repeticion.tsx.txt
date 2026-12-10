@@ -69,7 +69,12 @@ export const RepetitionImage: React.FC<RepetitionImageProps> = (props) => {
   } = props;
   const n = Math.max(2, props.elems ?? 4);
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width: vw, height: vh } = useVideoConfig();
+  // 16:9: la pieza se mide con el alto del cuadro (las barras conservan su relación con el ancho)
+  const apaisado = vw > vh;
+  const k = apaisado ? vh / 1920 : 1;
+  const W = apaisado && shape !== "rect" ? Math.min(w, vw * 0.32) : w;
+  const H = apaisado ? h * k : h;
   const E = EASES[ease];
 
   // Tiempo de la línea de tiempo: espera, avanza (hover), espera, regresa
@@ -79,8 +84,8 @@ export const RepetitionImage: React.FC<RepetitionImageProps> = (props) => {
   const tf = f < hold ? 0 : f < hold + run ? f - hold : f < hold * 2 + run ? run : Math.max(0, run - (f - hold * 2 - run));
   const t = tf / fps;
 
-  const radius = shape === "pill" ? Math.min(w, h) / 2 : shape === "circle" ? "50%" : shape === "arch" ? `${w / 2}px ${w / 2}px 0 0` : 12;
-  const size = shape === "circle" ? { width: w, height: w } : { width: w, height: h };
+  const radius = shape === "pill" ? Math.min(W, H) / 2 : shape === "circle" ? "50%" : shape === "arch" ? `${W / 2}px ${W / 2}px 0 0` : 12;
+  const size = shape === "circle" ? { width: W, height: W } : { width: W, height: H };
   // stagger negativo del original: la copia de hasta arriba es la primera en moverse
   const progress = (i: number) => E(clamp((t - (n - 1 - i) * Math.abs(stagger)) / duration));
   const tr = (v: number) => (animate === "scaleX" ? `scaleX(${v})` : animate === "scaleY" ? `scaleY(${v})` : `scale(${v})`);

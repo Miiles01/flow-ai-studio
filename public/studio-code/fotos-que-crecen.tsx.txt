@@ -61,9 +61,16 @@ export const FlipGrow: React.FC<FlipGrowProps> = ({
     new FontFace("FG-Font", `url(${archivo(font)})`).load().then((f) => { document.fonts.add(f); continueRender(handle); }).catch(() => continueRender(handle));
   }, [font, handle, isFile]);
   const { width, height } = useVideoConfig();
+  const apaisado = width > height;
+  // 16:9: el recuadro chico también es 16:9 (en vertical sigue siendo el vertical) y las palabras
+  // de los lados van un poco más grandes; al crecer, el recuadro llena el marco igual que siempre
+  const w0 = apaisado ? 480 : startWidth;
+  const h0 = apaisado ? Math.round((480 * 9) / 16) : startHeight;
+  const fs = apaisado ? Math.round(fontSize * 1.15) : fontSize;
+  const wordGap = apaisado ? 44 : 34;
   const g = IN_OUT(clamp((frame - wait) / grow));
-  const w = startWidth + (width - startWidth) * g;
-  const h = startHeight + (height - startHeight) * g;
+  const w = w0 + (width - w0) * g;
+  const h = h0 + (height - h0) * g;
   // Qué foto se ve: cambia cada "frameEvery" cuadros y se va frenando mientras crece;
   // la última llega justo cuando el recuadro termina de crecer y ahí se queda
   const last = images.length - 1;
@@ -82,8 +89,8 @@ export const FlipGrow: React.FC<FlipGrowProps> = ({
       {[leftWord, rightWord].map((word, side) => word ? (
         <div key={side} style={{
           position: "absolute", top: height / 2, transform: "translateY(-50%)",
-          ...(side === 0 ? { right: width / 2 + w / 2 + 34 } : { left: width / 2 + w / 2 + 34 }),
-          color, fontFamily: `${isFile ? "FG-Font" : font}, Helvetica, Arial, sans-serif`, fontWeight: 600, fontSize, letterSpacing: "-0.04em", whiteSpace: "nowrap",
+          ...(side === 0 ? { right: width / 2 + w / 2 + wordGap } : { left: width / 2 + w / 2 + wordGap }),
+          color, fontFamily: `${isFile ? "FG-Font" : font}, Helvetica, Arial, sans-serif`, fontWeight: 600, fontSize: fs, letterSpacing: "-0.04em", whiteSpace: "nowrap",
         }}>{word}</div>
       ) : null)}
       <div style={{ width: w, height: h, borderRadius: 18 * (1 - g), overflow: "hidden", position: "relative" }}>

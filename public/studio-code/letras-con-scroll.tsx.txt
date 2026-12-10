@@ -70,6 +70,12 @@ export const ScrollLetters: React.FC<ScrollLettersProps> = ({
     new FontFace("SL-Font", `url(${archivo(font)})`).load().then((f) => { document.fonts.add(f); continueRender(handle); }).catch(() => continueRender(handle));
   }, [font, handle, isFile]);
   const family = `${isFile ? "SL-Font" : font}, Impact, Helvetica, Arial, sans-serif`;
+  // En 16:9 la palabra y la foto se achican un poco respecto de lo que daría el alto (zoom out);
+  // en vertical queda exactamente como siempre.
+  const apaisado = width > height;
+  const fs = apaisado ? Math.round(fontSize * height / 1920 * 0.88) : fontSize;
+  const iw = apaisado ? Math.round(imageWidth * 0.88) : imageWidth;
+  const ih = apaisado ? Math.round(imageHeight * 0.88) : imageHeight;
 
   const n = slides.length, H = height, cycle = hold + move;
   // posición del scroll (en "pantallas") y su velocidad en px por cuadro
@@ -121,11 +127,11 @@ export const ScrollLetters: React.FC<ScrollLettersProps> = ({
           return { transform: `translateY(${f * ty}px) rotate(${r}deg)`, transformOrigin: "50% 100%" };
         };
         const wordT = demo === 3 ? `scaleY(${clamp(map(distance / intensity, 0, 150, 1, 3), 1, 2.2)})` : "";
-        const size = Math.min(fontSize, Math.floor((width - 100) / (total * 0.46)));
+        const size = Math.min(fs, Math.floor((width - 100) / (total * 0.46)));
 
         return (
           <div key={base} style={{ position: "absolute", left: 0, top: y, width, height: H, display: "grid", placeItems: "center" }}>
-            <div style={{ gridArea: "1 / 1", position: "relative", width: imageWidth, height: imageHeight, borderRadius: 18, overflow: "hidden", transform: imgT, transformOrigin: imgOrigin, opacity: imgOpacity }}>
+            <div style={{ gridArea: "1 / 1", position: "relative", width: iw, height: ih, borderRadius: 18, overflow: "hidden", transform: imgT, transformOrigin: imgOrigin, opacity: imgOpacity }}>
               <Img src={s.image.startsWith("http") ? s.image : archivo(s.image)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               {/* capa oscura para que el texto blanco se lea aunque la foto sea clara */}
               {demo !== 3 && overlay > 0 && (

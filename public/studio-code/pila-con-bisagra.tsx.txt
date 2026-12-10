@@ -95,8 +95,12 @@ export const HingeStack: React.FC<HingeStackProps> = ({
 
   const n = items.length;
   const ciclo = hold + flip;
-  const top = height / 2 - cardHeight / 2 + 80;
-  const leftX = width / 2 - cardWidth / 2;
+  const apaisado = width > height;
+  // 16:9: la pila va un poquito más grande y los rótulos se suben para no salir del cuadro
+  const CW = apaisado ? 700 : cardWidth;
+  const CH = apaisado ? 890 : cardHeight;
+  const top = height / 2 - CH / 2 + (apaisado ? 20 : 80);
+  const leftX = width / 2 - CW / 2;
 
   // El mazo da vueltas: la tarjeta de enfrente cae sobre su borde de abajo, se va hacia atrás
   // y se acomoda al fondo de la pila mientras las demás avanzan un lugar. Al terminar n vueltas
@@ -113,7 +117,8 @@ export const HingeStack: React.FC<HingeStackProps> = ({
 
   return (
     <AbsoluteFill style={{ background, overflow: "hidden", fontFamily: "HS-Font, Helvetica, Arial, sans-serif", color }}>
-      <div style={{ position: "absolute", left: leftX, right: leftX, top: top - 300, display: "flex", justifyContent: "space-between", fontSize: 38, fontWeight: 500, letterSpacing: "-0.02em" }}>
+      {/* 16:9: la pila es alta y las tarjetas de atrás llegan arriba; los rótulos van a los lados, fuera de ella */}
+      <div style={{ position: apaisado ? "absolute" : "absolute", left: apaisado ? 110 : leftX, right: apaisado ? 110 : leftX, top: apaisado ? 118 : top - 300, display: "flex", justifyContent: "space-between", fontSize: apaisado ? 40 : 38, fontWeight: 500, letterSpacing: "-0.02em" }}>
         <span>{left}</span><span>{right}</span>
       </div>
       <div style={{ position: "absolute", inset: 0, perspective: 2000, perspectiveOrigin: `50% ${top - 420}px`, transformStyle: "preserve-3d" }}>
@@ -142,7 +147,7 @@ export const HingeStack: React.FC<HingeStackProps> = ({
             else if (kVisual > VISIBLES - 1) alfa = VISIBLES - kVisual;
             return (
               <div key={i} style={{
-                position: "absolute", left: leftX, top, width: cardWidth, height: cardHeight,
+                position: "absolute", left: leftX, top, width: CW, height: CH,
                 transformStyle: "preserve-3d", transformOrigin: "50% 100%",
                 transform: `translate3d(0, ${pos.y}px, ${pos.z}px) rotateX(${ang}deg)`,
               }}>

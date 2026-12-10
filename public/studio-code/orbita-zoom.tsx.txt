@@ -59,6 +59,12 @@ export const OrbitZoom: React.FC<OrbitZoomProps> = ({
   const frame = Math.max(0, raw - intro);
   const { fps, width, height } = useVideoConfig();
   const n = items.length;
+  const apaisado = width > height;
+  // 16:9: la órbita se abre en elipse (más ancha que alta) para llenar el marco y no cortar
+  // las fotos de los lados; las fotos van un poco más grandes. En vertical, círculo de siempre.
+  const RX = apaisado ? 640 : radius;
+  const RY = apaisado ? 350 : radius;
+  const CS = apaisado ? 250 : cardSize;
   // El círculo nunca se detiene: gira todo el tiempo, también con zoom
   const spin = (raw / (fps * turnSeconds)) * 360;
 
@@ -76,7 +82,7 @@ export const OrbitZoom: React.FC<OrbitZoomProps> = ({
   // La cámara se acerca a un punto FIJO del círculo (focus: 0 abajo, 1 derecha, 2 arriba, 3 izquierda);
   // las fotos siguen girando y van pasando por ahí
   const sideAngle = [90, 0, -90, 180][focus[step] % 4] * (Math.PI / 180);
-  const fx = radius * Math.cos(sideAngle), fy = radius * Math.sin(sideAngle);
+  const fx = RX * Math.cos(sideAngle), fy = RY * Math.sin(sideAngle);
   const z = 1 + (zoom - 1) * k;
 
   return (
@@ -86,11 +92,11 @@ export const OrbitZoom: React.FC<OrbitZoomProps> = ({
           // Entrada: cada foto nace pequeña al centro y sale hasta su lugar en el círculo, una tras otra
           const g = spring({ frame: raw - i * 3, fps, config: { damping: 16, stiffness: 110, mass: 0.9 } });
           const a = ((360 * i) / n + spin - 90) * (Math.PI / 180);
-          const p = { x: radius * Math.cos(a) * g, y: radius * Math.sin(a) * g };
+          const p = { x: RX * Math.cos(a) * g, y: RY * Math.sin(a) * g };
           // Todas del mismo tamaño siempre: solo cambia la cámara
           return (
             <div key={i} style={{
-              position: "absolute", left: p.x - cardSize / 2, top: p.y - cardSize / 2, width: cardSize, height: cardSize,
+              position: "absolute", left: p.x - CS / 2, top: p.y - CS / 2, width: CS, height: CS,
               transform: `rotate(${TILTS[i % TILTS.length] * g}deg) scale(${0.15 + 0.85 * g})`, opacity: Math.min(1, g * 3),
               zIndex: Math.round(50 + 40 * Math.sin(a)), overflow: "hidden", borderRadius: 14, background: item.color ?? "#EEEFF2",
             }}>
