@@ -24,12 +24,15 @@ export function ComponentPreview({ component, format = "9:16", onFormat }: { com
     if (v.paused) { try { await v.play(); } catch { setPlaying(false); } }
     else v.pause();
   }
-  return <section className="flex min-w-0 flex-col items-center justify-center gap-5 py-6 lg:h-full lg:min-h-0 lg:py-3" aria-label={label("preview")}>
+  return <section className="flex min-w-0 flex-col items-center gap-5 py-6 lg:h-full lg:min-h-0 lg:py-3" aria-label={label("preview")}>
+    {/* el video se centra en el espacio libre; la barra de abajo queda fija en su lugar con cualquier medida */}
+    <div className="flex w-full min-h-0 flex-1 items-center justify-center lg:h-0">
     <div className={`relative overflow-hidden rounded-lg bg-card ${wide ? "studio-component-video-wide aspect-video" : "studio-component-video aspect-[9/16]"}`}>
       <video key={src} ref={video} src={src} poster={poster} autoPlay muted loop playsInline preload="auto" className="h-full w-full object-contain" aria-label={component.title}
         onPlaying={() => { setPlaying(true); setLoading(false); }} onPause={() => setPlaying(false)} onCanPlay={() => setLoading(false)} onError={() => { setFailed(true); setLoading(false); }} />
       {loading && <div className="pointer-events-none absolute inset-0 flex items-center justify-center"><Loader2 className="h-6 w-6 animate-spin text-foreground" aria-label={label("loading")} /></div>}
       {failed && <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-card p-5 text-center text-foreground"><Film /><p className="text-sm">{label("videoError")}</p><Button variant="secondary" onClick={() => { setFailed(false); setLoading(true); video.current?.load(); }}><RotateCcw />{label("retry")}</Button></div>}
+    </div>
     </div>
     <div className="flex shrink-0 items-center gap-3 rounded-full bg-card px-3 py-1.5">
       <Button variant="ghost" size="icon" onClick={toggle} disabled={failed} aria-label={label(playing ? "pause" : "play")} title={label(playing ? "pause" : "play")} className="h-8 w-8 rounded-full focus-visible:ring-2 focus-visible:ring-ring">{playing ? <Pause /> : <Play />}</Button>
