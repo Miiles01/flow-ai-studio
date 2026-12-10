@@ -93,11 +93,13 @@ export default function AvatarCropDialog({ open, onOpenChange, onConfirm }: Prop
                 style={{ width: VIEW, height: VIEW, boxShadow: "0 0 0 9999px rgba(0,0,0,0.45)" }} />
             </div>
             <div className="flex items-center gap-3">
-              <ZoomOut className="h-4 w-4 text-muted-foreground" />
+              <button type="button" aria-label="Alejar" onClick={() => setZoomClamped(zoom - 0.25)} disabled={zoom <= 1}
+                className="rounded-full p-2 text-foreground transition-colors hover:bg-miiles-gray-50 disabled:opacity-30 dark:hover:bg-white/10"><ZoomOut className="h-4 w-4" /></button>
               <Slider aria-label="Zoom" min={1} max={4} step={0.01} value={[zoom]} onValueChange={([z]) => setZoomClamped(z)} />
-              <ZoomIn className="h-4 w-4 text-muted-foreground" />
+              <button type="button" aria-label="Acercar" onClick={() => setZoomClamped(zoom + 0.25)} disabled={zoom >= 4}
+                className="rounded-full p-2 text-foreground transition-colors hover:bg-miiles-gray-50 disabled:opacity-30 dark:hover:bg-white/10"><ZoomIn className="h-4 w-4" /></button>
             </div>
-            <p className="text-center text-xs font-light text-muted-foreground">Arrastra para acomodarla y usa el zoom para ajustarla</p>
+            <p className="text-center text-xs font-light text-muted-foreground">Arrastra para acomodarla · Zoom {Math.round(zoom * 100)}% de 400%</p>
           </div>
         )}
 
