@@ -120,6 +120,13 @@
       "when": 1796324238574,
       "tag": "0016_create_issue_reports",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796920256790,
+      "tag": "0017_profiles_contact_email",
+      "breakpoints": true
     }
   ]
 }
