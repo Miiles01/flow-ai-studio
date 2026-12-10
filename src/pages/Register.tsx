@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
-import { Mail, Lock, User, Loader2, Eye, EyeOff } from "lucide-react";
+import { Mail, Lock, Loader2, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import logotipoSvg from "@/assets/miiles/logotipo.svg";
@@ -14,7 +14,6 @@ const Register = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [displayName, setDisplayName] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -27,7 +26,6 @@ const Register = () => {
       email,
       password,
       options: {
-        data: { full_name: displayName },
         emailRedirectTo: new URL(next, window.location.origin).href,
       },
     });
@@ -66,17 +64,6 @@ const Register = () => {
       </div>
 
       <form onSubmit={handleRegister} className="space-y-5">
-        <div className="relative">
-          <User size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-miiles-gray-400" />
-          <Input
-            type="text"
-            placeholder="Tu nombre"
-            value={displayName}
-            onChange={(e) => setDisplayName(e.target.value)}
-            className="pl-12 h-14 bg-transparent border-border rounded-full dark:text-white dark:border-white/20 dark:bg-white/[0.04] dark:placeholder:text-white/40"
-            required
-          />
-        </div>
         <div className="relative">
           <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-miiles-gray-400" />
           <Input

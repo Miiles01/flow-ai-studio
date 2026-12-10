@@ -81,7 +81,7 @@ const UI = {
   close: { es: "Cerrar", en: "Close", pt: "Fechar", fr: "Fermer" },
 };
 
-const STORAGE_PREFIX = "miiles_tutorial_seen";
+export const STORAGE_PREFIX = "miiles_tutorial_seen";
 
 type Props = {
   userId?: string | null;
