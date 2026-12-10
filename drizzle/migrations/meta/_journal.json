@@ -127,6 +127,13 @@
       "when": 1796920256790,
       "tag": "0017_profiles_contact_email",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796921783128,
+      "tag": "0018_announcements",
+      "breakpoints": true
     }
   ]
 }
