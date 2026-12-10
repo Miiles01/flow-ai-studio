@@ -90,6 +90,8 @@ export const TiltWheel: React.FC<TiltWheelProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { width, height, durationInFrames } = useVideoConfig();
+  // En 16:9 el aro se agranda para verse en toda la pantalla; en vertical queda igual.
+  const grande = width > height ? 1.9 : 1;
   const n = items.length;
 
   // fases: quieta y cerca → se aleja girando → gira → se acerca otra vez (bucle)
@@ -103,8 +105,10 @@ export const TiltWheel: React.FC<TiltWheelProps> = ({
   const g = frame < hold ? 0 : GIRO(Math.min(1, (frame - hold) / (durationInFrames - hold)));
   const giro = 2 * Math.PI * turns * g;
 
-  // de lejos el anillo se ve completo y más chico, sin cortar tarjetas
-  const camara = interpolate(alejar, [0, 1], [zoomIn, lejos]);
+  // de lejos el anillo se ve completo y más chico, sin cortar tarjetas.
+  // En 16:9 se aleja un poco más cuando gira completa (el acercamiento queda igual).
+  const lejosG = width > height ? 0.8 : 1;
+  const camara = interpolate(alejar, [0, 1], [zoomIn * grande, lejos * grande * lejosG]);
 
   // el aro se voltea de repente: la inclinación se invierte (se ve desde abajo) mientras sube,
   // luego se voltea de nuevo y baja, y vuelve al centro al acercarse
