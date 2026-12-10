@@ -52,7 +52,7 @@ export function ComponentLibrary({ selectedSlug, query, filter, onQuery, onFilte
     setActive(id);
   };
   return <div className="flex h-full min-h-0 flex-col text-foreground">
-    <div className="shrink-0 space-y-4 px-4 pb-4 pt-5">
+    <div className="shrink-0 space-y-4 border-b border-solid border-foreground/10 px-4 pb-4 pt-5">
       <div className="flex items-baseline gap-2.5"><h2 className="text-3xl font-normal leading-none text-foreground" style={{ fontFamily: "'WelthCatritz', serif" }}>{label("library")}</h2></div>
       <div className="relative">
         <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
