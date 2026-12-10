@@ -60,7 +60,8 @@ export function ComponentLibrary({ selectedSlug, query, filter, onQuery, onFilte
         {allSections.map(cat => { const has = sections.some(x => x.id === cat.id); return <Button key={cat.id} data-pill={cat.id} size="sm" variant="ghost" disabled={!has} aria-pressed={active === cat.id} onClick={() => jump(cat.id)} className={`h-8 shrink-0 rounded-full border px-3.5 text-xs hover:translate-y-0 ${active === cat.id ? "border-foreground bg-transparent text-foreground hover:bg-transparent" : "border-border bg-transparent text-muted-foreground hover:text-foreground"}`}>{cat[langOf(i18n.language)]}</Button>; })}
       </div>
     </div>
-    <div ref={list} onScroll={onScroll} className="scrollbar-hide relative min-h-0 flex-1 overflow-y-auto px-2 pb-3">
+    <div className="relative min-h-0 flex-1">
+    <div ref={list} onScroll={onScroll} className="scrollbar-hide relative h-full overflow-y-auto px-2 pb-6">
       {items.length ? sections.map(sec => <section key={sec.id} data-section={sec.id} className="pb-5">
       <h3 className="px-2 pb-3 pt-1 text-xs font-normal text-muted-foreground">{sec.name}</h3>
       <div className="grid grid-cols-2 gap-2.5 px-1">{sec.items.map(c => <button key={c.slug} type="button" onClick={() => onSelect(c.slug)} aria-current={selectedSlug === c.slug ? "true" : undefined} className={`group rounded-[18px] border p-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${selectedSlug === c.slug ? "border-foreground/70 bg-muted" : "border-border hover:bg-muted/60"}`}>
@@ -71,6 +72,8 @@ export function ComponentLibrary({ selectedSlug, query, filter, onQuery, onFilte
         <span className="block px-1 pt-2 text-sm font-normal leading-tight text-foreground line-clamp-2">{c.title}</span>
         <span className="block px-1 pb-0.5 pt-0.5 text-[11px] font-light text-muted-foreground">{label(componentKind(c))}</span>
       </button>)}</div></section>) : <div className="py-10 text-center"><p className="text-sm text-muted-foreground">{label("empty")}</p><Button variant="link" onClick={() => { onQuery(""); onFilter("all"); }}>{label("clear")}</Button></div>}
+    </div>
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-10 rounded-b-lg bg-gradient-to-t from-card/90 to-transparent" />
     </div>
   </div>;
 }

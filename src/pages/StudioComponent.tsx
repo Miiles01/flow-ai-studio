@@ -139,6 +139,7 @@ export default function StudioComponentPage() {
             {c.customize.map((s, i) => <li key={i} className="flex gap-3"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-foreground/40" /><span>{s}</span></li>)}
           </ul>
         </section>}
+        <div aria-hidden className="pointer-events-none sticky bottom-0 -mx-5 -mb-5 hidden h-10 bg-gradient-to-t from-card/90 to-transparent lg:block xl:-mx-6 xl:-mb-6" style={{ marginTop: "-2.5rem" }} />
       </aside>
     </main>
     <Sheet open={libraryOpen} onOpenChange={setLibraryOpen}>
