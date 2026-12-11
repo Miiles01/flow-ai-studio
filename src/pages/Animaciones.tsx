@@ -24,15 +24,16 @@ const SITE = "https://miiles.app";
 const SOPORTADOS = ["es", "en"];
 // Se muestran como máximo 2 filas de 4; el resto se nombra en texto y se invita a la biblioteca completa
 const VISIBLES = 8;
+const TOTAL = GRUPOS.reduce((n, g) => n + g.items.length, 0);
 const RUTA: Record<Idioma, string> = { es: "animaciones", en: "animations" };
 const T = {
   es: {
     index: { h1: "Animaciones con código para Reels, TikTok y YouTube", metaTitle: "Animaciones con código para Reels, TikTok y YouTube | Miiles", metaDescription: "Biblioteca de animaciones en Remotion y React: carruseles, galerías, textos animados, transiciones y motion UI. Ve la vista previa y copia el código.", intro: "Componentes de Remotion y React con su vista previa. Elige una categoría, mira cómo se mueve cada animación y copia el código con tus fotos y textos." },
-    n: "animaciones", cta: "Ver la biblioteca completa", ctaNote: "Busca la que viste y descubre más animaciones.", rest: "También en esta categoría", play: "Reproducir", use: "Usar este componente", both: "Vertical 9:16 y horizontal 16:9", one: "Vertical 9:16", back: "Animaciones", more: "Más animaciones", moreAria: "Más categorías",
+    n: "animaciones", cta: "Ver la biblioteca completa", ctaTitle: (n: number) => `Esta es solo una parte: hay ${n} animaciones en la biblioteca`, ctaNote: "Busca la que viste y descubre más. Cada una trae vista previa y código listo para copiar.", ctaPoints: ["Vista previa de cada animación", "Código de Remotion y React", "Vertical y horizontal"], rest: "También en esta categoría", play: "Reproducir", use: "Usar este componente", both: "Vertical 9:16 y horizontal 16:9", one: "Vertical 9:16", back: "Animaciones", more: "Más animaciones", moreAria: "Más categorías",
   },
   en: {
     index: { ...INDICE_EN },
-    n: "animations", cta: "See the full library", ctaNote: "Find the one you saw and discover more animations.", rest: "Also in this category", play: "Play", use: "Use this component", both: "Vertical 9:16 and horizontal 16:9", one: "Vertical 9:16", back: "Animations", more: "More animations", moreAria: "More categories",
+    n: "animations", cta: "See the full library", ctaTitle: (n: number) => `This is only a part: there are ${n} animations in the library`, ctaNote: "Find the one you saw and discover more. Each one comes with a preview and code ready to copy.", ctaPoints: ["Preview of every animation", "Remotion and React code", "Vertical and horizontal"], rest: "Also in this category", play: "Play", use: "Use this component", both: "Vertical 9:16 and horizontal 16:9", one: "Vertical 9:16", back: "Animations", more: "More animations", moreAria: "More categories",
   },
 };
 const txt = (g: Grupo, l: Idioma): Texto => (l === "en" ? g.en : g);
@@ -160,10 +161,16 @@ export function AnimacionesGrupo() {
           </ul>
         </div>
       )}
-      <div className="mt-10 flex flex-col items-start gap-2 rounded-2xl border border-miiles-gray-200 p-6">
-        <Link to="/studio" className="inline-flex items-center gap-2 rounded-full bg-black px-5 py-2.5 text-sm text-white hover:opacity-80 transition-opacity">{T[l].cta} <ArrowUpRight className="h-4 w-4" /></Link>
-        <p className="text-sm font-light text-miiles-gray-400">{T[l].ctaNote}</p>
-      </div>
+      <section className="mt-14 rounded-3xl border border-miiles-gray-200 bg-miiles-gray-50 px-6 py-10 text-center md:px-12 md:py-14">
+        <h2 className="mx-auto max-w-2xl text-2xl font-normal leading-tight md:text-4xl">{T[l].ctaTitle(TOTAL)}</h2>
+        <p className="mx-auto mt-4 max-w-xl text-base font-light text-miiles-gray-400 md:text-lg">{T[l].ctaNote}</p>
+        <Link to="/studio" className="mt-8 inline-flex items-center gap-3 rounded-full bg-black px-8 py-4 text-base text-white transition-opacity hover:opacity-80 md:text-lg">
+          {T[l].cta} <ArrowUpRight className="h-5 w-5" />
+        </Link>
+        <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm font-light text-miiles-gray-400">
+          {T[l].ctaPoints.map((p) => <li key={p}>{p}</li>)}
+        </ul>
+      </section>
       <nav aria-label={T[l].moreAria} className="mt-16 border-t border-miiles-gray-200 pt-6">
         <h2 className="text-base font-normal">{T[l].more}</h2>
         <ul className="mt-3 flex flex-wrap gap-2">
