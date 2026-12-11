@@ -29,11 +29,11 @@ const RUTA: Record<Idioma, string> = { es: "animaciones", en: "animations" };
 const T = {
   es: {
     index: { h1: "Animaciones con código para Reels, TikTok y YouTube", metaTitle: "Animaciones con código para Reels, TikTok y YouTube | Miiles", metaDescription: "Biblioteca de animaciones en Remotion y React: carruseles, galerías, textos animados, transiciones y motion UI. Ve la vista previa y copia el código.", intro: "Componentes de Remotion y React con su vista previa. Elige una categoría, mira cómo se mueve cada animación y copia el código con tus fotos y textos." },
-    n: "animaciones", cta: "Ver la biblioteca completa", ctaTitle: (n: number) => `Esta es solo una parte: hay ${n} animaciones en la biblioteca`, ctaNote: "Busca la que viste y descubre más. Cada una trae vista previa y código listo para copiar.", ctaPoints: ["Vista previa de cada animación", "Código de Remotion y React", "Vertical y horizontal"], rest: "También en esta categoría", play: "Reproducir", use: "Usar este componente", both: "Vertical 9:16 y horizontal 16:9", one: "Vertical 9:16", back: "Animaciones", more: "Más animaciones", moreAria: "Más categorías",
+    n: "animaciones", cta: "Explorar la biblioteca", ctaTitle: () => "Explora la biblioteca completa de animaciones", ctaNote: (n: number) => `Accede a las ${n} animaciones, cada una con vista previa en video y código listo para integrar en tus proyectos.`, ctaPoints: ["Vista previa en video", "Código en Remotion y React", "Formatos vertical y horizontal"], rest: "También en esta categoría", play: "Reproducir", use: "Usar este componente", both: "Vertical 9:16 y horizontal 16:9", one: "Vertical 9:16", back: "Animaciones", more: "Más animaciones", moreAria: "Más categorías",
   },
   en: {
     index: { ...INDICE_EN },
-    n: "animations", cta: "See the full library", ctaTitle: (n: number) => `This is only a part: there are ${n} animations in the library`, ctaNote: "Find the one you saw and discover more. Each one comes with a preview and code ready to copy.", ctaPoints: ["Preview of every animation", "Remotion and React code", "Vertical and horizontal"], rest: "Also in this category", play: "Play", use: "Use this component", both: "Vertical 9:16 and horizontal 16:9", one: "Vertical 9:16", back: "Animations", more: "More animations", moreAria: "More categories",
+    n: "animations", cta: "Explore the library", ctaTitle: () => "Explore the complete animation library", ctaNote: (n: number) => `Access all ${n} animations, each with a video preview and code ready to integrate into your projects.`, ctaPoints: ["Video preview", "Remotion and React code", "Vertical and horizontal formats"], rest: "Also in this category", play: "Play", use: "Use this component", both: "Vertical 9:16 and horizontal 16:9", one: "Vertical 9:16", back: "Animations", more: "More animations", moreAria: "More categories",
   },
 };
 const txt = (g: Grupo, l: Idioma): Texto => (l === "en" ? g.en : g);
@@ -162,8 +162,8 @@ export function AnimacionesGrupo() {
         </div>
       )}
       <section className="mt-14 rounded-3xl border border-miiles-gray-200 bg-miiles-gray-50 px-6 py-10 text-center md:px-12 md:py-14">
-        <h2 className="mx-auto max-w-2xl text-2xl font-normal leading-tight md:text-4xl">{T[l].ctaTitle(TOTAL)}</h2>
-        <p className="mx-auto mt-4 max-w-xl text-base font-light text-miiles-gray-400 md:text-lg">{T[l].ctaNote}</p>
+        <h2 className="mx-auto max-w-2xl text-2xl font-normal leading-tight md:text-4xl">{T[l].ctaTitle()}</h2>
+        <p className="mx-auto mt-4 max-w-xl text-base font-light text-miiles-gray-400 md:text-lg">{T[l].ctaNote(TOTAL)}</p>
         <Link to="/studio" className="mt-8 inline-flex items-center gap-3 rounded-full bg-black px-8 py-4 text-base text-white transition-opacity hover:opacity-80 md:text-lg">
           {T[l].cta} <ArrowUpRight className="h-5 w-5" />
         </Link>
