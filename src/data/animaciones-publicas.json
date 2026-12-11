@@ -1,0 +1,815 @@
+[
+ {
+  "slug": "carruseles-animados",
+  "h1": "Carruseles animados para reels",
+  "metaTitle": "Carruseles animados para Reels y TikTok | Miiles",
+  "metaDescription": "Carruseles animados en 3D para Reels y TikTok: círculo, espiral, abanico, rueda y cover flow. Componentes con código listo para tus fotos.",
+  "intro": "Carruseles animados para mostrar casos, productos y portafolio en video vertical. Cada uno es un componente de Remotion y React: cambias tus fotos, textos y colores y lo exportas.",
+  "items": [
+   {
+    "s": "carrusel-circular",
+    "t": "Carrusel circular animado",
+    "d": "Tarjetas sobre un arco que giran una por una: se detiene en cada una y pasa a la siguiente. Alterna fotos con tarjetas de color con un ícono.",
+    "p": "https://wearemiiles.com/studio/componentes/carrusel-circular.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/carrusel-circular.mp4",
+    "h": 1
+   },
+   {
+    "s": "espiral-3d",
+    "t": "Carrusel en espiral 3D",
+    "d": "Las tarjetas suben en una espiral 3D y en cada paso una queda al frente y al centro. Las de atrás se ven más tenues.",
+    "p": "https://wearemiiles.com/studio/componentes/espiral-3d.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/espiral-3d.mp4",
+    "h": 1
+   },
+   {
+    "s": "abanico",
+    "t": "Carrusel en abanico animado",
+    "d": "La tarjeta activa queda al centro y las demás se abren en abanico hacia abajo y a los lados, apagándose al alejarse.",
+    "p": "https://wearemiiles.com/studio/componentes/abanico.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/abanico.mp4",
+    "h": 1
+   },
+   {
+    "s": "rueda-vertical",
+    "t": "Rueda de fotos vertical animada",
+    "d": "Una rueda de tarjetas que gira de arriba a abajo con una tarjeta enfocada al centro; se desvanece arriba y abajo.",
+    "p": "https://wearemiiles.com/studio/componentes/rueda-vertical.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/rueda-vertical.mp4",
+    "h": 1
+   },
+   {
+    "s": "rueda-horizontal",
+    "t": "Rueda de fotos horizontal animada",
+    "d": "La misma rueda girando de lado a lado en formato Reel, con la tarjeta del centro enfocada y sin desvanecido en los costados.",
+    "p": "https://wearemiiles.com/studio/componentes/rueda-horizontal.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/rueda-horizontal.mp4",
+    "h": 1
+   },
+   {
+    "s": "pila-3d",
+    "t": "Pila de tarjetas 3D animada",
+    "d": "Tarjetas apiladas hacia el fondo: la de enfrente se queda un momento, baja y sale, y la pila avanza.",
+    "p": "https://wearemiiles.com/studio/componentes/pila-3d.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/pila-3d.mp4",
+    "h": 1
+   },
+   {
+    "s": "anillo-interior",
+    "t": "Cilindro de fotos giratorio 3D",
+    "d": "Las tarjetas forman un cilindro con la cámara adentro y giran de arriba a abajo sin parar; la del centro se ve grande.",
+    "p": "https://wearemiiles.com/studio/componentes/anillo-interior.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/anillo-interior.mp4",
+    "h": 1
+   },
+   {
+    "s": "rueda-inclinada",
+    "t": "Rueda de fotos inclinada",
+    "d": "Empieza con una sola foto en grande; la cámara se aleja y las fotos giran en un aro inclinado que se ve como óvalo, se voltea con calma y regresa a la primera foto.",
+    "p": "https://wearemiiles.com/studio/componentes/rueda-inclinada.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/rueda-inclinada.mp4",
+    "h": 1
+   },
+   {
+    "s": "cover-flow",
+    "t": "Efecto Cover Flow animado",
+    "d": "La tarjeta del centro va de frente y las de los lados giran en 3D hacia el centro; avanza una tarjeta con un spring suave, en bucle.",
+    "p": "https://wearemiiles.com/studio/componentes/cover-flow.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cover-flow.mp4",
+    "h": 1
+   },
+   {
+    "s": "columna-de-casos",
+    "t": "Columna de casos de éxito animada",
+    "d": "Una columna de fotos que sube: la que pasa por el centro crece y queda encima de las demás, con una pausa en cada foto y en bucle.",
+    "p": "https://wearemiiles.com/studio/componentes/columna-de-casos.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/columna-de-casos.mp4",
+    "h": 1
+   }
+  ]
+ },
+ {
+  "slug": "galerias-de-fotos-animadas",
+  "h1": "Galerías de fotos animadas",
+  "metaTitle": "Galerías de fotos animadas para portafolio y video | Miiles",
+  "metaDescription": "Galerías de fotos animadas para portafolios y videos de resultados: cuadrículas, columnas inclinadas, órbitas y lluvia de fotos. Con código listo.",
+  "intro": "Galerías animadas para portafolios, antes y después y catálogos. Cada una es un componente de Remotion y React con código listo para personalizar.",
+  "items": [
+   {
+    "s": "columnas-inclinadas",
+    "t": "Columnas de fotos inclinadas animadas",
+    "d": "Columnas de tarjetas sobre un plano inclinado que suben y bajan sin parar, sobre negro con una sombra que cubre la parte de arriba.",
+    "p": "https://wearemiiles.com/studio/componentes/columnas-inclinadas.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/columnas-inclinadas.mp4",
+    "h": 1
+   },
+   {
+    "s": "orbita-con-zoom",
+    "t": "Fotos en órbita con zoom",
+    "d": "Las fotos salen del centro y forman un círculo que gira sin parar; la cámara se acerca a un lado del círculo y regresa.",
+    "p": "https://wearemiiles.com/studio/componentes/orbita-con-zoom.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/orbita-con-zoom.mp4",
+    "h": 1
+   },
+   {
+    "s": "fotos-que-crecen",
+    "t": "Foto que crece hasta pantalla completa",
+    "d": "Un cuadro pequeño cambia de foto rápido entre dos palabras y crece hasta llenar la pantalla.",
+    "p": "https://wearemiiles.com/studio/componentes/fotos-que-crecen.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/fotos-que-crecen.mp4",
+    "h": 1
+   },
+   {
+    "s": "galeria-con-profundidad",
+    "t": "Galería de fotos infinita con profundidad",
+    "d": "Pocas fotos, alternadas a los lados, que suben sin parar en un bucle perfecto.",
+    "p": "https://wearemiiles.com/studio/componentes/galeria-con-profundidad.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/galeria-con-profundidad.mp4",
+    "h": 1
+   },
+   {
+    "s": "cuadricula-que-se-abre",
+    "t": "Cuadrícula de fotos animada con zoom",
+    "d": "Las columnas de fotos entran desde arriba y desde abajo; la cuadrícula hace zoom, se abre por el centro y aparece tu frase línea por línea.",
+    "p": "https://wearemiiles.com/studio/componentes/cuadricula-que-se-abre.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cuadricula-que-se-abre.mp4",
+    "h": 1
+   },
+   {
+    "s": "cuadricula-que-se-reacomoda",
+    "t": "Cuadrícula de fotos que se reacomoda",
+    "d": "Empieza con una foto, aparecen más y la cuadrícula pasa a 2 y 3 columnas; cada foto viaja a su lugar.",
+    "p": "https://wearemiiles.com/studio/componentes/cuadricula-que-se-reacomoda.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cuadricula-que-se-reacomoda.mp4",
+    "h": 1
+   },
+   {
+    "s": "cuadricula-de-columnas",
+    "t": "Cuadrícula de fotos de filas a columnas",
+    "d": "Todas las fotos a la vista: la cuadrícula pasa de 3 filas a 3 columnas y regresa, y cada foto viaja a su nuevo lugar.",
+    "p": "https://wearemiiles.com/studio/componentes/cuadricula-de-columnas.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cuadricula-de-columnas.mp4",
+    "h": 1
+   },
+   {
+    "s": "lluvia-de-likes",
+    "t": "Lluvia de likes y fotos animada",
+    "d": "Una frase al centro mientras caen y rebotan fotos, íconos y burbujas de likes.",
+    "p": "https://wearemiiles.com/studio/componentes/lluvia-de-likes.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/lluvia-de-likes.mp4",
+    "h": 1
+   },
+   {
+    "s": "lluvia-desde-arriba",
+    "t": "Lluvia de fotos e íconos animada",
+    "d": "Fotos, íconos y likes caen desde arriba por dos fuentes que se mueven de lado a lado.",
+    "p": "https://wearemiiles.com/studio/componentes/lluvia-desde-arriba.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/lluvia-desde-arriba.mp4",
+    "h": 1
+   },
+   {
+    "s": "foto-repeticion-capsula",
+    "t": "Foto con efecto eco en cápsula",
+    "d": "Una foto en forma de cápsula: copias de la misma foto se encogen como ecos mientras la de adentro hace zoom.",
+    "p": "https://wearemiiles.com/studio/componentes/foto-repeticion-capsula.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/foto-repeticion-capsula.mp4",
+    "h": 1
+   },
+   {
+    "s": "foto-repeticion-arco",
+    "t": "Foto con efecto eco en arco",
+    "d": "Una foto en forma de arco con copias que se encogen hacia abajo.",
+    "p": "https://wearemiiles.com/studio/componentes/foto-repeticion-arco.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/foto-repeticion-arco.mp4",
+    "h": 1
+   },
+   {
+    "s": "letras-con-scroll-arco",
+    "t": "Texto sobre foto con scroll: letras en arco 3D",
+    "d": "Fotos con una palabra encima que suben como scroll; las letras se doblan en arco y la foto gira en 3D al entrar y salir.",
+    "p": "https://wearemiiles.com/studio/componentes/letras-con-scroll-arco.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/letras-con-scroll-arco.mp4",
+    "h": 1
+   },
+   {
+    "s": "letras-con-scroll-onda",
+    "t": "Texto sobre foto con scroll: letras en onda",
+    "d": "Fotos con una palabra encima que suben como scroll; las letras de en medio se estiran como una onda.",
+    "p": "https://wearemiiles.com/studio/componentes/letras-con-scroll-onda.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/letras-con-scroll-onda.mp4",
+    "h": 1
+   },
+   {
+    "s": "letras-con-scroll-giro",
+    "t": "Texto sobre foto con scroll: letras que giran",
+    "d": "Fotos con una palabra encima que suben como scroll; las letras giran y se encogen y la foto se inclina.",
+    "p": "https://wearemiiles.com/studio/componentes/letras-con-scroll-giro.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/letras-con-scroll-giro.mp4",
+    "h": 1
+   },
+   {
+    "s": "letras-con-scroll-estirar",
+    "t": "Texto sobre foto con scroll: letras estiradas",
+    "d": "Fotos con una palabra encima que suben como scroll; la palabra se estira a lo alto y cada letra va a su velocidad.",
+    "p": "https://wearemiiles.com/studio/componentes/letras-con-scroll-estirar.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/letras-con-scroll-estirar.mp4",
+    "h": 1
+   },
+   {
+    "s": "foto-repeticion-franjas",
+    "t": "Foto con efecto eco en franjas",
+    "d": "Una foto rectangular con copias que se encogen hacia un lado como franjas mientras la de adentro hace zoom.",
+    "p": "https://wearemiiles.com/studio/componentes/foto-repeticion-franjas.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/foto-repeticion-franjas.mp4",
+    "h": 1
+   },
+   {
+    "s": "columna-de-imagenes",
+    "t": "Reloj de arena de fotos animado",
+    "d": "Seis fotos en 16:9 salen del centro por pares y crecen hasta formar un reloj de arena; en medio aparece el logo con dos palabras, todo con un zoom lento, y al final una foto completa empuja la columna.",
+    "p": "https://wearemiiles.com/studio/componentes/columna-de-imagenes.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/columna-de-imagenes.mp4",
+    "h": 1
+   }
+  ]
+ },
+ {
+  "slug": "portadas-animadas",
+  "h1": "Portadas animadas",
+  "metaTitle": "Portadas animadas: pilas y filas de tarjetas para video | Miiles",
+  "metaDescription": "Portadas animadas en pilas, abanicos y filas que avanzan en bucle. Para libros, cursos, álbumes y casos de éxito en Reels y TikTok.",
+  "intro": "Pilas, abanicos y filas de portadas animadas para mostrar libros, cursos, álbumes o casos de éxito. Componentes de Remotion y React con código listo.",
+  "items": [
+   {
+    "s": "pila-con-bisagra",
+    "t": "Pila de tarjetas con bisagra animada",
+    "d": "Una pila de tarjetas sobre el mismo piso: la de enfrente cae sobre su borde de abajo, muestra su cara de atrás y se desliza al fondo mientras las demás avanzan.",
+    "p": "https://wearemiiles.com/studio/componentes/pila-con-bisagra.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/pila-con-bisagra.mp4",
+    "h": 1
+   },
+   {
+    "s": "pila-que-cae",
+    "t": "Pila de portadas que cae",
+    "d": "Una pila de portadas en escalera: la de enfrente cae girando y las demás suben un lugar, en bucle.",
+    "p": "https://wearemiiles.com/studio/componentes/pila-que-cae.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/pila-que-cae.mp4",
+    "h": 1
+   },
+   {
+    "s": "pila-que-se-eleva",
+    "t": "Pila de portadas que se eleva",
+    "d": "La pila baja como escalera; la portada de enfrente sube con un leve zoom y se va, y las demás avanzan.",
+    "p": "https://wearemiiles.com/studio/componentes/pila-que-se-eleva.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/pila-que-se-eleva.mp4",
+    "h": 1
+   },
+   {
+    "s": "pila-compacta",
+    "t": "Pila compacta de portadas animada",
+    "d": "Escalera corta de portadas; la de enfrente sube con un leve zoom y la pila avanza un lugar.",
+    "p": "https://wearemiiles.com/studio/componentes/pila-compacta.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/pila-compacta.mp4",
+    "h": 1
+   },
+   {
+    "s": "abanico-que-cae",
+    "t": "Abanico de portadas que cae",
+    "d": "Escalera amplia de portadas ladeadas en abanico: la de enfrente cae girando y cada tarjeta se endereza al llegar al frente.",
+    "p": "https://wearemiiles.com/studio/componentes/abanico-que-cae.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/abanico-que-cae.mp4",
+    "h": 1
+   },
+   {
+    "s": "pila-con-barrido",
+    "t": "Pila de portadas con barrido rápido",
+    "d": "Ritmo rápido: la portada de enfrente sale de lado casi sin pausa y la pila avanza.",
+    "p": "https://wearemiiles.com/studio/componentes/pila-con-barrido.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/pila-con-barrido.mp4",
+    "h": 1
+   },
+   {
+    "s": "pila-en-diagonal",
+    "t": "Pila de portadas en diagonal",
+    "d": "Escalera en diagonal: la portada de enfrente sale hacia abajo a la derecha y las demás avanzan.",
+    "p": "https://wearemiiles.com/studio/componentes/pila-en-diagonal.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/pila-en-diagonal.mp4",
+    "h": 1
+   },
+   {
+    "s": "fila-de-portadas",
+    "t": "Fila de portadas animada",
+    "d": "Fila horizontal: la portada de enfrente se desliza a la izquierda y la fila avanza un lugar.",
+    "p": "https://wearemiiles.com/studio/componentes/fila-de-portadas.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/fila-de-portadas.mp4",
+    "h": 1
+   }
+  ]
+ },
+ {
+  "slug": "textos-animados",
+  "h1": "Textos animados para reels",
+  "metaTitle": "Textos animados para Reels y TikTok | Miiles",
+  "metaDescription": "Textos animados para Reels, TikTok y YouTube: letras que entran una a una, frases que cambian, subrayados a mano y títulos en 3D. Con código.",
+  "intro": "Animaciones de texto para ganchos, frases y títulos de video. Cada una es un componente de Remotion y React: cambias tu frase y tus colores y lo exportas.",
+  "items": [
+   {
+    "s": "frase-letras",
+    "t": "Texto que aparece letra por letra",
+    "d": "La frase aparece letra por letra, centrada y en negro, lista para Reels y TikTok.",
+    "p": "https://wearemiiles.com/studio/componentes/frase-letras.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/frase-letras.mp4"
+   },
+   {
+    "s": "cambio-de-frase",
+    "t": "Cambio de frase animado",
+    "d": "Una frase empuja a la otra: las líneas salen hacia arriba mientras entran las nuevas.",
+    "p": "https://wearemiiles.com/studio/componentes/cambio-de-frase.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cambio-de-frase.mp4"
+   },
+   {
+    "s": "letras-desde-el-inicio",
+    "t": "Texto animado de izquierda a derecha",
+    "d": "Las letras entran de izquierda a derecha, una tras otra.",
+    "p": "https://wearemiiles.com/studio/componentes/letras-desde-el-inicio.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/letras-desde-el-inicio.mp4"
+   },
+   {
+    "s": "letras-desde-el-centro",
+    "t": "Texto animado que nace desde el centro",
+    "d": "Las letras nacen desde el centro de la frase hacia los lados.",
+    "p": "https://wearemiiles.com/studio/componentes/letras-desde-el-centro.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/letras-desde-el-centro.mp4"
+   },
+   {
+    "s": "letras-desde-el-final",
+    "t": "Texto animado de derecha a izquierda",
+    "d": "Las letras entran de la última a la primera.",
+    "p": "https://wearemiiles.com/studio/componentes/letras-desde-el-final.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/letras-desde-el-final.mp4"
+   },
+   {
+    "s": "letras-desde-los-extremos",
+    "t": "Texto animado desde los extremos al centro",
+    "d": "Las letras entran desde las orillas hacia el centro de la frase.",
+    "p": "https://wearemiiles.com/studio/componentes/letras-desde-los-extremos.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/letras-desde-los-extremos.mp4"
+   },
+   {
+    "s": "letras-aleatorias",
+    "t": "Texto animado con letras en desorden",
+    "d": "Las letras aparecen en desorden hasta formar la frase.",
+    "p": "https://wearemiiles.com/studio/componentes/letras-aleatorias.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/letras-aleatorias.mp4"
+   },
+   {
+    "s": "letras-elasticas",
+    "t": "Tipografía elástica animada",
+    "d": "Una palabra grande en columnas que se estiran y encogen como resortes.",
+    "p": "https://wearemiiles.com/studio/componentes/letras-elasticas.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/letras-elasticas.mp4"
+   },
+   {
+    "s": "frase-con-puntos",
+    "t": "Texto sobre cuadrícula de puntos interactiva",
+    "d": "Una frase sobre una cuadrícula de puntos que se apartan al paso de dos cursores invisibles.",
+    "p": "https://wearemiiles.com/studio/componentes/frase-con-puntos.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/frase-con-puntos.mp4"
+   },
+   {
+    "s": "texto-que-rueda",
+    "t": "Texto 3D que rueda en cilindro",
+    "d": "Frases cortas y enormes enrolladas en un cilindro: cada línea sube, pasa de frente por el centro y se dobla hacia atrás. Entre palabras pueden ir fotos.",
+    "p": "https://wearemiiles.com/studio/componentes/texto-que-rueda.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/texto-que-rueda.mp4"
+   },
+   {
+    "s": "palabras-que-se-deslizan",
+    "t": "Palabras grandes que se deslizan sobre fotos",
+    "d": "Palabras grandes que pasan de lado una tras otra sobre fotos tenues que se mueven más despacio.",
+    "p": "https://wearemiiles.com/studio/componentes/palabras-que-se-deslizan.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/palabras-que-se-deslizan.mp4"
+   },
+   {
+    "s": "subrayado-onda",
+    "t": "Subrayado dibujado a mano en onda",
+    "d": "Una frase centrada donde las palabras marcadas se subrayan con una onda dibujado a mano.",
+    "p": "https://wearemiiles.com/studio/componentes/subrayado-onda.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/subrayado-onda.mp4"
+   },
+   {
+    "s": "subrayado-garabato",
+    "t": "Subrayado dibujado a mano en garabato",
+    "d": "Una frase centrada donde las palabras marcadas se subrayan con un garabato dibujado a mano.",
+    "p": "https://wearemiiles.com/studio/componentes/subrayado-garabato.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/subrayado-garabato.mp4"
+   },
+   {
+    "s": "subrayado-arco",
+    "t": "Subrayado dibujado a mano en arco",
+    "d": "Una frase centrada donde las palabras marcadas se subrayan con un arco dibujado a mano.",
+    "p": "https://wearemiiles.com/studio/componentes/subrayado-arco.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/subrayado-arco.mp4"
+   },
+   {
+    "s": "subrayado-tachado",
+    "t": "Tachado dibujado a mano animado",
+    "d": "Una frase centrada donde las palabras marcadas se subrayan con un tachado dibujado a mano.",
+    "p": "https://wearemiiles.com/studio/componentes/subrayado-tachado.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/subrayado-tachado.mp4"
+   },
+   {
+    "s": "subrayado-doble",
+    "t": "Subrayado doble dibujado a mano",
+    "d": "Una frase centrada donde las palabras marcadas se subrayan con una línea doble dibujado a mano.",
+    "p": "https://wearemiiles.com/studio/componentes/subrayado-doble.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/subrayado-doble.mp4"
+   },
+   {
+    "s": "subrayado-linea",
+    "t": "Subrayado de texto animado en línea",
+    "d": "Una frase centrada donde las palabras marcadas se subrayan con una línea dibujado a mano.",
+    "p": "https://wearemiiles.com/studio/componentes/subrayado-linea.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/subrayado-linea.mp4"
+   },
+   {
+    "s": "texto-repetido",
+    "t": "Texto repetido con logo animado",
+    "d": "El logo aparece grande y se encoge; detrás, los renglones de una frase entran de lado, alternando izquierda y derecha, mientras todo se aleja hasta formar un mosaico.",
+    "p": "https://wearemiiles.com/studio/componentes/texto-repetido.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/texto-repetido.mp4"
+   }
+  ]
+ },
+ {
+  "slug": "transiciones-para-reels",
+  "h1": "Transiciones para reels",
+  "metaTitle": "Transiciones para Reels y TikTok: escala, espiral y más | Miiles",
+  "metaDescription": "Transiciones de video para Reels y TikTok: escala, cortina curva, disolver, espiral, línea y ventana. Componentes con código listo para usar.",
+  "intro": "Transiciones creativas para unir dos escenas en tus videos. Cada una es un componente de Remotion y React con código listo.",
+  "items": [
+   {
+    "s": "transicion-escala",
+    "t": "Transición de video con escala",
+    "d": "La escena se aleja y la nueva se descubre de abajo hacia arriba y crece.",
+    "p": "https://wearemiiles.com/studio/componentes/transicion-escala.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/transicion-escala.mp4",
+    "h": 1
+   },
+   {
+    "s": "transicion-cortina-curva",
+    "t": "Transición de cortina curva",
+    "d": "Una cortina con curva sube, cubre todo y se va hacia arriba mostrando la nueva escena.",
+    "p": "https://wearemiiles.com/studio/componentes/transicion-cortina-curva.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/transicion-cortina-curva.mp4",
+    "h": 1
+   },
+   {
+    "s": "transicion-disolver",
+    "t": "Transición de video disolver con borde de color",
+    "d": "La escena se deshace con un ruido orgánico y un borde de color.",
+    "p": "https://wearemiiles.com/studio/componentes/transicion-disolver.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/transicion-disolver.mp4",
+    "h": 1
+   },
+   {
+    "s": "transicion-espiral",
+    "t": "Transición de video en espiral",
+    "d": "Una espiral se dibuja con un trazo que engorda hasta cubrir la pantalla.",
+    "p": "https://wearemiiles.com/studio/componentes/transicion-espiral.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/transicion-espiral.mp4",
+    "h": 1
+   },
+   {
+    "s": "transicion-linea",
+    "t": "Transición de video con línea y título",
+    "d": "Una línea gruesa cruza la pantalla con un título adentro y deja ver la nueva escena.",
+    "p": "https://wearemiiles.com/studio/componentes/transicion-linea.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/transicion-linea.mp4",
+    "h": 1
+   },
+   {
+    "s": "transicion-ventana",
+    "t": "Transición de video tipo ventana",
+    "d": "Una franja de color cruza el centro, se abre como una ventana y deja ver la nueva escena con tu foto.",
+    "p": "https://wearemiiles.com/studio/componentes/transicion-ventana.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/transicion-ventana.mp4",
+    "h": 1
+   },
+   {
+    "s": "barra-que-revela",
+    "t": "Revelado de texto con barra animada",
+    "d": "Una línea fina cruza el centro, se abre hasta cubrir la pantalla y revela el texto nuevo línea por línea; al final se cierra y se va.",
+    "p": "https://wearemiiles.com/studio/componentes/barra-que-revela.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/barra-que-revela.mp4",
+    "h": 1
+   }
+  ]
+ },
+ {
+  "slug": "transiciones-de-pagina",
+  "h1": "Transiciones de página animadas",
+  "metaTitle": "Transiciones de página animadas: telón, tinta, cubo y más | Miiles",
+  "metaDescription": "20 transiciones de página animadas: telón, tinta, cubo, hoja rota, píxeles, círculo y más. Componentes con código para video y presentaciones.",
+  "intro": "Efectos de cambio de página para pasar de una sección a otra en videos y presentaciones. Cada uno es un componente de Remotion y React con código.",
+  "items": [
+   {
+    "s": "cambio-de-pagina-channel",
+    "t": "Transición de página efecto canal de TV",
+    "d": "La página cambia como un canal de TV: interferencia de color y aparece la siguiente.",
+    "p": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-channel.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-channel.mp4",
+    "h": 1
+   },
+   {
+    "s": "cambio-de-pagina-velvet",
+    "t": "Transición de página telón de terciopelo",
+    "d": "Un telón de terciopelo de color cae suave y deja ver la nueva página.",
+    "p": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-velvet.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-velvet.mp4",
+    "h": 1
+   },
+   {
+    "s": "cambio-de-pagina-spiral",
+    "t": "Transición de página en espiral",
+    "d": "Una espiral de color gira, cubre la pantalla y descubre la nueva página.",
+    "p": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-spiral.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-spiral.mp4",
+    "h": 1
+   },
+   {
+    "s": "cambio-de-pagina-ink",
+    "t": "Transición de página con mancha de tinta",
+    "d": "Una mancha de tinta crece y se lleva la página para mostrar la siguiente.",
+    "p": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-ink.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-ink.mp4",
+    "h": 1
+   },
+   {
+    "s": "cambio-de-pagina-dissolve",
+    "t": "Transición de página quemado",
+    "d": "La página se quema desde adentro con un borde de color y aparece la siguiente.",
+    "p": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-dissolve.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-dissolve.mp4",
+    "h": 1
+   },
+   {
+    "s": "cambio-de-pagina-dither",
+    "t": "Transición de página en píxeles",
+    "d": "La página se deshace en pixeles y se arma la siguiente.",
+    "p": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-dither.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-dither.mp4",
+    "h": 1
+   },
+   {
+    "s": "cambio-de-pagina-tear",
+    "t": "Transición de página hoja rota",
+    "d": "La página se rompe como papel y deja ver la siguiente.",
+    "p": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-tear.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-tear.mp4",
+    "h": 1
+   },
+   {
+    "s": "cambio-de-pagina-carousel",
+    "t": "Transición de página tipo carrusel",
+    "d": "La página actual se aleja y pasa de lado como una tarjeta de carrusel; la nueva llega detrás.",
+    "p": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-carousel.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-carousel.mp4",
+    "h": 1
+   },
+   {
+    "s": "cambio-de-pagina-cube",
+    "t": "Transición de página cubo 3D",
+    "d": "Las dos páginas son caras de un cubo que gira para mostrar la siguiente.",
+    "p": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-cube.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-cube.mp4",
+    "h": 1
+   },
+   {
+    "s": "cambio-de-pagina-corner",
+    "t": "Transición de página doblez de esquina",
+    "d": "La página se dobla desde una esquina y da paso a la siguiente.",
+    "p": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-corner.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-corner.mp4",
+    "h": 1
+   },
+   {
+    "s": "cambio-de-pagina-slices",
+    "t": "Transición de página en rebanadas",
+    "d": "La página se corta en rebanadas que se deslizan y muestran la siguiente.",
+    "p": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-slices.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-slices.mp4",
+    "h": 1
+   },
+   {
+    "s": "cambio-de-pagina-frame",
+    "t": "Transición de página con marco",
+    "d": "La página se encoge dentro de un marco de color y entra la siguiente.",
+    "p": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-frame.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-frame.mp4",
+    "h": 1
+   },
+   {
+    "s": "cambio-de-pagina-stack",
+    "t": "Transición de página en pila",
+    "d": "La página se va al fondo de una pila y la siguiente queda encima.",
+    "p": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-stack.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-stack.mp4",
+    "h": 1
+   },
+   {
+    "s": "cambio-de-pagina-slide-over",
+    "t": "Transición de página deslizando encima",
+    "d": "La nueva página se desliza encima de la anterior.",
+    "p": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-slide-over.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-slide-over.mp4",
+    "h": 1
+   },
+   {
+    "s": "cambio-de-pagina-peel",
+    "t": "Transición de página hoja que se voltea",
+    "d": "La página se voltea como una hoja y muestra la siguiente.",
+    "p": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-peel.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-peel.mp4",
+    "h": 1
+   },
+   {
+    "s": "cambio-de-pagina-columns",
+    "t": "Transición de página con columnas de color",
+    "d": "Columnas de color cubren la pantalla y se retiran con la nueva página.",
+    "p": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-columns.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-columns.mp4",
+    "h": 1
+   },
+   {
+    "s": "cambio-de-pagina-circle",
+    "t": "Transición de página con círculo",
+    "d": "Un círculo crece desde el centro y se abre con la nueva página.",
+    "p": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-circle.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-circle.mp4",
+    "h": 1
+   },
+   {
+    "s": "cambio-de-pagina-typewriter",
+    "t": "Transición de página máquina de escribir",
+    "d": "Entre una página y otra se escribe una frase letra por letra.",
+    "p": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-typewriter.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-typewriter.mp4",
+    "h": 1
+   },
+   {
+    "s": "cambio-de-pagina-curtain",
+    "t": "Transición de página telón",
+    "d": "Un telón de color sube, cubre todo y deja ver la nueva página.",
+    "p": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-curtain.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-curtain.mp4",
+    "h": 1
+   },
+   {
+    "s": "cambio-de-pagina-wipe",
+    "t": "Transición de página barrido",
+    "d": "Un barrido de color cruza la pantalla y cambia de página.",
+    "p": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-wipe.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cambio-de-pagina-wipe.mp4",
+    "h": 1
+   }
+  ]
+ },
+ {
+  "slug": "motion-ui",
+  "h1": "Motion UI para apps y web",
+  "metaTitle": "Motion UI: botones, búsqueda y elementos animados | Miiles",
+  "metaDescription": "Motion UI para demos y anuncios de apps: botones que se revelan, barra de búsqueda líquida, nube de etiquetas y tarjetas de tareas. Con código.",
+  "intro": "Elementos de interfaz animados para demos, explicadores y anuncios de apps. Cada uno es un componente de Remotion y React con código listo.",
+  "items": [
+   {
+    "s": "linea-que-resuena",
+    "t": "Línea vibrante animada efecto cuerda",
+    "d": "Una línea gruesa que vibra como una cuerda cada cierto tiempo.",
+    "p": "https://wearemiiles.com/studio/componentes/linea-que-resuena.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/linea-que-resuena.mp4",
+    "h": 1
+   },
+   {
+    "s": "botones-que-se-revelan",
+    "t": "Botones animados que aparecen uno por uno",
+    "d": "Botones con ícono y texto que aparecen uno por uno, en filas.",
+    "p": "https://wearemiiles.com/studio/componentes/botones-que-se-revelan.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/botones-que-se-revelan.mp4",
+    "h": 1
+   },
+   {
+    "s": "botones-en-columna",
+    "t": "Botones con ícono animados en columna",
+    "d": "Cuatro botones grandes con ícono que aparecen uno debajo del otro.",
+    "p": "https://wearemiiles.com/studio/componentes/botones-en-columna.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/botones-en-columna.mp4",
+    "h": 1
+   },
+   {
+    "s": "tarjetas-que-se-apilan",
+    "t": "Tarjetas de tareas animadas que se apilan",
+    "d": "Tarjetas de tareas que llegan una sobre otra; las de atrás se aclaran.",
+    "p": "https://wearemiiles.com/studio/componentes/tarjetas-que-se-apilan.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/tarjetas-que-se-apilan.mp4",
+    "h": 1
+   },
+   {
+    "s": "cascada-de-pasos",
+    "t": "Pasos numerados animados en cascada",
+    "d": "Tarjetas numeradas abiertas en diagonal que se cierran en cascada hasta apilarse y se vuelven a abrir en orden.",
+    "p": "https://wearemiiles.com/studio/componentes/cascada-de-pasos.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/cascada-de-pasos.mp4",
+    "h": 1
+   },
+   {
+    "s": "busqueda",
+    "t": "Barra de búsqueda animada con resultados",
+    "d": "Una barra de búsqueda que escribe una palabra y despliega los resultados con un efecto líquido.",
+    "p": "https://wearemiiles.com/studio/componentes/busqueda.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/busqueda.mp4",
+    "h": 1
+   },
+   {
+    "s": "nube-de-etiquetas",
+    "t": "Nube de etiquetas animada con gravedad",
+    "d": "Botones con ícono que llegan uno a uno desde los lados; una gravedad al centro los junta y se mueven pegados. Al final se van y queda solo el primero.",
+    "p": "https://wearemiiles.com/studio/componentes/nube-de-etiquetas.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/nube-de-etiquetas.mp4",
+    "h": 1
+   }
+  ]
+ },
+ {
+  "slug": "escenas-para-video-ugc",
+  "h1": "Escenas para video UGC",
+  "metaTitle": "Escenas animadas para video UGC y anuncios | Miiles",
+  "metaDescription": "Escenas animadas para video UGC y anuncios: pantallas divididas, gráficas, libro y rueda de fotos alrededor de la creadora.",
+  "intro": "Escenas que acompañan a una creadora a cámara en videos UGC y anuncios. Cada una es un componente de Remotion y React con código.",
+  "items": [
+   {
+    "s": "escena-split-rebote",
+    "t": "Pantalla dividida con rebote para video UGC",
+    "d": "La pantalla dividida cae con un rebote, parallax y desenfoque de movimiento, y sale disparada jalando a la creadora. Arriba solo pasa un carrusel de fotos.",
+    "p": "https://wearemiiles.com/studio/componentes/escena-split-rebote.jpg?v=2",
+    "v": "https://wearemiiles.com/studio/componentes/escena-split-rebote.mp4"
+   },
+   {
+    "s": "escena-split-suave",
+    "t": "Pantalla dividida suave para video UGC",
+    "d": "La pantalla dividida entra y sale lenta y sin rebote: el panel y la creadora se mueven juntos con una curva suave.",
+    "p": "https://wearemiiles.com/studio/componentes/escena-split-suave.jpg?v=2",
+    "v": "https://wearemiiles.com/studio/componentes/escena-split-suave.mp4"
+   },
+   {
+    "s": "escena-split-tiras",
+    "t": "Pantalla dividida en tiras para video UGC",
+    "d": "El panel de arriba cae en cuatro tiras, una tras otra, y al salir sube en orden inverso.",
+    "p": "https://wearemiiles.com/studio/componentes/escena-split-tiras.jpg?v=2",
+    "v": "https://wearemiiles.com/studio/componentes/escena-split-tiras.mp4"
+   },
+   {
+    "s": "escena-split-tarjeta",
+    "t": "Pantalla dividida con tarjeta para video UGC",
+    "d": "El panel nace como una pastilla al centro y crece hasta llenar la mitad de arriba; al salir se encoge.",
+    "p": "https://wearemiiles.com/studio/componentes/escena-split-tarjeta.jpg?v=2",
+    "v": "https://wearemiiles.com/studio/componentes/escena-split-tarjeta.mp4"
+   },
+   {
+    "s": "escena-split-linea",
+    "t": "Pantalla dividida con línea para video UGC",
+    "d": "Se dibuja una línea en el corte y desde ahí el panel se despliega hacia arriba mientras la creadora baja.",
+    "p": "https://wearemiiles.com/studio/componentes/escena-split-linea.jpg?v=2",
+    "v": "https://wearemiiles.com/studio/componentes/escena-split-linea.mp4"
+   },
+   {
+    "s": "escena-grafica-curva",
+    "t": "Gráfica de curva animada para video UGC",
+    "d": "Primero la creadora; corte a una escena blanca donde la curva azul crece y la cámara la sigue con zoom; al final se aleja y se ve completa; corte de regreso.",
+    "p": "https://wearemiiles.com/studio/componentes/escena-grafica-curva.jpg?v=2",
+    "v": "https://wearemiiles.com/studio/componentes/escena-grafica-curva.mp4"
+   },
+   {
+    "s": "escena-grafica-dona",
+    "t": "Gráfica de dona animada para video UGC",
+    "d": "Primero la creadora; corte a una escena blanca con la dona azul: la cámara gira y hace zoom a cada parte cuando ella la nombra; al final se ve completa; corte de regreso.",
+    "p": "https://wearemiiles.com/studio/componentes/escena-grafica-dona.jpg?v=2",
+    "v": "https://wearemiiles.com/studio/componentes/escena-grafica-dona.mp4"
+   },
+   {
+    "s": "escena-libro",
+    "t": "Libro que pasa páginas en video UGC",
+    "d": "Toma de apoyo sobre fondo de cuadrícula: el libro aparece pequeño, pasa hojas, hace zoom lento a una página y luego a otra; arriba van frases clave.",
+    "p": "https://wearemiiles.com/studio/componentes/escena-libro.jpg?v=2",
+    "v": "https://wearemiiles.com/studio/componentes/escena-libro.mp4"
+   },
+   {
+    "s": "escena-rueda",
+    "t": "Rueda de fotos alrededor de la creadora UGC",
+    "d": "Una fila de fotos entra por detrás de la creadora, se cierra en una rueda inclinada a su alrededor (pasa delante y detrás de ella), frena para mostrar las fotos y sale en línea por detrás hacia el otro lado.",
+    "p": "https://wearemiiles.com/studio/componentes/escena-rueda.jpg",
+    "v": "https://wearemiiles.com/studio/componentes/escena-rueda.mp4"
+   }
+  ]
+ }
+]

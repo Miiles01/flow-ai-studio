@@ -23,6 +23,9 @@ import { BlogArticle, BlogIndex } from "./pages/Blog";
 import Privacy from "./pages/Privacy";
 import ConectaIA from "./pages/ConectaIA";
 import { DocumentationArticlePage, DocumentationIndex } from "./pages/Documentation";
+// Las páginas de animaciones se descargan solo al visitarlas: no pesan en el resto del sitio
+const AnimacionesIndex = lazy(() => import("./pages/Animaciones").then((m) => ({ default: m.AnimacionesIndex })));
+const AnimacionesGrupo = lazy(() => import("./pages/Animaciones").then((m) => ({ default: m.AnimacionesGrupo })));
 import ShopifyTutorial from "./pages/ShopifyTutorial";
 import Agentes from "./pages/Agentes";
 import Clinicas from "./pages/Clinicas";
@@ -50,7 +53,7 @@ import { oauthReturnPath } from "@/lib/oauth-return-path";
 import AuthLayout from "./components/AuthLayout";
 import ProTrial from "./pages/ProTrial";
 import LanguageLayout from "./components/LanguageLayout";
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { capturePendingReferral, registerPendingReferral } from "@/lib/referral";
 import { flowRoute, getFlowSession } from "@/lib/userFlow";
 
@@ -219,6 +222,8 @@ const App = () => (
                 <Route path="blog/:slug" element={<BlogArticle />} />
                 <Route path="docs" element={<DocumentationIndex />} />
                 <Route path="docs/:slug" element={<DocumentationArticlePage />} />
+                <Route path="animaciones" element={<Suspense fallback={null}><AnimacionesIndex /></Suspense>} />
+                <Route path="animaciones/:grupo" element={<Suspense fallback={null}><AnimacionesGrupo /></Suspense>} />
               </Route>
 
               <Route path="*" element={<NotFound />} />

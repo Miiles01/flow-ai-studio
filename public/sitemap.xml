@@ -557,6 +557,65 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/blog/mcp-crear-publicar-paginas-web-claude-cursor"/>
   </url>
   <url>
+    <loc>https://miiles.app/es/blog/nuevo-conector-miiles-para-claude</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/blog/nuevo-conector-miiles-para-claude"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/blog/new-miiles-connector-for-claude"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/blog/nuevo-conector-miiles-para-claude"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/blog/new-miiles-connector-for-claude</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/blog/nuevo-conector-miiles-para-claude"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/blog/new-miiles-connector-for-claude"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/blog/nuevo-conector-miiles-para-claude"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/animaciones</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/animaciones/carruseles-animados</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/carruseles-animados"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/carruseles-animados"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/animaciones/galerias-de-fotos-animadas</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/galerias-de-fotos-animadas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/galerias-de-fotos-animadas"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/animaciones/portadas-animadas</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/portadas-animadas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/portadas-animadas"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/animaciones/textos-animados</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/textos-animados"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/textos-animados"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/animaciones/transiciones-para-reels</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/transiciones-para-reels"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/transiciones-para-reels"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/animaciones/transiciones-de-pagina</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/transiciones-de-pagina"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/transiciones-de-pagina"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/animaciones/motion-ui</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/motion-ui"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/motion-ui"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/animaciones/escenas-para-video-ugc</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/escenas-para-video-ugc"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/escenas-para-video-ugc"/>
+  </url>
+  <url>
     <loc>https://miiles.app/es/docs/ciclo-de-una-pagina-mcp</loc>
     <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/ciclo-de-una-pagina-mcp"/>
@@ -807,6 +866,42 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/herramientas-mcp"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/herramientas-mcp"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/herramientas-mcp"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/es/docs/instalar-miiles-en-claude</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/instalar-miiles-en-claude"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/instalar-miiles-en-claude"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/instalar-miiles-en-claude"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/instalar-miiles-en-claude"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/instalar-miiles-en-claude"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/docs/instalar-miiles-en-claude</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/instalar-miiles-en-claude"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/instalar-miiles-en-claude"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/instalar-miiles-en-claude"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/instalar-miiles-en-claude"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/instalar-miiles-en-claude"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/pt/docs/instalar-miiles-en-claude</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/instalar-miiles-en-claude"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/instalar-miiles-en-claude"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/instalar-miiles-en-claude"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/instalar-miiles-en-claude"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/instalar-miiles-en-claude"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/fr/docs/instalar-miiles-en-claude</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/docs/instalar-miiles-en-claude"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/docs/instalar-miiles-en-claude"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://miiles.app/pt/docs/instalar-miiles-en-claude"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://miiles.app/fr/docs/instalar-miiles-en-claude"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/docs/instalar-miiles-en-claude"/>
   </url>
   <url>
     <loc>https://miiles.app/es/docs/oauth-y-permisos</loc>
