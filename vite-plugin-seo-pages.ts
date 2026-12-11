@@ -246,7 +246,7 @@ export default function seoPages(): Plugin {
           paginasAnim.push({
             l, ruta: rutaAnim(l, x.slug), par: { es: rutaAnim("es", g.slug), en: rutaAnim("en", g.en.slug) },
             titulo: x.metaTitle, desc: x.metaDescription,
-            cuerpo: `<h1>${esc(x.h1)}</h1><p>${esc(x.intro)}</p><ul>${g.items.map((i) => `<li><strong>${esc(l === "en" ? i.en.t : i.t)}</strong>: ${esc(l === "en" ? i.en.d : i.d)}</li>`).join("")}</ul>`,
+            cuerpo: `<h1>${esc(x.h1)}</h1><p>${esc(x.intro)}</p><ul>${g.items.slice(0, 8).map((i) => `<li><strong>${esc(l === "en" ? i.en.t : i.t)}</strong>: ${esc(l === "en" ? i.en.d : i.d)}</li>`).join("")}</ul>${g.items.length > 8 ? `<ul>${g.items.slice(8).map((i) => `<li>${esc(l === "en" ? i.en.t : i.t)}</li>`).join("")}</ul>` : ""}`,
           });
         });
       }

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRight, Play } from "lucide-react";
-import { Link, Navigate, useLocation, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useParams, useSearchParams } from "react-router-dom";
 import LandingNavbar from "@/components/LandingNavbar";
 import LandingFooter from "@/components/LandingFooter";
 import { useHeadTags } from "@/hooks/useHeadTags";
@@ -22,15 +22,17 @@ const GRUPOS = (grupos as { grupos: Grupo[] }).grupos;
 const INDICE_EN = (grupos as unknown as { indice: { en: Omit<Texto, "slug"> } }).indice.en;
 const SITE = "https://miiles.app";
 const SOPORTADOS = ["es", "en"];
+// Se muestran como máximo 2 filas de 4; el resto se nombra en texto y se invita a la biblioteca completa
+const VISIBLES = 8;
 const RUTA: Record<Idioma, string> = { es: "animaciones", en: "animations" };
 const T = {
   es: {
     index: { h1: "Animaciones con código para Reels, TikTok y YouTube", metaTitle: "Animaciones con código para Reels, TikTok y YouTube | Miiles", metaDescription: "Biblioteca de animaciones en Remotion y React: carruseles, galerías, textos animados, transiciones y motion UI. Ve la vista previa y copia el código.", intro: "Componentes de Remotion y React con su vista previa. Elige una categoría, mira cómo se mueve cada animación y copia el código con tus fotos y textos." },
-    n: "animaciones", play: "Reproducir", use: "Usar este componente", both: "Vertical 9:16 y horizontal 16:9", one: "Vertical 9:16", back: "Animaciones", more: "Más animaciones", moreAria: "Más categorías",
+    n: "animaciones", cta: "Ver la biblioteca completa", ctaNote: "Busca la que viste y descubre más animaciones.", rest: "También en esta categoría", play: "Reproducir", use: "Usar este componente", both: "Vertical 9:16 y horizontal 16:9", one: "Vertical 9:16", back: "Animaciones", more: "Más animaciones", moreAria: "Más categorías",
   },
   en: {
     index: { ...INDICE_EN },
-    n: "animations", play: "Play", use: "Use this component", both: "Vertical 9:16 and horizontal 16:9", one: "Vertical 9:16", back: "Animations", more: "More animations", moreAria: "More categories",
+    n: "animations", cta: "See the full library", ctaNote: "Find the one you saw and discover more animations.", rest: "Also in this category", play: "Play", use: "Use this component", both: "Vertical 9:16 and horizontal 16:9", one: "Vertical 9:16", back: "Animations", more: "More animations", moreAria: "More categories",
   },
 };
 const txt = (g: Grupo, l: Idioma): Texto => (l === "en" ? g.en : g);
@@ -135,16 +137,32 @@ export function AnimacionesGrupo() {
     },
   } : {}, [grupo, l]);
   const { pathname } = useLocation();
+  // ?ver=<animación>: los pines traen la animación que se vio y aquí pasa al primer lugar
+  const [params] = useSearchParams();
+  const ver = params.get("ver");
   if (!SOPORTADOS.includes(langOf(lang))) return <Navigate to={otro ? rutaGrupo(otro, "es") : rutaIndice("es")} replace />;
   if (g && pathname.replace(/\/$/, "") !== rutaGrupo(g, l)) return <Navigate to={rutaGrupo(g, l)} replace />;
   if (!g || !x) return <Navigate to={otro ? rutaGrupo(otro, l) : rutaIndice(l)} replace />;
+  const ordenados = ver ? [...g.items].sort((a, b) => Number(b.s === ver) - Number(a.s === ver)) : g.items;
   return (
     <Marco l={l}>
       <Link to={rutaIndice(l)} className="text-sm font-light text-miiles-gray-400 hover:text-black">{T[l].back}</Link>
       <h1 className="mt-2 text-3xl font-normal md:text-4xl">{x.h1}</h1>
       <p className="mt-3 max-w-2xl text-base font-light text-miiles-gray-400">{x.intro}</p>
-      <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
-        {g.items.map((i) => <Tarjeta key={i.s} item={i} l={l} />)}
+      <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
+        {ordenados.slice(0, VISIBLES).map((i) => <Tarjeta key={i.s} item={i} l={l} />)}
+      </div>
+      {ordenados.length > VISIBLES && (
+        <div className="mt-10">
+          <h2 className="text-base font-normal">{T[l].rest}</h2>
+          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-light text-miiles-gray-400">
+            {ordenados.slice(VISIBLES).map((i) => <li key={i.s}>{l === "en" ? i.en.t : i.t}</li>)}
+          </ul>
+        </div>
+      )}
+      <div className="mt-10 flex flex-col items-start gap-2 rounded-2xl border border-miiles-gray-200 p-6">
+        <Link to="/studio" className="inline-flex items-center gap-2 rounded-full bg-black px-5 py-2.5 text-sm text-white hover:opacity-80 transition-opacity">{T[l].cta} <ArrowUpRight className="h-4 w-4" /></Link>
+        <p className="text-sm font-light text-miiles-gray-400">{T[l].ctaNote}</p>
       </div>
       <nav aria-label={T[l].moreAria} className="mt-16 border-t border-miiles-gray-200 pt-6">
         <h2 className="text-base font-normal">{T[l].more}</h2>
