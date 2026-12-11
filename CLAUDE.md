@@ -9,6 +9,22 @@ Este proyecto es una plataforma SaaS (Miiles) construida con React + Vite + Type
 
 ---
 
+## Reglas vigentes (dic 2026) — leer primero
+Estas reglas mandan sobre los ejemplos viejos de abajo.
+
+- **Sin sombras.** Nada de `shadow-*` en componentes nuevos. En su lugar, **borde gris**:
+  - Paneles y tarjetas de Estudio: clase `studio-component-panel` (borde `1px solid var(--studio-panel-border)`), más `rounded-lg bg-card/95`.
+  - Tarjetas en modo claro (tableros, inicio): `ring-1 ring-[#E5E7EB]`; en oscuro `ring-1 ring-white/10`.
+  - Popovers y paneles flotantes (Novedades): `ring-1 ring-[#E5E7EB]`.
+  - Ojo: `ring` se dibuja por fuera; si el contenedor tiene `overflow-hidden`, usa `border` o `studio-component-panel`, si no se corta.
+- **Tipografía:** Manrope (`--font-sans`) para todo; títulos de sección de Estudio en `'WelthCatritz'` (Biblioteca, Secciones…), nunca en palabras con tilde.
+- **Estudio (componentes, constructor):** fondo `studio-component-workspace` (degradado con puntos), paneles `studio-component-panel`, listas con `scrollbar-hide` y degradado suave abajo cuando hay más contenido.
+- **Redondeo:** botones y pills `rounded-full`; paneles `rounded-lg`; inputs `rounded-md`. Las vistas de página (lienzo del constructor y sus miniaturas) van **sin** redondeo.
+- **Selección activa:** fondo negro y texto blanco (`bg-black text-white`; en oscuro `bg-white text-black`).
+- Página de referencia para el estilo de Estudio: `src/pages/StudioComponent.tsx` y `src/components/studio/`.
+
+---
+
 ## Colores
 
 ### Marca
@@ -111,7 +127,7 @@ className={`rounded-full ${isDark ? 'bg-black text-white border border-white/10 
 // Activo
 "bg-foreground text-background"
 // Inactivo light
-"bg-background text-miiles-gray-400 shadow-sm"
+"bg-background text-miiles-gray-400 ring-1 ring-[#E5E7EB]"
 // Inactivo dark
 "bg-white/10 text-white/60"
 ```
@@ -131,27 +147,27 @@ className={`rounded-full ${isDark ? 'bg-black text-white border border-white/10 
 
 ### Card de tablero
 ```tsx
-// Light: blanca con sombra. Dark: negra con borde sutil
-className={`aspect-[4/3] rounded-[24px] overflow-hidden cursor-pointer transition-colors ${isDark ? 'bg-black hover:bg-zinc-900 ring-1 ring-white/10' : 'bg-white hover:bg-miiles-gray-50 shadow-md'}`}
+// Light: blanca con borde gris (sin sombra). Dark: negra con borde sutil
+className={`aspect-[4/3] rounded-[24px] overflow-hidden cursor-pointer transition-colors ${isDark ? 'bg-black hover:bg-zinc-900 ring-1 ring-white/10' : 'bg-white hover:bg-miiles-gray-50 ring-1 ring-[#E5E7EB]'}`}
 // Texto e iconos dentro — también condicionados
 className={`flex items-center gap-3 ${isDark ? 'text-white' : 'text-black'}`}
 ```
 
 ### Card de stats
 ```tsx
-className={`p-5 rounded-lg shadow-md cursor-pointer ${isDark ? 'bg-white/5' : 'bg-white'}`}
+className={`p-5 rounded-lg cursor-pointer ${isDark ? 'bg-white/5 ring-1 ring-white/10' : 'bg-white ring-1 ring-[#E5E7EB]'}`}
 ```
 
 ### Card de programa/item
 ```tsx
-className={`rounded-lg shadow-md overflow-hidden ${isDark ? 'bg-white/5' : 'bg-white'}`}
+className={`rounded-lg overflow-hidden ${isDark ? 'bg-white/5 border border-white/10' : 'bg-white border border-[#E5E7EB]'}`}
 ```
 
 ---
 
 ## Tipografía
 
-- **Font principal**: Poppins (300 light, 400 normal, 600 semibold)
+- **Font principal**: Manrope (`--font-sans`; 300 light, 400 normal, 600 semibold)
 - **Font editorial**: `'Welth Catritz'` italic — solo para headings hero en landing
 - **Base weight**: 300 (light) en body
 - **Headings**: `font-normal` (400) — NO usar font-bold en este proyecto
