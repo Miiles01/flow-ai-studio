@@ -224,6 +224,8 @@ const App = () => (
                 <Route path="docs/:slug" element={<DocumentationArticlePage />} />
                 <Route path="animaciones" element={<Suspense fallback={null}><AnimacionesIndex /></Suspense>} />
                 <Route path="animaciones/:grupo" element={<Suspense fallback={null}><AnimacionesGrupo /></Suspense>} />
+                <Route path="animations" element={<Suspense fallback={null}><AnimacionesIndex /></Suspense>} />
+                <Route path="animations/:grupo" element={<Suspense fallback={null}><AnimacionesGrupo /></Suspense>} />
               </Route>
 
               <Route path="*" element={<NotFound />} />

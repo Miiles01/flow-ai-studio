@@ -573,46 +573,109 @@
   <url>
     <loc>https://miiles.app/es/animaciones</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/animations"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/animations</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/animations"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones"/>
   </url>
   <url>
     <loc>https://miiles.app/es/animaciones/carruseles-animados</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/carruseles-animados"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/animations/animated-carousels"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/carruseles-animados"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/animations/animated-carousels</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/carruseles-animados"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/animations/animated-carousels"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/carruseles-animados"/>
   </url>
   <url>
     <loc>https://miiles.app/es/animaciones/galerias-de-fotos-animadas</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/galerias-de-fotos-animadas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/animations/animated-photo-galleries"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/galerias-de-fotos-animadas"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/animations/animated-photo-galleries</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/galerias-de-fotos-animadas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/animations/animated-photo-galleries"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/galerias-de-fotos-animadas"/>
   </url>
   <url>
     <loc>https://miiles.app/es/animaciones/portadas-animadas</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/portadas-animadas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/animations/animated-covers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/portadas-animadas"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/animations/animated-covers</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/portadas-animadas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/animations/animated-covers"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/portadas-animadas"/>
   </url>
   <url>
     <loc>https://miiles.app/es/animaciones/textos-animados</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/textos-animados"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/animations/animated-text"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/textos-animados"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/animations/animated-text</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/textos-animados"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/animations/animated-text"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/textos-animados"/>
   </url>
   <url>
     <loc>https://miiles.app/es/animaciones/transiciones-para-reels</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/transiciones-para-reels"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/animations/reels-transitions"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/transiciones-para-reels"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/animations/reels-transitions</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/transiciones-para-reels"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/animations/reels-transitions"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/transiciones-para-reels"/>
   </url>
   <url>
     <loc>https://miiles.app/es/animaciones/transiciones-de-pagina</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/transiciones-de-pagina"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/animations/page-transitions"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/transiciones-de-pagina"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/animations/page-transitions</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/transiciones-de-pagina"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/animations/page-transitions"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/transiciones-de-pagina"/>
   </url>
   <url>
     <loc>https://miiles.app/es/animaciones/motion-ui</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/motion-ui"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/animations/motion-ui"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/motion-ui"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/animations/motion-ui</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/motion-ui"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/animations/motion-ui"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/motion-ui"/>
   </url>
   <url>
     <loc>https://miiles.app/es/animaciones/escenas-para-video-ugc</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/escenas-para-video-ugc"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/animations/ugc-video-scenes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/escenas-para-video-ugc"/>
+  </url>
+  <url>
+    <loc>https://miiles.app/en/animations/ugc-video-scenes</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miiles.app/es/animaciones/escenas-para-video-ugc"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miiles.app/en/animations/ugc-video-scenes"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://miiles.app/es/animaciones/escenas-para-video-ugc"/>
   </url>
   <url>

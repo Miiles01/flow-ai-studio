@@ -223,47 +223,59 @@ export default function seoPages(): Plugin {
           n++;
         }
       }
-      // Biblioteca de animaciones (solo español): /es/animaciones y /es/animaciones/<grupo>.
+      // Biblioteca de animaciones (español e inglés): /es/animaciones, /en/animations y una página por categoría.
       // Lleva el texto y los enlaces en el HTML para que Google y Pinterest lean la página sin JavaScript.
-      type GrupoAnim = { slug: string; h1: string; metaTitle: string; metaDescription: string; intro: string; items: { s: string; t: string; d: string }[] };
-      const gruposAnim = JSON.parse(fs.readFileSync(path.join(raiz, "src/data/animaciones-publicas.json"), "utf8")) as GrupoAnim[];
-      const paginasAnim = [
-        {
-          ruta: "animaciones",
-          titulo: "Animaciones con código para Reels, TikTok y YouTube | Miiles",
-          desc: "Biblioteca de animaciones en Remotion y React: carruseles, galerías, textos animados, transiciones y motion UI. Ve la vista previa y copia el código.",
-          cuerpo: `<h1>Animaciones con código para Reels, TikTok y YouTube</h1><ul>${gruposAnim.map((g) => `<li><a href="/es/animaciones/${g.slug}">${esc(g.h1)}</a></li>`).join("")}</ul>`,
-        },
-        ...gruposAnim.map((g) => ({
-          ruta: `animaciones/${g.slug}`,
-          titulo: g.metaTitle,
-          desc: g.metaDescription,
-          cuerpo: `<h1>${esc(g.h1)}</h1><p>${esc(g.intro)}</p><ul>${g.items.map((i) => `<li><strong>${esc(i.t)}</strong>: ${esc(i.d)}</li>`).join("")}</ul>`,
-        })),
-      ];
+      type TextoAnim = { slug: string; h1: string; metaTitle: string; metaDescription: string; intro: string };
+      type GrupoAnim = TextoAnim & { items: { s: string; t: string; d: string; en: { t: string; d: string } }[]; en: TextoAnim };
+      const datosAnim = JSON.parse(fs.readFileSync(path.join(raiz, "src/data/animaciones-publicas.json"), "utf8")) as { grupos: GrupoAnim[]; indice: { en: Omit<TextoAnim, "slug"> } };
+      const RUTA_ANIM = { es: "animaciones", en: "animations" } as const;
+      const indiceEs = { h1: "Animaciones con código para Reels, TikTok y YouTube", metaTitle: "Animaciones con código para Reels, TikTok y YouTube | Miiles", metaDescription: "Biblioteca de animaciones en Remotion y React: carruseles, galerías, textos animados, transiciones y motion UI. Ve la vista previa y copia el código." };
+      const gruposLang = (l: "es" | "en") => datosAnim.grupos.map((g) => (l === "en" ? g.en : g));
+      const rutaAnim = (l: "es" | "en", slug?: string) => `${RUTA_ANIM[l]}${slug ? `/${slug}` : ""}`;
+      type PaginaAnim = { l: "es" | "en"; ruta: string; par: Record<"es" | "en", string>; titulo: string; desc: string; cuerpo: string };
+      const paginasAnim: PaginaAnim[] = [];
+      for (const l of ["es", "en"] as const) {
+        const idx = l === "es" ? indiceEs : datosAnim.indice.en;
+        paginasAnim.push({
+          l, ruta: rutaAnim(l), par: { es: rutaAnim("es"), en: rutaAnim("en") },
+          titulo: idx.metaTitle, desc: idx.metaDescription,
+          cuerpo: `<h1>${esc(idx.h1)}</h1><ul>${gruposLang(l).map((g) => `<li><a href="/${l}/${rutaAnim(l, g.slug)}">${esc(g.h1)}</a></li>`).join("")}</ul>`,
+        });
+        datosAnim.grupos.forEach((g) => {
+          const x = l === "en" ? g.en : g;
+          paginasAnim.push({
+            l, ruta: rutaAnim(l, x.slug), par: { es: rutaAnim("es", g.slug), en: rutaAnim("en", g.en.slug) },
+            titulo: x.metaTitle, desc: x.metaDescription,
+            cuerpo: `<h1>${esc(x.h1)}</h1><p>${esc(x.intro)}</p><ul>${g.items.map((i) => `<li><strong>${esc(l === "en" ? i.en.t : i.t)}</strong>: ${esc(l === "en" ? i.en.d : i.d)}</li>`).join("")}</ul>`,
+          });
+        });
+      }
       for (const a of paginasAnim) {
         const titulo = esc(a.titulo);
         const desc = esc(a.desc);
-        const canon = url("es", a.ruta);
-        const alternos = `    <link rel="alternate" hreflang="es" href="${canon}" data-prerender />\n    <link rel="alternate" hreflang="x-default" href="${canon}" data-prerender />`;
+        const canon = url(a.l, a.ruta);
+        const alternos =
+          `    <link rel="alternate" hreflang="es" href="${url("es", a.par.es)}" data-prerender />\n` +
+          `    <link rel="alternate" hreflang="en" href="${url("en", a.par.en)}" data-prerender />\n` +
+          `    <link rel="alternate" hreflang="x-default" href="${url("es", a.par.es)}" data-prerender />`;
         let out = html
-          .replace(/<html lang="[^"]*"/, `<html lang="es"`)
+          .replace(/<html lang="[^"]*"/, `<html lang="${a.l}"`)
           .replace(/<title>[^<]*<\/title>/, `<title>${titulo}</title>`)
           .replace(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${desc}" />`)
           .replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${canon}" />\n${alternos}`)
           .replace(/<meta property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${canon}" />`)
           .replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${titulo}" />`)
           .replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${desc}" />`)
-          .replace(/<meta property="og:locale" content="[^"]*"\s*\/?>/, `<meta property="og:locale" content="es_MX" />`)
+          .replace(/<meta property="og:locale" content="[^"]*"\s*\/?>/, `<meta property="og:locale" content="${OG_LOCALE[a.l]}" />`)
           .replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${titulo}" />`)
           .replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${desc}" />`);
         const conContenido = out.replace('<div id="root"></div>', `<div id="root"><main data-prerender="animaciones">${a.cuerpo}</main></div>`);
-        if (conContenido === out) throw new Error(`[seo-pages] No se encontró #root para es/${a.ruta}`);
+        if (conContenido === out) throw new Error(`[seo-pages] No se encontró #root para ${a.l}/${a.ruta}`);
         out = conContenido;
-        const dir = path.join(salida, "es", a.ruta);
+        const dir = path.join(salida, a.l, a.ruta);
         fs.mkdirSync(dir, { recursive: true });
         fs.writeFileSync(path.join(dir, "index.html"), out);
-        fs.writeFileSync(path.join(salida, "es", `${a.ruta}.html`), out);
+        fs.writeFileSync(path.join(salida, a.l, `${a.ruta}.html`), out);
         n++;
       }
       console.log(`[seo-pages] ${n} páginas con su propio título y canonical`);

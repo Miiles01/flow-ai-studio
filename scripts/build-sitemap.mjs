@@ -8,7 +8,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://miiles.app";
 const PAGES = ["", "funciones", "precios", "acerca-de", "afiliados", "blog", "docs", "marca", "terminos", "privacidad"];
 const posts = JSON.parse(fs.readFileSync(path.join(root, "src/data/blog-posts.json"), "utf8")).filter((p) => p.published);
-const animaciones = JSON.parse(fs.readFileSync(path.join(root, "src/data/animaciones-publicas.json"), "utf8"));
+const animaciones = JSON.parse(fs.readFileSync(path.join(root, "src/data/animaciones-publicas.json"), "utf8")).grupos;
 const docsDir = path.join(root, "src/locales/es/documentation");
 const docs = fs.readdirSync(docsDir).filter((file) => file.endsWith(".json")).map((file) => JSON.parse(fs.readFileSync(path.join(docsDir, file), "utf8")));
 
@@ -36,9 +36,9 @@ const urls = [
   // El blog solo existe en español e inglés; el resto de las páginas, en los cuatro idiomas
   ...PAGES.map((p) => entry(p === "blog" ? { es: "/es/blog", en: "/en/blog" } : { es: `/es/${p}`, en: `/en/${p}`, pt: `/pt/${p}`, fr: `/fr/${p}` }, undefined, p === "" || p === "marca" ? IMAGENES_MARCA : [])),
   ...posts.map((p) => entry({ es: `/es/blog/${p.es.slug}`, en: `/en/blog/${p.en.slug}` }, p.date)),
-  // Biblioteca de animaciones: solo en español
-  entry({ es: "/es/animaciones" }),
-  ...animaciones.map((g) => entry({ es: `/es/animaciones/${g.slug}` })),
+  // Biblioteca de animaciones: español e inglés
+  entry({ es: "/es/animaciones", en: "/en/animations" }),
+  ...animaciones.map((g) => entry({ es: `/es/animaciones/${g.slug}`, en: `/en/animations/${g.en.slug}` })),
   ...docs.map((doc) => entry(Object.fromEntries(["es", "en", "pt", "fr"].map((lang) => [lang, `/${lang}/docs/${doc.slug}`])), doc.updatedAt)),
 ];
 
