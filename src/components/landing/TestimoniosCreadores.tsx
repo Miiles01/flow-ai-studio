@@ -101,12 +101,10 @@ export default function TestimoniosCreadores({ resenas = RESENAS }: { resenas?: 
 
       <div className="relative mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-light tracking-widest text-black/60 dark:text-white/60">{t("home.testimonios.eyebrow")}</p>
-          <h2 id="testimonios-titulo" className="mt-4 text-4xl font-normal leading-[1.1] tracking-tight text-black dark:text-white md:text-6xl [text-wrap:balance]">
+          <h2 id="testimonios-titulo" className="text-4xl font-normal leading-[1.1] tracking-tight text-black dark:text-white md:text-6xl [text-wrap:balance]">
             {t("home.testimonios.title_1")}{" "}
             <span style={{ fontFamily: "'Welth Catritz', serif" }} className="italic font-light pr-1">{t("home.testimonios.title_accent")}</span>
           </h2>
-          <p className="mx-auto mt-6 max-w-xl text-base font-light leading-relaxed text-black/70 dark:text-white/70 md:text-lg">{t("home.testimonios.text")}</p>
         </div>
 
         <div className={`mt-14 grid items-start gap-6 md:mt-20 ${resenas.length ? "md:grid-cols-[1fr_minmax(0,340px)_1fr] md:gap-8" : ""}`}>
