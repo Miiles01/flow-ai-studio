@@ -24,8 +24,6 @@ import Privacy from "./pages/Privacy";
 import ConectaIA from "./pages/ConectaIA";
 import { DocumentationArticlePage, DocumentationIndex } from "./pages/Documentation";
 // Las páginas de animaciones se descargan solo al visitarlas: no pesan en el resto del sitio
-const AnimacionesIndex = lazy(() => import("./pages/Animaciones").then((m) => ({ default: m.AnimacionesIndex })));
-const AnimacionesGrupo = lazy(() => import("./pages/Animaciones").then((m) => ({ default: m.AnimacionesGrupo })));
 import ShopifyTutorial from "./pages/ShopifyTutorial";
 import Agentes from "./pages/Agentes";
 import Clinicas from "./pages/Clinicas";
@@ -56,6 +54,10 @@ import LanguageLayout from "./components/LanguageLayout";
 import { Suspense, lazy, useEffect, useState } from "react";
 import { capturePendingReferral, registerPendingReferral } from "@/lib/referral";
 import { flowRoute, getFlowSession } from "@/lib/userFlow";
+
+// Páginas públicas de animaciones: se cargan aparte (después de los imports para que `lazy` ya exista)
+const AnimacionesIndex = lazy(() => import("./pages/Animaciones").then((m) => ({ default: m.AnimacionesIndex })));
+const AnimacionesGrupo = lazy(() => import("./pages/Animaciones").then((m) => ({ default: m.AnimacionesGrupo })));
 
 const queryClient = new QueryClient();
 

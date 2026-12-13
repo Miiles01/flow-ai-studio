@@ -185,5 +185,17 @@
     "terms": "Terms & Conditions",
     "privacy": "Privacy Policy",
     "social": "Social Media"
+  },
+  "testimonios": {
+    "eyebrow": "Testimonials",
+    "title_1": "What",
+    "title_accent": "creators say",
+    "text": "Creators who went from spending days building their portfolio in Canva to having it ready with Miiles: pick a template, copy the prompt and publish.",
+    "caption": "UGC creator · TikTok",
+    "video_label": "Video of a creator showing how she builds her portfolio with Miiles",
+    "play": "Play",
+    "pause": "Pause",
+    "unmute": "Turn sound on",
+    "mute": "Mute"
   }
 }

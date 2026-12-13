@@ -11,6 +11,7 @@ import LandingNavbar from "@/components/LandingNavbar";
 import LandingFooter from "@/components/LandingFooter";
 import LogosRotativos from "@/components/LogosRotativos";
 import CrearScrollSection from "@/components/landing/CrearScrollSection";
+import TestimoniosCreadores from "@/components/landing/TestimoniosCreadores";
 // HeroPrompt (el campo de la portada) se conserva en src/components/landing/HeroPrompt.tsx — oculto por decisión del usuario.
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -280,6 +281,9 @@ const Landing = () => {
 
           {/* «CREAR»: fichas girando alrededor de la chica, atado al scroll (debajo de «Elegido por») */}
           <CrearScrollSection />
+
+          {/* TESTIMONIOS: video de una creadora (y sus reseñas). El mismo bloque va en Afiliados */}
+          <TestimoniosCreadores />
 
           {/* QUÉ VAS A CREAR · PLANES · PREGUNTAS FRECUENTES */}
           <HomeSections

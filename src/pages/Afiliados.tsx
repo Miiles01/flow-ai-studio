@@ -20,6 +20,7 @@ import { getFlowSession } from "@/lib/userFlow";
 import logoImg from "@/assets/logo.webp";
 import creadoresHeroImg from "@/assets/creadores-hero-grupo.jpg";
 import LogosRotativos from "@/components/LogosRotativos";
+import TestimoniosCreadores from "@/components/landing/TestimoniosCreadores";
 import { useTheme } from "@/contexts/ThemeContext";
 import { MousePointer, Hand, Square, Type, ListTodo, Image as ImageIcon, SquareDashed, ArrowLeft, Settings2, Share2, Undo2, Redo2, PanelRight, Plus, Minus, Gift, Link2, Percent, Users, Check } from "lucide-react";
 
@@ -1166,6 +1167,9 @@ const Afiliados = () => {
               </div>
             </div>
           </section>
+
+          {/* ── TESTIMONIOS (mismo bloque que en el home) ── */}
+          <TestimoniosCreadores />
 
           {/* ── H104 HORIZONTAL SCROLL TEXT (DESKTOP) ─────────────────────────── */}
           <div className="mwg-h104 hidden md:block" style={{ background: isDark ? '#0E0E10' : '#fff' }}>

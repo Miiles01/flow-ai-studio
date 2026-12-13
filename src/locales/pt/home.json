@@ -185,5 +185,17 @@
     "terms": "Termos e condições",
     "privacy": "Política de privacidade",
     "social": "Redes sociais"
+  },
+  "testimonios": {
+    "eyebrow": "Depoimentos",
+    "title_1": "O que dizem os",
+    "title_accent": "criadores",
+    "text": "Criadoras e criadores que passaram de levar dias montando o portfólio no Canva a tê-lo pronto com a Miiles: escolhem um modelo, copiam o prompt e publicam.",
+    "caption": "Criadora UGC · TikTok",
+    "video_label": "Vídeo de uma criadora mostrando como faz o portfólio com a Miiles",
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "unmute": "Ativar som",
+    "mute": "Silenciar"
   }
 }
