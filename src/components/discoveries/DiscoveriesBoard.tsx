@@ -79,7 +79,7 @@ export function DiscoveriesBoard({ bare = false }: { bare?: boolean }) {
               width={1104}
               height={693}
               loading={item.id === 1 ? "eager" : "lazy"}
-              fetchPriority={item.id === 1 ? "high" : "auto"}
+              {...{ fetchpriority: item.id === 1 ? "high" : "auto" }}
               decoding="async"
               className="absolute inset-0 h-full w-full object-contain object-bottom"
             />

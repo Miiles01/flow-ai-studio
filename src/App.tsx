@@ -10,56 +10,85 @@ import { ThemeProvider } from "@/contexts/ThemeContext";
 import DashboardLayout from "@/components/DashboardLayout";
 import Landing from "./pages/Landing";
 import LangRedirect from "@/components/LangRedirect";
-import LandingDev from "./pages/LandingDev";
-import Afiliados from "./pages/Afiliados";
-import About from "./pages/About";
-import Pricing from "./pages/Pricing";
-import BusinessInquiry from "./pages/BusinessInquiry";
-import BusinessInquiryThanks from "./pages/BusinessInquiryThanks";
-import Features from "./pages/Features";
-import Terms from "./pages/Terms";
-import Marca from "./pages/Marca";
-import { BlogArticle, BlogIndex } from "./pages/Blog";
-import Privacy from "./pages/Privacy";
-import ConectaIA from "./pages/ConectaIA";
-import { DocumentationArticlePage, DocumentationIndex } from "./pages/Documentation";
-// Las páginas de animaciones se descargan solo al visitarlas: no pesan en el resto del sitio
-import ShopifyTutorial from "./pages/ShopifyTutorial";
-import Agentes from "./pages/Agentes";
-import Clinicas from "./pages/Clinicas";
-import Dashboard from "./pages/Dashboard";
-import Boards from "./pages/Boards";
-import SearchAI from "./pages/SearchAI";
-import Trends from "./pages/Trends";
-import Index from "./pages/Index";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Profile from "./pages/Profile";
-import Onboarding from "./pages/Onboarding";
-import Tutorial from "./pages/Tutorial";
-import NotFound from "./pages/NotFound";
-import ContractPublic from "./pages/ContractPublic";
-import JoinFlow from "./pages/JoinFlow";
-import Admin from "./pages/Admin";
-import Ventas from "./pages/Ventas";
-import Studio from "./pages/Studio";
-import StudioTemplate from "./pages/StudioTemplate";
-import StudioComponentPage from "./pages/StudioComponent";
-import OAuthConsent from "./pages/OAuthConsent";
-import { oauthReturnPath } from "@/lib/oauth-return-path";
-
 import AuthLayout from "./components/AuthLayout";
-import ProTrial from "./pages/ProTrial";
 import LanguageLayout from "./components/LanguageLayout";
+import { oauthReturnPath } from "@/lib/oauth-return-path";
+import { preloadRoute, routeLoaders } from "@/lib/routeLoaders";
 import { Suspense, lazy, useEffect, useState } from "react";
 import { capturePendingReferral, registerPendingReferral } from "@/lib/referral";
 import { flowRoute, getFlowSession } from "@/lib/userFlow";
 
-// Páginas públicas de animaciones: se cargan aparte (después de los imports para que `lazy` ya exista)
-const AnimacionesIndex = lazy(() => import("./pages/Animaciones").then((m) => ({ default: m.AnimacionesIndex })));
-const AnimacionesGrupo = lazy(() => import("./pages/Animaciones").then((m) => ({ default: m.AnimacionesGrupo })));
+// La portada permanece en el paquete inicial; las demás secciones llegan al visitarlas.
+const LandingDev = lazy(routeLoaders.landingDev);
+const Afiliados = lazy(routeLoaders.afiliados);
+const About = lazy(routeLoaders.about);
+const Pricing = lazy(routeLoaders.pricing);
+const BusinessInquiry = lazy(routeLoaders.businessInquiry);
+const BusinessInquiryThanks = lazy(routeLoaders.businessInquiryThanks);
+const Features = lazy(routeLoaders.features);
+const Terms = lazy(routeLoaders.terms);
+const Marca = lazy(routeLoaders.marca);
+const BlogIndex = lazy(() => routeLoaders.blog().then((m) => ({ default: m.BlogIndex })));
+const BlogArticle = lazy(() => routeLoaders.blog().then((m) => ({ default: m.BlogArticle })));
+const Privacy = lazy(routeLoaders.privacy);
+const ConectaIA = lazy(routeLoaders.conectaIA);
+const DocumentationIndex = lazy(() => routeLoaders.documentation().then((m) => ({ default: m.DocumentationIndex })));
+const DocumentationArticlePage = lazy(() => routeLoaders.documentation().then((m) => ({ default: m.DocumentationArticlePage })));
+const ShopifyTutorial = lazy(routeLoaders.shopifyTutorial);
+const Agentes = lazy(routeLoaders.agentes);
+const Clinicas = lazy(routeLoaders.clinicas);
+const AnimacionesIndex = lazy(() => routeLoaders.animaciones().then((m) => ({ default: m.AnimacionesIndex })));
+const AnimacionesGrupo = lazy(() => routeLoaders.animaciones().then((m) => ({ default: m.AnimacionesGrupo })));
+const Dashboard = lazy(routeLoaders.dashboard);
+const Boards = lazy(routeLoaders.boards);
+const SearchAI = lazy(routeLoaders.search);
+const Trends = lazy(routeLoaders.trends);
+const Index = lazy(routeLoaders.editor);
+const Login = lazy(routeLoaders.login);
+const Register = lazy(routeLoaders.register);
+const Profile = lazy(routeLoaders.profile);
+const Onboarding = lazy(routeLoaders.onboarding);
+const Tutorial = lazy(routeLoaders.tutorial);
+const NotFound = lazy(routeLoaders.notFound);
+const ContractPublic = lazy(routeLoaders.contract);
+const JoinFlow = lazy(routeLoaders.joinFlow);
+const Admin = lazy(routeLoaders.admin);
+const Ventas = lazy(routeLoaders.ventas);
+const Studio = lazy(routeLoaders.studio);
+const StudioTemplate = lazy(routeLoaders.studioTemplate);
+const StudioComponentPage = lazy(routeLoaders.studioComponent);
+const OAuthConsent = lazy(routeLoaders.oauthConsent);
+const ProTrial = lazy(routeLoaders.proTrial);
 
 const queryClient = new QueryClient();
+
+const RoutePreloader = () => {
+  useEffect(() => {
+    const preload = (event: Event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const anchor = target.closest<HTMLAnchorElement>("a[href]");
+      if (!anchor) return;
+
+      const url = new URL(anchor.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      void preloadRoute(url.pathname)?.catch(() => {
+        // A failed preview must not block or alter the actual navigation.
+      });
+    };
+
+    document.addEventListener("pointerover", preload, { passive: true });
+    document.addEventListener("focusin", preload);
+    document.addEventListener("touchstart", preload, { passive: true });
+    return () => {
+      document.removeEventListener("pointerover", preload);
+      document.removeEventListener("focusin", preload);
+      document.removeEventListener("touchstart", preload);
+    };
+  }, []);
+
+  return null;
+};
 
 const ReferralTracker = () => {
   const { user, loading } = useAuth();
@@ -153,7 +182,9 @@ const App = () => (
         <BrowserRouter>
           <AuthProvider>
             <ReferralTracker />
+            <RoutePreloader />
             <LandingCursor />
+            <Suspense fallback={null}>
             <Routes>
               <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
               <Route path="/" element={<LangRedirect />} />
@@ -224,14 +255,15 @@ const App = () => (
                 <Route path="blog/:slug" element={<BlogArticle />} />
                 <Route path="docs" element={<DocumentationIndex />} />
                 <Route path="docs/:slug" element={<DocumentationArticlePage />} />
-                <Route path="animaciones" element={<Suspense fallback={null}><AnimacionesIndex /></Suspense>} />
-                <Route path="animaciones/:grupo" element={<Suspense fallback={null}><AnimacionesGrupo /></Suspense>} />
-                <Route path="animations" element={<Suspense fallback={null}><AnimacionesIndex /></Suspense>} />
-                <Route path="animations/:grupo" element={<Suspense fallback={null}><AnimacionesGrupo /></Suspense>} />
+                <Route path="animaciones" element={<AnimacionesIndex />} />
+                <Route path="animaciones/:grupo" element={<AnimacionesGrupo />} />
+                <Route path="animations" element={<AnimacionesIndex />} />
+                <Route path="animations/:grupo" element={<AnimacionesGrupo />} />
               </Route>
 
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </Suspense>
           </AuthProvider>
         </BrowserRouter>
       </ThemeProvider>

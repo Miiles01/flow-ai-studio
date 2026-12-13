@@ -21,3 +21,4 @@
 - Free Pro trials live in the pro_trials table and are granted only by the claim_pro_trial database function with a valid code from the private pro_trial_codes table (once per account); is_pro counts active trials, and profiles.plan is changed only by trusted functions that set the miiles.plan_sync flag, so clients can never grant themselves Pro.
 - Documentation screenshots are CDN asset pointers under src/assets/docs/ referenced by key from article JSON (step/details blocks), so articles stay plain data in all four languages.
 - Tutorial steps own their translated prompt examples; the shared code viewer wraps text and measures overflow for expandable previews while copying the full text.
+- Route pages share the dynamic loaders in src/lib/routeLoaders.ts; Landing stays eager, one Suspense wraps Routes, and same-origin links preload on pointer, focus or touch so code splitting does not change navigation.

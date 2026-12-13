@@ -43,3 +43,4 @@
 - [x] Construir la sección pública Documentación para creadores y desarrolladores: portada, búsqueda, 12 guías en cuatro idiomas, SEO, navegación y pruebas verificadas.
 - [ ] Activar `mcp.miiles.app/mcp` para ChatGPT: DNS y puente validados; falta crear el sitio en Hostinger, subir el ZIP, activar SSL y comprobar la conexión externa.
 - [x] Mejorar el LCP de Estudio: priorizar la imagen principal, reducir imágenes y videos iniciales y verificar la carga con sesión; comprobado en escritorio, móvil y ambos temas.
+- [x] Dividir el código por secciones con portada inmediata y precarga de enlaces; Estudio, navegación, páginas públicas y móvil verificados sin cambios visuales ni errores de consola.
