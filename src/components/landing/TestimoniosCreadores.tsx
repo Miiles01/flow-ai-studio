@@ -18,8 +18,8 @@ export type Resena = { texto: string; nombre: string; rol?: string; foto?: strin
 
 /** Reseñas reales de creadores (texto en el idioma en que la escribieron). */
 export const RESENAS: Resena[] = [
-  { texto: "Yo hice mi portafolio y me encantó, le seguiré poniendo unos detallitos más para que esté mucho mejor.", nombre: "@dulverdee", rol: "Creadora UGC", foto: "/testimonios/dulverdee.jpg", url: "https://www.instagram.com/dulverdee/" },
-  { texto: "¡Así puedes crear uno rápido, profesional y atractivo para presentar tu contenido a las marcas! 💗", nombre: "@soyariannyzam", rol: "Creadora UGC", foto: "/testimonios/soyariannyzam.jpg", url: "https://www.instagram.com/soyariannyzam/" },
+  { texto: "Yo hice mi portafolio y me encantó, le seguiré poniendo unos detallitos más para que esté mucho mejor.", nombre: "@dulverdee", rol: "Creadora de contenido", foto: "/testimonios/dulverdee.jpg", url: "https://www.instagram.com/dulverdee/" },
+  { texto: "¡Así puedes crear uno rápido, profesional y atractivo para presentar tu contenido a las marcas! 💗", nombre: "@soyariannyzam", rol: "Creadora de contenido", foto: "/testimonios/soyariannyzam.jpg", url: "https://www.instagram.com/soyariannyzam/" },
 ];
 
 // Mancha de color de cada tarjeta (se repiten en orden)
