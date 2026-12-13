@@ -36,25 +36,27 @@ export default function StudioComponentCard({ c, playing = false }: { c: StudioC
       >
         {/* Pantalla vertical (Reel 9:16) con el mismo redondeo y sombra que las pantallas de la Librería */}
         <div className={`relative h-[82%] aspect-[9/16] overflow-hidden rounded-[8px] bg-white transition-transform duration-500 ease-out group-hover:scale-[1.03]`}>
-          <video
-            ref={videoRef}
-            src={c.preview_video_url}
-            poster={c.poster_url ?? undefined}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-hidden="true"
-            className="block h-full w-full scale-[1.01] object-cover"
-          />
-          {/* Portada encima del video mientras no se reproduce: muestra el momento clave de la animación
-              (el video, al pausarse, regresa a su primer cuadro, que no siempre representa la animación). */}
+          {playing && (
+            <video
+              ref={videoRef}
+              src={c.preview_video_url}
+              poster={c.poster_url ?? undefined}
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-hidden="true"
+              className="block h-full w-full scale-[1.01] object-cover"
+            />
+          )}
+          {/* La portada es lo único que se descarga al abrir Estudio; el video se monta al pasar el cursor. */}
           {c.poster_url && (
             <img
               src={c.poster_url}
               alt=""
               aria-hidden="true"
               loading="lazy"
+              decoding="async"
               className={`pointer-events-none absolute inset-0 h-full w-full scale-[1.01] object-cover transition-opacity duration-300 ${playing ? "opacity-0" : "opacity-100"}`}
             />
           )}

@@ -42,3 +42,4 @@
 - [x] Mostrar los reportes en el panel de administración con estado y eliminación; verificar envío y recepción.
 - [x] Construir la sección pública Documentación para creadores y desarrolladores: portada, búsqueda, 12 guías en cuatro idiomas, SEO, navegación y pruebas verificadas.
 - [ ] Activar `mcp.miiles.app/mcp` para ChatGPT: DNS y puente validados; falta crear el sitio en Hostinger, subir el ZIP, activar SSL y comprobar la conexión externa.
+- [x] Mejorar el LCP de Estudio: priorizar la imagen principal, reducir imágenes y videos iniciales y verificar la carga con sesión; comprobado en escritorio, móvil y ambos temas.

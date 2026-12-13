@@ -15,7 +15,8 @@ const ASISTENTES = [
 
 // Video de referencia: una edición completa hecha combinando escenas.
 const REFERENCIA = {
-  src: "/studio/ugc-pro.mp4#t=0.1",
+  src: "/studio/ugc-pro-web.mp4",
+  poster: "/studio/ugc-pro-poster.webp",
   tag: { es: "Nuevo", en: "New", pt: "Novo", fr: "Nouveau" },
   title: { es: "Edita tus reels más rápido", en: "Edit your Reels faster", pt: "Edite seus Reels mais rápido", fr: "Montez vos Reels plus vite" },
   sub: {
@@ -32,12 +33,21 @@ function SceneVideo({ src, poster }: { src: string; poster?: string }) {
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
+    let startTimer = 0;
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) v.play().catch(() => {});
-      else v.pause();
+      window.clearTimeout(startTimer);
+      if (e.isIntersecting) {
+        // La portada pinta primero; el video espera un instante para no competir con el contenido principal.
+        startTimer = window.setTimeout(() => v.play().catch(() => {}), 1500);
+      } else {
+        v.pause();
+      }
     }, { threshold: 0.6 });
     io.observe(v);
-    return () => io.disconnect();
+    return () => {
+      window.clearTimeout(startTimer);
+      io.disconnect();
+    };
   }, []);
   return (
     <video
@@ -47,7 +57,7 @@ function SceneVideo({ src, poster }: { src: string; poster?: string }) {
       muted
       loop
       playsInline
-      preload={poster ? "none" : "metadata"}
+      preload="none"
       className="h-full w-full object-cover"
     />
   );
@@ -124,7 +134,7 @@ export function ScenesBanner() {
           className={`scenes-banner__video shrink-0 overflow-hidden border ${isDark ? "bg-black border-white/10" : "bg-[#F4F4F5] border-black/5"}`}
           style={{ boxShadow: "0 24px 60px rgba(0,0,0,0.15)" }}
         >
-          <SceneVideo src={REFERENCIA.src} />
+          <SceneVideo src={REFERENCIA.src} poster={REFERENCIA.poster} />
         </div>
       </div>
     </div>
