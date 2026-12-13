@@ -12,7 +12,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 const VIDEO = "https://wearemiiles.com/studio/testimonios/creadora-canva.mp4";
 const POSTER = "https://wearemiiles.com/studio/testimonios/creadora-canva.jpg";
 // Autora del video (su reel original en Instagram)
-const VIDEO_AUTORA = { usuario: "@soyariannyzam", url: "https://www.instagram.com/reel/DgZFJAUxot1/" };
+const VIDEO_AUTORA = { usuario: "@chelo.creates", url: "https://www.instagram.com/reel/DgZFJAUxot1/" };
 
 export type Resena = { texto: string; nombre: string; rol?: string; foto?: string; url?: string };
 
