@@ -12,10 +12,11 @@ import { useTheme } from "@/contexts/ThemeContext";
 const VIDEO = "https://wearemiiles.com/studio/testimonios/creadora-canva.mp4";
 const POSTER = "https://wearemiiles.com/studio/testimonios/creadora-canva.jpg";
 
-export type Resena = { texto: string; nombre: string; rol?: string; foto?: string };
+export type Resena = { texto: string; nombre: string; rol?: string; foto?: string; url?: string };
 
 /** Reseñas reales de creadores (texto en el idioma en que la escribieron). */
 export const RESENAS: Resena[] = [
+  { texto: "Yo hice mi portafolio y me encantó, le seguiré poniendo unos detallitos más para que esté mucho mejor.", nombre: "@dulverdee", rol: "Creadora UGC", foto: "/testimonios/dulverdee.jpg", url: "https://www.instagram.com/dulverdee/" },
   { texto: "Queee ???? Me encanta, buenísima 🙌", nombre: "@jennys_ideas", rol: "Instagram" },
   { texto: "Wow me encantaaaaaaa", nombre: "@jackyalegria", rol: "Instagram" },
 ];
@@ -41,7 +42,9 @@ function Tarjeta({ r, i, isDark, style }: { r: Resena; i: number; isDark: boolea
           ? <img src={r.foto} alt="" className="h-10 w-10 rounded-full object-cover" />
           : <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-sm text-white dark:bg-white dark:text-black">{r.nombre.replace("@", "").charAt(0).toUpperCase()}</span>}
         <span>
-          <span className="block text-sm text-black dark:text-white">{r.nombre}</span>
+          {r.url
+            ? <a href={r.url} target="_blank" rel="noopener noreferrer" className="block text-sm text-black underline-offset-2 hover:underline dark:text-white">{r.nombre}</a>
+            : <span className="block text-sm text-black dark:text-white">{r.nombre}</span>}
           {r.rol && <span className="block text-xs font-light text-black/50 dark:text-white/50">{r.rol}</span>}
         </span>
       </figcaption>
