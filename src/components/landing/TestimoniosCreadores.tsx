@@ -11,6 +11,8 @@ import { useTheme } from "@/contexts/ThemeContext";
 
 const VIDEO = "https://wearemiiles.com/studio/testimonios/creadora-canva.mp4";
 const POSTER = "https://wearemiiles.com/studio/testimonios/creadora-canva.jpg";
+// Autora del video (su reel original en Instagram)
+const VIDEO_AUTORA = { usuario: "@soyariannyzam", url: "https://www.instagram.com/reel/DgZFJAUxot1/" };
 
 export type Resena = { texto: string; nombre: string; rol?: string; foto?: string; url?: string };
 
@@ -140,7 +142,10 @@ export default function TestimoniosCreadores({ resenas = RESENAS }: { resenas?: 
                 </button>
               </div>
             </div>
-            <p className="mt-4 text-center text-xs font-light text-black/50 dark:text-white/50">{t("home.testimonios.caption")}</p>
+            <p className="mt-4 text-center text-xs font-light text-black/50 dark:text-white/50">
+              <a href={VIDEO_AUTORA.url} target="_blank" rel="noopener noreferrer" className="text-black underline-offset-2 hover:underline dark:text-white">{VIDEO_AUTORA.usuario}</a>
+              {" · "}{t("home.testimonios.caption")}
+            </p>
           </div>
 
           {resenas.length > 0 && (
