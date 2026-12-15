@@ -37,3 +37,14 @@ Cada sección del lienzo es una **ventana a la página original**, no una copia.
     que aparece debajo del contenido), no se convierte en absoluto: se queda fijo dentro de su iframe, así la ventana lo
     trae desde abajo igual que la original (primero su parte de abajo) y nunca se ve una franja. Solo lo fijo que está
     *dentro* de una sección no fija se vuelve `absolute` (regla 6).
+13. **Colores por sección sin tocar las demás.** Los colores propios de una sección (fondo, acentos, botones y un botón
+    en particular) se aplican con un `<style id="miiles-colores">` dentro del iframe cuyo selector es el de la sección
+    (`#contacto`, `body > main:nth-child(4) > div:nth-child(1)`…), así nada sale de esa sección. El fondo va con
+    `background` (no `background-color`) para tapar degradados; en bloques de adentro se pinta además el espacio de la
+    zona con un `::before` detrás (`z-index:-1` e `isolation:isolate`). Los acentos se declaran como variables en el
+    elemento de la sección con `VARIABLES[carpeta](color, [])`; las plantillas en blanco y negro (2, 3, 13) no tienen
+    variables y el panel no muestra la fila Acentos. Los botones reales se marcan con `data-miiles-boton="0..n"`
+    (`botonesDe`): fuera de `nav`, texto de 1 a 40 caracteres, alto 28–90 px, con fondo o borde, sin `img`/`video`
+    adentro y sin estar dentro de otro botón. El botón individual usa `[data-miiles-boton="i"]` y va después del color
+    de todos, para ganar. El texto del botón cambia a `#111` o `#fff` según la luminancia (`contraste`).
+    En las secciones de Miiles (`Bloque`, sin iframe) solo se cambia el fondo.

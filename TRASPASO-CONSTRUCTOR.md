@@ -44,10 +44,11 @@ inicie sesión con la cuenta de prueba (tú no escribes la contraseña).
 ## 3. Archivos clave
 
 - `src/pages/ConstructorDemo.tsx` — el constructor completo (archivo grande). `modo="app"` = versión de la app.
-- `src/components/PlantillaViva.tsx` — muestra una sección real de una plantilla en un iframe y le aplica colores,
-  tipografía por nivel y textos editados.
+- `src/components/PlantillaViva.tsx` — muestra una sección real de una plantilla en un iframe y le aplica la marca,
+  tipografía por nivel, textos editados y **colores propios de la sección** (`colores`, `cssColores`, `botonesDe`,
+  `ponerComentariosEditar`).
 - `src/lib/ventanaSeccion.ts` — **reglas para que las secciones se vean como en la original** (ventana espejo).
-- `src/lib/REGLAS-SECCIONES.md` — **las 10 reglas explicadas. Léelas.**
+- `src/lib/REGLAS-SECCIONES.md` — **las 13 reglas explicadas. Léelas.**
 - `src/lib/nivelesTexto.ts` — clasifica textos en H1/H2/H3/P/botón para la tipografía por nivel.
 - `src/pages/constructorCatalogo.ts` + `src/data/secciones-generadas.json` — catálogo de secciones (158 generadas + BASE).
 - `scripts/capturar-secciones.mjs` — parte plantillas en secciones y saca capturas (Chrome headless por CDP).
@@ -85,11 +86,18 @@ inicie sesión con la cuenta de prueba (tú no escribes la contraseña).
 - Al pasar el cursor sobre la página aparecen: **Copiar** (icono, arriba a la izquierda) y la barra de la derecha
   (**Editar**, subir, bajar, **recargar sección**, duplicar, quitar). La barra lleva `z-40` para quedar sobre las capas.
 - **Copiar para tu IA**: abre un panel corto a la derecha (como Editar) con logos Claude/ChatGPT/Gemini, vista previa del
-  código de la sección y "Copiar esta sección" (prompt + HTML). Sigue a la sección en pantalla.
-- **Editar**: panel derecho con los campos de la sección y "Cómo entra esta sección"; en la portada además el
-  interruptor de Smooth scroll.
+  código de la sección y "Copiar esta sección" (prompt + HTML). Sigue a la sección en pantalla. Lo copiado lleva la
+  instrucción EDITAR, los colores de la sección en palabras y HEX y el HTML con un `<style>` de colores y comentarios
+  `<!-- EDITAR: … -->` antes de títulos, textos, fotos, logos y botones (los repetidos seguidos, como logos, llevan uno).
+- **Editar**: panel derecho **solo de colores** (ver `PLAN-EDITAR-COLORES.md`). Arriba: **Copiar** (abre «Copiar para tu
+  IA» y cierra Editar) y **Listo**. Debajo: **Colores** (Fondo · Acentos solo si la plantilla tiene variables · Botones
+  solo si hay botones reales), **Botones de esta sección** (si hay más de uno, uno por botón) y **Cómo entra esta
+  sección**; en la portada además el interruptor de Smooth scroll. Cada fila: círculos de los colores de la marca, blanco,
+  negro y «sin cambio». Ya no se editan textos, marcas ni fotos. Los colores se guardan en `hoja.colores`
+  (`{ fondo, acento, botones, boton: { i: color } }`), entran en deshacer/rehacer y en el guardado de proyectos.
 
-**Publicar**: dos pantallas (elige Claude/ChatGPT/Gemini → descarga zip, súbelo, pega el prompt). El zip y el prompt de
+**Publicar**: dos pantallas (elige Claude/ChatGPT/Gemini → descarga zip, súbelo, pega el prompt). `miiles.json` lleva los
+`colores` y `colores_texto` de cada sección y `LEEME.txt` la instrucción EDITAR y la lista de colores. El zip y el prompt de
 copiar dicen que la página va **sin loader** por ahora.
 
 ## 5. Aprendizajes importantes (no los repitas como errores)
@@ -130,21 +138,25 @@ copiar dicen que la página va **sin loader** por ahora.
 
 ## 7. Pendientes (en orden sugerido)
 
-1. **Revisar las otras 16 plantillas** con el mismo método (las 5 revisadas: Minimalist 2, Stella 5, Muse 9, Velvet 16,
-   Sunny 22). Buscar: duplicados, márgenes cortados, animaciones rotas, loaders, secciones en blanco. Si algo falla,
-   arreglarlo **como regla general** en `ventanaSeccion.ts` / `PlantillaViva.tsx` y anotarlo en `REGLAS-SECCIONES.md`.
-   Manuel insiste en reglas genéricas, no parches por plantilla.
-2. **Capturas en blanco de Minimalist** (`public/constructor-demo/secciones/v02-*.jpg`, se generaron cuando no cargaban
-   sus scripts): regenerarlas con `scripts/capturar-secciones.mjs`.
-3. La sección `v22-4` (foto de las cabras de Sunny) está catalogada como "Trabajos"; debería ser una foto a pantalla
+1. **Hecho:** revisión de las 16 plantillas nuevas con `scripts/chequear-ventanas.js` (reglas 11 y 12 en
+   `REGLAS-SECCIONES.md`; commits 5ee0a44 y 825fe8e). Quedan sin cerrar: Aura 13 (29–72 px en una hoja, sin causa
+   clara), Scarlet 4 y Peek 26 (desfase residual del suavizado de ScrollSmoother dentro del iframe, no es maquetación) y
+   Bloom 25 (secciones sticky: el chequeo las marca, se ajustó el script de revisión para tratarlas como fijas).
+2. **Hecho:** capturas de Minimalist (v02-*.jpg) regeneradas.
+3. **Fallo en celular:** en Sunny 22 la primera sección sale en blanco en vista celular. Su selector de escritorio
+   (`body > main:nth-child(4) > div:nth-child(1)`, un `pin-spacer` de GSAP) no existe a 390 px; ahí es `SECTION.pf`.
+   Regla sugerida: si el selector no existe en celular, usar el bloque de nivel superior con el mismo índice.
+4. **Hecho:** Editar es solo de colores y Copiar/Publicar llevan colores e instrucciones EDITAR (ver sección 4 y
+   `PLAN-EDITAR-COLORES.md`). Probado con el script `.rev/` en 16, 22 y 2 (capturas y textos en `/tmp/rev/`).
+5. `scripts/chequear-ventanas.js` no contempla secciones sticky como «fijas»; el script `.rev/audita.mjs` sí las excluye.
+6. **Antes del lanzamiento**: copiar las carpetas de plantillas al proyecto (hoy son enlaces simbólicos a
+   `miiles-briefs`, incluidos `public/ugc-v2` y `public/ugc-v13`), probar en celular con la ventana espejo y revisar el
+   peso: hay un iframe por sección. La sección `v22-4` está catalogada como "Trabajos"; debería ser una foto a pantalla
    completa (no existe el tipo "Foto" aún).
-4. **Antes del lanzamiento**: copiar las carpetas de plantillas al proyecto (hoy son enlaces simbólicos a
-   `miiles-briefs`, incluidos `public/ugc-v2` y `public/ugc-v13`), probar en celular con la ventana espejo
-   (solo se probó computadora), y revisar el peso: hay un iframe por sección.
-5. Push de `constructor-rapido` y publicar en Lovable **solo cuando Manuel lo diga**.
-6. Más adelante (Manuel lo pidió así): volver a prender los loaders (`LOADER_ARMANDO`, CSS de loaders en
+7. Push de `constructor-rapido` y publicar en Lovable **solo cuando Manuel lo diga**.
+8. Más adelante (Manuel lo pidió así): volver a prender los loaders (`LOADER_ARMANDO`, CSS de loaders en
    `PlantillaViva.tsx`, frases del zip y del prompt) y la Vista previa.
-7. Carpeta `revision-plantillas/` (capturas de las 5) sin commit; se puede borrar o dejar fuera.
+9. Carpeta `revision-plantillas/` y `.rev/` sin commit; se pueden borrar o dejar fuera.
 
 Pendientes viejos de otros temas (no urgentes): URL del video demo del plugin de ChatGPT; ofertas sin respuesta de
 respaldo de borradores/BD y de aplicar el layout de 2 colores en el boceto.
