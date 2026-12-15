@@ -1,0 +1,172 @@
+[
+ {
+  "id": "v22-0",
+  "plantilla": "Sunny",
+  "n": 22,
+  "tipo": "Portada",
+  "titulo": "Portafolio",
+  "img": "/constructor-demo/secciones/v22-00.jpg",
+  "alto": 900,
+  "selector": "body > main:nth-child(4) > div:nth-child(1)"
+ },
+ {
+  "id": "v22-1",
+  "plantilla": "Sunny",
+  "n": 22,
+  "tipo": "Trabajos",
+  "titulo": "Videos y fotos que se sienten reales",
+  "img": "/constructor-demo/secciones/v22-01.jpg",
+  "alto": 425,
+  "selector": "body > main:nth-child(4) > section:nth-child(2)"
+ },
+ {
+  "id": "v22-2",
+  "plantilla": "Sunny",
+  "n": 22,
+  "tipo": "Trabajos",
+  "titulo": "Contenido que se queda",
+  "img": "/constructor-demo/secciones/v22-02.jpg",
+  "alto": 900,
+  "selector": "#trabajo"
+ },
+ {
+  "id": "v22-3",
+  "plantilla": "Sunny",
+  "n": 22,
+  "tipo": "Sobre mí",
+  "titulo": "Sobre mí",
+  "img": "/constructor-demo/secciones/v22-03.jpg",
+  "alto": 820,
+  "selector": "#sobre-mi"
+ },
+ {
+  "id": "v22-4",
+  "plantilla": "Sunny",
+  "n": 22,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v22-04.jpg",
+  "alto": 900,
+  "selector": "body > main:nth-child(4) > section:nth-child(5)"
+ },
+ {
+  "id": "v22-5",
+  "plantilla": "Sunny",
+  "n": 22,
+  "tipo": "Marcas",
+  "titulo": "Marcas con las que he colaborado",
+  "img": "/constructor-demo/secciones/v22-05.jpg",
+  "alto": 871,
+  "selector": "#marcas"
+ },
+ {
+  "id": "v22-6",
+  "plantilla": "Sunny",
+  "n": 22,
+  "tipo": "Nichos",
+  "titulo": "Nichos",
+  "img": "/constructor-demo/secciones/v22-06.jpg",
+  "alto": 900,
+  "selector": "#nichos"
+ },
+ {
+  "id": "v22-7",
+  "plantilla": "Sunny",
+  "n": 22,
+  "tipo": "Testimonios",
+  "titulo": "Lo que dicen las marcas",
+  "img": "/constructor-demo/secciones/v22-07.jpg",
+  "alto": 862,
+  "selector": "#testimonios"
+ },
+ {
+  "id": "v22-8",
+  "plantilla": "Sunny",
+  "n": 22,
+  "tipo": "Contacto",
+  "titulo": "Hagamos algo juntos",
+  "img": "/constructor-demo/secciones/v22-08.jpg",
+  "alto": 900,
+  "selector": "#contacto"
+ },
+ {
+  "id": "v2-0",
+  "plantilla": "Minimalist",
+  "n": 2,
+  "tipo": "Portada",
+  "titulo": "Contenido que se siente real y vendeContenidoquesesienterealyvende",
+  "img": "/constructor-demo/secciones/v02-00.jpg",
+  "alto": 900,
+  "selector": "body > div:nth-child(3) > div:nth-child(1) > main:nth-child(2) > section:nth-child(1)"
+ },
+ {
+  "id": "v2-1",
+  "plantilla": "Minimalist",
+  "n": 2,
+  "tipo": "Marcas",
+  "titulo": "Marcas que confiaron en mí",
+  "img": "/constructor-demo/secciones/v02-01.jpg",
+  "alto": 355,
+  "selector": "#marcas"
+ },
+ {
+  "id": "v2-2",
+  "plantilla": "Minimalist",
+  "n": 2,
+  "tipo": "Marcas",
+  "titulo": "Mi trabajo para marcas",
+  "img": "/constructor-demo/secciones/v02-02.jpg",
+  "alto": 900,
+  "selector": "#contenido"
+ },
+ {
+  "id": "v2-3",
+  "plantilla": "Minimalist",
+  "n": 2,
+  "tipo": "Marcas",
+  "titulo": "Lo que creo para tu marca",
+  "img": "/constructor-demo/secciones/v02-03.jpg",
+  "alto": 749,
+  "selector": "#nichos"
+ },
+ {
+  "id": "v2-4",
+  "plantilla": "Minimalist",
+  "n": 2,
+  "tipo": "Sobre mí",
+  "titulo": "Historias que tu audiencia cree",
+  "img": "/constructor-demo/secciones/v02-04.jpg",
+  "alto": 900,
+  "selector": "#sobre-mi"
+ },
+ {
+  "id": "v2-5",
+  "plantilla": "Minimalist",
+  "n": 2,
+  "tipo": "Testimonios",
+  "titulo": "Lo que dicen de mí",
+  "img": "/constructor-demo/secciones/v02-05.jpg",
+  "alto": 885,
+  "selector": "#testimonios"
+ },
+ {
+  "id": "v2-6",
+  "plantilla": "Minimalist",
+  "n": 2,
+  "tipo": "Contacto",
+  "titulo": "Hagamos algo juntas",
+  "img": "/constructor-demo/secciones/v02-06.jpg",
+  "alto": 259,
+  "selector": "#contacto"
+ },
+ {
+  "id": "v2-7",
+  "plantilla": "Minimalist",
+  "n": 2,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v02-07.jpg",
+  "alto": 400,
+  "selector": "body > div:nth-child(3) > div:nth-child(1) > footer:nth-child(3)"
+ }
+]

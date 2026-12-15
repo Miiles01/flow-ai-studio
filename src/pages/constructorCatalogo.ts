@@ -1,5 +1,8 @@
 // Secciones reales de las plantillas (capturas automáticas). Generado para el boceto.
-export const SECCIONES_REALES = [
+import generadas from "@/data/secciones-generadas.json";
+
+type SeccionReal = { id: string; plantilla: string; n: number; tipo: string; titulo: string; img: string; alto: number };
+const BASE = [
  {
   "id": "v26-0",
   "plantilla": "Peek",
@@ -351,4 +354,17 @@ export const SECCIONES_REALES = [
   "img": "/constructor-demo/secciones/v23-08.jpg",
   "alto": 739
  }
-] as const;
+]; 
+
+// Las demás plantillas, partidas con scripts/capturar-secciones.mjs (src/data/secciones-generadas.json).
+export const SECCIONES_REALES: SeccionReal[] = [
+  ...(BASE as unknown as SeccionReal[]),
+  ...(generadas as (SeccionReal & { selector: string })[]).map(({ selector: _s, ...r }) => r),
+];
+/** Dónde está cada sección generada dentro de su plantilla (para verla en vivo), por número de plantilla. */
+export const SELECTORES_GENERADOS: Record<string, string[]> = (generadas as { n: number; id: string; selector: string }[]).reduce((acc, g) => {
+  const k = String(g.n);
+  const i = Number(g.id.split("-")[1]);
+  (acc[k] ??= [])[i] = g.selector;
+  return acc;
+}, {} as Record<string, string[]>);

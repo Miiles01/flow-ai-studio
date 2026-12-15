@@ -17,11 +17,12 @@ import { STUDIO_TEMPLATES, type StudioTemplate } from "@/lib/studio";
 import { ModoAnimado } from "./constructor-secciones/tipos";
 import { estadoDe, SOLO_PUBLICADAS } from "./constructor-secciones/estado";
 import PlantillaViva from "@/components/PlantillaViva";
-import { SECCIONES_REALES } from "./constructorCatalogo";
+import { SECCIONES_REALES, SELECTORES_GENERADOS } from "./constructorCatalogo";
 
 // Secciones reales que se muestran VIVAS (iframe de la plantilla) en el centro, para que lo editado se vea al instante.
 // El orden sigue al de las secciones de cada plantilla en el catálogo (v19-0, v19-1…). En Bloom no hay color de marca que aplicar (es blanco y negro). En Peek, «Sobre mí» no cambia su etiqueta: el texto largo es el título.
 const VIVAS: Record<string, string[]> = {
+  ...SELECTORES_GENERADOS,
   "19": ["#inicio", "#sobre-mi", "#marcas", "#mi-trabajo", "section.cta", "#nichos", "#testimonios", "#contacto"],
   "21": ["#inicio", "section.story", "section.chapter:not([id])", "#marcas", "#nichos", "section.window", "#testimonios", "#contacto"],
   "25": ["#inicio", "#sobre-mi", "#trabajo", "#marcas", "#nichos", "#testimonios", "#contacto"],
@@ -372,7 +373,7 @@ const WIREFRAMES: Seccion[] = Object.entries(import.meta.glob("./constructor-sec
   // Control de estados (constructor-secciones/estado.ts): en producción solo se muestran las publicadas.
   .filter((x) => !SOLO_PUBLICADAS || estadoDe(x.id) === "publicada");
 const CATALOGO: Seccion[] = [...REALES, ...VIVOS, ...WIREFRAMES];
-const PLANTILLAS = ["Todas", "Peek", "Bloom", "Golden", "Coral", "Studio", "Miiles"];
+const PLANTILLAS = ["Todas", ...Array.from(new Set(SECCIONES_REALES.map((r) => r.plantilla))), "Miiles"];
 
 const TIPOS: Tipo[] = ["Portada", "Sobre mí", "Números", "Marcas", "Trabajos", "Nichos", "Precios", "Testimonios", "Llamado", "Preguntas", "Contacto"];
 // Cada sección tiene una categoría: dice qué papel cumple en la página, no solo su tipo técnico.
@@ -978,16 +979,23 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
         </header>
         <main className="scrollbar-hide relative z-10 min-h-0 flex-1 overflow-y-auto px-6 pb-12">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className="mx-auto max-w-[1040px] pt-6">
-            <h1 className="text-[34px] font-normal leading-[1.1]">Elige una plantilla para empezar</h1>
-            <p className="mt-3 text-sm font-light text-muted-foreground">Después puedes cambiar, quitar o agregar secciones. O empieza con una página en blanco.</p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <button onClick={() => empezar([])} className="group flex flex-col text-left">
-                <div className="flex aspect-[4/3] w-full items-center justify-center rounded-2xl border border-dashed border-[#D4D4D8] bg-card transition-colors group-hover:bg-miiles-gray-50">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-solid border-[#E5E7EB]"><Plus className="h-5 w-5" /></span>
-                </div>
-                <p className="mt-3 text-[15px]">Empezar en blanco</p>
-                <p className="text-xs font-light text-muted-foreground">Arma tu página sección por sección</p>
-              </button>
+            <h1 className="text-center text-[34px] font-normal leading-[1.1]">Elige una plantilla para empezar</h1>
+            <p className="mt-3 text-center text-sm font-light text-muted-foreground">Después puedes cambiar, quitar o agregar secciones. O empieza con una página en blanco.</p>
+            {/* Primera fila: empezar en blanco, sola. */}
+            <button onClick={() => empezar([])} className="group mt-8 flex w-full items-center gap-5 rounded-2xl border border-dashed border-[#D4D4D8] bg-card p-5 text-left transition-colors hover:bg-miiles-gray-50">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-solid border-[#E5E7EB] bg-white"><Plus className="h-5 w-5" /></span>
+              <span>
+                <span className="block text-[17px] text-foreground">Empezar en blanco</span>
+                <span className="block text-sm font-light text-muted-foreground">Arma tu página sección por sección</span>
+              </span>
+            </button>
+            {/* Separador y luego todas las plantillas. */}
+            <div className="mt-10 flex items-center gap-4">
+              <span className="h-px flex-1 bg-[#E5E7EB]" />
+              <span className="text-sm text-foreground">O elige una plantilla para empezar</span>
+              <span className="h-px flex-1 bg-[#E5E7EB]" />
+            </div>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {opciones.map((o, k) => (
                 <motion.div key={o.nombre} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: Math.min(0.5, 0.04 * (k + 1)) }}>
                   <TarjetaPlantilla

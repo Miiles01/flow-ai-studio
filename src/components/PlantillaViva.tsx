@@ -28,6 +28,21 @@ const VARIABLES: Record<string, (c: string, s: string[]) => Record<string, strin
   "ugc-v23": (c, s) => ({ "--lime": c, "--select": c, ...(s[0] ? { "--blue": s[0] } : {}), ...(s[1] ? { "--orange": s[1] } : {}) }),
   "ugc-v25": (c) => ({ "--h": c }),
   "ugc-v26": (c, s) => ({ "--accent": hsl(c), "--ring": hsl(c), "--miiles-blue": c, ...(s[0] ? { "--miiles-blue-light": s[0] } : {}) }),
+  // Las que se partieron después: su color más fuerte toma el principal y los suaves, los secundarios.
+  // Minimalist (v2), v3 y v13 son en blanco y negro: solo cambian de tipografía.
+  "ugc-v4": (c) => ({ "--accent": c }),
+  "ugc-v5": (c, s) => ({ "--brand": c, ...(s[0] ? { "--lilac": s[0] } : {}) }),
+  "ugc-v6": (c, s) => ({ "--blue": c, ...(s[0] ? { "--sky": s[0] } : {}) }),
+  "ugc-v7": (c, s) => ({ "--orange": c, ...(s[0] ? { "--blue": s[0] } : {}), ...(s[1] ? { "--hot": s[1] } : {}) }),
+  "ugc-v8": (c, s) => ({ "--green": c, "--green-deep": aclarar(c, 0.67), ...(s[0] ? { "--lime": s[0] } : {}) }),
+  "ugc-v9": (c, s) => ({ "--orange": c, ...(s[0] ? { "--pink": s[0] } : {}) }),
+  "ugc-v14": (c) => ({ "--menu-blue": c }),
+  "ugc-v15": (c) => ({ "--light": c }),
+  "ugc-v16": (c) => ({ "--brand": c, "--pink": c, "--pink-press": aclarar(c, 0.85) }),
+  "ugc-v17": (c, s) => ({ "--lime": c, ...(s[0] ? { "--pink": s[0] } : {}), ...(s[1] ? { "--sky": s[1] } : {}) }),
+  "ugc-v18": (c, s) => ({ "--yellow": c, ...(s[0] ? { "--orange": s[0] } : {}) }),
+  "ugc-v20": (c) => ({ "--lav": c }),
+  "ugc-v22": (c, s) => ({ "--yellow": c, ...(s[0] ? { "--olive": s[0] } : {}) }),
 };
 // Variables de tipografía de cada plantilla; además se fuerza en todo el texto.
 const VARS_FUENTE = ["--sans", "--serif", "--display"];
