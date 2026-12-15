@@ -640,6 +640,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
       `Mis colores (en orden de importancia): ${coloresMarca.join(", ")}.`,
       `Mi tipografía: títulos ${nombreFuente(fuentesNivel.h1 || fuente || tipografia) ?? "la de la plantilla"}, subtítulos ${nombreFuente(fuentesNivel.h2 || fuente || tipografia) ?? "la de la plantilla"}, descripciones ${nombreFuente(fuentesNivel.p || fuente || tipografia) ?? "la de la plantilla"}, botones ${nombreFuente(fuentesNivel.boton || fuente || tipografia) ?? "la de la plantilla"}.`,
       `Cómo entra al hacer scroll: ${h.transicion === "encima" ? "se encima sobre la anterior" : h.transicion === "desvanecer" ? "la anterior se desvanece y aparece esta" : h.transicion === "revelar" ? "se revela: queda fija en pantalla (parallax fijo) mientras la anterior sube y la descubre; la siguiente sube encima" : "scroll normal"}.`,
+      "Sin loader ni pantalla de carga: si la plantilla trae uno, no lo copies.",
       "Hazla igual de bien que el original, adaptada a mis colores, tipografía y textos, y que se vea bien en celular.",
     ].filter(Boolean).join("\n\n");
   };
@@ -1052,6 +1053,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
       queEs: "Esto es una estrategia de portafolio, no la maquetación final: define qué se muestra, con qué textos y en qué orden.",
       comoArmarla: [
         "Respeta el orden de pagina.secciones y sus transiciones.",
+        "Por ahora la página va sin loader ni pantalla de carga: si la plantilla trae uno (.loader, .preloader), no lo incluyas.",
         "Usa marca.color, marca.tipografia y marca.estilos para el diseño.",
         "Usa el titulo y el texto editados de cada sección.",
         "En las secciones de clientes, busca el logotipo de cada marca por su nombre (Brandfetch, p. ej. https://brandfetch.com/sheingroup.com) y colócalo en ese espacio.",
@@ -1072,7 +1074,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
       "Esto es una estrategia, no la maquetación final: el orden, los textos y los datos mandan.",
       "El archivo miiles.json tiene todo lo editado: perfil, nichos, contacto, redes, color,",
       "tipografía, estilos de texto, orden de secciones y testimonios.",
-      "Cada sección trae su transición al hacer scroll («transicion»): normal = scroll de siempre; encima = la sección anterior se queda fija y esta sube encima; desvanecer = la anterior se desvanece y aparece esta; revelar = la sección queda fija en pantalla (parallax fijo, como una ventana: position fixed dentro de una sección con clip-path) y la anterior sube descubriéndola. Agrégalas al armar la página.",
+      "Cada sección trae su transición al hacer scroll («transicion»): normal = scroll de siempre; encima = la sección anterior se queda fija y esta sube encima; desvanecer = la anterior se desvanece y aparece esta; revelar = la sección queda fija en pantalla (parallax fijo, como una ventana: position fixed dentro de una sección con clip-path) y la anterior sube descubriéndola. Agrégalas al armar la página. Por ahora no incluyas el loader (pantalla de carga) de la plantilla.",
       "",
       marcasPagina.length ? `Marcas para buscar sus logos (por ejemplo en Brandfetch): ${marcasPagina.join(", ")}.` : "",
       // Secciones animadas con scroll: el agente decide el alto de pantalla al integrarlas.

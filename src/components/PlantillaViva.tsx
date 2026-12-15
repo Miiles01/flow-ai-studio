@@ -183,7 +183,7 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
     const doc = marco.current?.contentDocument;
     if (!win || !doc) return;
     const css = doc.createElement("style");
-    css.textContent = "nav, .nav, .menu-btn, #panel, .top, .topbar, .cookie, .cursor, .custom-cursor{display:none!important} html{scroll-behavior:auto!important} body{overflow-x:hidden}";
+    css.textContent = "nav, .nav, .menu-btn, #panel, .top, .topbar, .cookie, .cursor, .custom-cursor, .loader, .preloader{display:none!important} html{scroll-behavior:auto!important;scrollbar-width:none} ::-webkit-scrollbar{display:none} body{overflow-x:hidden}";
     doc.head.appendChild(css);
     // Algunas plantillas (como Peek, hecha en React) pintan su contenido después de cargar: se espera a que exista la sección.
     let intentos = 0;
