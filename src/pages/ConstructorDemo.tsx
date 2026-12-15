@@ -1535,11 +1535,12 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
               <button key={v} onClick={() => setVista(v)} aria-label={v} className={`flex h-8 w-9 items-center justify-center rounded-full ${vista === v ? "bg-black text-white" : "text-muted-foreground"}`}><I className="h-4 w-4" /></button>
             ))}
           </div>
-          <button onClick={() => setPreview(true)} aria-label="Vista previa" className="group flex h-10 items-center rounded-full border border-[#E5E7EB] bg-card px-3 text-sm">
+          {/* Vista previa desactivada por ahora en esta versión. */}
+          {false && <button onClick={() => setPreview(true)} aria-label="Vista previa" className="group flex h-10 items-center rounded-full border border-[#E5E7EB] bg-card px-3 text-sm">
             <Eye className="h-4 w-4 shrink-0" />
             {/* Solo el ojo; al pasar el mouse se abre y aparece el texto. */}
             <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-300 ease-out group-hover:ml-2 group-hover:max-w-[110px] group-hover:opacity-100 group-focus-visible:ml-2 group-focus-visible:max-w-[110px] group-focus-visible:opacity-100">Vista previa</span>
-          </button>
+          </button>}
           <button onClick={() => setPublicando(true)} className="h-10 rounded-full bg-black px-5 text-sm text-white">Publicar</button>
           {/* Ajustes, igual que en el dashboard: modo oscuro, idioma, cuenta. */}
           <QuickSettings />
