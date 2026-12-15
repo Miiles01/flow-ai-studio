@@ -2270,13 +2270,12 @@ const ESCENAS_COLOR: Rect[][] = [
 ];
 // Escena 1 según cuántos colores hay además del principal (diseños de Manuel). z = qué cuadro queda encima.
 const NUBE_POR_N: Record<number, { r: Rect[]; z: number[] }> = {
-  1: { r: [{ x: 41.7, y: 0, w: 38.8, h: 41.7 }], z: [1] },
+  // Con 2 colores: un solo bloque arriba a la derecha (mitad del ancho, poco más de la mitad del alto).
+  1: { r: [{ x: 50, y: 0, w: 50, h: 54.9 }], z: [1] },
   2: { r: [{ x: 41.7, y: 0, w: 38.8, h: 41.7 }, { x: 61.1, y: 20.9, w: 38.9, h: 41.7 }], z: [1, 2] },
   3: { r: [{ x: 41.7, y: 0, w: 38.8, h: 41.7 }, { x: 61.1, y: 20.9, w: 19.4, h: 20.8 }, { x: 61.1, y: 20.9, w: 38.9, h: 41.7 }], z: [1, 3, 2] },
   4: { r: ESCENAS_COLOR[0], z: [1, 3, 2, 2] },
 };
-// Con un solo color extra, la nube es una «L»: esta segunda pieza del mismo color la completa.
-const NUBE_L: Rect = { x: 61.1, y: 20.9, w: 38.9, h: 41.7 };
 /**
  * Reloj de la animación de colores. Vive en la página (no en la vista previa) para que la animación siga
  * corriendo cuando la vista previa cambia de lugar (del paso de color al centro y a la galería).
@@ -2377,15 +2376,6 @@ function AnimacionColores({ colores, fuente, escena, paso }: { colores: string[]
             );
           })}
         </AnimatePresence>
-        {n === 1 && (
-          <motion.div
-            className="absolute"
-            initial={false}
-            animate={{ left: `${NUBE_L.x}%`, top: `${NUBE_L.y}%`, width: `${NUBE_L.w}%`, height: `${NUBE_L.h}%`, backgroundColor: cuadros[0] }}
-            transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
-            style={{ zIndex: 1 }}
-          />
-        )}
         <motion.div
           className="pointer-events-none absolute inset-0 z-10"
           initial={false}
