@@ -18,7 +18,7 @@ import { marcarNiveles, NIVELES, NIVELES_ID, type Nivel } from "@/lib/nivelesTex
 import { ModoAnimado } from "./constructor-secciones/tipos";
 import { estadoDe, SOLO_PUBLICADAS } from "./constructor-secciones/estado";
 import { colocarVentana } from "@/lib/ventanaSeccion";
-import PlantillaViva from "@/components/PlantillaViva";
+import PlantillaViva, { type ColoresHoja, type BotonSeccion, tieneAcento, cssColores, botonesDe, ponerComentariosEditar, SEL_BOTON } from "@/components/PlantillaViva";
 import { SECCIONES_REALES, SELECTORES_GENERADOS } from "./constructorCatalogo";
 
 // Secciones reales que se muestran VIVAS (iframe de la plantilla) en el centro, para que lo editado se vea al instante.
@@ -53,6 +53,18 @@ const NICHOS = ["Moda", "Skincare", "Lifestyle", "Belleza", "Tecnología", "Fitn
 const CANALES = ["Instagram", "TikTok", "Twitter / X", "YouTube", "LinkedIn", "Pinterest", "Web"];
 type Tipo = "Portada" | "Sobre mí" | "Números" | "Marcas" | "Trabajos" | "Nichos" | "Precios" | "Testimonios" | "Llamado" | "Preguntas" | "Contacto";
 type Transicion = "normal" | "encima" | "desvanecer" | "revelar";
+// Instrucción que va al inicio de lo que se copia y del LEEME del zip: la IA le pregunta a la persona, no inventa.
+const INSTRUCCION_EDITAR = "Antes de armar esta sección, pregúntale a la persona qué poner en cada parte marcada con EDITAR (textos, fotos, videos, logos y enlaces). No inventes datos ni uses las fotos de ejemplo. Respeta los colores, el diseño y las animaciones.";
+/** Colores propios de una sección en palabras y HEX, para el texto que se copia y el LEEME. */
+const coloresEnTexto = (c: ColoresHoja | undefined, nombresBotones: BotonSeccion[]): string => {
+  if (!c) return "";
+  const partes: string[] = [];
+  if (c.fondo) partes.push(`fondo ${c.fondo.toUpperCase()}`);
+  if (c.acento) partes.push(`acentos ${c.acento.toUpperCase()}`);
+  if (c.botones) partes.push(`botones ${c.botones.toUpperCase()}`);
+  for (const [i, col] of Object.entries(c.boton ?? {})) if (col) partes.push(`botón «${nombresBotones.find((x) => String(x.i) === i)?.nombre ?? "#" + i}» ${col.toUpperCase()}`);
+  return partes.length ? `Colores de esta sección: ${partes.join(" · ")}.` : "";
+};
 // Lo que se eligió en los pasos y llega a las secciones (la descripción no: se edita a mano en el constructor).
 type Marca = { fuentes?: Partial<Record<Nivel, string>>; colores: string[]; nichos: string[]; medio: "telefono" | "correo" | "ambos"; telefono: string; correo: string; redes: { canal: string; valor: string }[] };
 const MarcaCtx = createContext<Marca | null>(null);
@@ -61,7 +73,7 @@ type Ctx = { c: string; f: string; t: string; x: string; movil: boolean; marcas?
 const c2De = (k: Ctx) => k.m?.colores[1] ?? k.c;
 // `campos`: textos propios de la sección (si los trae, el editor muestra esos en lugar de los de su categoría).
 type Seccion = { id: string; img?: string; tipo: Tipo; plantilla: string; nombre: string; titulo: string; texto: string; fuente: string; render: (k: Ctx) => JSX.Element; campos?: CampoSeccion[] };
-type Hoja = { uid: string; s: Seccion; t: string; x: string; transicion: Transicion; marcas?: string[]; campos?: Record<string, string> };
+type Hoja = { uid: string; s: Seccion; t: string; x: string; transicion: Transicion; marcas?: string[]; campos?: Record<string, string>; colores?: ColoresHoja };
 
 const SANS = "'Manrope', Helvetica, Arial, sans-serif";
 const SERIF = "'Instrument Serif', Georgia, serif";
@@ -484,7 +496,7 @@ let n = 0;
    Mientras el constructor vive en localhost, cada estrategia se guarda en el navegador (localStorage):
    al recargar se abre donde te quedaste y en «Mi portafolio» está el historial.
    TODO backend: pasar esto a Supabase (page_drafts) cuando se suba a Lovable. */
-type HojaGuardada = { uid: string; sId: string; t: string; x: string; transicion: Transicion; marcas?: string[]; campos?: Record<string, string> };
+type HojaGuardada = { uid: string; sId: string; t: string; x: string; transicion: Transicion; marcas?: string[]; campos?: Record<string, string>; colores?: ColoresHoja };
 type DatosProyecto = {
   paso: string; nombre: string; descripcion: string; nichos: string[];
   medio: "telefono" | "correo" | "ambos"; telefono: string; correo: string; redes: { id: number; canal: string; valor: string }[];
@@ -498,7 +510,7 @@ const leerAlmacen = (): { proyectos: Proyecto[]; ultimo?: string } => {
   catch { return { proyectos: [] }; }
 };
 const escribirAlmacen = (v: { proyectos: Proyecto[]; ultimo?: string }) => { try { localStorage.setItem(ALMACEN, JSON.stringify(v)); } catch { /* sin espacio: se ignora en el boceto */ } };
-const guardarHoja = (h: Hoja): HojaGuardada => ({ uid: h.uid, sId: h.s.id, t: h.t, x: h.x, transicion: h.transicion, marcas: h.marcas, campos: h.campos });
+const guardarHoja = (h: Hoja): HojaGuardada => ({ uid: h.uid, sId: h.s.id, t: h.t, x: h.x, transicion: h.transicion, marcas: h.marcas, campos: h.campos, colores: h.colores });
 const NOMBRES_PASO: Record<string, string> = { intro: "Introducción", descripcion: "Descripción", nichos: "Nichos", contacto: "Contacto", redes: "Redes", tipografia: "Tipografía", color: "Color", testimonios: "Testimonios", plantilla: "Elegir plantilla", constructor: "Constructor" };
 const haceCuanto = (ms: number) => {
   const min = Math.round((Date.now() - ms) / 60000);
@@ -537,7 +549,7 @@ function Bloque({ h, color, fuente, movil }: { h: Hoja; color: string; fuente: s
       if (fam) x.style.fontFamily = fam;
     });
   });
-  return <div ref={caja} style={{ containerType: "inline-size" }}>{h.s.render({ c: color, f: m?.fuentes?.h1 || fuente || h.s.fuente, t: h.t, x: h.x, movil, marcas: h.marcas, m, campos: h.campos })}</div>;
+  return <div ref={caja} style={{ containerType: "inline-size", ...(h.colores?.fondo ? { background: h.colores.fondo } : {}) }}>{h.s.render({ c: color, f: m?.fuentes?.h1 || fuente || h.s.fuente, t: h.t, x: h.x, movil, marcas: h.marcas, m, campos: h.campos })}</div>;
 }
 
 /**
@@ -566,6 +578,8 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   const [introActivo, setIntroActivo] = useState(0);
   // Campos que cada sección real puede editar de verdad (los reporta la plantilla al cargar).
   const [disp, setDisp] = useState<Record<string, string[]>>({});
+  // Botones reales de cada sección (los marca PlantillaViva dentro del iframe), para el panel Editar.
+  const [botones, setBotones] = useState<Record<string, BotonSeccion[]>>({});
   useEffect(() => {
     if (paso !== "intro") return;
     const t = setTimeout(() => setIntroActivo((v) => (v + 1) % 3), 3600);
@@ -635,12 +649,13 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   const promptSeccion = (h: Hoja) => {
     const viva = vivaDe(h.s.id);
     const origen = viva ? `https://wearemiiles.com/${viva.carpeta}/ (sección: ${viva.selector})` : "sección de Miiles";
-    const textos = [h.t && `Título: ${h.t}`, h.x && `Texto: ${h.x}`, ...Object.entries(h.campos ?? {}).filter(([, v]) => v.trim()).map(([k, v]) => `${k}: ${v}`)].filter(Boolean).join("\n");
+    const lineaColores = coloresEnTexto(h.colores, botones[h.s.id] ?? []);
     return [
+      INSTRUCCION_EDITAR,
       `Quiero esta sección en mi página: «${h.s.nombre}» (${CATEGORIA[h.s.tipo]}, plantilla ${h.s.plantilla}).`,
       `Código de referencia: ${origen}.`,
-      textos ? `Mis textos:\n${textos}` : "",
       `Mis colores (en orden de importancia): ${coloresMarca.join(", ")}.`,
+      lineaColores,
       `Mi tipografía: títulos ${nombreFuente(fuentesNivel.h1 || fuente || tipografia) ?? "la de la plantilla"}, subtítulos ${nombreFuente(fuentesNivel.h2 || fuente || tipografia) ?? "la de la plantilla"}, descripciones ${nombreFuente(fuentesNivel.p || fuente || tipografia) ?? "la de la plantilla"}, botones ${nombreFuente(fuentesNivel.boton || fuente || tipografia) ?? "la de la plantilla"}.`,
       `Cómo entra al hacer scroll: ${h.transicion === "encima" ? "se encima sobre la anterior" : h.transicion === "desvanecer" ? "la anterior se desvanece y aparece esta" : h.transicion === "revelar" ? "se revela: queda fija en pantalla (parallax fijo) mientras la anterior sube y la descubre; la siguiente sube encima" : "scroll normal"}.`,
       "Sin loader ni pantalla de carga: si la plantilla trae uno, no lo copies.",
@@ -672,26 +687,41 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   const codigoDe = async (h: Hoja) => {
     const viva = vivaDe(h.s.id);
     if (viva) {
+      // Botones reales: los marca PlantillaViva en el iframe de esta sección; aquí se copian sus marcas y nombres.
+      const k = hojas.findIndex((x) => x.uid === h.uid);
+      const liveDoc = (document.querySelector(`[data-hoja="${k}"] iframe[title='Sección de la plantilla']`) as HTMLIFrameElement | null)?.contentDocument;
+      const liveSec = liveDoc?.querySelector(viva.selector) ?? null;
+      const nombres: Record<string, string> = {};
+      const marcas = new Map<number, string>();
+      if (liveDoc && liveSec) {
+        botonesDe(liveDoc, viva.selector).forEach((x) => { nombres[String(x.i)] = x.nombre; });
+        [...liveSec.querySelectorAll(SEL_BOTON)].forEach((e2, idx) => { const m = e2.getAttribute("data-miiles-boton"); if (m !== null) marcas.set(idx, m); });
+      }
+      const marcar = (el: Element) => [...el.querySelectorAll(SEL_BOTON)].forEach((e2, idx) => { const m = marcas.get(idx); if (m !== undefined) e2.setAttribute("data-miiles-boton", m); });
+      const css = cssColores(viva.carpeta, viva.selector, h.colores);
+      const estilo = css ? `<style>\n${css.trim()}\n</style>\n` : "";
       try {
         const html = await (await fetch(`/constructor-demo/plantillas/${viva.carpeta}/index.html`)).text();
         const original = new DOMParser().parseFromString(html, "text/html").querySelector(viva.selector);
-        if (original && (original.textContent ?? "").trim().length > 20) return original.outerHTML;
+        if (original && (original.textContent ?? "").trim().length > 20) {
+          marcar(original);
+          ponerComentariosEditar(original, nombres);
+          return estilo + original.outerHTML;
+        }
       } catch { /* sigue con el vivo */ }
-    }
-    // En la página completa hay un iframe por sección: se usa el de esta hoja.
-    const k = hojas.findIndex((x) => x.uid === h.uid);
-    const doc = (document.querySelector(`[data-hoja="${k}"] iframe[title='Sección de la plantilla']`) as HTMLIFrameElement | null)?.contentDocument;
-    const el = viva && doc?.querySelector(viva.selector);
-    if (el) {
-      // Sin envoltorios ni estilos que agregan las animaciones (GSAP) al vuelo.
-      const base = el.classList.contains("pin-spacer") && el.firstElementChild ? el.firstElementChild : el;
-      const copia = base.cloneNode(true) as Element;
-      copia.querySelectorAll("[data-miiles-nivel]").forEach((x) => x.removeAttribute("data-miiles-nivel"));
-      [copia, ...Array.from(copia.querySelectorAll("[style]"))].forEach((x) => {
-        const st = x.getAttribute("style") ?? "";
-        if (/translate|matrix|will-change|inset:|grid-area|place-self|flex-shrink/.test(st)) x.removeAttribute("style");
-      });
-      return copia.outerHTML.replace(/\s+\n/g, "\n");
+      if (liveSec) {
+        // Sin envoltorios ni estilos que agregan las animaciones (GSAP) al vuelo.
+        const base = liveSec.classList.contains("pin-spacer") && liveSec.firstElementChild ? liveSec.firstElementChild : liveSec;
+        const copia = base.cloneNode(true) as Element;
+        copia.querySelectorAll("[data-miiles-nivel]").forEach((x) => x.removeAttribute("data-miiles-nivel"));
+        [copia, ...Array.from(copia.querySelectorAll("[style]"))].forEach((x) => {
+          const st = x.getAttribute("style") ?? "";
+          if (/translate|matrix|will-change|inset:|grid-area|place-self|flex-shrink/.test(st)) x.removeAttribute("style");
+        });
+        marcar(copia);
+        ponerComentariosEditar(copia, nombres);
+        return estilo + copia.outerHTML.replace(/\s+\n/g, "\n");
+      }
     }
     return promptSeccion(h);
   };
@@ -808,7 +838,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
     if (d.coloresMarca?.length) setColoresMarca(d.coloresMarca);
     if (d.testimonios) setTestimonios(d.testimonios);
     if (d.hojas) {
-      const hs = d.hojas.map((h) => { const sec = CATALOGO.find((x) => x.id === h.sId); return sec ? { uid: h.uid, s: sec, t: h.t, x: h.x, transicion: h.transicion, marcas: h.marcas, campos: h.campos } as Hoja : null; }).filter(Boolean) as Hoja[];
+      const hs = d.hojas.map((h) => { const sec = CATALOGO.find((x) => x.id === h.sId); return sec ? { uid: h.uid, s: sec, t: h.t, x: h.x, transicion: h.transicion, marcas: h.marcas, campos: h.campos, colores: h.colores } as Hoja : null; }).filter(Boolean) as Hoja[];
       // Que las hojas nuevas no repitan el número de una guardada.
       n = Math.max(n, ...hs.map((h) => Number(h.uid.replace(/\D/g, "")) || 0));
       setHojas(hs);
@@ -990,13 +1020,6 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   const moverA = (de: number, ins: number) => mover(de, ins > de ? ins - 1 : ins);
   const pegar = (i: number) => { if (!copiada) return; setHojas((h) => [...h.slice(0, i + 1), { ...copiada, uid: `h${++n}` }, ...h.slice(i + 1)]); ir(i + 1); };
   const editar = (patch: Partial<Hoja>) => setHojas((h) => h.map((x, k) => (k === sel ? { ...x, ...patch } : x)));
-  const camposDe = (s: Seccion) => s.campos ?? CAMPOS[s.tipo];
-  const valorCampo = (id: string) => (id === "titulo" ? actual.t : id === "texto" ? actual.x : actual.campos?.[id] ?? actual.s.campos?.find((c) => c.id === id)?.defecto ?? "");
-  const ponerCampo = (id: string, v: string) => {
-    if (id === "titulo") return editar({ t: v });
-    if (id === "texto") return editar({ x: v });
-    editar({ campos: { ...(actual.campos ?? {}), [id]: v } });
-  };
   const abrirEditor = (i: number) => {
     ir(i);
     // Las marcas ya no traen logos de ejemplo: entran ocho espacios para escribir tus clientes.
@@ -1035,6 +1058,8 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
           campos: h.campos && Object.values(h.campos).some((v) => v.trim()) ? h.campos : undefined,
           marcas: h.marcas?.filter((m) => m.trim()) ?? undefined,
           transicion: h.transicion,
+          colores: h.colores && Object.values(h.colores).some(Boolean) ? h.colores : undefined,
+          colores_texto: coloresEnTexto(h.colores, botones[h.s.id] ?? []) || undefined,
         })),
       },
       testimonios,
@@ -1061,6 +1086,10 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
     zip.file("LEEME.txt", [
       "Sube este zip a tu agente (Claude o ChatGPT) y pídele que arme y publique la página en Miiles.",
       "",
+      INSTRUCCION_EDITAR,
+      "",
+      ...hojas.map((h, k) => { const t = coloresEnTexto(h.colores, botones[h.s.id] ?? []); return t ? `Sección ${k + 1} («${h.s.nombre}»): ${t}` : ""; }).filter(Boolean),
+      ...(hojas.some((h) => h.colores && Object.values(h.colores).some(Boolean)) ? [""] : []),
       "Esto es una estrategia, no la maquetación final: el orden, los textos y los datos mandan.",
       "El archivo miiles.json tiene todo lo editado: perfil, nichos, contacto, redes, color,",
       "tipografía, estilos de texto, orden de secciones y testimonios.",
@@ -2083,7 +2112,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                       <div key={h.uid} data-hoja={k} data-fijo={hojas[k + 1]?.transicion === "encima" ? "" : undefined} data-fade={k > 0 && h.transicion === "desvanecer" ? "" : undefined} data-revela={h.transicion === "revelar" ? "" : undefined}
                         className={`pointer-events-none w-full bg-white ${hojas[k + 1]?.transicion === "encima" ? "sticky" : "relative"} ${h.transicion === "revelar" ? "overflow-hidden" : ""}`} style={{ zIndex: k + 1 }}>
                         {viva
-                          ? <PlantillaViva key={clave} ventana={altoVista || undefined} movil={movil} carpeta={viva.carpeta} selector={viva.selector} alto={viva.alto} inicial={{ titulo: viva.titulo, texto: "" }} omitir={viva.omitir} tituloSel={viva.tituloSel} onDisponibles={(ids) => setDisp((d) => (d[h.s.id]?.join() === ids.join() ? d : { ...d, [h.s.id]: ids }))} color={color.match(/#[0-9a-f]{6}/i)?.[0]} secundarios={coloresMarca.slice(1)} fuente={fuente} fuenteGoogle={FUENTES_GOOGLE.find((g) => g[1] === fuente && SOLO_GOOGLE.includes(g[0]))?.[0]} googles={Object.values(marcaElegida.fuentes ?? {}).map((fam) => FUENTES_GOOGLE.find((g) => g[1] === fam && SOLO_GOOGLE.includes(g[0]))?.[0]).filter(Boolean) as string[]} fuentes={marcaElegida.fuentes} hoja={{ t: h.t, x: h.x, campos: h.campos }} />
+                          ? <PlantillaViva key={clave} ventana={altoVista || undefined} movil={movil} carpeta={viva.carpeta} selector={viva.selector} alto={viva.alto} inicial={{ titulo: viva.titulo, texto: "" }} omitir={viva.omitir} tituloSel={viva.tituloSel} onDisponibles={(ids) => setDisp((d) => (d[h.s.id]?.join() === ids.join() ? d : { ...d, [h.s.id]: ids }))} colores={h.colores} onBotones={(bs) => setBotones((b) => (b[h.s.id]?.length === bs.length && b[h.s.id].every((x, j) => x.nombre === bs[j].nombre) ? b : { ...b, [h.s.id]: bs }))} color={color.match(/#[0-9a-f]{6}/i)?.[0]} secundarios={coloresMarca.slice(1)} fuente={fuente} fuenteGoogle={FUENTES_GOOGLE.find((g) => g[1] === fuente && SOLO_GOOGLE.includes(g[0]))?.[0]} googles={Object.values(marcaElegida.fuentes ?? {}).map((fam) => FUENTES_GOOGLE.find((g) => g[1] === fam && SOLO_GOOGLE.includes(g[0]))?.[0]).filter(Boolean) as string[]} fuentes={marcaElegida.fuentes} hoja={{ t: h.t, x: h.x, campos: h.campos }} />
                           : <ModoAnimado.Provider key={clave} value="scroll"><Bloque h={h} color={color} fuente={fuente} movil={movil} /></ModoAnimado.Provider>}
                       </div>
                     );
@@ -2190,46 +2219,59 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
             <aside className={`scrollbar-hide h-full w-[340px] space-y-6 overflow-y-auto p-5 ${panel}`}>
               <div className="flex items-start justify-between">
                 <div><span className="text-xs font-light text-muted-foreground">Sección {sel + 1} · {CATEGORIA[actual.s.tipo]} · de {actual.s.plantilla}</span><h1 className="mt-2 text-2xl font-normal leading-snug">{actual.s.tipo}</h1></div>
-                <button onClick={() => setEditando(false)} className="rounded-full bg-black px-4 py-2 text-xs text-white">Listo</button>
-              </div>
-              <p className="text-xs font-light leading-5 text-muted-foreground">Estos son los campos de {CATEGORIA[actual.s.tipo].toLowerCase()}. Escribe en cada uno para cambiar la sección.{actual.s.img && !vivaDe(actual.s.id) ? " En el boceto no se dibujan, se aplican al armar tu página." : ""}</p>
-              {disp[actual.s.id] && camposDe(actual.s).every((campo) => !disp[actual.s.id].includes(campo.id)) && (
-                <p className="rounded-md bg-muted px-3 py-2.5 text-xs font-light leading-5 text-muted-foreground">Esta sección solo tiene imágenes y movimiento: no hay textos que cambiar. Tu agente pone las fotos al armar la página.</p>
-              )}
-              {camposDe(actual.s).filter((campo) => !disp[actual.s.id] || disp[actual.s.id].includes(campo.id)).map((campo) => (
-                <label key={campo.id} className="block space-y-1.5 text-xs text-muted-foreground">
-                  {campo.label}
-                  {campo.tipo === "linea" ? (
-                    <input value={valorCampo(campo.id)} onChange={(e) => ponerCampo(campo.id, e.target.value)} className="h-10 w-full rounded-md bg-muted px-3 text-sm text-foreground outline-none" />
-                  ) : (
-                    <textarea value={valorCampo(campo.id)} onChange={(e) => ponerCampo(campo.id, e.target.value)} rows={campo.tipo === "lista" ? 4 : 3} className="w-full resize-none rounded-md bg-muted px-3 py-2 text-sm text-foreground outline-none" placeholder={campo.tipo === "lista" ? "Uno por línea" : undefined} />
-                  )}
-                  {campo.ayuda && <span className="block text-[11px] font-light leading-5 text-muted-foreground">{campo.ayuda}</span>}
-                </label>
-              ))}
-              {actual.s.tipo === "Marcas" && (
-                <div className="space-y-2">
-                  <p className="text-xs text-muted-foreground">Marcas con las que trabajaste</p>
-                  <div className="grid grid-cols-2 gap-1.5">
-                    {(actual.marcas ?? Array(8).fill("")).map((m, i) => (
-                      <input
-                        key={i}
-                        value={m}
-                        placeholder="Nombre"
-                        onChange={(e) => {
-                          const base = actual.marcas ?? Array(8).fill("");
-                          const next = [...base];
-                          next[i] = e.target.value;
-                          editar({ marcas: next });
-                        }}
-                        className="h-9 rounded-md bg-muted px-2 text-sm outline-none placeholder:text-muted-foreground"
-                      />
-                    ))}
-                  </div>
-                  <p className="text-[11px] font-light leading-5 text-muted-foreground">Los logos de ejemplo se van y quedan espacios para tus marcas. En el zip van como instrucción: tu agente busca cada logo (por ejemplo en Brandfetch) y lo coloca.</p>
+                <div className="flex items-center gap-2">
+                  <button onClick={async () => { setEditando(false); setCodigoSeccion("Cargando código…"); setCopiaAbierta(true); setCodigoSeccion(await codigoDe(actual)); }} aria-label="Copiar" title="Copiar" className="flex h-9 w-9 items-center justify-center rounded-full border border-solid border-[#E5E7EB] bg-white text-foreground hover:bg-muted"><Copy className="h-4 w-4" /></button>
+                  <button onClick={() => setEditando(false)} className="rounded-full bg-black px-4 py-2 text-xs text-white">Listo</button>
                 </div>
-              )}
-              {!(disp[actual.s.id] && camposDe(actual.s).every((campo) => !disp[actual.s.id].includes(campo.id))) && <p className="flex items-start gap-2 text-[11px] font-light leading-5 text-muted-foreground"><ImageIcon className="mt-0.5 h-3.5 w-3.5 shrink-0" /> Las fotos y los videos no se cambian aquí: los pone tu agente al armar la página.</p>}
+              </div>
+              {/* Colores propios de esta sección: Fondo, Acentos y Botones. Vacío = como venga de la plantilla. */}
+              <div className="space-y-5">
+                <p className="text-xs text-muted-foreground">Colores</p>
+                {(() => {
+                  const viva = vivaDe(actual.s.id);
+                  const col = actual.colores ?? {};
+                  const bs = botones[actual.s.id] ?? [];
+                  const paleta = (valor: string | undefined, poner: (v: string | undefined) => void) => (
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-2 py-1">
+                      {([undefined, ...coloresMarca, "#FFFFFF", "#000000"] as (string | undefined)[]).map((c) => {
+                        const elegido = (valor ?? "").toUpperCase() === (c ?? "").toUpperCase();
+                        return (
+                          <button key={c ?? "sin"} title={c ?? "Sin cambio (como la plantilla)"} aria-label={c ? `Color ${c}` : "Sin cambio"} aria-pressed={elegido}
+                            onClick={() => poner(c)} style={c ? { background: c } : undefined}
+                            className={`relative h-7 w-7 shrink-0 rounded-full border border-solid border-[#E5E7EB] ${elegido ? "ring-2 ring-black ring-offset-2" : ""}`}>
+                            {!c && <span className="absolute left-1/2 top-1/2 h-7 w-px -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#9CA3AF]" />}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  );
+                  const fila = (etiqueta: string, valor: string | undefined, poner: (v: string | undefined) => void) => (
+                    <div><p className="text-xs font-light text-muted-foreground">{etiqueta}</p>{paleta(valor, poner)}</div>
+                  );
+                  const pon = (k: "fondo" | "acento" | "botones", v: string | undefined) => editar({ colores: { ...col, [k]: v } });
+                  const ponBoton = (i: number, v: string | undefined) => {
+                    const boton = { ...(col.boton ?? {}) };
+                    if (v) boton[i] = v; else delete boton[i];
+                    editar({ colores: { ...col, boton: Object.keys(boton).length ? boton : undefined } });
+                  };
+                  return (
+                    <>
+                      {fila("Fondo", col.fondo, (v) => pon("fondo", v))}
+                      {viva && tieneAcento(viva.carpeta) && fila("Acentos", col.acento, (v) => pon("acento", v))}
+                      {viva && bs.length > 0 && fila("Botones", col.botones, (v) => pon("botones", v))}
+                      {viva && bs.length > 1 && (
+                        <div className="space-y-3 border-t border-solid border-[#E5E7EB] pt-4">
+                          <p className="text-xs text-muted-foreground">Botones de esta sección</p>
+                          {bs.map((b) => (
+                            <div key={b.i}><p className="text-xs font-light text-muted-foreground">«{b.nombre}»</p>{paleta(col.boton?.[b.i], (v) => ponBoton(b.i, v))}</div>
+                          ))}
+                        </div>
+                      )}
+                      {!viva && <p className="text-[11px] font-light leading-5 text-muted-foreground">En las secciones de Miiles solo se puede cambiar el fondo.</p>}
+                    </>
+                  );
+                })()}
+              </div>
               <div className="space-y-2">
                 <p className="text-xs text-muted-foreground">Cómo entra esta sección</p>
                 <div className="grid grid-cols-2 gap-1 rounded-[20px] bg-muted p-1">
@@ -2823,7 +2865,7 @@ function VistaPrevia({ hojas, smooth, movil: movilInicial, color, fuente, onClos
               {(() => {
                 const viva = vivaDe(h.s.id);
                 return viva
-                  ? <PlantillaViva movil={movil} carpeta={viva.carpeta} selector={viva.selector} alto={viva.alto} inicial={{ titulo: viva.titulo, texto: "" }} omitir={viva.omitir} tituloSel={viva.tituloSel} color={color.match(/#[0-9a-f]{6}/i)?.[0]} secundarios={marca?.colores.slice(1) ?? []} fuente={fuente} fuenteGoogle={FUENTES_GOOGLE.find((g) => g[1] === fuente && SOLO_GOOGLE.includes(g[0]))?.[0]} hoja={{ t: h.t, x: h.x, campos: h.campos }} />
+                  ? <PlantillaViva movil={movil} carpeta={viva.carpeta} selector={viva.selector} alto={viva.alto} inicial={{ titulo: viva.titulo, texto: "" }} omitir={viva.omitir} tituloSel={viva.tituloSel} colores={h.colores} color={color.match(/#[0-9a-f]{6}/i)?.[0]} secundarios={marca?.colores.slice(1) ?? []} fuente={fuente} fuenteGoogle={FUENTES_GOOGLE.find((g) => g[1] === fuente && SOLO_GOOGLE.includes(g[0]))?.[0]} hoja={{ t: h.t, x: h.x, campos: h.campos }} />
                   : <ModoAnimado.Provider value="scroll"><Bloque h={h} color={color} fuente={fuente} movil={movil} /></ModoAnimado.Provider>;
               })()}
             </div>

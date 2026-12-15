@@ -46,6 +46,112 @@ const VARIABLES: Record<string, (c: string, s: string[]) => Record<string, strin
   "ugc-v20": (c) => ({ "--lav": c }),
   "ugc-v22": (c, s) => ({ "--yellow": c, ...(s[0] ? { "--olive": s[0] } : {}) }),
 };
+export type ColoresHoja = { fondo?: string; acento?: string; botones?: string; boton?: Record<number, string> };
+// Regla 13: los colores de una sección se aplican con su selector como alcance y las variables se declaran en ella.
+export type BotonSeccion = { i: number; nombre: string };
+/** ¿La plantilla tiene acentos con color de marca? (Minimalist 2, 3 y 13 son en blanco y negro: no.) */
+export const tieneAcento = (carpeta: string) => !!VARIABLES[carpeta];
+const lum = (hex: string) => {
+  const c = hex.replace("#", "");
+  const v = (c.length === 3 ? c.split("").map((x) => x + x).join("") : c).slice(0, 6);
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(v.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+/** Color de texto legible sobre un botón de ese color. */
+export const contraste = (hex: string) => (lum(hex) > 0.4 ? "#111111" : "#ffffff");
+
+// Botones reales de una sección: enlaces cortos con caja (no tarjetas, no redes, no el menú).
+export const SEL_BOTON = "button, [role=button], .btn, .button, a";
+const comoBoton = (info: { texto: string; alto: number; caja: boolean }) => info.texto.length >= 1 && info.texto.length <= 40 && info.alto >= 28 && info.alto <= 90 && info.caja;
+const textoBoton = (el: Element) => (el.textContent ?? "").replace(/\s+/g, " ").trim();
+/** Nombre legible del botón: aria-label, el primer hijo o la mitad si el texto está repetido por la animación. */
+export function nombreBoton(el: Element): string {
+  const aria = el.getAttribute("aria-label")?.trim();
+  if (aria) return aria;
+  const txt = textoBoton(el);
+  const hijo = el.firstElementChild ? textoBoton(el.firstElementChild) : "";
+  const mitad = txt.length >= 2 && txt.length % 2 === 0 && txt.slice(0, txt.length / 2) === txt.slice(txt.length / 2) ? txt.slice(0, txt.length / 2) : "";
+  const repetido = hijo && hijo.length < txt.length && txt === hijo.repeat(Math.max(1, Math.round(txt.length / hijo.length)));
+  return (mitad || (repetido ? hijo : "") || txt).slice(0, 60);
+}
+/** Marca los botones reales de la sección con data-miiles-boton="0..n" y devuelve su lista para el panel. */
+export function botonesDe(doc: Document, selector: string): BotonSeccion[] {
+  const sec = doc.querySelector(selector);
+  if (!sec) return [];
+  const win = doc.defaultView;
+  if (!win) return [];
+  sec.querySelectorAll("[data-miiles-boton]").forEach((x) => x.removeAttribute("data-miiles-boton"));
+  const out: BotonSeccion[] = [];
+  sec.querySelectorAll(SEL_BOTON).forEach((el) => {
+    if (el.closest("nav, .nav")) return;
+    if (el.parentElement?.closest(SEL_BOTON)) return; // dentro de otro botón: no es un botón propio
+    if (el.querySelector("img, video")) return;
+    const cs = win.getComputedStyle(el);
+    if (cs.display === "none" || cs.visibility === "hidden" || Number(cs.opacity) === 0) return;
+    const r = el.getBoundingClientRect();
+    if (r.width < 1) return;
+    const bg = cs.backgroundColor && !/^rgba?\(0, 0, 0, 0\)$/.test(cs.backgroundColor) && cs.backgroundColor !== "transparent";
+    const borde = ["Top", "Right", "Bottom", "Left"].some((k) => parseFloat(cs[`border${k}Width` as "borderTopWidth"]) > 0);
+    if (!comoBoton({ texto: textoBoton(el), alto: r.height, caja: !!bg || borde })) return;
+    const i = out.length;
+    el.setAttribute("data-miiles-boton", String(i));
+    out.push({ i, nombre: nombreBoton(el) });
+  });
+  return out;
+}
+/**
+ * CSS de los colores propios de una sección. Todo va con el selector de la sección como alcance, así no toca a las demás.
+ * `zona`: cuánto sobresale la ventana por arriba y por abajo de un bloque de adentro; el fondo pinta también ese espacio.
+ */
+export function cssColores(carpeta: string, selector: string, c: ColoresHoja | undefined, zona?: { arriba: number; abajo: number } | null, conMarca = true): string {
+  if (!c) return "";
+  let css = "";
+  const reglas: string[] = [];
+  if (c.fondo) reglas.push(`background:${c.fondo}!important`);
+  if (c.acento && conMarca) for (const [k, v] of Object.entries(VARIABLES[carpeta]?.(c.acento, []) ?? {})) reglas.push(`${k}:${v}`);
+  if (reglas.length) css += `${selector}{${reglas.join(";")}}\n`;
+  if (c.fondo && zona && (zona.arriba > 0.5 || zona.abajo > 0.5)) {
+    css += `${selector}{position:relative;isolation:isolate}\n${selector}::before{content:"";position:absolute;left:0;right:0;top:-${Math.round(zona.arriba)}px;bottom:-${Math.round(zona.abajo)}px;background:${c.fondo};z-index:-1;pointer-events:none}\n`;
+  }
+  const boton = (col: string, extra = "") =>
+    `${selector} [data-miiles-boton${extra}]{background:${col}!important;border-color:${col}!important;color:${contraste(col)}!important}\n${selector} [data-miiles-boton${extra}] *{color:inherit!important}\n`;
+  if (c.botones) css += boton(c.botones);
+  for (const [i, col] of Object.entries(c.boton ?? {})) if (col) css += boton(col, `="${i}"`);
+  return css;
+}
+
+// Marcas EDITAR en el código que se copia: dicen a la IA qué parte hay que preguntar a la persona.
+const CONT_MARCA = '[id*="marca" i],[class*="marca" i],[id*="logo" i],[class*="logo" i],[id*="client" i],[class*="client" i],[id*="brand" i],[class*="brand" i],[id*="colabor" i],[class*="colabor" i]';
+const palabrasDe = (t: string) => t.trim().split(/\s+/).filter(Boolean).length;
+export function ponerComentariosEditar(raiz: Element, nombresBotones: Record<string, string> = {}) {
+  const doc = raiz.ownerDocument;
+  const lista: Element[] = [...raiz.querySelectorAll("h1,h2,h3,p,img,picture,video,svg[aria-label],button,a,[role=button],.btn,.button")];
+  if (/^(H1|H2|H3|P|IMG|PICTURE|VIDEO)$/.test(raiz.tagName)) lista.unshift(raiz);
+  const comentar = (el: Element, texto: string) => {
+    let p = el.previousSibling;
+    while (p && p.nodeType === 8) { if ((p as Comment).data.trim() === texto) return; p = p.previousSibling; }
+    // Repetidos seguidos (una cuadrícula de 12 logos) llevan un solo comentario, antes del primero.
+    const pe = el.previousElementSibling;
+    if (pe && pe.previousSibling && pe.previousSibling.nodeType === 8 && (pe.previousSibling as Comment).data.trim() === texto) return;
+    el.parentNode?.insertBefore(doc.createComment(" " + texto + " "), el);
+  };
+  for (const el of lista) {
+    const tag = el.tagName.toLowerCase();
+    if (el.closest("svg") && tag !== "svg") continue; // nada de comentarios dentro de un svg
+    if (el.hasAttribute("data-miiles-boton")) {
+      const i = el.getAttribute("data-miiles-boton") ?? "0";
+      const n = nombresBotones[i] ?? (el.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 30);
+      comentar(el, `EDITAR: botón «${n}». Pregunta a dónde lleva (WhatsApp, correo, enlace).`);
+    } else if (/^h[1-3]$/.test(tag)) comentar(el, "EDITAR: título. Pregunta qué quiere decir aquí.");
+    else if (tag === "p") { if (palabrasDe(el.textContent ?? "") > 3) comentar(el, "EDITAR: texto."); }
+    else if (tag === "picture" || tag === "video") comentar(el, "EDITAR: foto o video de la persona; no uses este.");
+    else if (tag === "img") {
+      if (el.closest("picture")) continue;
+      comentar(el, el.closest(CONT_MARCA) ? "EDITAR: logo de una marca con la que trabajó." : "EDITAR: foto o video de la persona; no uses este.");
+    } else if (tag === "svg" && el.hasAttribute("aria-label")) comentar(el, "EDITAR: logo de una marca con la que trabajó.");
+  }
+}
+
 // Variables de tipografía de cada plantilla; además se fuerza en todo el texto.
 const VARS_FUENTE = ["--sans", "--serif", "--display"];
 
@@ -147,12 +253,16 @@ export function aplicar(sec: Element, id: string, valor: string) {
   else el.textContent = valor;
 }
 
-export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, omitir = [], color, secundarios = [], fuente, fuenteGoogle, fuentes, googles = [], tituloSel, onDisponibles, movil = false, ventana }: {
+export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, omitir = [], color, secundarios = [], fuente, fuenteGoogle, fuentes, googles = [], tituloSel, onDisponibles, colores, onBotones, movil = false, ventana }: {
   carpeta: string; selector: string; alto: number; inicial: { titulo: string; texto: string }; hoja: CamposHoja; omitir?: string[]; color?: string;
   /** Los demás colores de la marca, en orden. */ secundarios?: string[];
   /** Familia CSS elegida («» = la de la plantilla) y, si es de Google, su nombre para cargarla dentro del iframe. */ fuente?: string; fuenteGoogle?: string;
   /** Tipografía por nivel (títulos H1, subtítulos H2, H3, descripciones) y las de Google que hay que cargar. */ fuentes?: Partial<Record<Nivel, string>>; googles?: string[];
   tituloSel?: string; onDisponibles?: (ids: string[]) => void;
+  /** Colores propios de esta sección: fondo, acentos y botones (vacío = como venga de la plantilla). */
+  colores?: ColoresHoja;
+  /** Lista de botones reales de la sección, para el panel Editar. */
+  onBotones?: (b: BotonSeccion[]) => void;
   /** Celular: la plantilla se abre a 390 px y se ve su diseño responsivo de verdad. */ movil?: boolean;
   /**
    * Alto (px de pantalla) del lienzo que hace scroll. Si viene, la sección es una ventana a la página original:
@@ -242,6 +352,38 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
     if (listo && sec && onDisponibles) onDisponibles(camposDisponibles(sec, omitir, tituloSel));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [listo, selector, omitir.join(), tituloSel]);
+
+  // Colores propios de esta sección (fondo, acentos, botones): un <style> con el selector como alcance (regla 13).
+  useEffect(() => {
+    const win = marco.current?.contentWindow;
+    const doc = marco.current?.contentDocument;
+    if (!doc || !win || !listo) return;
+    const aplicar = () => {
+      const lista = botonesDe(doc, selector);
+      onBotones?.(lista);
+      doc.getElementById("miiles-colores")?.remove();
+      const sec = doc.querySelector(selector);
+      let zona: { arriba: number; abajo: number } | null = null;
+      if (sec) {
+        const z = zonaSeccion(win, selector);
+        if (z) {
+          const r = sec.getBoundingClientRect();
+          const arriba = r.top + win.scrollY - z.top;
+          zona = { arriba: Math.max(0, arriba), abajo: Math.max(0, z.top + z.alto - (r.top + win.scrollY + r.height)) };
+        }
+      }
+      const css = cssColores(carpeta, selector, colores, zona);
+      if (!css) return;
+      const st = doc.createElement("style");
+      st.id = "miiles-colores";
+      st.textContent = css;
+      doc.head.appendChild(st);
+    };
+    aplicar();
+    const ts = [900, 2200].map((ms) => setTimeout(aplicar, ms));
+    return () => ts.forEach(clearTimeout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [JSON.stringify(colores ?? {}), listo, selector, carpeta]);
 
   // Colores de la marca: el principal y los secundarios van a las variables de la plantilla.
   useEffect(() => {
