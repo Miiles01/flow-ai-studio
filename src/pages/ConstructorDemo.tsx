@@ -40,7 +40,7 @@ const vivaDe = (id: string) => {
   return m && selector && real ? { carpeta: `ugc-v${m[1]}`, selector, alto: real.alto as number, titulo: real.titulo as string, omitir: OMITIR[id] ?? [], tituloSel: TITULO_SEL[id] } : null;
 };
 import {
-  ArrowDown, ArrowLeft, ArrowUp, Blocks, Bot, Check, ChevronDown, ClipboardPaste, Copy, CopyPlus, Download, RotateCw, ListPlus, Replace, MoreHorizontal, Eye, Image as ImageIcon, LayoutTemplate, Maximize2, Monitor,
+  ArrowDown, ArrowLeft, ArrowUp, Blocks, Bot, Check, ChevronDown, ClipboardPaste, Copy, CopyPlus, Download, RotateCw, Undo2, Redo2, ListPlus, Replace, MoreHorizontal, Eye, Image as ImageIcon, LayoutTemplate, Maximize2, Monitor,
   PanelLeftClose, Palette, Pencil, Plus, Search, Smartphone, Sparkles, Trash2, Type, X,
 } from "lucide-react";
 
@@ -721,6 +721,59 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
     etiqueta: { fuente: "", tamano: 12, peso: 500 },
   });
   const [vista, setVista] = useState<"compu" | "celular">("compu");
+
+  /**
+   * Historial para deshacer / rehacer. Básico y ligero: vive solo en memoria (se pierde al cerrar o recargar),
+   * guarda como máximo 50 pasos y cada paso solo apunta a los datos que ya existen (las hojas no se copian).
+   * Cambios seguidos en menos de 0.7 s (escribir, mover el selector de color) cuentan como un solo paso.
+   */
+  type Foto = { hojas: Hoja[]; coloresMarca: string[]; color: string; fuente: string; fuentesNivel: Record<Nivel, string>; smooth: boolean };
+  const MAX_PASOS = 50;
+  const pasado = useRef<Foto[]>([]);
+  const futuro = useRef<Foto[]>([]);
+  const ultimaFoto = useRef<Foto | null>(null);
+  const restaurando = useRef(false);
+  const ultimoCambio = useRef(0);
+  const [, setVersionHist] = useState(0);
+  const foto = useMemo<Foto>(() => ({ hojas, coloresMarca, color, fuente, fuentesNivel, smooth }), [hojas, coloresMarca, color, fuente, fuentesNivel, smooth]);
+  useEffect(() => {
+    const antes = ultimaFoto.current;
+    ultimaFoto.current = foto;
+    if (restaurando.current) { restaurando.current = false; return; }
+    if (!antes) return;
+    const ahora = Date.now();
+    if (ahora - ultimoCambio.current > 700) {
+      pasado.current.push(antes);
+      if (pasado.current.length > MAX_PASOS) pasado.current.shift();
+    }
+    ultimoCambio.current = ahora;
+    futuro.current = [];
+    setVersionHist((n) => n + 1);
+  }, [foto]);
+  // Al entrar al lienzo (plantilla nueva, en blanco o desde Estudio) el historial empieza limpio.
+  useEffect(() => { pasado.current = []; futuro.current = []; ultimoCambio.current = 0; setVersionHist((n) => n + 1); }, [paso]);
+  const ponerFoto = (f: Foto) => {
+    restaurando.current = true;
+    ultimoCambio.current = 0;
+    setHojas(f.hojas); setColoresMarca(f.coloresMarca); setColor(f.color); setFuente(f.fuente); setFuentesNivel(f.fuentesNivel); setSmooth(f.smooth);
+    setSel((v) => Math.max(0, Math.min(v, f.hojas.length - 1)));
+    setVersionHist((n) => n + 1);
+  };
+  const deshacer = () => { const f = pasado.current.pop(); if (!f || !ultimaFoto.current) return; futuro.current.push(ultimaFoto.current); ponerFoto(f); };
+  const rehacer = () => { const f = futuro.current.pop(); if (!f || !ultimaFoto.current) return; pasado.current.push(ultimaFoto.current); ponerFoto(f); };
+  // Atajos: ⌘Z / Ctrl+Z deshace; ⇧⌘Z o Ctrl+Y rehace. Dentro de un campo de texto se deja el deshacer del navegador.
+  useEffect(() => {
+    const tecla = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      if (!(e.metaKey || e.ctrlKey)) return;
+      const k = e.key.toLowerCase();
+      if (k === "z" && !e.shiftKey) { e.preventDefault(); deshacer(); }
+      else if ((k === "z" && e.shiftKey) || k === "y") { e.preventDefault(); rehacer(); }
+    };
+    window.addEventListener("keydown", tecla);
+    return () => window.removeEventListener("keydown", tecla);
+  });
   const [preview, setPreview] = useState(false);
   const [publicando, setPublicando] = useState(false);
   const [agente, setAgente] = useState<"claude" | "chatgpt" | "gemini" | null>(null);
@@ -1729,6 +1782,13 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
         <span className="h-5 w-px bg-foreground/10" />
         <input value={nombre} onChange={(e) => setNombre(e.target.value)} className="w-56 bg-transparent text-sm font-light text-muted-foreground outline-none focus:text-foreground" />
         <div className="ml-auto flex items-center gap-2">
+          {paso === "constructor" && (
+            <div className="flex rounded-full bg-card p-1 border border-[#E5E7EB]">
+              {([[Undo2, "Deshacer (⌘Z)", deshacer, pasado.current.length], [Redo2, "Rehacer (⇧⌘Z)", rehacer, futuro.current.length]] as const).map(([I, l, fn, n]) => (
+                <button key={l} onClick={fn} disabled={!n} title={l} aria-label={l} className="flex h-8 w-9 items-center justify-center rounded-full text-foreground hover:bg-muted disabled:text-muted-foreground/40 disabled:hover:bg-transparent"><I className="h-4 w-4" /></button>
+              ))}
+            </div>
+          )}
           <div className="flex rounded-full bg-card p-1 border border-[#E5E7EB]">
             {([["compu", Monitor], ["celular", Smartphone]] as const).map(([v, I]) => (
               <button key={v} onClick={() => setVista(v)} aria-label={v} className={`flex h-8 w-9 items-center justify-center rounded-full ${vista === v ? "bg-black text-white" : "text-muted-foreground"}`}><I className="h-4 w-4" /></button>
