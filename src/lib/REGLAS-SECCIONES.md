@@ -27,3 +27,9 @@ Cada sección del lienzo es una **ventana a la página original**, no una copia.
 10. **No romper `position: sticky`.** Lo que el constructor le inyecta a la plantilla nunca usa `overflow: hidden` en
     `html` o `body` (eso los vuelve contenedores de scroll y los elementos sticky dejan de pegarse, como el círculo que
     crece de Velvet). Para recortar lo que se sale de lado se usa `overflow-x: clip`.
+11. **El inicio se mide por el diseño, no por el rectángulo en pantalla.** En las plantillas con GSAP
+    ScrollSmoother (Gallery 3, Golden 25, Scarlet 4) todo el contenido se mueve con un `transform` que persigue el
+    scroll con retraso. Si el inicio se mide con `getBoundingClientRect + scrollY`, cambia en cada cuadro y el
+    scroll de la ventana nunca alcanza su sección (desfase de ~100 px; en Gallery fallaban 9 de 9 hojas). Se mide
+    con la cadena de `offsetTop` (`zonaSeccion`), que no depende de transforms. El retraso propio de ScrollSmoother
+    se ve como un seguimiento suave: con la ventana quieta el desfase vuelve a 0 en ~0,6 s.

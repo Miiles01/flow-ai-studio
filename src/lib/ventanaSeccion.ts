@@ -29,9 +29,14 @@ export function zonaSeccion(win: Window, selector: string): { top: number; alto:
   let sec = win.document.querySelector(selector);
   if (!sec) return null;
   if (sec.parentElement?.classList.contains("pin-spacer")) sec = sec.parentElement;
-  const y = win.scrollY;
   const r = sec.getBoundingClientRect();
-  let top = r.top + y, fin = r.bottom + y;
+  // Regla 11: el inicio se mide por el diseño (cadena de offsetTop), no por el rectángulo en pantalla.
+  // Las plantillas con GSAP ScrollSmoother mueven todo el contenido con un transform que va con retraso;
+  // medido con getBoundingClientRect, el inicio cambia con cada cuadro y el scroll de la ventana nunca alcanza
+  // su sección (se desfasa unos 100 px). Con offsetTop el inicio es siempre el mismo.
+  let top = 0;
+  for (let n: HTMLElement | null = sec as HTMLElement; n && n !== win.document.body; n = n.offsetParent as HTMLElement | null) top += n.offsetTop;
+  let fin = top + r.height;
   const padre = sec.parentElement;
   const esSeccion = /^(SECTION|HEADER|FOOTER|MAIN|BODY)$/.test(sec.tagName) || !padre || /^(MAIN|BODY)$/.test(padre.tagName);
   if (!esSeccion && padre) {
