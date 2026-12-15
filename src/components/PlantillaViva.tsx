@@ -5,6 +5,7 @@
   Los campos se buscan por reglas comunes (primer título, primer párrafo, primer botón…), no por plantilla.
 */
 import { useEffect, useRef, useState } from "react";
+import { cssNiveles, marcarNiveles, type Nivel } from "@/lib/nivelesTexto";
 
 // Colores: cada plantilla pinta con variables CSS; aquí se dice cuáles toma el color de la marca.
 const aclarar = (hex: string, f: number) => {
@@ -145,10 +146,11 @@ export function aplicar(sec: Element, id: string, valor: string) {
   else el.textContent = valor;
 }
 
-export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, omitir = [], color, secundarios = [], fuente, fuenteGoogle, tituloSel, onDisponibles, movil = false }: {
+export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, omitir = [], color, secundarios = [], fuente, fuenteGoogle, fuentes, googles = [], tituloSel, onDisponibles, movil = false }: {
   carpeta: string; selector: string; alto: number; inicial: { titulo: string; texto: string }; hoja: CamposHoja; omitir?: string[]; color?: string;
   /** Los demás colores de la marca, en orden. */ secundarios?: string[];
   /** Familia CSS elegida («» = la de la plantilla) y, si es de Google, su nombre para cargarla dentro del iframe. */ fuente?: string; fuenteGoogle?: string;
+  /** Tipografía por nivel (títulos H1, subtítulos H2, H3, descripciones) y las de Google que hay que cargar. */ fuentes?: Partial<Record<Nivel, string>>; googles?: string[];
   tituloSel?: string; onDisponibles?: (ids: string[]) => void;
   /** Celular: la plantilla se abre a 390 px y se ve su diseño responsivo de verdad. */ movil?: boolean;
 }) {
@@ -211,24 +213,34 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [color, secundarios.join(), listo, carpeta]);
 
-  // Tipografía de la marca: se carga dentro del iframe (si es de Google) y se aplica a todo el texto.
+  // Tipografía de la marca, por nivel: cada texto se marca como h1/h2/h3/p (por etiqueta o tamaño) y toma su fuente.
+  const clave = JSON.stringify(fuentes ?? {}) + (fuente ?? "") + googles.join() + (fuenteGoogle ?? "");
   useEffect(() => {
     const doc = marco.current?.contentDocument;
     if (!doc || !listo) return;
     doc.getElementById("miiles-fuente")?.remove();
-    if (!fuente) return;
-    if (fuenteGoogle && !doc.getElementById(`gf-${fuenteGoogle}`)) {
+    const porNivel: Partial<Record<Nivel, string>> = { h1: fuentes?.h1 || fuente, h2: fuentes?.h2 || fuente, h3: fuentes?.h3 || fuente, p: fuentes?.p || fuente };
+    if (!Object.values(porNivel).some(Boolean)) return;
+    for (const g of [...googles, ...(fuenteGoogle ? [fuenteGoogle] : [])]) {
+      if (doc.getElementById(`gf-${g}`)) continue;
       const l = doc.createElement("link");
-      l.id = `gf-${fuenteGoogle}`;
+      l.id = `gf-${g}`;
       l.rel = "stylesheet";
-      l.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(fuenteGoogle).replace(/%20/g, "+")}&display=swap`;
+      l.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(g).replace(/%20/g, "+")}&display=swap`;
       doc.head.appendChild(l);
     }
+    const marcar = () => marcarNiveles(doc.body, ANCHO);
+    marcar();
     const st = doc.createElement("style");
     st.id = "miiles-fuente";
-    st.textContent = `:root{${VARS_FUENTE.map((v) => `${v}:${fuente}`).join(";")}} body, body *:not(svg):not(svg *){font-family:${fuente} !important}`;
+    // Las variables generales de la plantilla solo toman la tipografía general; cada nivel va por su regla.
+    st.textContent = (fuente ? `:root{${VARS_FUENTE.map((v) => `${v}:${fuente}`).join(";")}}\n` : "") + cssNiveles(porNivel);
     doc.head.appendChild(st);
-  }, [fuente, fuenteGoogle, listo]);
+    // Algunas plantillas pintan texto después (animaciones, React): se vuelve a marcar un par de veces.
+    const ts = [800, 2000].map((ms) => setTimeout(marcar, ms));
+    return () => ts.forEach(clearTimeout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clave, listo]);
 
   // Aplica lo editado (solo lo que cambió respecto del texto original de la plantilla).
   useEffect(() => {

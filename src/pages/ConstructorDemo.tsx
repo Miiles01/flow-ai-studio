@@ -14,6 +14,7 @@ import CardWheelFan from "@/components/CardWheelFan";
 import ColorPicker from "@/components/ColorPicker";
 import { QuickSettings } from "@/components/QuickSettings";
 import { STUDIO_TEMPLATES, type StudioTemplate } from "@/lib/studio";
+import { marcarNiveles, NIVELES, type Nivel } from "@/lib/nivelesTexto";
 import { ModoAnimado } from "./constructor-secciones/tipos";
 import { estadoDe, SOLO_PUBLICADAS } from "./constructor-secciones/estado";
 import PlantillaViva from "@/components/PlantillaViva";
@@ -52,7 +53,7 @@ const CANALES = ["Instagram", "TikTok", "Twitter / X", "YouTube", "LinkedIn", "P
 type Tipo = "Portada" | "Sobre mí" | "Números" | "Marcas" | "Trabajos" | "Nichos" | "Precios" | "Testimonios" | "Llamado" | "Preguntas" | "Contacto";
 type Transicion = "normal" | "encima" | "desvanecer";
 // Lo que se eligió en los pasos y llega a las secciones (la descripción no: se edita a mano en el constructor).
-type Marca = { colores: string[]; nichos: string[]; medio: "telefono" | "correo" | "ambos"; telefono: string; correo: string; redes: { canal: string; valor: string }[] };
+type Marca = { fuentes?: Partial<Record<Nivel, string>>; colores: string[]; nichos: string[]; medio: "telefono" | "correo" | "ambos"; telefono: string; correo: string; redes: { canal: string; valor: string }[] };
 const MarcaCtx = createContext<Marca | null>(null);
 type Ctx = { c: string; f: string; t: string; x: string; movil: boolean; marcas?: string[]; m?: Marca; campos?: Record<string, string> };
 /** Segundo color de la marca (o el principal si solo hay uno). */
@@ -519,7 +520,19 @@ function useFuentes() {
 /** Pinta una sección con el color y la tipografía de la página (cqw = escala con el ancho de su caja). */
 function Bloque({ h, color, fuente, movil }: { h: Hoja; color: string; fuente: string; movil: boolean }) {
   const m = useContext(MarcaCtx) ?? undefined;
-  return <div style={{ containerType: "inline-size" }}>{h.s.render({ c: color, f: fuente || h.s.fuente, t: h.t, x: h.x, movil, marcas: h.marcas, m, campos: h.campos })}</div>;
+  const caja = useRef<HTMLDivElement>(null);
+  // Tipografía por nivel: cada texto se marca (h1/h2/h3/p por etiqueta o tamaño) y toma la fuente de su nivel.
+  useEffect(() => {
+    const el = caja.current;
+    const f = m?.fuentes;
+    if (!el || !f || !Object.values(f).some(Boolean)) return;
+    marcarNiveles(el);
+    el.querySelectorAll<HTMLElement>("[data-miiles-nivel]").forEach((x) => {
+      const fam = f[x.getAttribute("data-miiles-nivel") as Nivel];
+      if (fam) x.style.fontFamily = fam;
+    });
+  });
+  return <div ref={caja} style={{ containerType: "inline-size" }}>{h.s.render({ c: color, f: m?.fuentes?.h1 || fuente || h.s.fuente, t: h.t, x: h.x, movil, marcas: h.marcas, m, campos: h.campos })}</div>;
 }
 
 /**
@@ -610,16 +623,15 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
     { id: 3, canal: "Twitter / X", valor: "" },
     { id: 4, canal: "YouTube", valor: "" },
   ]);
-  const marcaElegida = useMemo<Marca>(
-    () => ({ colores: coloresMarca, nichos, medio, telefono, correo, redes: redes.filter((r) => r.valor.trim()).map((r) => ({ canal: r.canal, valor: r.valor })) }),
-    [coloresMarca, nichos, medio, telefono, correo, redes],
-  );
   const [hojas, setHojas] = useState<Hoja[]>(inicial);
   const [sel, setSel] = useState(0);
   const [editando, setEditando] = useState(false);
   // El panel de secciones/plantillas/texto/marca empieza cerrado; se abre al tocar el riel.
   const [panelAbierto, setPanelAbierto] = useState(false);
   const [marcaSub, setMarcaSub] = useState<"colores" | "tipografia">("colores");
+  // Tipografía por nivel (vacío = la general). nivelFuente = a qué nivel se le cambia la letra en el panel.
+  const [fuentesNivel, setFuentesNivel] = useState<Record<Nivel, string>>({ h1: "", h2: "", h3: "", p: "" });
+  const [nivelFuente, setNivelFuente] = useState<Nivel | "todos">("todos");
   const [riel, setRiel] = useState("secciones");
   const [filtro, setFiltro] = useState<Tipo | "Todas">("Todas");
   const [plantilla, setPlantilla] = useState("Todas");
@@ -628,6 +640,10 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   const [armando, setArmando] = useState<{ nombre: string; secciones: Seccion[] } | null>(null);
   const [smooth, setSmooth] = useState(true);
   const [fuente, setFuente] = useState("");
+  const marcaElegida = useMemo<Marca>(
+    () => ({ fuentes: Object.fromEntries((["h1", "h2", "h3", "p"] as Nivel[]).map((n) => [n, fuentesNivel[n] || fuente || ""])) as Record<Nivel, string>, colores: coloresMarca, nichos, medio, telefono, correo, redes: redes.filter((r) => r.valor.trim()).map((r) => ({ canal: r.canal, valor: r.valor })) }),
+    [coloresMarca, nichos, medio, telefono, correo, redes, fuentesNivel, fuente],
+  );
   const [color, setColor] = useState(COLORES[0]);
   const [estilos, setEstilos] = useState<Record<NivelTexto, { fuente: string; tamano: number; peso: number }>>({
     h1: { fuente: "", tamano: 64, peso: 500 },
@@ -780,6 +796,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
         color,
         colores: coloresMarca.map((hex, k) => ({ nombre: nombreColor(hex), hex, uso: k === 0 ? "principal" : "secundario" })),
         tipografia: nombreFuente(fuente) ?? "De cada plantilla",
+        tipografia_por_nivel: Object.fromEntries((["h1", "h2", "h3", "p"] as Nivel[]).map((n) => [n, nombreFuente(fuentesNivel[n] || fuente) ?? "De cada plantilla"])),
         tipografia_google: FUENTES_GOOGLE.some((f) => f[1] === fuente),
         estilos,
       },
@@ -1694,9 +1711,17 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                   </div>
                     ) : (
                       <div className="space-y-3">
-                        <div className="flex items-center gap-3 rounded-lg bg-muted px-4 py-3">
-                          <span style={{ fontFamily: fuente || tipografia }} className="text-[30px] leading-none">Aa</span>
-                          <span style={{ fontFamily: fuente || tipografia }} className="truncate text-[16px]">{nombreFuente(fuente || tipografia) ?? "De cada plantilla"}</span>
+                        {/* Niveles: elige a qué textos se les cambia la letra. «Todos» cambia la general. */}
+                        <div className="space-y-1.5">
+                          {([["todos", "Todos los textos"], ...NIVELES] as [Nivel | "todos", string][]).map(([id, l]) => {
+                            const fam = id === "todos" ? (fuente || tipografia) : (fuentesNivel[id] || fuente || tipografia);
+                            return (
+                              <button key={id} onClick={() => setNivelFuente(id)} aria-pressed={nivelFuente === id} className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors ${nivelFuente === id ? "bg-foreground text-background" : "bg-muted hover:bg-muted/70"}`}>
+                                <span className="text-xs">{l}</span>
+                                <span style={{ fontFamily: fam }} className="truncate text-[15px]">{nombreFuente(fam) ?? "De la plantilla"}</span>
+                              </button>
+                            );
+                          })}
                         </div>
                         <CarruselChips>
                           {[["todas", "Todas"], ...CATEGORIAS_GOOGLE.map((c) => [c.id, c.nombre])].map(([id, n]) => (
@@ -1706,9 +1731,12 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                         <div className="grid grid-cols-2 gap-2">
                           {CATEGORIAS_GOOGLE.filter((c) => catFuente === "todas" || c.id === catFuente).flatMap((c) => c.fuentes).map((f) => {
                             const fam = familiaDe(f);
-                            const activa = (fuente || tipografia) === fam;
+                            const activa = (nivelFuente === "todos" ? (fuente || tipografia) : (fuentesNivel[nivelFuente] || fuente || tipografia)) === fam;
                             return (
-                              <button key={f[0]} onClick={() => { setFuente(fam); setTipografia(fam); }} aria-pressed={activa} className={`flex min-h-[56px] items-center rounded-lg border border-solid px-3 text-left transition-colors ${activa ? "border-foreground bg-foreground text-background" : "border-[#E5E7EB] hover:bg-muted"}`}>
+                              <button key={f[0]} onClick={() => {
+                                if (nivelFuente === "todos") { setFuente(fam); setTipografia(fam); setFuentesNivel({ h1: "", h2: "", h3: "", p: "" }); }
+                                else setFuentesNivel((v) => ({ ...v, [nivelFuente]: fam }));
+                              }} aria-pressed={activa} className={`flex min-h-[56px] items-center rounded-lg border border-solid px-3 text-left transition-colors ${activa ? "border-foreground bg-foreground text-background" : "border-[#E5E7EB] hover:bg-muted"}`}>
                                 <span style={{ fontFamily: fam }} className="truncate text-[17px]">{f[0]}</span>
                               </button>
                             );
@@ -1768,7 +1796,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                     {(() => {
                       const viva = vivaDe(actual.s.id);
                       return viva
-                        ? <PlantillaViva key={actual.uid} movil={movil} carpeta={viva.carpeta} selector={viva.selector} alto={viva.alto} inicial={{ titulo: viva.titulo, texto: "" }} omitir={viva.omitir} tituloSel={viva.tituloSel} onDisponibles={(ids) => setDisp((d) => (d[actual.s.id]?.join() === ids.join() ? d : { ...d, [actual.s.id]: ids }))} color={color.match(/#[0-9a-f]{6}/i)?.[0]} secundarios={coloresMarca.slice(1)} fuente={fuente} fuenteGoogle={FUENTES_GOOGLE.find((g) => g[1] === fuente && SOLO_GOOGLE.includes(g[0]))?.[0]} hoja={{ t: actual.t, x: actual.x, campos: actual.campos }} />
+                        ? <PlantillaViva key={actual.uid} movil={movil} carpeta={viva.carpeta} selector={viva.selector} alto={viva.alto} inicial={{ titulo: viva.titulo, texto: "" }} omitir={viva.omitir} tituloSel={viva.tituloSel} onDisponibles={(ids) => setDisp((d) => (d[actual.s.id]?.join() === ids.join() ? d : { ...d, [actual.s.id]: ids }))} color={color.match(/#[0-9a-f]{6}/i)?.[0]} secundarios={coloresMarca.slice(1)} fuente={fuente} fuenteGoogle={FUENTES_GOOGLE.find((g) => g[1] === fuente && SOLO_GOOGLE.includes(g[0]))?.[0]} googles={Object.values(marcaElegida.fuentes ?? {}).map((fam) => FUENTES_GOOGLE.find((g) => g[1] === fam && SOLO_GOOGLE.includes(g[0]))?.[0]).filter(Boolean) as string[]} fuentes={marcaElegida.fuentes} hoja={{ t: actual.t, x: actual.x, campos: actual.campos }} />
                         : <ModoAnimado.Provider value="scroll"><Bloque h={actual} color={color} fuente={fuente} movil={movil} /></ModoAnimado.Provider>;
                     })()}
                   </div>
