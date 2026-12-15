@@ -33,3 +33,7 @@ Cada sección del lienzo es una **ventana a la página original**, no una copia.
     scroll de la ventana nunca alcanza su sección (desfase de ~100 px; en Gallery fallaban 9 de 9 hojas). Se mide
     con la cadena de `offsetTop` (`zonaSeccion`), que no depende de transforms. El retraso propio de ScrollSmoother
     se ve como un seguimiento suave: con la ventana quieta el desfase vuelve a 0 en ~0,6 s.
+12. **Lo fijo que ES la sección se deja fijo.** Si la sección misma está en `position: fixed` (el pie revelado de Studio 23,
+    que aparece debajo del contenido), no se convierte en absoluto: se queda fijo dentro de su iframe, así la ventana lo
+    trae desde abajo igual que la original (primero su parte de abajo) y nunca se ve una franja. Solo lo fijo que está
+    *dentro* de una sección no fija se vuelve `absolute` (regla 6).

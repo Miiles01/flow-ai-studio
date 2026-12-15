@@ -219,8 +219,12 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
       // se cuele encima; dentro, se vuelve parte de la sección. El efecto «se revela» lo hace el lienzo con la transición.
       const sinFijos = () => doc.querySelectorAll<HTMLElement>("body *").forEach((el) => {
         if (win.getComputedStyle(el).position !== "fixed" || el.parentElement?.classList.contains("pin-spacer")) return;
+        // Si lo fijo ES la sección (o la envuelve), se deja fijo: siempre se ve completa dentro de su ventana y la ventana
+        // la trae desde abajo (pie revelado de Studio, regla 12). Convertirlo en absoluto lo mandaba al inicio del
+        // documento y al entrar se veía una franja en vez del pie.
+        if (el === sec || el.contains(sec)) return;
         if (sec.contains(el)) { el.style.position = "absolute"; el.style.inset = "0"; el.style.height = "100%"; }
-        else if (!el.contains(sec)) el.style.display = "none";
+        else el.style.display = "none";
       });
       sinFijos();
       setTimeout(sinFijos, 1200);
