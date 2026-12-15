@@ -1558,7 +1558,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
             {/* Ocultar el panel: queda solo el riel y la página se centra. */}
             <button onClick={() => setPanelAbierto(false)} title="Ocultar panel" aria-label="Ocultar panel" className="absolute right-3 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"><PanelLeftClose className="h-[18px] w-[18px]" strokeWidth={1.5} /></button>
             {riel === "secciones" ? (<>
-              <div className="shrink-0 space-y-4 border-b border-foreground/10 px-4 pb-4 pt-5">
+              <div className="shrink-0 space-y-4 border-b border-solid border-foreground/10 px-4 pb-4 pt-5">
                 <h2 className="text-3xl leading-none" style={{ fontFamily: "'WelthCatritz', serif" }}>Secciones</h2>
                 <div className="relative">
                   <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
