@@ -647,9 +647,8 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   const [seccionCopiada, setSeccionCopiada] = useState(false);
   const [copiaAbierta, setCopiaAbierta] = useState(false);
   // Recargar solo la sección actual: cambia la key del iframe/bloque y se vuelve a montar.
-  const [recarga, setRecarga] = useState(0);
+  const [recargas, setRecargas] = useState<Record<string, number>>({});
   const [codigoSeccion, setCodigoSeccion] = useState("");
-  useEffect(() => { setCopiaAbierta(false); }, [sel]);
   /**
    * Código de la sección: primero el HTML original del archivo de la plantilla (limpio, sin lo que agregan las animaciones);
    * si la plantilla arma su contenido con JS, el HTML vivo del lienzo; si es de Miiles, el prompt.
@@ -663,7 +662,9 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
         if (original && (original.textContent ?? "").trim().length > 20) return original.outerHTML;
       } catch { /* sigue con el vivo */ }
     }
-    const doc = (document.querySelector("iframe[title='Sección de la plantilla']") as HTMLIFrameElement | null)?.contentDocument;
+    // En la página completa hay un iframe por sección: se usa el de esta hoja.
+    const k = hojas.findIndex((x) => x.uid === h.uid);
+    const doc = (document.querySelector(`[data-hoja="${k}"] iframe[title='Sección de la plantilla']`) as HTMLIFrameElement | null)?.contentDocument;
     const el = viva && doc?.querySelector(viva.selector);
     if (el) {
       // Sin envoltorios ni estilos que agregan las animaciones (GSAP) al vuelo.
@@ -808,12 +809,44 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
     return () => { window.removeEventListener("click", cerrar); window.removeEventListener("keydown", tecla); };
   }, [menu]);
   const actual = hojas[sel];
+  // Con el panel de copiar abierto, al cambiar de sección (scroll o dock) se carga el código de la nueva.
+  useEffect(() => {
+    if (!copiaAbierta || !actual) return;
+    let vivo = true;
+    setCodigoSeccion("Cargando código…");
+    codigoDe(actual).then((c) => { if (vivo) setCodigoSeccion(c); });
+    return () => { vivo = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [actual?.uid]);
   const movil = vista === "celular";
 
   const lista = useMemo(() => CATALOGO.filter((c) => (filtro === "Todas" || c.tipo === filtro) && (plantilla === "Todas" || c.plantilla === plantilla) &&
     (!buscar || `${c.nombre} ${c.tipo} ${c.plantilla}`.toLowerCase().includes(buscar.toLowerCase()))), [filtro, buscar, plantilla]);
 
-  const ir = (i: number) => setSel(i);
+  // La vista previa muestra la página completa. Tocar una hoja del dock lleva a su sección (scroll suave);
+  // al hacer scroll, la hoja del dock sigue a la sección que está en pantalla.
+  const scrollPagina = useRef<HTMLDivElement>(null);
+  const irPendiente = useRef<number | null>(null);
+  const scrollManual = useRef(0);
+  const ir = (i: number) => { setSel(i); irPendiente.current = i; };
+  useEffect(() => {
+    const i = irPendiente.current;
+    const caja = scrollPagina.current;
+    if (i === null || !caja) return;
+    irPendiente.current = null;
+    const el = caja.querySelector<HTMLElement>(`[data-hoja="${i}"]`);
+    if (!el) return;
+    scrollManual.current = Date.now() + 900;
+    caja.scrollTo({ top: el.offsetTop, behavior: "smooth" });
+  });
+  const alScroll = () => {
+    const caja = scrollPagina.current;
+    if (!caja || Date.now() < scrollManual.current) return;
+    const linea = caja.scrollTop + caja.clientHeight * 0.35;
+    let i = 0;
+    caja.querySelectorAll<HTMLElement>("[data-hoja]").forEach((el) => { if (el.offsetTop <= linea) i = Number(el.dataset.hoja); });
+    setSel((v) => (v === i ? v : i));
+  };
   const agregar = (c: Seccion) => { const i = Math.min(sel + 1, hojas.length); setHojas((h) => [...h.slice(0, i), nueva(c), ...h.slice(i)]); ir(i); };
   const quitar = (i: number) => { setHojas((h) => h.filter((_, k) => k !== i)); setSel((v) => Math.max(0, Math.min(v, hojas.length - 2))); };
   const duplicar = (i: number) => { setHojas((h) => [...h.slice(0, i + 1), { ...h[i], uid: `h${++n}` }, ...h.slice(i + 1)]); ir(i + 1); };
@@ -1874,20 +1907,23 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                 <AnimatePresence>
                   {demo && <DemoTransicion key={demo.n} tipo={demo.tipo} actual={actual} siguiente={hojas[sel + 1] ?? null} color={color} fuente={fuente} />}
                 </AnimatePresence>
-                <div className="scrollbar-hide max-h-[calc(100dvh-230px)] overflow-y-auto">
-                  <div className="pointer-events-none">
-                    {(() => {
-                      const viva = vivaDe(actual.s.id);
-                      return viva
-                        ? <PlantillaViva key={actual.uid + "-" + recarga} movil={movil} carpeta={viva.carpeta} selector={viva.selector} alto={viva.alto} inicial={{ titulo: viva.titulo, texto: "" }} omitir={viva.omitir} tituloSel={viva.tituloSel} onDisponibles={(ids) => setDisp((d) => (d[actual.s.id]?.join() === ids.join() ? d : { ...d, [actual.s.id]: ids }))} color={color.match(/#[0-9a-f]{6}/i)?.[0]} secundarios={coloresMarca.slice(1)} fuente={fuente} fuenteGoogle={FUENTES_GOOGLE.find((g) => g[1] === fuente && SOLO_GOOGLE.includes(g[0]))?.[0]} googles={Object.values(marcaElegida.fuentes ?? {}).map((fam) => FUENTES_GOOGLE.find((g) => g[1] === fam && SOLO_GOOGLE.includes(g[0]))?.[0]).filter(Boolean) as string[]} fuentes={marcaElegida.fuentes} hoja={{ t: actual.t, x: actual.x, campos: actual.campos }} />
-                        : <ModoAnimado.Provider key={actual.uid + "-" + recarga} value="scroll"><Bloque h={actual} color={color} fuente={fuente} movil={movil} /></ModoAnimado.Provider>;
-                    })()}
-                  </div>
+                <div ref={scrollPagina} onScroll={alScroll} className="scrollbar-hide relative max-h-[calc(100dvh-230px)] overflow-y-auto">
+                  {hojas.map((h, k) => {
+                    const viva = vivaDe(h.s.id);
+                    const clave = h.uid + "-" + (recargas[h.uid] ?? 0);
+                    return (
+                      <div key={h.uid} data-hoja={k} className="pointer-events-none">
+                        {viva
+                          ? <PlantillaViva key={clave} movil={movil} carpeta={viva.carpeta} selector={viva.selector} alto={viva.alto} inicial={{ titulo: viva.titulo, texto: "" }} omitir={viva.omitir} tituloSel={viva.tituloSel} onDisponibles={(ids) => setDisp((d) => (d[h.s.id]?.join() === ids.join() ? d : { ...d, [h.s.id]: ids }))} color={color.match(/#[0-9a-f]{6}/i)?.[0]} secundarios={coloresMarca.slice(1)} fuente={fuente} fuenteGoogle={FUENTES_GOOGLE.find((g) => g[1] === fuente && SOLO_GOOGLE.includes(g[0]))?.[0]} googles={Object.values(marcaElegida.fuentes ?? {}).map((fam) => FUENTES_GOOGLE.find((g) => g[1] === fam && SOLO_GOOGLE.includes(g[0]))?.[0]).filter(Boolean) as string[]} fuentes={marcaElegida.fuentes} hoja={{ t: h.t, x: h.x, campos: h.campos }} />
+                          : <ModoAnimado.Provider key={clave} value="scroll"><Bloque h={h} color={color} fuente={fuente} movil={movil} /></ModoAnimado.Provider>}
+                      </div>
+                    );
+                  })}
                 </div>
                 <div className="absolute right-2 top-2 flex items-center gap-1 opacity-0 transition-opacity duration-200 focus-within:opacity-100 group-hover:opacity-100">
                   {!editando && <button title="Editar" onClick={() => { setCopiaAbierta(false); abrirEditor(sel); }} className="flex h-9 items-center gap-1.5 rounded-full bg-black px-3.5 text-xs text-white"><Pencil className="h-3.5 w-3.5" /> Editar</button>}
                   <div className="flex rounded-full bg-white border border-[#E5E7EB]">
-                    {[[ArrowUp, () => mover(sel, sel - 1), "Subir"], [ArrowDown, () => mover(sel, sel + 1), "Bajar"], [RotateCw, () => setRecarga((n) => n + 1), "Recargar sección"], [CopyPlus, () => duplicar(sel), "Duplicar"], [Trash2, () => quitar(sel), "Quitar"]].map(([I, fn, l]) => {
+                    {[[ArrowUp, () => mover(sel, sel - 1), "Subir"], [ArrowDown, () => mover(sel, sel + 1), "Bajar"], [RotateCw, () => setRecargas((r) => ({ ...r, [actual.uid]: (r[actual.uid] ?? 0) + 1 })), "Recargar sección"], [CopyPlus, () => duplicar(sel), "Duplicar"], [Trash2, () => quitar(sel), "Quitar"]].map(([I, fn, l]) => {
                       const Icon = I as typeof ArrowUp;
                       return <button key={l as string} title={l as string} onClick={() => (fn as () => void)()} className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-muted"><Icon className="h-4 w-4" /></button>;
                     })}
