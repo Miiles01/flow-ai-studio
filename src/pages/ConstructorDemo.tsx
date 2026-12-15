@@ -629,6 +629,13 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   // El panel de secciones/plantillas/texto/marca empieza cerrado; se abre al tocar el riel.
   const [panelAbierto, setPanelAbierto] = useState(false);
   const [marcaSub, setMarcaSub] = useState<"colores" | "tipografia">("colores");
+  // Demostración de la transición elegida: se reproduce sobre el lienzo y luego se quita sola.
+  const [demo, setDemo] = useState<{ tipo: Transicion; n: number } | null>(null);
+  useEffect(() => {
+    if (!demo) return;
+    const t = setTimeout(() => setDemo(null), 3200);
+    return () => clearTimeout(t);
+  }, [demo]);
   // Tipografía por nivel (vacío = la general). nivelFuente = a qué nivel se le cambia la letra en el panel.
   const [fuentesNivel, setFuentesNivel] = useState<Record<Nivel, string>>({ h1: "", h2: "", h3: "", p: "", boton: "" });
   const [nivelFuente, setNivelFuente] = useState<Nivel>("h1");
@@ -839,6 +846,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
       "Esto es una estrategia, no la maquetación final: el orden, los textos y los datos mandan.",
       "El archivo miiles.json tiene todo lo editado: perfil, nichos, contacto, redes, color,",
       "tipografía, estilos de texto, orden de secciones y testimonios.",
+      "Cada sección trae su transición al hacer scroll («transicion»): normal = scroll de siempre; encima = la sección anterior se queda fija y esta sube encima; desvanecer = la anterior se desvanece y aparece esta. Agrégalas al armar la página.",
       "",
       marcasPagina.length ? `Marcas para buscar sus logos (por ejemplo en Brandfetch): ${marcasPagina.join(", ")}.` : "",
       // Secciones animadas con scroll: el agente decide el alto de pantalla al integrarlas.
@@ -1790,6 +1798,10 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
             )}
             {actual && (
               <div className={`group relative bg-white border border-[#E5E7EB] transition-all duration-500 ${movil ? "w-[390px]" : "w-[min(100%,860px)]"}`}>
+                {/* Demostración de la transición: esta sección y la siguiente (o una en blanco), como se verían al hacer scroll. */}
+                <AnimatePresence>
+                  {demo && <DemoTransicion key={demo.n} tipo={demo.tipo} actual={actual} siguiente={hojas[sel + 1] ?? null} color={color} fuente={fuente} />}
+                </AnimatePresence>
                 <div className="scrollbar-hide max-h-[calc(100dvh-230px)] overflow-y-auto">
                   <div className="pointer-events-none">
                     {(() => {
@@ -1924,7 +1936,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
               <div className="space-y-2">
                 <p className="text-xs text-muted-foreground">Cómo entra esta sección</p>
                 <div className="grid grid-cols-3 gap-1 rounded-full bg-muted p-1">
-                  {TRANSICIONES.map((x) => <button key={x.id} onClick={() => editar({ transicion: x.id })} className={`h-8 rounded-full text-xs ${actual.transicion === x.id ? "bg-black text-white" : "text-muted-foreground"}`}>{x.label}</button>)}
+                  {TRANSICIONES.map((x) => <button key={x.id} onClick={() => { editar({ transicion: x.id }); setDemo({ tipo: x.id, n: Date.now() }); }} className={`h-8 rounded-full text-xs ${actual.transicion === x.id ? "bg-black text-white" : "text-muted-foreground"}`}>{x.label}</button>)}
                 </div>
               </div>
             </aside>
@@ -2097,6 +2109,48 @@ function TarjetaPlantilla({ nombre, detalle, plantilla, alElegir, respaldo, sinT
       {!sinTexto && <p className="mt-3 text-[15px] text-foreground">{nombre}</p>}
       {!sinTexto && <p className="text-xs font-light text-muted-foreground">{detalle}</p>}
     </button>
+  );
+}
+
+/** Cómo se ve una hoja en la demostración: su captura si es de plantilla, o la sección dibujada. */
+function VistaHoja({ h, color, fuente }: { h: Hoja | null; color: string; fuente: string }) {
+  if (!h) return <div className="flex h-full w-full items-center justify-center bg-white text-sm text-muted-foreground">Siguiente sección</div>;
+  if (h.s.img) return <img src={h.s.img} alt="" className="h-full w-full object-cover object-top" draggable={false} />;
+  return <div className="pointer-events-none h-full w-full overflow-hidden bg-white"><Bloque h={h} color={color} fuente={fuente} movil={false} /></div>;
+}
+
+/**
+ * Demostración de la transición elegida («cómo entra»), sobre el lienzo:
+ *  - Normal: scroll normal; la página sube y aparece la siguiente.
+ *  - Se encima: esta se queda quieta y la siguiente sube encima.
+ *  - Desvanecer: esta se queda y se desvanece; aparece la siguiente.
+ * Si no hay siguiente, se usa una en blanco.
+ */
+function DemoTransicion({ tipo, actual, siguiente, color, fuente }: { tipo: Transicion; actual: Hoja; siguiente: Hoja | null; color: string; fuente: string }) {
+  const EASE = [0.65, 0, 0.35, 1] as const;
+  const t = { duration: 1.3, delay: 0.5, ease: EASE };
+  return (
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className="absolute inset-0 z-30 overflow-hidden bg-white">
+      {tipo === "normal" && (
+        <motion.div className="absolute inset-0" initial={{ y: "0%" }} animate={{ y: "-100%" }} transition={t}>
+          <div className="absolute inset-x-0 top-0 h-full"><VistaHoja h={actual} color={color} fuente={fuente} /></div>
+          <div className="absolute inset-x-0 top-full h-full"><VistaHoja h={siguiente} color={color} fuente={fuente} /></div>
+        </motion.div>
+      )}
+      {tipo === "encima" && (
+        <>
+          <div className="absolute inset-0"><VistaHoja h={actual} color={color} fuente={fuente} /></div>
+          <motion.div className="absolute inset-0" initial={{ y: "100%" }} animate={{ y: "0%" }} transition={t}><VistaHoja h={siguiente} color={color} fuente={fuente} /></motion.div>
+        </>
+      )}
+      {tipo === "desvanecer" && (
+        <>
+          <motion.div className="absolute inset-0" initial={{ opacity: 1 }} animate={{ opacity: 0 }} transition={{ ...t, duration: 0.8 }}><VistaHoja h={actual} color={color} fuente={fuente} /></motion.div>
+          <motion.div className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ ...t, delay: 1.1, duration: 0.8 }}><VistaHoja h={siguiente} color={color} fuente={fuente} /></motion.div>
+        </>
+      )}
+      <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/70 px-3 py-1 text-[11px] text-white">{tipo === "normal" ? "Normal" : tipo === "encima" ? "Se encima" : "Desvanecer"}</span>
+    </motion.div>
   );
 }
 
