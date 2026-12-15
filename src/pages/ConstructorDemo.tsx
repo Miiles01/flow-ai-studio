@@ -40,7 +40,7 @@ const vivaDe = (id: string) => {
   return m && selector && real ? { carpeta: `ugc-v${m[1]}`, selector, alto: real.alto as number, titulo: real.titulo as string, omitir: OMITIR[id] ?? [], tituloSel: TITULO_SEL[id] } : null;
 };
 import {
-  ArrowDown, ArrowLeft, ArrowUp, Blocks, Bot, Check, ChevronDown, ClipboardPaste, Copy, CopyPlus, Download, MoreHorizontal, Eye, Image as ImageIcon, LayoutTemplate, Maximize2, Monitor,
+  ArrowDown, ArrowLeft, ArrowUp, Blocks, Bot, Check, ChevronDown, ClipboardPaste, Copy, CopyPlus, Download, RotateCw, MoreHorizontal, Eye, Image as ImageIcon, LayoutTemplate, Maximize2, Monitor,
   PanelLeftClose, Palette, Pencil, Plus, Search, Smartphone, Sparkles, Trash2, Type, X,
 } from "lucide-react";
 
@@ -645,17 +645,39 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   const [panelAbierto, setPanelAbierto] = useState(false);
   const [marcaSub, setMarcaSub] = useState<"colores" | "tipografia">("colores");
   const [seccionCopiada, setSeccionCopiada] = useState(false);
-  // ¿Cabe el botón de copiar al lado de la página? Si no, va dentro, arriba a la izquierda.
-  const [copiarDentro, setCopiarDentro] = useState(false);
-  useEffect(() => {
-    const el = lienzo.current;
-    if (!el) return;
-    const medir = () => { const caja = el.firstElementChild as HTMLElement | null; setCopiarDentro(!caja || el.clientWidth - caja.getBoundingClientRect().width < 150); };
-    const ro = new ResizeObserver(medir);
-    ro.observe(el);
-    medir();
-    return () => ro.disconnect();
-  });
+  const [copiaAbierta, setCopiaAbierta] = useState(false);
+  // Recargar solo la sección actual: cambia la key del iframe/bloque y se vuelve a montar.
+  const [recarga, setRecarga] = useState(0);
+  const [codigoSeccion, setCodigoSeccion] = useState("");
+  useEffect(() => { setCopiaAbierta(false); }, [sel]);
+  /**
+   * Código de la sección: primero el HTML original del archivo de la plantilla (limpio, sin lo que agregan las animaciones);
+   * si la plantilla arma su contenido con JS, el HTML vivo del lienzo; si es de Miiles, el prompt.
+   */
+  const codigoDe = async (h: Hoja) => {
+    const viva = vivaDe(h.s.id);
+    if (viva) {
+      try {
+        const html = await (await fetch(`/constructor-demo/plantillas/${viva.carpeta}/index.html`)).text();
+        const original = new DOMParser().parseFromString(html, "text/html").querySelector(viva.selector);
+        if (original && (original.textContent ?? "").trim().length > 20) return original.outerHTML;
+      } catch { /* sigue con el vivo */ }
+    }
+    const doc = (document.querySelector("iframe[title='Sección de la plantilla']") as HTMLIFrameElement | null)?.contentDocument;
+    const el = viva && doc?.querySelector(viva.selector);
+    if (el) {
+      // Sin envoltorios ni estilos que agregan las animaciones (GSAP) al vuelo.
+      const base = el.classList.contains("pin-spacer") && el.firstElementChild ? el.firstElementChild : el;
+      const copia = base.cloneNode(true) as Element;
+      copia.querySelectorAll("[data-miiles-nivel]").forEach((x) => x.removeAttribute("data-miiles-nivel"));
+      [copia, ...Array.from(copia.querySelectorAll("[style]"))].forEach((x) => {
+        const st = x.getAttribute("style") ?? "";
+        if (/translate|matrix|will-change|inset:|grid-area|place-self|flex-shrink/.test(st)) x.removeAttribute("style");
+      });
+      return copia.outerHTML.replace(/\s+\n/g, "\n");
+    }
+    return promptSeccion(h);
+  };
   // Demostración de la transición elegida: se reproduce sobre el lienzo y luego se quita sola.
   const [demo, setDemo] = useState<{ tipo: Transicion; n: number } | null>(null);
   useEffect(() => {
@@ -1836,20 +1858,18 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
             {actual && (
               <div className={`group relative bg-white border border-[#E5E7EB] transition-all duration-500 ${movil ? "w-[390px]" : "w-[min(100%,860px)]"}`}>
                 {/* Demostración de la transición: esta sección y la siguiente (o una en blanco), como se verían al hacer scroll. */}
-                {/* Copiar esta sección para tu IA: botón al lado de la página; al acercarte se abre y muestra Claude, ChatGPT y Gemini. */}
-                {/* Si no hay espacio al lado (pantalla chica o tablet), va dentro de la página, en la esquina superior izquierda. */}
-                <div className={copiarDentro ? "absolute left-3 top-3 z-20 h-12" : "absolute left-full top-1/2 z-20 ml-4 h-12 w-12 -translate-y-1/2"}>
-                <button
-                  onClick={() => { navigator.clipboard?.writeText(promptSeccion(actual)); setSeccionCopiada(true); setTimeout(() => setSeccionCopiada(false), 1800); }}
-                  aria-label="Copiar esta sección para tu IA"
-                  className={`group/copiar absolute top-0 flex h-12 w-max items-center ${copiarDentro ? "left-0" : "right-0 flex-row-reverse"} overflow-hidden rounded-full border border-solid border-[#E5E7EB] bg-white px-3.5 text-sm text-foreground transition-all duration-300 ease-out hover:px-4`}
-                >
-                  {seccionCopiada ? <Check className="h-5 w-5 shrink-0" /> : <Copy className="h-5 w-5 shrink-0" />}
-                  <span className={`flex max-w-0 items-center gap-2 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-300 ease-out ${copiarDentro ? "group-hover/copiar:ml-2.5" : "group-hover/copiar:mr-2.5"} group-hover/copiar:max-w-[260px] group-hover/copiar:opacity-100`}>
-                    {seccionCopiada ? "¡Copiado!" : "Copiar para"}
-                    {!seccionCopiada && AGENTES_PUBLICAR.map((a) => <img key={a.id} src={a.logo} alt={a.nombre} title={a.nombre} className="h-5 w-5" />)}
-                  </span>
-                </button>
+                {/* Copiar esta sección para tu IA: dentro de la página, arriba a la izquierda (espejo de «Editar», que va a la derecha).
+                    Al tocarlo se abre una tarjeta blanca con Claude, ChatGPT y Gemini, una vista previa del código y el botón «Copiar esta sección». */}
+                <div className={`absolute left-2 top-2 z-40 transition-opacity duration-200 focus-within:opacity-100 group-hover:opacity-100 ${copiaAbierta ? "opacity-100" : "opacity-0"}`}>
+                  <button
+                    onClick={async () => { if (copiaAbierta) { setCopiaAbierta(false); return; } setEditando(false); setCodigoSeccion("Cargando código…"); setCopiaAbierta(true); setCodigoSeccion(await codigoDe(actual)); }}
+                    aria-label="Copiar esta sección para tu IA"
+                    title="Copiar para tu IA"
+                    aria-expanded={copiaAbierta}
+                    className={`flex h-9 w-9 items-center justify-center rounded-full border border-solid transition-colors ${copiaAbierta ? "border-black bg-black text-white" : "border-[#E5E7EB] bg-white text-foreground hover:bg-muted"}`}
+                  >
+                    <Copy className="h-4 w-4" />
+                  </button>
                 </div>
                 <AnimatePresence>
                   {demo && <DemoTransicion key={demo.n} tipo={demo.tipo} actual={actual} siguiente={hojas[sel + 1] ?? null} color={color} fuente={fuente} />}
@@ -1859,15 +1879,15 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                     {(() => {
                       const viva = vivaDe(actual.s.id);
                       return viva
-                        ? <PlantillaViva key={actual.uid} movil={movil} carpeta={viva.carpeta} selector={viva.selector} alto={viva.alto} inicial={{ titulo: viva.titulo, texto: "" }} omitir={viva.omitir} tituloSel={viva.tituloSel} onDisponibles={(ids) => setDisp((d) => (d[actual.s.id]?.join() === ids.join() ? d : { ...d, [actual.s.id]: ids }))} color={color.match(/#[0-9a-f]{6}/i)?.[0]} secundarios={coloresMarca.slice(1)} fuente={fuente} fuenteGoogle={FUENTES_GOOGLE.find((g) => g[1] === fuente && SOLO_GOOGLE.includes(g[0]))?.[0]} googles={Object.values(marcaElegida.fuentes ?? {}).map((fam) => FUENTES_GOOGLE.find((g) => g[1] === fam && SOLO_GOOGLE.includes(g[0]))?.[0]).filter(Boolean) as string[]} fuentes={marcaElegida.fuentes} hoja={{ t: actual.t, x: actual.x, campos: actual.campos }} />
-                        : <ModoAnimado.Provider value="scroll"><Bloque h={actual} color={color} fuente={fuente} movil={movil} /></ModoAnimado.Provider>;
+                        ? <PlantillaViva key={actual.uid + "-" + recarga} movil={movil} carpeta={viva.carpeta} selector={viva.selector} alto={viva.alto} inicial={{ titulo: viva.titulo, texto: "" }} omitir={viva.omitir} tituloSel={viva.tituloSel} onDisponibles={(ids) => setDisp((d) => (d[actual.s.id]?.join() === ids.join() ? d : { ...d, [actual.s.id]: ids }))} color={color.match(/#[0-9a-f]{6}/i)?.[0]} secundarios={coloresMarca.slice(1)} fuente={fuente} fuenteGoogle={FUENTES_GOOGLE.find((g) => g[1] === fuente && SOLO_GOOGLE.includes(g[0]))?.[0]} googles={Object.values(marcaElegida.fuentes ?? {}).map((fam) => FUENTES_GOOGLE.find((g) => g[1] === fam && SOLO_GOOGLE.includes(g[0]))?.[0]).filter(Boolean) as string[]} fuentes={marcaElegida.fuentes} hoja={{ t: actual.t, x: actual.x, campos: actual.campos }} />
+                        : <ModoAnimado.Provider key={actual.uid + "-" + recarga} value="scroll"><Bloque h={actual} color={color} fuente={fuente} movil={movil} /></ModoAnimado.Provider>;
                     })()}
                   </div>
                 </div>
-                <div className="absolute right-2 top-2 flex items-center gap-1">
-                  {!editando && <button title="Editar" onClick={() => abrirEditor(sel)} className="flex h-9 items-center gap-1.5 rounded-full bg-black px-3.5 text-xs text-white"><Pencil className="h-3.5 w-3.5" /> Editar</button>}
+                <div className="absolute right-2 top-2 flex items-center gap-1 opacity-0 transition-opacity duration-200 focus-within:opacity-100 group-hover:opacity-100">
+                  {!editando && <button title="Editar" onClick={() => { setCopiaAbierta(false); abrirEditor(sel); }} className="flex h-9 items-center gap-1.5 rounded-full bg-black px-3.5 text-xs text-white"><Pencil className="h-3.5 w-3.5" /> Editar</button>}
                   <div className="flex rounded-full bg-white border border-[#E5E7EB]">
-                    {[[ArrowUp, () => mover(sel, sel - 1), "Subir"], [ArrowDown, () => mover(sel, sel + 1), "Bajar"], [CopyPlus, () => duplicar(sel), "Duplicar"], [Trash2, () => quitar(sel), "Quitar"]].map(([I, fn, l]) => {
+                    {[[ArrowUp, () => mover(sel, sel - 1), "Subir"], [ArrowDown, () => mover(sel, sel + 1), "Bajar"], [RotateCw, () => setRecarga((n) => n + 1), "Recargar sección"], [CopyPlus, () => duplicar(sel), "Duplicar"], [Trash2, () => quitar(sel), "Quitar"]].map(([I, fn, l]) => {
                       const Icon = I as typeof ArrowUp;
                       return <button key={l as string} title={l as string} onClick={() => (fn as () => void)()} className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-muted"><Icon className="h-4 w-4" /></button>;
                     })}
@@ -1938,6 +1958,26 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
             )}
           </AnimatePresence>
         </section>
+
+        {/* Derecha: copiar la sección para tu IA. Igual que el panel de Editar, pero más corto. */}
+        <div className="shrink-0 self-start overflow-hidden transition-all duration-500 ease-out" style={{ width: copiaAbierta ? 340 : 0, opacity: copiaAbierta ? 1 : 0 }}>
+          {actual && (
+            <aside className={`w-[340px] space-y-4 p-5 ${panel}`}>
+              <div className="flex items-start justify-between">
+                <div><span className="text-xs font-light text-muted-foreground">Sección {sel + 1} · {CATEGORIA[actual.s.tipo]}</span><h1 className="mt-2 text-2xl font-normal leading-snug">Copiar para tu IA</h1></div>
+                <button onClick={() => setCopiaAbierta(false)} className="rounded-full bg-black px-4 py-2 text-xs text-white">Listo</button>
+              </div>
+              <div className="flex items-center gap-2">{AGENTES_PUBLICAR.map((a) => <img key={a.id} src={a.logo} alt={a.nombre} title={a.nombre} className="h-5 w-5" />)}</div>
+              <pre className="scrollbar-hide max-h-[260px] overflow-auto whitespace-pre-wrap break-all rounded-lg bg-muted p-3 font-mono text-[10.5px] leading-relaxed text-foreground/80">{codigoSeccion.slice(0, 4000)}{codigoSeccion.length > 4000 ? "\n…" : ""}</pre>
+              <button
+                onClick={() => { navigator.clipboard?.writeText(promptSeccion(actual) + "\n\nCódigo de la sección:\n" + codigoSeccion); setSeccionCopiada(true); setTimeout(() => setSeccionCopiada(false), 1800); }}
+                className="flex h-10 w-full items-center justify-center gap-2 rounded-full bg-black text-sm text-white"
+              >
+                {seccionCopiada ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}{seccionCopiada ? "¡Copiado!" : "Copiar esta sección"}
+              </button>
+            </aside>
+          )}
+        </div>
 
         {/* Derecha: editor de la sección (oculto hasta que tocas el lápiz) */}
         <div className="shrink-0 overflow-hidden transition-all duration-500 ease-out" style={{ width: editando ? 340 : 0, opacity: editando ? 1 : 0 }}>
