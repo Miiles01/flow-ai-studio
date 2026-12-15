@@ -635,7 +635,8 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   const [vista, setVista] = useState<"compu" | "celular">("compu");
   const [preview, setPreview] = useState(false);
   const [publicando, setPublicando] = useState(false);
-  const [agente, setAgente] = useState<"claude" | "chatgpt" | null>(null);
+  const [agente, setAgente] = useState<"claude" | "chatgpt" | "gemini" | null>(null);
+  const [promptCopiado, setPromptCopiado] = useState(false);
   const lienzo = useRef<HTMLDivElement>(null);
   const arrastra = useRef<number | null>(null);
   // Posición del mouse sobre el dock de hojas (Infinity = fuera).
@@ -1922,55 +1923,93 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
         </div>
       )}
 
-      {/* Publicar: primero se ve cómo empieza la página; después el código y el zip para el agente. */}
-      {publicando && (
-        <div className="scrollbar-hide fixed inset-0 z-[60] overflow-y-auto bg-background">
-          <button
-            onClick={() => { setPublicando(false); setAgente(null); }}
-            aria-label="Cerrar"
-            className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
-          >
-            <X className="h-4 w-4" />
-          </button>
-          <div className="flex min-h-full flex-col items-center justify-center px-6 py-14">
-            {!agente ? (
-              <div className="flex w-full max-w-[560px] flex-col items-center text-center">
-                <div className="w-full max-w-[440px] overflow-hidden rounded-lg border border-solid border-[#E5E7EB] bg-white">
-                  <div className="pointer-events-none"><Bloque h={hojas[0]} color={color} fuente={fuente} movil={false} /></div>
-                </div>
-                <p className="mt-8 text-2xl font-normal">Se ve bastante bien, ¿no?</p>
-                <p className="mt-2 max-w-[400px] text-sm font-light leading-relaxed text-muted-foreground">Tu página ya está armada. Tu agente la termina y la publica por ti.</p>
-                <p className="mt-9 text-xs text-muted-foreground">Subir con ayuda de tu agente</p>
-                <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-                  {([["claude", "Claude", Sparkles], ["chatgpt", "ChatGPT", Bot]] as const).map(([id, label, I]) => (
-                    <button
-                      key={id}
-                      onClick={() => setAgente(id)}
-                      className="flex h-11 items-center gap-2 rounded-full border border-solid border-[#E5E7EB] px-5 text-sm hover:bg-miiles-gray-50"
-                    >
-                      <I className="h-4 w-4" /> {label}
+      {/* Publicar: 1) eliges tu agente; 2) tres pasos visuales: descargar el zip, subirlo y pegar el prompt. */}
+      {publicando && (() => {
+        const AG = AGENTES_PUBLICAR.find((x) => x.id === agente);
+        const cerrar = () => { setPublicando(false); setAgente(null); setPromptCopiado(false); };
+        const prompt = promptPublicar(AG?.nombre ?? "tu IA", nombreArchivo);
+        return (
+          <div className="scrollbar-hide fixed inset-0 z-[60] overflow-y-auto bg-background text-foreground">
+            <button onClick={cerrar} aria-label="Cerrar" className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full text-foreground hover:bg-muted">
+              <X className="h-4 w-4" />
+            </button>
+            <div className="flex min-h-full flex-col items-center justify-center px-6 py-14">
+              <AnimatePresence mode="wait" initial={false}>
+                {!AG ? (
+                  <motion.div key="elige" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }} className="flex w-full max-w-[620px] flex-col items-center text-center">
+                    <div className="w-full max-w-[440px] overflow-hidden rounded-lg border border-solid border-[#E5E7EB] bg-white">
+                      {hojas[0] ? <div className="pointer-events-none"><Bloque h={hojas[0]} color={color} fuente={fuente} movil={false} /></div> : <div className="aspect-video bg-muted" />}
+                    </div>
+                    <h2 className="mt-8 text-[28px] font-normal leading-tight text-foreground">Tu página está lista para subir</h2>
+                    <p className="mt-2 text-[15px] text-foreground/80">Publícala con ayuda de un agente.</p>
+                    <p className="mt-9 text-sm text-foreground">Selecciona a tu agente para publicarla</p>
+                    <div className="mt-4 grid w-full grid-cols-3 gap-3">
+                      {AGENTES_PUBLICAR.map((x) => (
+                        <button key={x.id} onClick={() => setAgente(x.id)} className="flex flex-col items-center gap-3 rounded-2xl border border-solid border-[#E5E7EB] bg-card px-4 py-6 transition-colors hover:border-foreground">
+                          <img src={x.logo} alt="" className="h-9 w-9" />
+                          <span className="text-[15px] text-foreground">{x.nombre}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </motion.div>
+                ) : (
+                  <motion.div key="pasos" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }} className="w-full max-w-[1040px]">
+                    <button onClick={() => { setAgente(null); setPromptCopiado(false); }} className="flex items-center gap-1.5 text-sm text-foreground/70 hover:text-foreground">
+                      <ArrowLeft className="h-4 w-4" /> Cambiar de agente
                     </button>
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <div className="w-full max-w-[680px]">
-                <button onClick={() => setAgente(null)} className="flex items-center gap-1.5 text-sm font-light text-muted-foreground hover:text-foreground">
-                  <ArrowLeft className="h-4 w-4" /> Cambiar de agente
-                </button>
-                <h2 className="mt-5 text-2xl font-normal">Tu página, lista para {agente === "claude" ? "Claude" : "ChatGPT"}</h2>
-                <p className="mt-2 text-sm font-light leading-relaxed text-muted-foreground">Descarga el zip y súbelo al chat. Tu agente lee el archivo, arma la página y la publica con tu color, tu tipografía y tus textos.</p>
-                <p className="mt-5 text-xs text-muted-foreground">Contenido del zip · {nombreArchivo}.zip</p>
-                <pre className="scrollbar-hide mt-2 max-h-[300px] overflow-y-auto whitespace-pre-wrap break-words rounded-lg border border-solid border-[#E5E7EB] bg-muted/40 p-4 text-[11px] leading-relaxed">{codigoExport}</pre>
-                <div className="mt-6 flex flex-wrap items-center gap-5">
-                  <button onClick={descargarZip} className="flex h-10 items-center gap-2 rounded-full bg-black px-5 text-sm text-white"><Download className="h-4 w-4" /> Descargar zip</button>
-                  <button onClick={() => { setPublicando(false); setAgente(null); }} className="text-sm font-light text-muted-foreground underline underline-offset-4 hover:text-foreground">Volver al editor</button>
-                </div>
-              </div>
-            )}
+                    <div className="mt-5 flex items-center gap-3">
+                      <img src={AG.logo} alt="" className="h-8 w-8" />
+                      <h2 className="text-[28px] font-normal leading-tight text-foreground">Publícala con {AG.nombre}</h2>
+                    </div>
+                    <div className="mt-8 grid gap-4 md:grid-cols-3">
+                      {/* 1 · Descarga tu zip */}
+                      <div className="flex flex-col rounded-2xl border border-solid border-[#E5E7EB] bg-card p-5">
+                        <p className="text-sm text-foreground"><span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-black text-[11px] text-white">1</span>Descarga tu zip</p>
+                        <div className="my-6 flex flex-1 items-center justify-center">
+                          <div className="flex w-[78%] items-center gap-3 rounded-xl border border-solid border-[#E5E7EB] bg-white px-4 py-3">
+                            <span className="rounded-md bg-black px-2 py-1 text-[11px] text-white">.zip</span>
+                            <span className="truncate text-sm text-foreground">{nombreArchivo}.zip</span>
+                          </div>
+                        </div>
+                        <button onClick={descargarZip} className="flex h-11 items-center justify-center gap-2 rounded-full bg-black text-sm text-white"><Download className="h-4 w-4" /> Descargar zip</button>
+                      </div>
+                      {/* 2 · Súbelo a tu agente */}
+                      <div className="flex flex-col rounded-2xl border border-solid border-[#E5E7EB] bg-card p-5">
+                        <p className="text-sm text-foreground"><span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-black text-[11px] text-white">2</span>Súbelo a {AG.nombre}</p>
+                        <div className="my-6 flex flex-1 items-center justify-center">
+                          <div className="w-[88%] rounded-[18px] border border-solid border-[#E5E7EB] bg-white p-3">
+                            <div className="flex items-center gap-2"><img src={AG.logo} alt="" className="h-4 w-4" /><span className="text-xs text-foreground/60">{AG.nombre}</span></div>
+                            <div className="mt-3 flex items-center gap-2 rounded-lg bg-muted px-2.5 py-2">
+                              <span className="rounded bg-black px-1.5 py-0.5 text-[10px] text-white">.zip</span>
+                              <span className="truncate text-xs text-foreground">{nombreArchivo}.zip</span>
+                            </div>
+                            <div className="mt-3 flex justify-end"><span className="flex h-7 w-7 items-center justify-center rounded-full bg-black text-white"><ArrowUp className="h-3.5 w-3.5" /></span></div>
+                          </div>
+                        </div>
+                        <a href={AG.url} target="_blank" rel="noopener noreferrer" className="flex h-11 items-center justify-center gap-2 rounded-full border border-solid border-[#E5E7EB] text-sm text-foreground hover:bg-muted">Abrir {AG.nombre}</a>
+                      </div>
+                      {/* 3 · Pega este prompt */}
+                      <div className="flex flex-col rounded-2xl border border-solid border-[#E5E7EB] bg-card p-5">
+                        <p className="text-sm text-foreground"><span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-black text-[11px] text-white">3</span>Pega este prompt</p>
+                        <div className="scrollbar-hide my-6 max-h-[150px] flex-1 overflow-y-auto rounded-xl bg-muted p-3 text-[12px] leading-relaxed text-foreground">{prompt}</div>
+                        <button
+                          onClick={() => { navigator.clipboard?.writeText(prompt); setPromptCopiado(true); setTimeout(() => setPromptCopiado(false), 2000); }}
+                          className="flex h-11 items-center justify-center gap-2 rounded-full bg-black text-sm text-white"
+                        >
+                          <Copy className="h-4 w-4" /> {promptCopiado ? "¡Copiado!" : "Copiar prompt"}
+                        </button>
+                      </div>
+                    </div>
+                    <p className="mt-6 text-center text-sm text-foreground/70">
+                      ¿Tu IA todavía no está conectada a Miiles? <a href="/conecta-tu-ia" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4">Conéctala aquí</a>
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </div>
     </MarcaCtx.Provider>
   );
@@ -1992,6 +2031,15 @@ function ItemDock({ raton, className, style, children }: { raton: MotionValue<nu
     </motion.div>
   );
 }
+
+/** Agentes para publicar: el zip se sube a su chat y el prompt le dice qué hacer con Miiles. */
+const AGENTES_PUBLICAR = [
+  { id: "claude" as const, nombre: "Claude", logo: "/logos/claude.svg", url: "https://claude.ai/new" },
+  { id: "chatgpt" as const, nombre: "ChatGPT", logo: "/logos/chatgpt.svg", url: "https://chatgpt.com/" },
+  { id: "gemini" as const, nombre: "Gemini", logo: "/logos/gemini.svg", url: "https://gemini.google.com/app" },
+];
+const promptPublicar = (agente: string, archivo: string) =>
+  `Te adjunto ${archivo}.zip, el portafolio que armé en Miiles. Usa el conector de Miiles para crear mi página con lo que trae el zip (miiles.json y LEEME.txt): respeta mis colores, mi tipografía, mis textos y el orden de las secciones. Guárdala, muéstrame cómo quedó y, cuando te diga que está bien, publícala y dame el enlace.`;
 
 /** Paso 3 de la intro: el input de Miiles; arriba los logotipos y se escribe a la IA de turno. */
 const IAS_INTRO = [
