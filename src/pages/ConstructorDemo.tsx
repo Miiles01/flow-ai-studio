@@ -1963,19 +1963,18 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                           {abierto && (
                             <motion.div
                               initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.14 }}
-                              className={`absolute top-full z-30 mt-1.5 w-[240px] rounded-xl border border-solid border-[#E5E7EB] bg-white p-1 ${idx % 3 === 2 ? "right-0" : "left-0"}`} 
+                              className={`absolute top-full z-30 mt-1.5 w-[200px] rounded-xl border border-solid border-[#E5E7EB] bg-white p-1 ${idx % 3 === 2 ? "right-0" : "left-0"}`} 
                             >
                               <p className="px-2.5 pb-1 pt-1.5 text-xs text-muted-foreground">{nombre} · {secs.length} secciones</p>
                               {([
-                                [ListPlus, "Agregar al final", hojas.length ? `Se suma después de tus ${hojas.length} secciones` : "Empieza tu página con ella",
+                                [ListPlus, "Agregar al final",
                                   () => { const i = hojas.length; setHojas((h) => [...h, ...secs.map((x) => nueva(x))]); ir(i); }],
-                                [Replace, "Reemplazar todo", "Quita tus secciones y pone las de esta página",
+                                [Replace, "Reemplazar todo",
                                   () => { setHojas(secs.map((x) => nueva(x))); setEditando(false); setCopiaAbierta(false); ir(0); }],
-                                [Eye, "Ver la página", "Ábrela completa antes de elegir", () => setPlantillaAbierta(nombre)],
-                              ] as [typeof Eye, string, string, () => void][]).map(([Icon, titulo, ayuda, fn]) => (
-                                <button key={titulo} onClick={() => { fn(); setPaginaMenu(null); }} className="flex w-full items-start gap-2.5 rounded-lg px-2.5 py-2 text-left hover:bg-muted">
-                                  <Icon className="mt-0.5 h-4 w-4 shrink-0" />
-                                  <span><span className="block text-sm text-foreground">{titulo}</span><span className="block text-[11px] font-light leading-4 text-muted-foreground">{ayuda}</span></span>
+                                [Eye, "Ver la página", () => setPlantillaAbierta(nombre)],
+                              ] as [typeof Eye, string, () => void][]).map(([Icon, titulo, fn]) => (
+                                <button key={titulo} onClick={() => { fn(); setPaginaMenu(null); }} className="flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-sm text-foreground hover:bg-muted">
+                                  <Icon className="h-4 w-4 shrink-0" /> {titulo}
                                 </button>
                               ))}
                             </motion.div>
