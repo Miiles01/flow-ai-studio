@@ -183,8 +183,12 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
     const doc = marco.current?.contentDocument;
     if (!win || !doc) return;
     const css = doc.createElement("style");
-    css.textContent = "nav, .nav, .menu-btn, #panel, .top, .topbar, .cookie, .cursor, .custom-cursor, .loader, .preloader{display:none!important} html{scroll-behavior:auto!important;scrollbar-width:none} ::-webkit-scrollbar{display:none} body{overflow-x:hidden}";
+    css.textContent = "nav, .nav, .menu-btn, #panel, .top, .topbar, .cookie, .cursor, .custom-cursor, .loader, .preloader, .star-intro, .has-intro .intro{display:none!important} html{scroll-behavior:auto!important;scrollbar-width:none} ::-webkit-scrollbar{display:none} body{overflow-x:hidden}";
     doc.head.appendChild(css);
+    // Sin loaders por ahora: algunas plantillas esconden el hero hasta que su intro termina; se quita esa marca.
+    const sinIntro = () => doc.documentElement.classList.remove("has-intro");
+    sinIntro();
+    [300, 1000].forEach((ms) => setTimeout(sinIntro, ms));
     // Algunas plantillas (como Peek, hecha en React) pintan su contenido después de cargar: se espera a que exista la sección.
     let intentos = 0;
     const colocar = () => {
