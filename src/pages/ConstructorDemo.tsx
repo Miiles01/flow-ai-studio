@@ -1575,13 +1575,23 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
 
       <main className="relative z-10 flex min-h-0 flex-1 gap-4 px-4 pb-4">
         {/* Izquierda: riel + secciones. Se esconde al editar */}
-        <div className="flex shrink-0 gap-4 overflow-hidden transition-all duration-500 ease-out" style={{ width: editando ? 0 : panelAbierto ? 652 : 76, opacity: editando ? 0 : 1 }}>
+        {/* Ancho del lado izquierdo: se abre y se cierra con una curva suave; el panel se desliza y se desvanece a la vez. */}
+        <div className="flex shrink-0 gap-4 overflow-hidden" style={{ width: editando ? 0 : panelAbierto ? 652 : 76, opacity: editando ? 0 : 1, transition: "width 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease" }}>
           <nav className={`flex h-fit w-[76px] shrink-0 flex-col items-center gap-1 self-start py-3 ${panel}`}>
             {RIEL.map(({ id, icon: I, label }) => (
               <button key={id} onClick={() => { if (riel === id && panelAbierto) setPanelAbierto(false); else { setRiel(id); setPanelAbierto(true); } }} aria-expanded={panelAbierto && riel === id} className={`flex w-16 flex-col items-center gap-1 rounded-2xl py-2.5 text-[11px] ${riel === id && panelAbierto ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground"}`}><I className="h-5 w-5" strokeWidth={1.5} />{label}</button>
             ))}
           </nav>
-          <aside className={`relative flex w-[560px] shrink-0 min-h-0 flex-col overflow-hidden ${panel}`}>
+          <aside
+            className={`relative flex w-[560px] shrink-0 min-h-0 flex-col overflow-hidden ${panel}`}
+            style={{
+              opacity: panelAbierto ? 1 : 0,
+              transform: panelAbierto ? "translateX(0) scale(1)" : "translateX(-24px) scale(0.98)",
+              transformOrigin: "left center",
+              transition: panelAbierto ? "opacity 320ms ease 120ms, transform 520ms cubic-bezier(0.22, 1, 0.36, 1)" : "opacity 200ms ease, transform 360ms cubic-bezier(0.22, 1, 0.36, 1)",
+              pointerEvents: panelAbierto ? "auto" : "none",
+            }}
+          >
             {/* Ocultar el panel: queda solo el riel y la página se centra. */}
             <button onClick={() => setPanelAbierto(false)} title="Ocultar panel" aria-label="Ocultar panel" className="absolute right-3 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"><PanelLeftClose className="h-[18px] w-[18px]" strokeWidth={1.5} /></button>
             {riel === "secciones" ? (<>
