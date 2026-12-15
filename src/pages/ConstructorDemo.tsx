@@ -40,7 +40,7 @@ const vivaDe = (id: string) => {
   return m && selector && real ? { carpeta: `ugc-v${m[1]}`, selector, alto: real.alto as number, titulo: real.titulo as string, omitir: OMITIR[id] ?? [], tituloSel: TITULO_SEL[id] } : null;
 };
 import {
-  ArrowDown, ArrowLeft, ArrowUp, Blocks, Bot, Check, ChevronDown, ClipboardPaste, Copy, CopyPlus, Download, RotateCw, MoreHorizontal, Eye, Image as ImageIcon, LayoutTemplate, Maximize2, Monitor,
+  ArrowDown, ArrowLeft, ArrowUp, Blocks, Bot, Check, ChevronDown, ClipboardPaste, Copy, CopyPlus, Download, RotateCw, ListPlus, Replace, MoreHorizontal, Eye, Image as ImageIcon, LayoutTemplate, Maximize2, Monitor,
   PanelLeftClose, Palette, Pencil, Plus, Search, Smartphone, Sparkles, Trash2, Type, X,
 } from "lucide-react";
 
@@ -614,6 +614,16 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   const [pickerAbierto, setPickerAbierto] = useState(false);
   const [galeria, setGaleria] = useState(false);
   const [plantillaAbierta, setPlantillaAbierta] = useState<string | null>(null);
+  // Menú de una página en el panel Páginas: agregarla al final o reemplazar todo con ella.
+  const [paginaMenu, setPaginaMenu] = useState<string | null>(null);
+  useEffect(() => {
+    if (!paginaMenu) return;
+    const cerrar = () => setPaginaMenu(null);
+    const tecla = (e: KeyboardEvent) => { if (e.key === "Escape") cerrar(); };
+    window.addEventListener("click", cerrar);
+    window.addEventListener("keydown", tecla);
+    return () => { window.removeEventListener("click", cerrar); window.removeEventListener("keydown", tecla); };
+  }, [paginaMenu]);
   const [pickerPagina, setPickerPagina] = useState(false);
   const [medio, setMedio] = useState<"telefono" | "correo" | "ambos">("telefono");
   const [telefono, setTelefono] = useState("+34 600 000 000");
@@ -1934,19 +1944,44 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                 </div>
                 <div className="grid grid-cols-3 gap-3 p-3">
                   {/* Sin títulos: la miniatura y, al pasar el mouse, el video de vista previa (como en Estudio). */}
-                  {PLANTILLAS.filter((x) => x !== "Todas").map((nombre) => {
+                  {PLANTILLAS.filter((x) => x !== "Todas").map((nombre, idx) => {
                     const t = STUDIO_TEMPLATES.find((x) => x.title === nombre) ?? null;
                     const primera = CATALOGO.find((c) => c.plantilla === nombre);
+                    const secs = CATALOGO.filter((c) => c.plantilla === nombre);
+                    const abierto = paginaMenu === nombre;
                     return (
-                      <TarjetaPlantilla
-                        key={nombre}
-                        nombre={nombre}
-                        detalle=""
-                        sinTexto
-                        plantilla={t}
-                        alElegir={() => setPlantillaAbierta(nombre)}
-                        respaldo={primera ? <Bloque h={{ uid: `pg-${nombre}`, s: primera, t: primera.titulo, x: primera.texto, transicion: "normal" }} color={color} fuente={fuente} movil={false} /> : null}
-                      />
+                      <div key={nombre} className="relative" onClick={(e) => e.stopPropagation()}>
+                        <TarjetaPlantilla
+                          nombre={nombre}
+                          detalle=""
+                          sinTexto
+                          plantilla={t}
+                          alElegir={() => setPaginaMenu(abierto ? null : nombre)}
+                          respaldo={primera ? <Bloque h={{ uid: `pg-${nombre}`, s: primera, t: primera.titulo, x: primera.texto, transicion: "normal" }} color={color} fuente={fuente} movil={false} /> : null}
+                        />
+                        <AnimatePresence>
+                          {abierto && (
+                            <motion.div
+                              initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.14 }}
+                              className={`absolute top-full z-30 mt-1.5 w-[240px] rounded-xl border border-solid border-[#E5E7EB] bg-white p-1 ${idx % 3 === 2 ? "right-0" : "left-0"}`} 
+                            >
+                              <p className="px-2.5 pb-1 pt-1.5 text-xs text-muted-foreground">{nombre} · {secs.length} secciones</p>
+                              {([
+                                [ListPlus, "Agregar al final", hojas.length ? `Se suma después de tus ${hojas.length} secciones` : "Empieza tu página con ella",
+                                  () => { const i = hojas.length; setHojas((h) => [...h, ...secs.map((x) => nueva(x))]); ir(i); }],
+                                [Replace, "Reemplazar todo", "Quita tus secciones y pone las de esta página",
+                                  () => { setHojas(secs.map((x) => nueva(x))); setEditando(false); setCopiaAbierta(false); ir(0); }],
+                                [Eye, "Ver la página", "Ábrela completa antes de elegir", () => setPlantillaAbierta(nombre)],
+                              ] as [typeof Eye, string, string, () => void][]).map(([Icon, titulo, ayuda, fn]) => (
+                                <button key={titulo} onClick={() => { fn(); setPaginaMenu(null); }} className="flex w-full items-start gap-2.5 rounded-lg px-2.5 py-2 text-left hover:bg-muted">
+                                  <Icon className="mt-0.5 h-4 w-4 shrink-0" />
+                                  <span><span className="block text-sm text-foreground">{titulo}</span><span className="block text-[11px] font-light leading-4 text-muted-foreground">{ayuda}</span></span>
+                                </button>
+                              ))}
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
                     );
                   })}
                 </div>
