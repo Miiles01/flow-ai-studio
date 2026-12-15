@@ -982,8 +982,8 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
             <h1 className="text-center text-[34px] font-normal leading-[1.1]">Crea una estrategia de portafolio</h1>
             <p className="mx-auto mt-3 max-w-[520px] text-center text-[15px] text-foreground/80">Crea más que un portafolio: arma la historia de tu marca. Después puedes cambiar, quitar o agregar secciones.</p>
             {/* Primera fila: empezar en blanco, sola y del mismo tamaño que una tarjeta de plantilla. */}
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <button onClick={() => empezar([])} className="group flex flex-col text-left">
+            <div className="mt-8 flex justify-center">
+              <button onClick={() => empezar([])} className="group flex w-full flex-col text-center sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]">
                 <div className="flex aspect-[4/3] w-full items-center justify-center rounded-2xl border border-dashed border-[#D4D4D8] bg-card transition-colors group-hover:bg-miiles-gray-50">
                   <span className="flex h-12 w-12 items-center justify-center rounded-full border border-solid border-[#E5E7EB] bg-white"><Plus className="h-5 w-5" /></span>
                 </div>
