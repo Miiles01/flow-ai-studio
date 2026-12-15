@@ -2104,7 +2104,13 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                 </div>
               )}
               {!(disp[actual.s.id] && camposDe(actual.s).every((campo) => !disp[actual.s.id].includes(campo.id))) && <p className="flex items-start gap-2 text-[11px] font-light leading-5 text-muted-foreground"><ImageIcon className="mt-0.5 h-3.5 w-3.5 shrink-0" /> Las fotos y los videos no se cambian aquí: los pone tu agente al armar la página.</p>}
-              {sel === 0 ? (
+              <div className="space-y-2">
+                <p className="text-xs text-muted-foreground">Cómo entra esta sección</p>
+                <div className="grid grid-cols-3 gap-1 rounded-full bg-muted p-1">
+                  {TRANSICIONES.map((x) => <button key={x.id} onClick={() => { editar({ transicion: x.id }); setDemo({ tipo: x.id, n: Date.now() }); }} className={`h-8 rounded-full text-xs ${actual.transicion === x.id ? "bg-black text-white" : "text-muted-foreground"}`}>{x.label}</button>)}
+                </div>
+              </div>
+              {sel === 0 && (
                 <div className="space-y-2 border-t border-solid border-[#E5E7EB] pt-5">
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-sm text-foreground">Smooth scroll</p>
@@ -2115,13 +2121,6 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                   </div>
                   <p className="text-[11px] font-light leading-5 text-muted-foreground">El scroll de toda tu página se siente suave. Viene activado; quítalo si quieres el scroll normal del navegador.</p>
                 </div>
-              ) : (
-              <div className="space-y-2">
-                <p className="text-xs text-muted-foreground">Cómo entra esta sección</p>
-                <div className="grid grid-cols-3 gap-1 rounded-full bg-muted p-1">
-                  {TRANSICIONES.map((x) => <button key={x.id} onClick={() => { editar({ transicion: x.id }); setDemo({ tipo: x.id, n: Date.now() }); }} className={`h-8 rounded-full text-xs ${actual.transicion === x.id ? "bg-black text-white" : "text-muted-foreground"}`}>{x.label}</button>)}
-                </div>
-              </div>
               )}
             </aside>
           )}
