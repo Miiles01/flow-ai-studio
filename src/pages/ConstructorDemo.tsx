@@ -1842,7 +1842,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                 <button
                   onClick={() => { navigator.clipboard?.writeText(promptSeccion(actual)); setSeccionCopiada(true); setTimeout(() => setSeccionCopiada(false), 1800); }}
                   aria-label="Copiar esta sección para tu IA"
-                  className={`group/copiar absolute top-0 flex h-12 items-center ${copiarDentro ? "left-0" : "right-0 flex-row-reverse"} overflow-hidden rounded-full border border-solid border-[#E5E7EB] bg-white px-3.5 text-sm text-foreground transition-all duration-300 ease-out hover:px-4`}
+                  className={`group/copiar absolute top-0 flex h-12 w-max items-center ${copiarDentro ? "left-0" : "right-0 flex-row-reverse"} overflow-hidden rounded-full border border-solid border-[#E5E7EB] bg-white px-3.5 text-sm text-foreground transition-all duration-300 ease-out hover:px-4`}
                 >
                   {seccionCopiada ? <Check className="h-5 w-5 shrink-0" /> : <Copy className="h-5 w-5 shrink-0" />}
                   <span className={`flex max-w-0 items-center gap-2 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-300 ease-out ${copiarDentro ? "group-hover/copiar:ml-2.5" : "group-hover/copiar:mr-2.5"} group-hover/copiar:max-w-[260px] group-hover/copiar:opacity-100`}>
