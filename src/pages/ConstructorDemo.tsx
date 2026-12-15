@@ -457,6 +457,8 @@ const ESTILOS_TEXTO: { id: NivelTexto; label: string; ayuda: string; tamanos: nu
 const PESOS: [number, string][] = [[400, "Ligera"], [500, "Normal"], [600, "Media"], [700, "Fuerte"]];
 const TRANSICIONES: { id: Transicion; label: string }[] = [{ id: "normal", label: "Normal" }, { id: "encima", label: "Se encima" }, { id: "desvanecer", label: "Desvanecer" }, { id: "revelar", label: "Se revela" }];
 /** Transición que la sección trae en su plantilla original (p. ej. la foto que se revela en Sunny). */
+/** Loader «Armando tu portafolio con…» al elegir plantilla. Apagado por ahora; se prende en otra actualización. */
+const LOADER_ARMANDO = false;
 const TRANSICION_ORIGINAL: Record<string, Transicion> = { "v22-4": "revelar" };
 const COLORES = ["#4059F1", "#111111", "#E8577E", "#C9A227", "#2F8F6B", "#5E0C0C"];
 const FUENTES: [string, string][] = [
@@ -1163,9 +1165,10 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   // Después de testimonios: elegir con qué plantilla empezar (o una página en blanco).
   if (paso === "plantilla") {
     const abrir = (secciones: Seccion[]) => { setHojas(secciones.map((x) => nueva(x))); setSel(0); setEditando(false); irPaso("constructor"); };
-    // En blanco entra directo; con plantilla, primero el loader que le pone tus colores y tu tipografía.
+    // Por ahora entra directo también con plantilla: el loader «Armando tu portafolio» queda oculto (LOADER_ARMANDO)
+    // y se vuelve a prender en otra actualización.
     const empezar = (secciones: Seccion[], nombrePlantilla?: string) => {
-      if (!secciones.length || !nombrePlantilla) { abrir(secciones); return; }
+      if (!LOADER_ARMANDO || !secciones.length || !nombrePlantilla) { abrir(secciones); return; }
       setArmando({ nombre: nombrePlantilla, secciones });
       setTimeout(() => { abrir(secciones); setArmando(null); }, 3200);
     };
