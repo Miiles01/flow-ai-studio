@@ -1963,7 +1963,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                     );
                   })}
                 </div>
-                <div className="absolute right-2 top-2 flex items-center gap-1 opacity-0 transition-opacity duration-200 focus-within:opacity-100 group-hover:opacity-100">
+                <div className="absolute right-2 top-2 z-40 flex items-center gap-1 opacity-0 transition-opacity duration-200 focus-within:opacity-100 group-hover:opacity-100">
                   {!editando && <button title="Editar" onClick={() => { setCopiaAbierta(false); abrirEditor(sel); }} className="flex h-9 items-center gap-1.5 rounded-full bg-black px-3.5 text-xs text-white"><Pencil className="h-3.5 w-3.5" /> Editar</button>}
                   <div className="flex rounded-full bg-white border border-[#E5E7EB]">
                     {[[ArrowUp, () => mover(sel, sel - 1), "Subir"], [ArrowDown, () => mover(sel, sel + 1), "Bajar"], [RotateCw, () => setRecargas((r) => ({ ...r, [actual.uid]: (r[actual.uid] ?? 0) + 1 })), "Recargar sección"], [CopyPlus, () => duplicar(sel), "Duplicar"], [Trash2, () => quitar(sel), "Quitar"]].map(([I, fn, l]) => {
