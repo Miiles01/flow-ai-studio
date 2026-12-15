@@ -1574,8 +1574,6 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                 {lista.map((c) => (
                   <button key={c.id} onClick={() => agregar(c)} className="group block w-full self-start rounded-[16px] border border-border p-1.5 text-left hover:bg-muted/60">
                     <div className="pointer-events-none overflow-hidden rounded-[10px]"><Bloque h={{ uid: c.id, s: c, t: c.titulo, x: c.texto, transicion: "normal" }} color={color} fuente={fuente} movil={false} /></div>
-                    <span className="flex items-center justify-between px-1 pt-1.5"><span className="text-[12px] leading-tight">{c.nombre}</span><Plus className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100" /></span>
-                    <span className="block px-1 pb-0.5 text-[10px] font-light text-muted-foreground">{CATEGORIA[c.tipo]} · {c.plantilla}</span>
                   </button>
                 ))}
               </div>
@@ -1713,33 +1711,22 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
               <div className="scrollbar-hide min-h-0 flex-1 overflow-y-auto">
                 <div className="space-y-3 border-b border-foreground/10 px-4 pb-4 pt-5">
                   <h2 className="text-[28px] font-normal leading-none" style={{ fontFamily: SANS }}>Páginas</h2>
-                  <p className="text-xs font-light leading-5 text-muted-foreground">Páginas completas de Miiles. Pasa el ratón y toca «Ampliar» para ver el ejemplo.</p>
                 </div>
                 <div className="grid grid-cols-3 gap-3 p-3">
+                  {/* Sin títulos: la miniatura y, al pasar el mouse, el video de vista previa (como en Estudio). */}
                   {PLANTILLAS.filter((x) => x !== "Todas").map((nombre) => {
-                    const secciones = CATALOGO.filter((c) => c.plantilla === nombre);
+                    const t = STUDIO_TEMPLATES.find((x) => x.title === nombre) ?? null;
+                    const primera = CATALOGO.find((c) => c.plantilla === nombre);
                     return (
-                      <div
+                      <TarjetaPlantilla
                         key={nombre}
-                        role="button"
-                        tabIndex={0}
-                        onClick={() => setPlantillaAbierta(nombre)}
-                        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setPlantillaAbierta(nombre); } }}
-                        className="group relative cursor-pointer overflow-hidden rounded-md border border-solid border-[#E5E7EB] bg-white"
-                      >
-                        <div className="pointer-events-none h-[176px] overflow-hidden bg-white">
-                          {secciones.slice(0, 3).map((c) => (
-                            <Bloque key={c.id} h={{ uid: `${nombre}-${c.id}`, s: c, t: c.titulo, x: c.texto, transicion: "normal" }} color={color} fuente={fuente} movil={false} />
-                          ))}
-                        </div>
-                        <div className="flex items-center justify-between gap-1 border-t border-solid border-[#E5E7EB] px-2 py-1.5">
-                          <span className="truncate text-[12px] leading-tight">{nombre}</span>
-                          <span className="shrink-0 text-[10px] font-light text-muted-foreground">{secciones.length}</span>
-                        </div>
-                        <div className="absolute inset-0 flex items-center justify-center bg-black/25 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                          <span className="flex h-8 items-center gap-1.5 rounded-full bg-white px-3 text-xs text-black"><Maximize2 className="h-3.5 w-3.5" /> Ampliar</span>
-                        </div>
-                      </div>
+                        nombre={nombre}
+                        detalle=""
+                        sinTexto
+                        plantilla={t}
+                        alElegir={() => setPlantillaAbierta(nombre)}
+                        respaldo={primera ? <Bloque h={{ uid: `pg-${nombre}`, s: primera, t: primera.titulo, x: primera.texto, transicion: "normal" }} color={color} fuente={fuente} movil={false} /> : null}
+                      />
                     );
                   })}
                 </div>
@@ -2048,13 +2035,13 @@ function paginaCompleta(t: StudioTemplate): Seccion {
 }
 
 /** Tarjeta de plantilla: la miniatura y, al pasar el cursor, su video de vista previa (el mismo de Estudio). */
-function TarjetaPlantilla({ nombre, detalle, plantilla, alElegir, respaldo }: { nombre: string; detalle: string; plantilla: StudioTemplate | null; alElegir: () => void; respaldo?: React.ReactNode }) {
+function TarjetaPlantilla({ nombre, detalle, plantilla, alElegir, respaldo, sinTexto = false }: { nombre: string; detalle: string; plantilla: StudioTemplate | null; alElegir: () => void; respaldo?: React.ReactNode; sinTexto?: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
   const [encima, setEncima] = useState(false);
   const entrar = () => { setEncima(true); const v = video.current; if (v) { v.currentTime = 0; v.play().catch(() => undefined); } };
   const salir = () => { setEncima(false); video.current?.pause(); };
   return (
-    <button onClick={alElegir} onMouseEnter={entrar} onMouseLeave={salir} onFocus={entrar} onBlur={salir} className="group flex w-full flex-col text-left">
+    <button onClick={alElegir} onMouseEnter={entrar} onMouseLeave={salir} onFocus={entrar} onBlur={salir} aria-label={nombre} title={sinTexto ? nombre : undefined} className="group flex w-full flex-col text-left">
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-solid border-[#E5E7EB] bg-white">
         {plantilla?.thumbnail_url ? (
           <img src={plantilla.thumbnail_url} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
@@ -2068,8 +2055,8 @@ function TarjetaPlantilla({ nombre, detalle, plantilla, alElegir, respaldo }: { 
           </video>
         )}
       </div>
-      <p className="mt-3 text-[15px] text-foreground">{nombre}</p>
-      <p className="text-xs font-light text-muted-foreground">{detalle}</p>
+      {!sinTexto && <p className="mt-3 text-[15px] text-foreground">{nombre}</p>}
+      {!sinTexto && <p className="text-xs font-light text-muted-foreground">{detalle}</p>}
     </button>
   );
 }
