@@ -829,6 +829,36 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   const irPendiente = useRef<number | null>(null);
   const scrollManual = useRef(0);
   const ir = (i: number) => { setSel(i); irPendiente.current = i; };
+  const hayLienzo = !!hojas.length && paso === "constructor";
+  useEffect(() => {
+    const el = scrollPagina.current;
+    if (!el) return;
+    transiciones();
+    const ro = new ResizeObserver(() => transiciones());
+    Array.from(el.children).forEach((c) => ro.observe(c));
+    ro.observe(el);
+    return () => ro.disconnect();
+  });
+  // Smooth scroll (se puede quitar desde la portada): la rueda mueve una meta y el scroll la sigue suave.
+  useEffect(() => {
+    const el = scrollPagina.current;
+    if (!el || !smooth) return;
+    let meta = el.scrollTop, raf = 0, animando = false;
+    const tick = () => {
+      const d = meta - el.scrollTop;
+      if (Math.abs(d) < 0.5) { el.scrollTop = meta; animando = false; return; }
+      el.scrollTop += d * 0.1;
+      raf = requestAnimationFrame(tick);
+    };
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      if (!animando) meta = el.scrollTop;
+      meta = Math.max(0, Math.min(el.scrollHeight - el.clientHeight, meta + e.deltaY));
+      if (!animando) { animando = true; raf = requestAnimationFrame(tick); }
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => { el.removeEventListener("wheel", onWheel); cancelAnimationFrame(raf); };
+  }, [smooth, hayLienzo]);
   useEffect(() => {
     const i = irPendiente.current;
     const caja = scrollPagina.current;
@@ -839,7 +869,19 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
     scrollManual.current = Date.now() + 900;
     caja.scrollTo({ top: el.offsetTop, behavior: "smooth" });
   });
+  // Transiciones en la vista previa: «encima» deja fija la sección anterior (sticky) y esta sube encima;
+  // «desvanecer» aparece con opacidad según cuánto ha entrado en pantalla.
+  const transiciones = () => {
+    const caja = scrollPagina.current;
+    if (!caja) return;
+    caja.querySelectorAll<HTMLElement>("[data-fijo]").forEach((el) => { el.style.top = `${Math.min(0, caja.clientHeight - el.offsetHeight)}px`; });
+    caja.querySelectorAll<HTMLElement>("[data-fade]").forEach((el) => {
+      const dentro = caja.scrollTop + caja.clientHeight - el.offsetTop;
+      el.style.opacity = String(Math.max(0, Math.min(1, dentro / (caja.clientHeight * 0.6))));
+    });
+  };
   const alScroll = () => {
+    transiciones();
     const caja = scrollPagina.current;
     if (!caja || Date.now() < scrollManual.current) return;
     const linea = caja.scrollTop + caja.clientHeight * 0.35;
@@ -1912,7 +1954,8 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                     const viva = vivaDe(h.s.id);
                     const clave = h.uid + "-" + (recargas[h.uid] ?? 0);
                     return (
-                      <div key={h.uid} data-hoja={k} className="pointer-events-none">
+                      <div key={h.uid} data-hoja={k} data-fijo={hojas[k + 1]?.transicion === "encima" ? "" : undefined} data-fade={k > 0 && h.transicion === "desvanecer" ? "" : undefined}
+                        className={`pointer-events-none w-full bg-white ${hojas[k + 1]?.transicion === "encima" ? "sticky" : "relative"}`} style={{ zIndex: k + 1 }}>
                         {viva
                           ? <PlantillaViva key={clave} movil={movil} carpeta={viva.carpeta} selector={viva.selector} alto={viva.alto} inicial={{ titulo: viva.titulo, texto: "" }} omitir={viva.omitir} tituloSel={viva.tituloSel} onDisponibles={(ids) => setDisp((d) => (d[h.s.id]?.join() === ids.join() ? d : { ...d, [h.s.id]: ids }))} color={color.match(/#[0-9a-f]{6}/i)?.[0]} secundarios={coloresMarca.slice(1)} fuente={fuente} fuenteGoogle={FUENTES_GOOGLE.find((g) => g[1] === fuente && SOLO_GOOGLE.includes(g[0]))?.[0]} googles={Object.values(marcaElegida.fuentes ?? {}).map((fam) => FUENTES_GOOGLE.find((g) => g[1] === fam && SOLO_GOOGLE.includes(g[0]))?.[0]).filter(Boolean) as string[]} fuentes={marcaElegida.fuentes} hoja={{ t: h.t, x: h.x, campos: h.campos }} />
                           : <ModoAnimado.Provider key={clave} value="scroll"><Bloque h={h} color={color} fuente={fuente} movil={movil} /></ModoAnimado.Provider>}
@@ -2061,12 +2104,25 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                 </div>
               )}
               {!(disp[actual.s.id] && camposDe(actual.s).every((campo) => !disp[actual.s.id].includes(campo.id))) && <p className="flex items-start gap-2 text-[11px] font-light leading-5 text-muted-foreground"><ImageIcon className="mt-0.5 h-3.5 w-3.5 shrink-0" /> Las fotos y los videos no se cambian aquí: los pone tu agente al armar la página.</p>}
+              {sel === 0 ? (
+                <div className="space-y-2 border-t border-solid border-[#E5E7EB] pt-5">
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="text-sm text-foreground">Smooth scroll</p>
+                    <button role="switch" aria-checked={smooth} aria-label="Smooth scroll" onClick={() => setSmooth((v) => !v)}
+                      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${smooth ? "bg-black" : "bg-[#D4D4D8]"}`}>
+                      <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all ${smooth ? "left-[22px]" : "left-0.5"}`} />
+                    </button>
+                  </div>
+                  <p className="text-[11px] font-light leading-5 text-muted-foreground">El scroll de toda tu página se siente suave. Viene activado; quítalo si quieres el scroll normal del navegador.</p>
+                </div>
+              ) : (
               <div className="space-y-2">
                 <p className="text-xs text-muted-foreground">Cómo entra esta sección</p>
                 <div className="grid grid-cols-3 gap-1 rounded-full bg-muted p-1">
                   {TRANSICIONES.map((x) => <button key={x.id} onClick={() => { editar({ transicion: x.id }); setDemo({ tipo: x.id, n: Date.now() }); }} className={`h-8 rounded-full text-xs ${actual.transicion === x.id ? "bg-black text-white" : "text-muted-foreground"}`}>{x.label}</button>)}
                 </div>
               </div>
+              )}
             </aside>
           )}
         </div>
