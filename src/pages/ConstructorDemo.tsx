@@ -1564,12 +1564,6 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                   <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                   <input value={buscar} onChange={(e) => setBuscar(e.target.value)} placeholder="Buscar secciones" className="h-10 w-full rounded-md bg-muted pl-9 pr-3 text-sm outline-none" />
                 </div>
-                <div className="relative">
-                  <select value={plantilla} onChange={(e) => setPlantilla(e.target.value)} className="h-10 w-full appearance-none rounded-md bg-muted px-3 text-sm outline-none">
-                    {PLANTILLAS.map((p) => <option key={p} value={p}>{p === "Todas" ? "Todas las plantillas" : p === "Miiles" ? "Miiles (se adaptan a tu marca)" : `Plantilla ${p}`}</option>)}
-                  </select>
-                  <ChevronDown className="pointer-events-none absolute right-3 top-3 h-4 w-4" />
-                </div>
                 <div className="scrollbar-hide -mx-4 flex gap-1.5 overflow-x-auto px-4">
                   {(["Todas", ...TIPOS] as const).map((x) => (
                     <button key={x} onClick={() => setFiltro(x)} className={`h-8 shrink-0 rounded-full border px-3.5 text-xs ${filtro === x ? "border-foreground text-foreground" : "border-border text-muted-foreground"}`}>{x}</button>
