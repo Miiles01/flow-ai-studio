@@ -56,6 +56,7 @@ const Admin = lazy(routeLoaders.admin);
 const Ventas = lazy(routeLoaders.ventas);
 const Studio = lazy(routeLoaders.studio);
 const StudioTemplate = lazy(routeLoaders.studioTemplate);
+const Constructor = lazy(routeLoaders.constructor);
 const StudioComponentPage = lazy(routeLoaders.studioComponent);
 const OAuthConsent = lazy(routeLoaders.oauthConsent);
 const ProTrial = lazy(routeLoaders.proTrial);
@@ -208,6 +209,8 @@ const App = () => (
               <Route path="/studio" element={<DashboardRoute><Studio /></DashboardRoute>} />
               <Route path="/studio/componentes/:slug" element={<ProtectedRoute><StudioComponentPage /></ProtectedRoute>} />
               <Route path="/studio/:slug" element={<ProtectedRoute><StudioTemplate /></ProtectedRoute>} />
+              {/* Constructor de páginas: desde «Crea una página» (dashboard) o Estudio → Personalizar */}
+              <Route path="/constructor" element={<ProtectedRoute><Constructor modo="app" /></ProtectedRoute>} />
               <Route path="/search" element={<DashboardRoute><SearchAI /></DashboardRoute>} />
               <Route path="/search/:conversationId" element={<DashboardRoute><SearchAI /></DashboardRoute>} />
               {/* <Route path="/flows" element={<DashboardRoute><Index /></DashboardRoute>} /> */}

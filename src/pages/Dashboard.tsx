@@ -222,7 +222,7 @@ export default function Dashboard() {
       <motion.div variants={sectionVariants} className="grid grid-cols-2 gap-5 md:grid-cols-3">
         {[
           { key: "componentes", icon: <Blocks size={16} className={isDark ? "text-white" : "text-black"} />, label: dt("dashboard.statComponents"), go: () => navigate("/studio#escenas") },
-          { key: "portafolio", icon: <LayoutTemplate size={16} className={isDark ? "text-white" : "text-black"} />, label: dt("dashboard.statPortfolio"), go: () => navigate("/studio#portafolio") },
+          { key: "portafolio", icon: <LayoutTemplate size={16} className={isDark ? "text-white" : "text-black"} />, label: dt("dashboard.statPortfolio"), go: () => navigate("/constructor") },
         ].map((c) => (
           <motion.button
             key={c.key}

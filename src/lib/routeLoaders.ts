@@ -23,6 +23,7 @@ export const routeLoaders = {
   clinicas: () => import("@/pages/Clinicas"),
   animaciones: () => import("@/pages/Animaciones"),
   dashboard: () => import("@/pages/Dashboard"),
+  constructor: () => import("@/pages/ConstructorDemo"),
   boards: () => import("@/pages/Boards"),
   search: () => import("@/pages/SearchAI"),
   trends: () => import("@/pages/Trends"),

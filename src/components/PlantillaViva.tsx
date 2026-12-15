@@ -1,0 +1,244 @@
+/*
+  Muestra una sección REAL de una plantilla (la página de verdad, en un iframe del mismo origen) y le aplica
+  los textos que el usuario edita. Solo se monta un iframe: el de la hoja seleccionada. Las miniaturas del
+  índice siguen siendo capturas, así que no pesan.
+  Los campos se buscan por reglas comunes (primer título, primer párrafo, primer botón…), no por plantilla.
+*/
+import { useEffect, useRef, useState } from "react";
+
+// Colores: cada plantilla pinta con variables CSS; aquí se dice cuáles toma el color de la marca.
+const aclarar = (hex: string, f: number) => {
+  const c = hex.replace("#", "");
+  const v = [0, 2, 4].map((i) => Math.round(parseInt(c.slice(i, i + 2), 16) * f).toString(16).padStart(2, "0"));
+  return `#${v.join("")}`;
+};
+const hsl = (hex: string) => {
+  const c = hex.replace("#", "");
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16) / 255);
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  const sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+  let h = 0;
+  if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return `${Math.round(((h * 60) + 360) % 360)} ${Math.round(sat * 100)}% ${Math.round(l * 100)}%`;
+};
+// c = principal; s = los demás colores de la marca (segundo, tercero…), que van a fondos y acentos.
+const VARIABLES: Record<string, (c: string, s: string[]) => Record<string, string>> = {
+  "ugc-v19": (c, s) => ({ "--coral": c, "--coral-deep": aclarar(c, 0.72), ...(s[0] ? { "--blush": s[0] } : {}), ...(s[1] ? { "--lilac": s[1] } : {}), ...(s[2] ? { "--sage": s[2] } : {}), ...(s[3] ? { "--sand": s[3] } : {}) }),
+  "ugc-v21": (c, s) => ({ "--gold": c, "--gold-deep": aclarar(c, 0.8), ...(s[0] ? { "--name": s[0] } : {}), ...(s[1] ? { "--cream": s[1] } : {}) }),
+  "ugc-v23": (c, s) => ({ "--lime": c, "--select": c, ...(s[0] ? { "--blue": s[0] } : {}), ...(s[1] ? { "--orange": s[1] } : {}) }),
+  "ugc-v25": (c) => ({ "--h": c }),
+  "ugc-v26": (c, s) => ({ "--accent": hsl(c), "--ring": hsl(c), "--miiles-blue": c, ...(s[0] ? { "--miiles-blue-light": s[0] } : {}) }),
+};
+// Variables de tipografía de cada plantilla; además se fuerza en todo el texto.
+const VARS_FUENTE = ["--sans", "--serif", "--display"];
+
+export type CamposHoja = { t: string; x: string; campos?: Record<string, string> };
+
+// Dónde buscar cada campo dentro de la sección (primer selector que exista).
+const REGLAS: Record<string, string> = {
+  titulo: "h1, h2",
+  texto: "p.hero__sub, p.hero__intro, p.about__p, p.cta__text, p.contact__text, p.s-text, p.precios__nota, p",
+  boton: "a.btn, .btn, a.cta, button.cta",
+  cifras: ".stat b, .num b, .numbers b, .numero__valor",
+  proyectos: ".reel__cap b, .reel figcaption b, figcaption.frame__name b, .pieza__info, .work h3, h3",
+  especialidades: ".card__name, .pastilla, button.layer b, h3",
+  testimonio: ".quote p, .testimonio__texto, .comment p, blockquote p, blockquote",
+  autor: ".quote small, .testimonio__autor strong, .comment__head b, cite",
+  paquetes: "span[class*='text-[44px]']",
+  preguntas: "button[aria-controls^='faq-panel']",
+  contacto: "a.contact__mail, a[href^='mailto:'], .cards button.card b, [data-copiar] .canal__dato",
+};
+const LISTAS = new Set(["cifras", "proyectos", "especialidades"]);
+
+/** Cambia el texto de un título conservando su acento (<em>): la última palabra queda en el <em>. */
+export function ponerTitulo(el: Element, valor: string) {
+  const em = el.querySelector("em");
+  if (!em) { el.textContent = valor; return; }
+  const palabras = valor.trim().split(/\s+/);
+  const ultima = palabras.length > 1 ? palabras.pop()! : "";
+  em.textContent = ultima || valor;
+  const texto = palabras.length > 0 && ultima ? palabras.join(" ") + " " : "";
+  Array.from(el.childNodes).forEach((n) => { if (n !== em) n.remove(); });
+  el.insertBefore(document.createTextNode(texto), em);
+}
+
+/** Si la sección no usa h1/h2, el título es el texto de letra más grande. */
+function textoMasGrande(sec: Element): Element | null {
+  const win = sec.ownerDocument.defaultView!;
+  let mejor: Element | null = null, tam = 0;
+  sec.querySelectorAll("*").forEach((el) => {
+    if (el.closest("nav, button, a, small, label, svg, script, style")) return;
+    const propio = Array.from(el.childNodes).some((n) => n.nodeType === 3 && (n.textContent ?? "").trim().length > 2);
+    if (!propio) return;
+    const px = parseFloat(win.getComputedStyle(el).fontSize);
+    if (px > tam) { tam = px; mejor = el; }
+  });
+  return mejor;
+}
+
+/** Campos que esta sección sí puede editar (los que encuentran un elemento donde escribir). */
+export function camposDisponibles(sec: Element, omitir: string[], tituloSel?: string): string[] {
+  const ids = ["titulo", ...Object.keys(REGLAS).filter((k) => k !== "titulo")];
+  return ids.filter((id) => {
+    if (omitir.includes(id)) return false;
+    if (id === "titulo") return !!((tituloSel && sec.querySelector(tituloSel)) || sec.querySelector(REGLAS.titulo) || textoMasGrande(sec));
+    return !!sec.querySelector(REGLAS[id]);
+  });
+}
+
+/** Precios de Peek: una línea por paquete, «Nombre · $precio». */
+function ponerPaquetes(sec: Element, valor: string) {
+  const nombres = Array.from(sec.querySelectorAll("div.line")).slice(1);
+  const precios = Array.from(sec.querySelectorAll(REGLAS.paquetes));
+  valor.split("\n").forEach((linea, i) => {
+    if (!linea.trim()) return;
+    const [nombre, precio] = linea.split(/[·|]/).map((x) => x.trim());
+    if (nombre && nombres[i]) nombres[i].textContent = nombre;
+    // «desde» ya viene como etiqueta aparte en el paquete que lo usa: no se repite dentro del precio
+    if (precio && precios[i]) precios[i].textContent = precio.replace(/^desde\s+/i, "");
+  });
+}
+
+/** Preguntas de Peek: una línea por pregunta, «Pregunta | respuesta». */
+function ponerPreguntas(sec: Element, valor: string) {
+  const botones = Array.from(sec.querySelectorAll(REGLAS.preguntas));
+  valor.split("\n").forEach((linea, i) => {
+    const boton = botones[i];
+    if (!linea.trim() || !boton) return;
+    const [pregunta, respuesta] = linea.split("|").map((x) => x.trim());
+    const texto = Array.from(boton.childNodes).find((n) => n.nodeType === 3);
+    if (pregunta && texto) texto.textContent = pregunta;
+    const panel = sec.ownerDocument.getElementById(boton.getAttribute("aria-controls") ?? "");
+    const ps = Array.from(panel?.querySelectorAll("p") ?? []);
+    if (respuesta && ps[0]) { ps[0].textContent = respuesta; ps.slice(1).forEach((x) => x.remove()); }
+  });
+}
+
+export function aplicar(sec: Element, id: string, valor: string) {
+  if (!REGLAS[id]) return;
+  if (id === "paquetes") return ponerPaquetes(sec, valor);
+  if (id === "preguntas") return ponerPreguntas(sec, valor);
+  let els = Array.from(sec.querySelectorAll(REGLAS[id]));
+  if (id === "titulo" && !els.length) { const g = textoMasGrande(sec); if (g) els = [g]; }
+  if (!els.length) return;
+  if (LISTAS.has(id)) {
+    valor.split("\n").forEach((linea, i) => { if (linea.trim() && els[i]) els[i].textContent = linea.trim(); });
+    return;
+  }
+  const el = els[0];
+  if (id === "titulo") ponerTitulo(el, valor);
+  else el.textContent = valor;
+}
+
+export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, omitir = [], color, secundarios = [], fuente, fuenteGoogle, tituloSel, onDisponibles, movil = false }: {
+  carpeta: string; selector: string; alto: number; inicial: { titulo: string; texto: string }; hoja: CamposHoja; omitir?: string[]; color?: string;
+  /** Los demás colores de la marca, en orden. */ secundarios?: string[];
+  /** Familia CSS elegida («» = la de la plantilla) y, si es de Google, su nombre para cargarla dentro del iframe. */ fuente?: string; fuenteGoogle?: string;
+  tituloSel?: string; onDisponibles?: (ids: string[]) => void;
+  /** Celular: la plantilla se abre a 390 px y se ve su diseño responsivo de verdad. */ movil?: boolean;
+}) {
+  const caja = useRef<HTMLDivElement>(null);
+  const marco = useRef<HTMLIFrameElement>(null);
+  const [escala, setEscala] = useState(0.7);
+  const [listo, setListo] = useState(false);
+  const ANCHO = movil ? 390 : 1280;
+  // Alto real de la sección a ese ancho (en celular cambia); arranca con el de la captura o el de un teléfono.
+  const [altoVivo, setAltoVivo] = useState(movil ? 844 : alto);
+
+  useEffect(() => {
+    const el = caja.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setEscala(el.clientWidth / ANCHO));
+    ro.observe(el);
+    setEscala(el.clientWidth / ANCHO);
+    return () => ro.disconnect();
+  }, [ANCHO]);
+  // Al cambiar entre computadora y celular la sección se vuelve a cargar y medir.
+  useEffect(() => { setListo(false); setAltoVivo(movil ? 844 : alto); }, [movil, alto]);
+
+  const alCargar = () => {
+    const win = marco.current?.contentWindow;
+    const doc = marco.current?.contentDocument;
+    if (!win || !doc) return;
+    const css = doc.createElement("style");
+    css.textContent = "nav, .nav, .menu-btn, #panel, .top, .topbar, .cookie, .cursor, .custom-cursor{display:none!important} html{scroll-behavior:auto!important} body{overflow-x:hidden}";
+    doc.head.appendChild(css);
+    // Algunas plantillas (como Peek, hecha en React) pintan su contenido después de cargar: se espera a que exista la sección.
+    let intentos = 0;
+    const colocar = () => {
+      const sec = doc.querySelector(selector);
+      if (!sec) { if (++intentos < 40) setTimeout(colocar, 250); return; }
+      const colocarScroll = () => {
+        win.scrollTo(0, sec.getBoundingClientRect().top + win.scrollY);
+        win.dispatchEvent(new Event("scroll"));
+      };
+      const medir = () => { const h = Math.round((sec as HTMLElement).getBoundingClientRect().height); if (h > 40) setAltoVivo(h); };
+      colocarScroll();
+      if (movil) medir();
+      setListo(true);
+      [400, 1200, 2400].forEach((ms) => setTimeout(() => { if (movil) medir(); colocarScroll(); }, ms));
+    };
+    colocar();
+  };
+
+  // Dice al editor qué campos tiene de verdad esta sección.
+  useEffect(() => {
+    const sec = marco.current?.contentDocument?.querySelector(selector);
+    if (listo && sec && onDisponibles) onDisponibles(camposDisponibles(sec, omitir, tituloSel));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [listo, selector, omitir.join(), tituloSel]);
+
+  // Colores de la marca: el principal y los secundarios van a las variables de la plantilla.
+  useEffect(() => {
+    const doc = marco.current?.contentDocument;
+    if (!doc || !color || !listo) return;
+    Object.entries(VARIABLES[carpeta]?.(color, secundarios) ?? {}).forEach(([k, v]) => doc.documentElement.style.setProperty(k, v));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [color, secundarios.join(), listo, carpeta]);
+
+  // Tipografía de la marca: se carga dentro del iframe (si es de Google) y se aplica a todo el texto.
+  useEffect(() => {
+    const doc = marco.current?.contentDocument;
+    if (!doc || !listo) return;
+    doc.getElementById("miiles-fuente")?.remove();
+    if (!fuente) return;
+    if (fuenteGoogle && !doc.getElementById(`gf-${fuenteGoogle}`)) {
+      const l = doc.createElement("link");
+      l.id = `gf-${fuenteGoogle}`;
+      l.rel = "stylesheet";
+      l.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(fuenteGoogle).replace(/%20/g, "+")}&display=swap`;
+      doc.head.appendChild(l);
+    }
+    const st = doc.createElement("style");
+    st.id = "miiles-fuente";
+    st.textContent = `:root{${VARS_FUENTE.map((v) => `${v}:${fuente}`).join(";")}} body, body *:not(svg):not(svg *){font-family:${fuente} !important}`;
+    doc.head.appendChild(st);
+  }, [fuente, fuenteGoogle, listo]);
+
+  // Aplica lo editado (solo lo que cambió respecto del texto original de la plantilla).
+  useEffect(() => {
+    const doc = marco.current?.contentDocument;
+    const sec = doc?.querySelector(selector);
+    if (!doc || !sec) return;
+    if (!omitir.includes("titulo") && hoja.t && hoja.t !== inicial.titulo) {
+      const propio = tituloSel ? sec.querySelector(tituloSel) : null;
+      if (propio) ponerTitulo(propio, hoja.t); else aplicar(sec, "titulo", hoja.t);
+    }
+    if (!omitir.includes("texto") && hoja.x && hoja.x !== inicial.texto) aplicar(sec, "texto", hoja.x);
+    Object.entries(hoja.campos ?? {}).forEach(([id, v]) => { if (v.trim() && !omitir.includes(id)) aplicar(sec, id, v); });
+  }, [hoja.t, hoja.x, hoja.campos, listo, selector, inicial.titulo, inicial.texto, omitir.join(), tituloSel]);
+
+  return (
+    <div ref={caja} className="relative w-full overflow-hidden bg-white" style={{ aspectRatio: `${ANCHO} / ${altoVivo}` }}>
+      <iframe
+        ref={marco}
+        key={`${carpeta}-${selector}-${movil ? "m" : "d"}`}
+        src={`/constructor-demo/plantillas/${carpeta}/index.html`}
+        title="Sección de la plantilla"
+        onLoad={alCargar}
+        className="absolute left-0 top-0 border-0 bg-white"
+        style={{ width: ANCHO, height: altoVivo, transform: `scale(${escala})`, transformOrigin: "0 0", opacity: listo ? 1 : 0, transition: "opacity .25s" }}
+      />
+    </div>
+  );
+}
