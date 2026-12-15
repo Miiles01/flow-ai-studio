@@ -1668,7 +1668,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                   <div className="space-y-2">
                     <div className="space-y-1.5">
                       {coloresMarca.map((hex, k) => (
-                        <div key={`${hex}-${k}`} className="flex items-center gap-3 rounded-lg bg-muted px-3 py-2">
+                        <div key={`${hex}-${k}`} className="flex items-center gap-3 px-1 py-1.5">
                           <button
                             onClick={() => { const v = [coloresMarca[k], ...coloresMarca.filter((_, j) => j !== k)]; setColoresMarca(v); setColor(v[0]); }}
                             title={k === 0 ? "Color principal" : "Hacer principal"}
@@ -1716,8 +1716,8 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                           {NIVELES.map(([id, corto, nombreNivel]) => {
                             const fam = fuentesNivel[id] || fuente || tipografia;
                             return (
-                              <button key={id} onClick={() => setNivelFuente(id)} aria-pressed={nivelFuente === id} className={`flex w-full flex-col items-start rounded-xl px-4 py-3 text-left transition-colors ${nivelFuente === id ? "bg-foreground text-background" : "bg-muted hover:bg-muted/70"}`}>
-                                <span className={`text-[11px] ${nivelFuente === id ? "opacity-70" : "text-muted-foreground"}`}><span className="font-medium">{corto}</span> · {nombreNivel}</span>
+                              <button key={id} onClick={() => setNivelFuente(id)} aria-pressed={nivelFuente === id} className={`flex w-full flex-col items-start px-1 py-2 text-left transition-opacity ${nivelFuente === id ? "text-foreground" : "text-foreground opacity-40 hover:opacity-80"}`}>
+                                <span className="text-[11px] text-muted-foreground"><span className="font-medium">{corto}</span> · {nombreNivel}</span>
                                 <span style={{ fontFamily: fam }} className="mt-0.5 truncate text-[20px] leading-tight">{nombreFuente(fam) ?? "De la plantilla"}</span>
                               </button>
                             );
