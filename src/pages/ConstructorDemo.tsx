@@ -1566,7 +1566,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                 </div>
                 <div className="scrollbar-hide -mx-4 flex gap-1.5 overflow-x-auto px-4">
                   {(["Todas", ...TIPOS] as const).map((x) => (
-                    <button key={x} onClick={() => setFiltro(x)} className={`h-8 shrink-0 rounded-full border px-3.5 text-xs ${filtro === x ? "border-foreground text-foreground" : "border-border text-muted-foreground"}`}>{x}</button>
+                    <button key={x} onClick={() => setFiltro(x)} className={`h-8 shrink-0 rounded-full border border-solid px-3.5 text-xs transition-colors ${filtro === x ? "border-foreground bg-transparent text-foreground" : "border-border bg-transparent text-muted-foreground hover:text-foreground"}`}>{x}</button>
                   ))}
                 </div>
               </div>
