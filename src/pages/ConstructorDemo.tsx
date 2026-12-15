@@ -40,7 +40,7 @@ const vivaDe = (id: string) => {
   return m && selector && real ? { carpeta: `ugc-v${m[1]}`, selector, alto: real.alto as number, titulo: real.titulo as string, omitir: OMITIR[id] ?? [], tituloSel: TITULO_SEL[id] } : null;
 };
 import {
-  ArrowDown, ArrowLeft, ArrowUp, Blocks, Bot, ChevronDown, ClipboardPaste, Copy, CopyPlus, Download, MoreHorizontal, Eye, Image as ImageIcon, LayoutTemplate, Maximize2, Monitor,
+  ArrowDown, ArrowLeft, ArrowUp, Blocks, Bot, Check, ChevronDown, ClipboardPaste, Copy, CopyPlus, Download, MoreHorizontal, Eye, Image as ImageIcon, LayoutTemplate, Maximize2, Monitor,
   PanelLeftClose, Palette, Pencil, Plus, Search, Smartphone, Sparkles, Trash2, Type, X,
 } from "lucide-react";
 
@@ -616,6 +616,21 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   const [medio, setMedio] = useState<"telefono" | "correo" | "ambos">("telefono");
   const [telefono, setTelefono] = useState("+34 600 000 000");
   const [correo, setCorreo] = useState("manuel@miiles.app");
+  // Lo que se copia de una sección para pegarlo en Claude, ChatGPT o Gemini: qué sección es, su código de origen y tu marca.
+  const promptSeccion = (h: Hoja) => {
+    const viva = vivaDe(h.s.id);
+    const origen = viva ? `https://wearemiiles.com/${viva.carpeta}/ (sección: ${viva.selector})` : "sección de Miiles";
+    const textos = [h.t && `Título: ${h.t}`, h.x && `Texto: ${h.x}`, ...Object.entries(h.campos ?? {}).filter(([, v]) => v.trim()).map(([k, v]) => `${k}: ${v}`)].filter(Boolean).join("\n");
+    return [
+      `Quiero esta sección en mi página: «${h.s.nombre}» (${CATEGORIA[h.s.tipo]}, plantilla ${h.s.plantilla}).`,
+      `Código de referencia: ${origen}.`,
+      textos ? `Mis textos:\n${textos}` : "",
+      `Mis colores (en orden de importancia): ${coloresMarca.join(", ")}.`,
+      `Mi tipografía: títulos ${nombreFuente(fuentesNivel.h1 || fuente || tipografia) ?? "la de la plantilla"}, subtítulos ${nombreFuente(fuentesNivel.h2 || fuente || tipografia) ?? "la de la plantilla"}, descripciones ${nombreFuente(fuentesNivel.p || fuente || tipografia) ?? "la de la plantilla"}, botones ${nombreFuente(fuentesNivel.boton || fuente || tipografia) ?? "la de la plantilla"}.`,
+      `Cómo entra al hacer scroll: ${h.transicion === "encima" ? "se encima sobre la anterior" : h.transicion === "desvanecer" ? "la anterior se desvanece y aparece esta" : "scroll normal"}.`,
+      "Hazla igual de bien que el original, adaptada a mis colores, tipografía y textos, y que se vea bien en celular.",
+    ].filter(Boolean).join("\n\n");
+  };
   const contactoTexto = medio === "telefono" ? telefono : medio === "correo" ? correo : [telefono, correo].filter((v) => v.trim()).join(" · ");
   const [redes, setRedes] = useState<{ id: number; canal: string; valor: string }[]>([
     { id: 1, canal: "Instagram", valor: "miiles.studio" },
@@ -629,6 +644,18 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   // El panel de secciones/plantillas/texto/marca empieza cerrado; se abre al tocar el riel.
   const [panelAbierto, setPanelAbierto] = useState(false);
   const [marcaSub, setMarcaSub] = useState<"colores" | "tipografia">("colores");
+  const [seccionCopiada, setSeccionCopiada] = useState(false);
+  // ¿Cabe el botón de copiar al lado de la página? Si no, va dentro, arriba a la izquierda.
+  const [copiarDentro, setCopiarDentro] = useState(false);
+  useEffect(() => {
+    const el = lienzo.current;
+    if (!el) return;
+    const medir = () => { const caja = el.firstElementChild as HTMLElement | null; setCopiarDentro(!caja || el.clientWidth - caja.getBoundingClientRect().width < 150); };
+    const ro = new ResizeObserver(medir);
+    ro.observe(el);
+    medir();
+    return () => ro.disconnect();
+  });
   // Demostración de la transición elegida: se reproduce sobre el lienzo y luego se quita sola.
   const [demo, setDemo] = useState<{ tipo: Transicion; n: number } | null>(null);
   useEffect(() => {
@@ -1809,6 +1836,21 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
             {actual && (
               <div className={`group relative bg-white border border-[#E5E7EB] transition-all duration-500 ${movil ? "w-[390px]" : "w-[min(100%,860px)]"}`}>
                 {/* Demostración de la transición: esta sección y la siguiente (o una en blanco), como se verían al hacer scroll. */}
+                {/* Copiar esta sección para tu IA: botón al lado de la página; al acercarte se abre y muestra Claude, ChatGPT y Gemini. */}
+                {/* Si no hay espacio al lado (pantalla chica o tablet), va dentro de la página, en la esquina superior izquierda. */}
+                <div className={copiarDentro ? "absolute left-3 top-3 z-20 h-12" : "absolute left-full top-1/2 z-20 ml-4 h-12 w-12 -translate-y-1/2"}>
+                <button
+                  onClick={() => { navigator.clipboard?.writeText(promptSeccion(actual)); setSeccionCopiada(true); setTimeout(() => setSeccionCopiada(false), 1800); }}
+                  aria-label="Copiar esta sección para tu IA"
+                  className={`group/copiar absolute top-0 flex h-12 items-center ${copiarDentro ? "left-0" : "right-0 flex-row-reverse"} overflow-hidden rounded-full border border-solid border-[#E5E7EB] bg-white px-3.5 text-sm text-foreground transition-all duration-300 ease-out hover:px-4`}
+                >
+                  {seccionCopiada ? <Check className="h-5 w-5 shrink-0" /> : <Copy className="h-5 w-5 shrink-0" />}
+                  <span className={`flex max-w-0 items-center gap-2 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-300 ease-out ${copiarDentro ? "group-hover/copiar:ml-2.5" : "group-hover/copiar:mr-2.5"} group-hover/copiar:max-w-[260px] group-hover/copiar:opacity-100`}>
+                    {seccionCopiada ? "¡Copiado!" : "Copiar para"}
+                    {!seccionCopiada && AGENTES_PUBLICAR.map((a) => <img key={a.id} src={a.logo} alt={a.nombre} title={a.nombre} className="h-5 w-5" />)}
+                  </span>
+                </button>
+                </div>
                 <AnimatePresence>
                   {demo && <DemoTransicion key={demo.n} tipo={demo.tipo} actual={actual} siguiente={hojas[sel + 1] ?? null} color={color} fuente={fuente} />}
                 </AnimatePresence>
