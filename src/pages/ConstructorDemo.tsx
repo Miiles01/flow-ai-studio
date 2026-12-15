@@ -14,7 +14,7 @@ import CardWheelFan from "@/components/CardWheelFan";
 import ColorPicker from "@/components/ColorPicker";
 import { QuickSettings } from "@/components/QuickSettings";
 import { STUDIO_TEMPLATES, type StudioTemplate } from "@/lib/studio";
-import { marcarNiveles, NIVELES, type Nivel } from "@/lib/nivelesTexto";
+import { marcarNiveles, NIVELES, NIVELES_ID, type Nivel } from "@/lib/nivelesTexto";
 import { ModoAnimado } from "./constructor-secciones/tipos";
 import { estadoDe, SOLO_PUBLICADAS } from "./constructor-secciones/estado";
 import PlantillaViva from "@/components/PlantillaViva";
@@ -630,8 +630,8 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   const [panelAbierto, setPanelAbierto] = useState(false);
   const [marcaSub, setMarcaSub] = useState<"colores" | "tipografia">("colores");
   // Tipografía por nivel (vacío = la general). nivelFuente = a qué nivel se le cambia la letra en el panel.
-  const [fuentesNivel, setFuentesNivel] = useState<Record<Nivel, string>>({ h1: "", h2: "", h3: "", p: "" });
-  const [nivelFuente, setNivelFuente] = useState<Nivel | "todos">("todos");
+  const [fuentesNivel, setFuentesNivel] = useState<Record<Nivel, string>>({ h1: "", h2: "", h3: "", p: "", boton: "" });
+  const [nivelFuente, setNivelFuente] = useState<Nivel>("h1");
   const [riel, setRiel] = useState("secciones");
   const [filtro, setFiltro] = useState<Tipo | "Todas">("Todas");
   const [plantilla, setPlantilla] = useState("Todas");
@@ -641,7 +641,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   const [smooth, setSmooth] = useState(true);
   const [fuente, setFuente] = useState("");
   const marcaElegida = useMemo<Marca>(
-    () => ({ fuentes: Object.fromEntries((["h1", "h2", "h3", "p"] as Nivel[]).map((n) => [n, fuentesNivel[n] || fuente || ""])) as Record<Nivel, string>, colores: coloresMarca, nichos, medio, telefono, correo, redes: redes.filter((r) => r.valor.trim()).map((r) => ({ canal: r.canal, valor: r.valor })) }),
+    () => ({ fuentes: Object.fromEntries(NIVELES_ID.map((n) => [n, fuentesNivel[n] || fuente || ""])) as Record<Nivel, string>, colores: coloresMarca, nichos, medio, telefono, correo, redes: redes.filter((r) => r.valor.trim()).map((r) => ({ canal: r.canal, valor: r.valor })) }),
     [coloresMarca, nichos, medio, telefono, correo, redes, fuentesNivel, fuente],
   );
   const [color, setColor] = useState(COLORES[0]);
@@ -796,7 +796,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
         color,
         colores: coloresMarca.map((hex, k) => ({ nombre: nombreColor(hex), hex, uso: k === 0 ? "principal" : "secundario" })),
         tipografia: nombreFuente(fuente) ?? "De cada plantilla",
-        tipografia_por_nivel: Object.fromEntries((["h1", "h2", "h3", "p"] as Nivel[]).map((n) => [n, nombreFuente(fuentesNivel[n] || fuente) ?? "De cada plantilla"])),
+        tipografia_por_nivel: Object.fromEntries(NIVELES_ID.map((n) => [n, nombreFuente(fuentesNivel[n] || fuente) ?? "De cada plantilla"])),
         tipografia_google: FUENTES_GOOGLE.some((f) => f[1] === fuente),
         estilos,
       },
@@ -1711,14 +1711,14 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                   </div>
                     ) : (
                       <div className="space-y-3">
-                        {/* Niveles: elige a qué textos se les cambia la letra. «Todos» cambia la general. */}
+                        {/* Niveles: tocas uno y eliges su letra abajo. */}
                         <div className="space-y-1.5">
-                          {([["todos", "Todos los textos"], ...NIVELES] as [Nivel | "todos", string][]).map(([id, l]) => {
-                            const fam = id === "todos" ? (fuente || tipografia) : (fuentesNivel[id] || fuente || tipografia);
+                          {NIVELES.map(([id, corto, nombreNivel]) => {
+                            const fam = fuentesNivel[id] || fuente || tipografia;
                             return (
-                              <button key={id} onClick={() => setNivelFuente(id)} aria-pressed={nivelFuente === id} className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors ${nivelFuente === id ? "bg-foreground text-background" : "bg-muted hover:bg-muted/70"}`}>
-                                <span className="text-xs">{l}</span>
-                                <span style={{ fontFamily: fam }} className="truncate text-[15px]">{nombreFuente(fam) ?? "De la plantilla"}</span>
+                              <button key={id} onClick={() => setNivelFuente(id)} aria-pressed={nivelFuente === id} className={`flex w-full flex-col items-start rounded-xl px-4 py-3 text-left transition-colors ${nivelFuente === id ? "bg-foreground text-background" : "bg-muted hover:bg-muted/70"}`}>
+                                <span className={`text-[11px] ${nivelFuente === id ? "opacity-70" : "text-muted-foreground"}`}><span className="font-medium">{corto}</span> · {nombreNivel}</span>
+                                <span style={{ fontFamily: fam }} className="mt-0.5 truncate text-[20px] leading-tight">{nombreFuente(fam) ?? "De la plantilla"}</span>
                               </button>
                             );
                           })}
@@ -1731,11 +1731,10 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                         <div className="grid grid-cols-2 gap-2">
                           {CATEGORIAS_GOOGLE.filter((c) => catFuente === "todas" || c.id === catFuente).flatMap((c) => c.fuentes).map((f) => {
                             const fam = familiaDe(f);
-                            const activa = (nivelFuente === "todos" ? (fuente || tipografia) : (fuentesNivel[nivelFuente] || fuente || tipografia)) === fam;
+                            const activa = (fuentesNivel[nivelFuente] || fuente || tipografia) === fam;
                             return (
                               <button key={f[0]} onClick={() => {
-                                if (nivelFuente === "todos") { setFuente(fam); setTipografia(fam); setFuentesNivel({ h1: "", h2: "", h3: "", p: "" }); }
-                                else setFuentesNivel((v) => ({ ...v, [nivelFuente]: fam }));
+                                setFuentesNivel((v) => ({ ...v, [nivelFuente]: fam }));
                               }} aria-pressed={activa} className={`flex min-h-[56px] items-center rounded-lg border border-solid px-3 text-left transition-colors ${activa ? "border-foreground bg-foreground text-background" : "border-[#E5E7EB] hover:bg-muted"}`}>
                                 <span style={{ fontFamily: fam }} className="truncate text-[17px]">{f[0]}</span>
                               </button>

@@ -219,7 +219,7 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
     const doc = marco.current?.contentDocument;
     if (!doc || !listo) return;
     doc.getElementById("miiles-fuente")?.remove();
-    const porNivel: Partial<Record<Nivel, string>> = { h1: fuentes?.h1 || fuente, h2: fuentes?.h2 || fuente, h3: fuentes?.h3 || fuente, p: fuentes?.p || fuente };
+    const porNivel: Partial<Record<Nivel, string>> = { h1: fuentes?.h1 || fuente, h2: fuentes?.h2 || fuente, h3: fuentes?.h3 || fuente, p: fuentes?.p || fuente, boton: fuentes?.boton || fuente };
     if (!Object.values(porNivel).some(Boolean)) return;
     for (const g of [...googles, ...(fuenteGoogle ? [fuenteGoogle] : [])]) {
       if (doc.getElementById(`gf-${g}`)) continue;
