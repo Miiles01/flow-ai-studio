@@ -13,6 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import CardWheelFan from "@/components/CardWheelFan";
 import ColorPicker from "@/components/ColorPicker";
 import { QuickSettings } from "@/components/QuickSettings";
+import { STUDIO_TEMPLATES, type StudioTemplate } from "@/lib/studio";
 import { ModoAnimado } from "./constructor-secciones/tipos";
 import { estadoDe, SOLO_PUBLICADAS } from "./constructor-secciones/estado";
 import PlantillaViva from "@/components/PlantillaViva";
@@ -958,9 +959,15 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
         </div>
       );
     }
+    // Todas las plantillas de Estudio. Las que ya están partidas en secciones entran con sus secciones;
+    // las demás entran como una página completa (una sola hoja) hasta que se partan.
     const opciones = [
-      ...["Peek", "Bloom", "Golden", "Coral", "Studio"].map((p) => ({ nombre: p, secciones: CATALOGO.filter((x) => x.plantilla === p && x.img) })),
-      { nombre: "Miiles", secciones: VIVOS },
+      ...STUDIO_TEMPLATES.map((t) => {
+        const num = t.slug.match(/v(\d+)$/)?.[1];
+        const secs = num ? CATALOGO.filter((x) => x.id.startsWith(`v${num}-`)) : [];
+        return { nombre: t.title, plantilla: t, secciones: secs.length ? secs : [paginaCompleta(t)], partida: secs.length > 0 };
+      }),
+      { nombre: "Miiles", plantilla: null as StudioTemplate | null, secciones: VIVOS, partida: true },
     ];
     return (
       <div className="studio-component-workspace relative flex h-dvh flex-col overflow-hidden text-foreground">
@@ -982,27 +989,15 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                 <p className="text-xs font-light text-muted-foreground">Arma tu página sección por sección</p>
               </button>
               {opciones.map((o, k) => (
-                <motion.button
-                  key={o.nombre}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: 0.06 * (k + 1) }}
-                  onClick={() => empezar(o.secciones, o.nombre)}
-                  className="group flex flex-col text-left"
-                >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-solid border-[#E5E7EB] bg-white">
-                    {/* Las primeras secciones apiladas; al pasar el mouse la plantilla sube como si hicieras scroll. */}
-                    <div className="absolute inset-x-0 top-0 transition-transform duration-[1600ms] ease-in-out group-hover:-translate-y-[45%]">
-                      {o.secciones.slice(0, 4).map((x) => (
-                        <div key={x.id} className="pointer-events-none">
-                          {x.img ? <img src={x.img} alt="" className="block w-full" loading="lazy" /> : <Bloque h={{ uid: `pl-${x.id}`, s: x, t: x.titulo, x: x.texto, transicion: "normal" }} color={colorMarca} fuente={tipografia} movil={false} />}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  <p className="mt-3 text-[15px]">{o.nombre}</p>
-                  <p className="text-xs font-light text-muted-foreground">{o.secciones.length} secciones</p>
-                </motion.button>
+                <motion.div key={o.nombre} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: Math.min(0.5, 0.04 * (k + 1)) }}>
+                  <TarjetaPlantilla
+                    nombre={o.nombre}
+                    detalle={o.partida ? `${o.secciones.length} secciones` : "Página completa"}
+                    plantilla={o.plantilla}
+                    alElegir={() => empezar(o.secciones, o.nombre)}
+                    respaldo={!o.plantilla ? <Bloque h={{ uid: "pl-miiles", s: o.secciones[0], t: o.secciones[0].titulo, x: o.secciones[0].texto, transicion: "normal" }} color={colorMarca} fuente={tipografia} movil={false} /> : null}
+                  />
+                </motion.div>
               ))}
             </div>
           </motion.div>
@@ -2029,6 +2024,45 @@ function ItemDock({ raton, className, style, children }: { raton: MotionValue<nu
     <motion.div ref={ref} className={className} style={{ ...style, width: ancho, height: alto }}>
       {children}
     </motion.div>
+  );
+}
+
+/** Plantilla que todavía no está partida en secciones: entra completa, en vivo, como una sola hoja. */
+function paginaCompleta(t: StudioTemplate): Seccion {
+  return {
+    id: `pagina-${t.slug}`, tipo: "Portada", plantilla: t.title, nombre: `${t.title} · página completa`, titulo: "", texto: "", fuente: "",
+    img: t.thumbnail_url ?? undefined,
+    render: () => (
+      // Alto de varias pantallas para recorrerla con el scroll del lienzo.
+      <iframe src={t.preview_url ?? ""} title={t.title} style={{ width: "100%", height: "calc(56.25cqw * 6)", border: 0, display: "block", background: "#fff" }} />
+    ),
+  };
+}
+
+/** Tarjeta de plantilla: la miniatura y, al pasar el cursor, su video de vista previa (el mismo de Estudio). */
+function TarjetaPlantilla({ nombre, detalle, plantilla, alElegir, respaldo }: { nombre: string; detalle: string; plantilla: StudioTemplate | null; alElegir: () => void; respaldo?: React.ReactNode }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [encima, setEncima] = useState(false);
+  const entrar = () => { setEncima(true); const v = video.current; if (v) { v.currentTime = 0; v.play().catch(() => undefined); } };
+  const salir = () => { setEncima(false); video.current?.pause(); };
+  return (
+    <button onClick={alElegir} onMouseEnter={entrar} onMouseLeave={salir} onFocus={entrar} onBlur={salir} className="group flex w-full flex-col text-left">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-solid border-[#E5E7EB] bg-white">
+        {plantilla?.thumbnail_url ? (
+          <img src={plantilla.thumbnail_url} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
+        ) : (
+          <div className="pointer-events-none absolute inset-x-0 top-0">{respaldo}</div>
+        )}
+        {plantilla?.preview_video_url && (
+          <video ref={video} muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300" style={{ opacity: encima ? 1 : 0 }}>
+            {plantilla.preview_video_webm_url && <source src={plantilla.preview_video_webm_url} type="video/webm" />}
+            <source src={plantilla.preview_video_url} type="video/mp4" />
+          </video>
+        )}
+      </div>
+      <p className="mt-3 text-[15px] text-foreground">{nombre}</p>
+      <p className="text-xs font-light text-muted-foreground">{detalle}</p>
+    </button>
   );
 }
 
