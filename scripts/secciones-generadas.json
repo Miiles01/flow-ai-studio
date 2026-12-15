@@ -90,86 +90,6 @@
   "selector": "#contacto"
  },
  {
-  "id": "v2-0",
-  "plantilla": "Minimalist",
-  "n": 2,
-  "tipo": "Portada",
-  "titulo": "Contenido que se siente real y vendeContenidoquesesienterealyvende",
-  "img": "/constructor-demo/secciones/v02-00.jpg",
-  "alto": 900,
-  "selector": "body > div:nth-child(3) > div:nth-child(1) > main:nth-child(2) > section:nth-child(1)"
- },
- {
-  "id": "v2-1",
-  "plantilla": "Minimalist",
-  "n": 2,
-  "tipo": "Marcas",
-  "titulo": "Marcas que confiaron en mí",
-  "img": "/constructor-demo/secciones/v02-01.jpg",
-  "alto": 355,
-  "selector": "#marcas"
- },
- {
-  "id": "v2-2",
-  "plantilla": "Minimalist",
-  "n": 2,
-  "tipo": "Marcas",
-  "titulo": "Mi trabajo para marcas",
-  "img": "/constructor-demo/secciones/v02-02.jpg",
-  "alto": 900,
-  "selector": "#contenido"
- },
- {
-  "id": "v2-3",
-  "plantilla": "Minimalist",
-  "n": 2,
-  "tipo": "Marcas",
-  "titulo": "Lo que creo para tu marca",
-  "img": "/constructor-demo/secciones/v02-03.jpg",
-  "alto": 749,
-  "selector": "#nichos"
- },
- {
-  "id": "v2-4",
-  "plantilla": "Minimalist",
-  "n": 2,
-  "tipo": "Sobre mí",
-  "titulo": "Historias que tu audiencia cree",
-  "img": "/constructor-demo/secciones/v02-04.jpg",
-  "alto": 900,
-  "selector": "#sobre-mi"
- },
- {
-  "id": "v2-5",
-  "plantilla": "Minimalist",
-  "n": 2,
-  "tipo": "Testimonios",
-  "titulo": "Lo que dicen de mí",
-  "img": "/constructor-demo/secciones/v02-05.jpg",
-  "alto": 885,
-  "selector": "#testimonios"
- },
- {
-  "id": "v2-6",
-  "plantilla": "Minimalist",
-  "n": 2,
-  "tipo": "Contacto",
-  "titulo": "Hagamos algo juntas",
-  "img": "/constructor-demo/secciones/v02-06.jpg",
-  "alto": 259,
-  "selector": "#contacto"
- },
- {
-  "id": "v2-7",
-  "plantilla": "Minimalist",
-  "n": 2,
-  "tipo": "Trabajos",
-  "titulo": "Trabajos",
-  "img": "/constructor-demo/secciones/v02-07.jpg",
-  "alto": 400,
-  "selector": "body > div:nth-child(3) > div:nth-child(1) > footer:nth-child(3)"
- },
- {
   "id": "v5-0",
   "plantilla": "Stella",
   "n": 5,
@@ -1578,5 +1498,95 @@
   "img": "/constructor-demo/secciones/v13-08.jpg",
   "alto": 792,
   "selector": "#contacto"
+ },
+ {
+  "id": "v2-0",
+  "plantilla": "Minimalist",
+  "n": 2,
+  "tipo": "Portada",
+  "titulo": "Contenido que se siente real y vendeContenidoquesesienterealyvende",
+  "img": "/constructor-demo/secciones/v02-00.jpg",
+  "alto": 900,
+  "selector": "body > div:nth-child(3) > div:nth-child(1) > main:nth-child(2) > section:nth-child(1)"
+ },
+ {
+  "id": "v2-1",
+  "plantilla": "Minimalist",
+  "n": 2,
+  "tipo": "Marcas",
+  "titulo": "Marcas que confiaron en míMarcasqueconfiaronenmí",
+  "img": "/constructor-demo/secciones/v02-01.jpg",
+  "alto": 824,
+  "selector": "#marcas"
+ },
+ {
+  "id": "v2-2",
+  "plantilla": "Minimalist",
+  "n": 2,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v02-02.jpg",
+  "alto": 644,
+  "selector": "body > div:nth-child(3) > div:nth-child(1) > main:nth-child(2) > section:nth-child(3)"
+ },
+ {
+  "id": "v2-3",
+  "plantilla": "Minimalist",
+  "n": 2,
+  "tipo": "Marcas",
+  "titulo": "Mi trabajo para marcasMitrabajoparamarcas",
+  "img": "/constructor-demo/secciones/v02-03.jpg",
+  "alto": 900,
+  "selector": "#contenido"
+ },
+ {
+  "id": "v2-4",
+  "plantilla": "Minimalist",
+  "n": 2,
+  "tipo": "Marcas",
+  "titulo": "Lo que creo para tu marcaLoquecreoparatumarca",
+  "img": "/constructor-demo/secciones/v02-04.jpg",
+  "alto": 900,
+  "selector": "#nichos"
+ },
+ {
+  "id": "v2-5",
+  "plantilla": "Minimalist",
+  "n": 2,
+  "tipo": "Sobre mí",
+  "titulo": "Historias que tu audiencia creeHistoriasquetuaudienciacree",
+  "img": "/constructor-demo/secciones/v02-05.jpg",
+  "alto": 900,
+  "selector": "#sobre-mi"
+ },
+ {
+  "id": "v2-6",
+  "plantilla": "Minimalist",
+  "n": 2,
+  "tipo": "Testimonios",
+  "titulo": "Lo que dicen de míLoquedicendemí",
+  "img": "/constructor-demo/secciones/v02-06.jpg",
+  "alto": 900,
+  "selector": "#testimonios"
+ },
+ {
+  "id": "v2-7",
+  "plantilla": "Minimalist",
+  "n": 2,
+  "tipo": "Contacto",
+  "titulo": "Hagamos algo juntasHagamosalgojuntas",
+  "img": "/constructor-demo/secciones/v02-07.jpg",
+  "alto": 900,
+  "selector": "#contacto"
+ },
+ {
+  "id": "v2-8",
+  "plantilla": "Minimalist",
+  "n": 2,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v02-08.jpg",
+  "alto": 900,
+  "selector": "body > div:nth-child(3) > div:nth-child(1) > footer:nth-child(3)"
  }
 ]
