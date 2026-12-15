@@ -190,6 +190,15 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
         win.dispatchEvent(new Event("scroll"));
       };
       const medir = () => { const h = Math.round((sec as HTMLElement).getBoundingClientRect().height); if (h > 40) setAltoVivo(h); };
+      // Lo que la plantilla deja fijo en pantalla (fotos que se revelan, fondos): fuera de la sección se esconde para que no
+      // se cuele encima; dentro, se vuelve parte de la sección. El efecto «se revela» lo hace el lienzo con la transición.
+      const sinFijos = () => doc.querySelectorAll<HTMLElement>("body *").forEach((el) => {
+        if (win.getComputedStyle(el).position !== "fixed" || el.parentElement?.classList.contains("pin-spacer")) return;
+        if (sec.contains(el)) { el.style.position = "absolute"; el.style.inset = "0"; el.style.height = "100%"; }
+        else if (!el.contains(sec)) el.style.display = "none";
+      });
+      sinFijos();
+      setTimeout(sinFijos, 1200);
       colocarScroll();
       if (movil) medir();
       setListo(true);

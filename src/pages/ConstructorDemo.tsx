@@ -51,7 +51,7 @@ const BIO_DEMO = "Soy Laura, creadora UGC en la Ciudad de México. Convierto pro
 const NICHOS = ["Moda", "Skincare", "Lifestyle", "Belleza", "Tecnología", "Fitness", "Hogar", "Comida", "Viajes", "UGC"];
 const CANALES = ["Instagram", "TikTok", "Twitter / X", "YouTube", "LinkedIn", "Pinterest", "Web"];
 type Tipo = "Portada" | "Sobre mí" | "Números" | "Marcas" | "Trabajos" | "Nichos" | "Precios" | "Testimonios" | "Llamado" | "Preguntas" | "Contacto";
-type Transicion = "normal" | "encima" | "desvanecer";
+type Transicion = "normal" | "encima" | "desvanecer" | "revelar";
 // Lo que se eligió en los pasos y llega a las secciones (la descripción no: se edita a mano en el constructor).
 type Marca = { fuentes?: Partial<Record<Nivel, string>>; colores: string[]; nichos: string[]; medio: "telefono" | "correo" | "ambos"; telefono: string; correo: string; redes: { canal: string; valor: string }[] };
 const MarcaCtx = createContext<Marca | null>(null);
@@ -455,7 +455,9 @@ const ESTILOS_TEXTO: { id: NivelTexto; label: string; ayuda: string; tamanos: nu
   { id: "etiqueta", label: "Etiquetas", ayuda: "Menú y botones", tamanos: [11, 12, 13, 14] },
 ];
 const PESOS: [number, string][] = [[400, "Ligera"], [500, "Normal"], [600, "Media"], [700, "Fuerte"]];
-const TRANSICIONES: { id: Transicion; label: string }[] = [{ id: "normal", label: "Normal" }, { id: "encima", label: "Se encima" }, { id: "desvanecer", label: "Desvanecer" }];
+const TRANSICIONES: { id: Transicion; label: string }[] = [{ id: "normal", label: "Normal" }, { id: "encima", label: "Se encima" }, { id: "desvanecer", label: "Desvanecer" }, { id: "revelar", label: "Se revela" }];
+/** Transición que la sección trae en su plantilla original (p. ej. la foto que se revela en Sunny). */
+const TRANSICION_ORIGINAL: Record<string, Transicion> = { "v22-4": "revelar" };
 const COLORES = ["#4059F1", "#111111", "#E8577E", "#C9A227", "#2F8F6B", "#5E0C0C"];
 const FUENTES: [string, string][] = [
   ["De cada plantilla", ""],
@@ -503,7 +505,7 @@ const haceCuanto = (ms: number) => {
   if (h < 24) return `Hace ${h} h`;
   return new Date(ms).toLocaleDateString("es", { day: "numeric", month: "short" });
 };
-const nueva = (s: Seccion, transicion: Transicion = "normal"): Hoja => ({ uid: `h${++n}`, s, t: s.titulo, x: s.texto, transicion });
+const nueva = (s: Seccion, transicion: Transicion = TRANSICION_ORIGINAL[s.id] ?? "normal"): Hoja => ({ uid: `h${++n}`, s, t: s.titulo, x: s.texto, transicion });
 const porId = (id: string) => CATALOGO.find((s) => s.id === id)!;
 const inicial = () => [nueva(porId("v26-0")), nueva(porId("v26-1"), "encima"), nueva(porId("v21-3")), nueva(porId("v26-3")), nueva(porId("v26-4"), "encima"), nueva(porId("v26-5")), nueva(porId("v21-7"), "encima")];
 
@@ -627,7 +629,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
       textos ? `Mis textos:\n${textos}` : "",
       `Mis colores (en orden de importancia): ${coloresMarca.join(", ")}.`,
       `Mi tipografía: títulos ${nombreFuente(fuentesNivel.h1 || fuente || tipografia) ?? "la de la plantilla"}, subtítulos ${nombreFuente(fuentesNivel.h2 || fuente || tipografia) ?? "la de la plantilla"}, descripciones ${nombreFuente(fuentesNivel.p || fuente || tipografia) ?? "la de la plantilla"}, botones ${nombreFuente(fuentesNivel.boton || fuente || tipografia) ?? "la de la plantilla"}.`,
-      `Cómo entra al hacer scroll: ${h.transicion === "encima" ? "se encima sobre la anterior" : h.transicion === "desvanecer" ? "la anterior se desvanece y aparece esta" : "scroll normal"}.`,
+      `Cómo entra al hacer scroll: ${h.transicion === "encima" ? "se encima sobre la anterior" : h.transicion === "desvanecer" ? "la anterior se desvanece y aparece esta" : h.transicion === "revelar" ? "se revela: queda fija en pantalla (parallax fijo) mientras la anterior sube y la descubre; la siguiente sube encima" : "scroll normal"}.`,
       "Hazla igual de bien que el original, adaptada a mis colores, tipografía y textos, y que se vea bien en celular.",
     ].filter(Boolean).join("\n\n");
   };
@@ -843,18 +845,21 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   useEffect(() => {
     const el = scrollPagina.current;
     if (!el || !smooth) return;
-    let meta = el.scrollTop, raf = 0, animando = false;
+    let meta = el.scrollTop, raf = 0, animando = false, puesto = el.scrollTop;
     const tick = () => {
+      // Si algo más movió el scroll (el dock, el teclado, la barra), se suelta y no se pelea con él.
+      if (Math.abs(el.scrollTop - puesto) > 2) { animando = false; return; }
       const d = meta - el.scrollTop;
       if (Math.abs(d) < 0.5) { el.scrollTop = meta; animando = false; return; }
       el.scrollTop += d * 0.1;
+      puesto = el.scrollTop;
       raf = requestAnimationFrame(tick);
     };
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
       if (!animando) meta = el.scrollTop;
       meta = Math.max(0, Math.min(el.scrollHeight - el.clientHeight, meta + e.deltaY));
-      if (!animando) { animando = true; raf = requestAnimationFrame(tick); }
+      if (!animando) { animando = true; puesto = el.scrollTop; raf = requestAnimationFrame(tick); }
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => { el.removeEventListener("wheel", onWheel); cancelAnimationFrame(raf); };
@@ -875,6 +880,13 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
     const caja = scrollPagina.current;
     if (!caja) return;
     caja.querySelectorAll<HTMLElement>("[data-fijo]").forEach((el) => { el.style.top = `${Math.min(0, caja.clientHeight - el.offsetHeight)}px`; });
+    // «Se revela»: el contenido se queda quieto en pantalla mientras su sección pasa (parallax fijo).
+    caja.querySelectorAll<HTMLElement>("[data-revela]").forEach((el) => {
+      const dentro = el.firstElementChild as HTMLElement | null;
+      if (!dentro) return;
+      const y = Math.max(-el.offsetHeight, Math.min(el.offsetHeight, caja.scrollTop - el.offsetTop));
+      dentro.style.transform = `translateY(${y}px)`;
+    });
     caja.querySelectorAll<HTMLElement>("[data-fade]").forEach((el) => {
       const dentro = caja.scrollTop + caja.clientHeight - el.offsetTop;
       el.style.opacity = String(Math.max(0, Math.min(1, dentro / (caja.clientHeight * 0.6))));
@@ -970,7 +982,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
       "Esto es una estrategia, no la maquetación final: el orden, los textos y los datos mandan.",
       "El archivo miiles.json tiene todo lo editado: perfil, nichos, contacto, redes, color,",
       "tipografía, estilos de texto, orden de secciones y testimonios.",
-      "Cada sección trae su transición al hacer scroll («transicion»): normal = scroll de siempre; encima = la sección anterior se queda fija y esta sube encima; desvanecer = la anterior se desvanece y aparece esta. Agrégalas al armar la página.",
+      "Cada sección trae su transición al hacer scroll («transicion»): normal = scroll de siempre; encima = la sección anterior se queda fija y esta sube encima; desvanecer = la anterior se desvanece y aparece esta; revelar = la sección queda fija en pantalla (parallax fijo, como una ventana: position fixed dentro de una sección con clip-path) y la anterior sube descubriéndola. Agrégalas al armar la página.",
       "",
       marcasPagina.length ? `Marcas para buscar sus logos (por ejemplo en Brandfetch): ${marcasPagina.join(", ")}.` : "",
       // Secciones animadas con scroll: el agente decide el alto de pantalla al integrarlas.
@@ -1947,15 +1959,15 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                   </button>
                 </div>
                 <AnimatePresence>
-                  {demo && <DemoTransicion key={demo.n} tipo={demo.tipo} actual={actual} siguiente={hojas[sel + 1] ?? null} color={color} fuente={fuente} />}
+                  {demo && <DemoTransicion key={demo.n} tipo={demo.tipo} actual={actual} siguiente={hojas[sel + 1] ?? null} anterior={hojas[sel - 1] ?? null} color={color} fuente={fuente} />}
                 </AnimatePresence>
                 <div ref={scrollPagina} onScroll={alScroll} className="scrollbar-hide relative max-h-[calc(100dvh-230px)] overflow-y-auto">
                   {hojas.map((h, k) => {
                     const viva = vivaDe(h.s.id);
                     const clave = h.uid + "-" + (recargas[h.uid] ?? 0);
                     return (
-                      <div key={h.uid} data-hoja={k} data-fijo={hojas[k + 1]?.transicion === "encima" ? "" : undefined} data-fade={k > 0 && h.transicion === "desvanecer" ? "" : undefined}
-                        className={`pointer-events-none w-full bg-white ${hojas[k + 1]?.transicion === "encima" ? "sticky" : "relative"}`} style={{ zIndex: k + 1 }}>
+                      <div key={h.uid} data-hoja={k} data-fijo={hojas[k + 1]?.transicion === "encima" ? "" : undefined} data-fade={k > 0 && h.transicion === "desvanecer" ? "" : undefined} data-revela={h.transicion === "revelar" ? "" : undefined}
+                        className={`pointer-events-none w-full bg-white ${hojas[k + 1]?.transicion === "encima" ? "sticky" : "relative"} ${h.transicion === "revelar" ? "overflow-hidden" : ""}`} style={{ zIndex: k + 1 }}>
                         {viva
                           ? <PlantillaViva key={clave} movil={movil} carpeta={viva.carpeta} selector={viva.selector} alto={viva.alto} inicial={{ titulo: viva.titulo, texto: "" }} omitir={viva.omitir} tituloSel={viva.tituloSel} onDisponibles={(ids) => setDisp((d) => (d[h.s.id]?.join() === ids.join() ? d : { ...d, [h.s.id]: ids }))} color={color.match(/#[0-9a-f]{6}/i)?.[0]} secundarios={coloresMarca.slice(1)} fuente={fuente} fuenteGoogle={FUENTES_GOOGLE.find((g) => g[1] === fuente && SOLO_GOOGLE.includes(g[0]))?.[0]} googles={Object.values(marcaElegida.fuentes ?? {}).map((fam) => FUENTES_GOOGLE.find((g) => g[1] === fam && SOLO_GOOGLE.includes(g[0]))?.[0]).filter(Boolean) as string[]} fuentes={marcaElegida.fuentes} hoja={{ t: h.t, x: h.x, campos: h.campos }} />
                           : <ModoAnimado.Provider key={clave} value="scroll"><Bloque h={h} color={color} fuente={fuente} movil={movil} /></ModoAnimado.Provider>}
@@ -2106,7 +2118,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
               {!(disp[actual.s.id] && camposDe(actual.s).every((campo) => !disp[actual.s.id].includes(campo.id))) && <p className="flex items-start gap-2 text-[11px] font-light leading-5 text-muted-foreground"><ImageIcon className="mt-0.5 h-3.5 w-3.5 shrink-0" /> Las fotos y los videos no se cambian aquí: los pone tu agente al armar la página.</p>}
               <div className="space-y-2">
                 <p className="text-xs text-muted-foreground">Cómo entra esta sección</p>
-                <div className="grid grid-cols-3 gap-1 rounded-full bg-muted p-1">
+                <div className="grid grid-cols-2 gap-1 rounded-[20px] bg-muted p-1">
                   {TRANSICIONES.map((x) => <button key={x.id} onClick={() => { editar({ transicion: x.id }); setDemo({ tipo: x.id, n: Date.now() }); }} className={`h-8 rounded-full text-xs ${actual.transicion === x.id ? "bg-black text-white" : "text-muted-foreground"}`}>{x.label}</button>)}
                 </div>
               </div>
@@ -2307,9 +2319,10 @@ function VistaHoja({ h, color, fuente }: { h: Hoja | null; color: string; fuente
  *  - Normal: scroll normal; la página sube y aparece la siguiente.
  *  - Se encima: esta se queda quieta y la siguiente sube encima.
  *  - Desvanecer: esta se queda y se desvanece; aparece la siguiente.
+ *  - Se revela: esta queda fija (parallax fijo) y la anterior sube descubriéndola.
  * Si no hay siguiente, se usa una en blanco.
  */
-function DemoTransicion({ tipo, actual, siguiente, color, fuente }: { tipo: Transicion; actual: Hoja; siguiente: Hoja | null; color: string; fuente: string }) {
+function DemoTransicion({ tipo, actual, siguiente, anterior, color, fuente }: { tipo: Transicion; actual: Hoja; siguiente: Hoja | null; anterior: Hoja | null; color: string; fuente: string }) {
   const EASE = [0.65, 0, 0.35, 1] as const;
   const t = { duration: 1.3, delay: 0.5, ease: EASE };
   return (
@@ -2332,7 +2345,13 @@ function DemoTransicion({ tipo, actual, siguiente, color, fuente }: { tipo: Tran
           <motion.div className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ ...t, delay: 1.1, duration: 0.8 }}><VistaHoja h={siguiente} color={color} fuente={fuente} /></motion.div>
         </>
       )}
-      <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/70 px-3 py-1 text-[11px] text-white">{tipo === "normal" ? "Normal" : tipo === "encima" ? "Se encima" : "Desvanecer"}</span>
+      {tipo === "revelar" && (
+        <>
+          <div className="absolute inset-0"><VistaHoja h={actual} color={color} fuente={fuente} /></div>
+          <motion.div className="absolute inset-0" initial={{ y: "0%" }} animate={{ y: "-100%" }} transition={t}><VistaHoja h={anterior} color={color} fuente={fuente} /></motion.div>
+        </>
+      )}
+      <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/70 px-3 py-1 text-[11px] text-white">{TRANSICIONES.find((x) => x.id === tipo)?.label}</span>
     </motion.div>
   );
 }
