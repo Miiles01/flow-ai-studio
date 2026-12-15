@@ -832,6 +832,16 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   const scrollManual = useRef(0);
   const ir = (i: number) => { setSel(i); irPendiente.current = i; };
   const hayLienzo = !!hojas.length && paso === "constructor";
+  // Alto del lienzo que hace scroll: cada sección de plantilla lo usa como su ventana.
+  const [altoVista, setAltoVista] = useState(0);
+  useEffect(() => {
+    const el = scrollPagina.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setAltoVista(el.clientHeight));
+    ro.observe(el);
+    setAltoVista(el.clientHeight);
+    return () => ro.disconnect();
+  }, [hayLienzo]);
   useEffect(() => {
     const el = scrollPagina.current;
     if (!el) return;
@@ -879,6 +889,23 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   const transiciones = () => {
     const caja = scrollPagina.current;
     if (!caja) return;
+    // Cada sección de plantilla es una ventana a la página original: su scroll de adentro sigue al del lienzo,
+    // así los pines, parallax y animaciones con scroll se ven como en la plantilla.
+    caja.querySelectorAll<HTMLElement>("[data-hoja]").forEach((el) => {
+      const f = el.querySelector<HTMLIFrameElement>("iframe[data-top]");
+      const win = f?.contentWindow;
+      if (!f || !win) return;
+      const escala = Number(f.dataset.escala) || 1;
+      const p = Math.max(0, Math.min(el.offsetHeight - caja.clientHeight, caja.scrollTop - el.offsetTop)) / escala;
+      if (f.dataset.p === String(Math.round(p)) && p > 0) return;
+      f.dataset.p = String(Math.round(p));
+      // Dónde empieza la sección ahora mismo (las imágenes y animaciones de arriba pueden moverla después de cargar).
+      let sec = f.dataset.sel ? win.document.querySelector(f.dataset.sel) : null;
+      // Si la sección está fijada por GSAP (pin), se mide su envoltorio, que sí se queda en su lugar.
+      if (sec?.parentElement?.classList.contains("pin-spacer")) sec = sec.parentElement;
+      const top = sec ? sec.getBoundingClientRect().top + win.scrollY : Number(f.dataset.top);
+      win.scrollTo(0, top + p);
+    });
     caja.querySelectorAll<HTMLElement>("[data-fijo]").forEach((el) => { el.style.top = `${Math.min(0, caja.clientHeight - el.offsetHeight)}px`; });
     // «Se revela»: el contenido se queda quieto en pantalla mientras su sección pasa (parallax fijo).
     caja.querySelectorAll<HTMLElement>("[data-revela]").forEach((el) => {
@@ -1969,7 +1996,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                       <div key={h.uid} data-hoja={k} data-fijo={hojas[k + 1]?.transicion === "encima" ? "" : undefined} data-fade={k > 0 && h.transicion === "desvanecer" ? "" : undefined} data-revela={h.transicion === "revelar" ? "" : undefined}
                         className={`pointer-events-none w-full bg-white ${hojas[k + 1]?.transicion === "encima" ? "sticky" : "relative"} ${h.transicion === "revelar" ? "overflow-hidden" : ""}`} style={{ zIndex: k + 1 }}>
                         {viva
-                          ? <PlantillaViva key={clave} movil={movil} carpeta={viva.carpeta} selector={viva.selector} alto={viva.alto} inicial={{ titulo: viva.titulo, texto: "" }} omitir={viva.omitir} tituloSel={viva.tituloSel} onDisponibles={(ids) => setDisp((d) => (d[h.s.id]?.join() === ids.join() ? d : { ...d, [h.s.id]: ids }))} color={color.match(/#[0-9a-f]{6}/i)?.[0]} secundarios={coloresMarca.slice(1)} fuente={fuente} fuenteGoogle={FUENTES_GOOGLE.find((g) => g[1] === fuente && SOLO_GOOGLE.includes(g[0]))?.[0]} googles={Object.values(marcaElegida.fuentes ?? {}).map((fam) => FUENTES_GOOGLE.find((g) => g[1] === fam && SOLO_GOOGLE.includes(g[0]))?.[0]).filter(Boolean) as string[]} fuentes={marcaElegida.fuentes} hoja={{ t: h.t, x: h.x, campos: h.campos }} />
+                          ? <PlantillaViva key={clave} ventana={altoVista || undefined} movil={movil} carpeta={viva.carpeta} selector={viva.selector} alto={viva.alto} inicial={{ titulo: viva.titulo, texto: "" }} omitir={viva.omitir} tituloSel={viva.tituloSel} onDisponibles={(ids) => setDisp((d) => (d[h.s.id]?.join() === ids.join() ? d : { ...d, [h.s.id]: ids }))} color={color.match(/#[0-9a-f]{6}/i)?.[0]} secundarios={coloresMarca.slice(1)} fuente={fuente} fuenteGoogle={FUENTES_GOOGLE.find((g) => g[1] === fuente && SOLO_GOOGLE.includes(g[0]))?.[0]} googles={Object.values(marcaElegida.fuentes ?? {}).map((fam) => FUENTES_GOOGLE.find((g) => g[1] === fam && SOLO_GOOGLE.includes(g[0]))?.[0]).filter(Boolean) as string[]} fuentes={marcaElegida.fuentes} hoja={{ t: h.t, x: h.x, campos: h.campos }} />
                           : <ModoAnimado.Provider key={clave} value="scroll"><Bloque h={h} color={color} fuente={fuente} movil={movil} /></ModoAnimado.Provider>}
                       </div>
                     );

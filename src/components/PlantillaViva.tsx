@@ -146,13 +146,18 @@ export function aplicar(sec: Element, id: string, valor: string) {
   else el.textContent = valor;
 }
 
-export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, omitir = [], color, secundarios = [], fuente, fuenteGoogle, fuentes, googles = [], tituloSel, onDisponibles, movil = false }: {
+export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, omitir = [], color, secundarios = [], fuente, fuenteGoogle, fuentes, googles = [], tituloSel, onDisponibles, movil = false, ventana }: {
   carpeta: string; selector: string; alto: number; inicial: { titulo: string; texto: string }; hoja: CamposHoja; omitir?: string[]; color?: string;
   /** Los demás colores de la marca, en orden. */ secundarios?: string[];
   /** Familia CSS elegida («» = la de la plantilla) y, si es de Google, su nombre para cargarla dentro del iframe. */ fuente?: string; fuenteGoogle?: string;
   /** Tipografía por nivel (títulos H1, subtítulos H2, H3, descripciones) y las de Google que hay que cargar. */ fuentes?: Partial<Record<Nivel, string>>; googles?: string[];
   tituloSel?: string; onDisponibles?: (ids: string[]) => void;
   /** Celular: la plantilla se abre a 390 px y se ve su diseño responsivo de verdad. */ movil?: boolean;
+  /**
+   * Alto (px de pantalla) del lienzo que hace scroll. Si viene, la sección es una ventana a la página original:
+   * mide su alto real y el lienzo mueve el scroll de adentro (data-top) para que pines, parallax y animaciones
+   * con scroll se vean como en la plantilla.
+   */ ventana?: number;
 }) {
   const caja = useRef<HTMLDivElement>(null);
   const marco = useRef<HTMLIFrameElement>(null);
@@ -186,10 +191,15 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
       const sec = doc.querySelector(selector);
       if (!sec) { if (++intentos < 40) setTimeout(colocar, 250); return; }
       const colocarScroll = () => {
-        win.scrollTo(0, sec.getBoundingClientRect().top + win.scrollY);
+        // Con ventana, el lienzo dice cuánto se ha recorrido de la sección (data-p, en px de la plantilla).
+        win.scrollTo(0, sec.getBoundingClientRect().top + win.scrollY + (ventana ? Number(marco.current?.dataset.p ?? 0) : 0));
         win.dispatchEvent(new Event("scroll"));
       };
-      const medir = () => { const h = Math.round((sec as HTMLElement).getBoundingClientRect().height); if (h > 40) setAltoVivo(h); };
+      const medir = () => {
+        const r = (sec as HTMLElement).getBoundingClientRect();
+        if (marco.current) marco.current.dataset.top = String(Math.round(r.top + win.scrollY));
+        const h = Math.round(r.height); if (h > 40) setAltoVivo(h);
+      };
       // Lo que la plantilla deja fijo en pantalla (fotos que se revelan, fondos): fuera de la sección se esconde para que no
       // se cuele encima; dentro, se vuelve parte de la sección. El efecto «se revela» lo hace el lienzo con la transición.
       const sinFijos = () => doc.querySelectorAll<HTMLElement>("body *").forEach((el) => {
@@ -200,9 +210,9 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
       sinFijos();
       setTimeout(sinFijos, 1200);
       colocarScroll();
-      if (movil) medir();
+      if (movil || ventana) medir();
       setListo(true);
-      [400, 1200, 2400].forEach((ms) => setTimeout(() => { if (movil) medir(); colocarScroll(); }, ms));
+      [400, 1200, 2400].forEach((ms) => setTimeout(() => { if (movil || ventana) medir(); colocarScroll(); }, ms));
     };
     colocar();
   };
@@ -265,7 +275,8 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
   }, [hoja.t, hoja.x, hoja.campos, listo, selector, inicial.titulo, inicial.texto, omitir.join(), tituloSel]);
 
   return (
-    <div ref={caja} className="relative w-full overflow-hidden bg-white" style={{ aspectRatio: `${ANCHO} / ${altoVivo}` }}>
+    <div ref={caja} className="relative w-full bg-white" style={{ aspectRatio: `${ANCHO} / ${altoVivo}`, overflow: "clip" }}>
+      <div className={ventana ? "sticky top-0 overflow-hidden" : "absolute inset-0 overflow-hidden"} style={ventana ? { height: Math.min(altoVivo * escala, ventana) } : undefined}>
       <iframe
         ref={marco}
         key={`${carpeta}-${selector}-${movil ? "m" : "d"}`}
@@ -273,8 +284,11 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
         title="Sección de la plantilla"
         onLoad={alCargar}
         className="absolute left-0 top-0 border-0 bg-white"
-        style={{ width: ANCHO, height: altoVivo, transform: `scale(${escala})`, transformOrigin: "0 0", opacity: listo ? 1 : 0, transition: "opacity .25s" }}
+        data-escala={escala}
+        data-sel={selector}
+        style={{ width: ANCHO, height: ventana ? Math.round(ventana / escala) : altoVivo, transform: `scale(${escala})`, transformOrigin: "0 0", opacity: listo ? 1 : 0, transition: "opacity .25s" }}
       />
+      </div>
     </div>
   );
 }
