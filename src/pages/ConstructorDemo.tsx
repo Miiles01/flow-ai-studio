@@ -1759,10 +1759,15 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
         <section className="flex min-h-0 min-w-0 flex-1 flex-col">
           <div ref={lienzo} className="flex min-h-0 flex-1 items-center justify-center py-2">
             {!actual && (
-              <div className="flex aspect-[16/9] w-[min(100%,640px)] flex-col items-center justify-center rounded-2xl border border-dashed border-[#D4D4D8] text-center">
-                <p className="text-[15px]">Tu página está en blanco</p>
-                <p className="mt-1 text-sm font-light text-muted-foreground">Agrega tu primera sección desde el panel de la izquierda.</p>
-              </div>
+              // Una sección en blanco: el + abre el panel de secciones (igual que el + del dock de abajo).
+              <button
+                onClick={() => { setEditando(false); setRiel("secciones"); setPanelAbierto(true); }}
+                aria-label="Agregar sección"
+                className="group flex aspect-[16/9] w-[min(100%,860px)] flex-col items-center justify-center gap-3 border border-dashed border-[#D4D4D8] bg-white text-center transition-colors hover:bg-miiles-gray-50"
+              >
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-black text-white transition-transform group-hover:scale-105"><Plus className="h-6 w-6" /></span>
+                <span className="text-sm text-foreground">Agregar sección</span>
+              </button>
             )}
             {actual && (
               <div className={`group relative bg-white border border-[#E5E7EB] transition-all duration-500 ${movil ? "w-[390px]" : "w-[min(100%,860px)]"}`}>
