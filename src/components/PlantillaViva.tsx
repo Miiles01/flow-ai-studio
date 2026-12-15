@@ -184,7 +184,7 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
     const doc = marco.current?.contentDocument;
     if (!win || !doc) return;
     const css = doc.createElement("style");
-    css.textContent = "nav, .nav, .menu-btn, #panel, .top, .topbar, .cookie, .cursor, .custom-cursor, .loader, .preloader, .star-intro, .has-intro .intro{display:none!important} html{scroll-behavior:auto!important;scrollbar-width:none} ::-webkit-scrollbar{display:none} body{overflow-x:hidden}";
+    css.textContent = "nav, .nav, .menu-btn, #panel, .top, .topbar, .cookie, .cursor, .custom-cursor, .loader, .preloader, .star-intro, .has-intro .intro{display:none!important} html{scroll-behavior:auto!important;scrollbar-width:none} ::-webkit-scrollbar{display:none} body{overflow-x:clip}";
     doc.head.appendChild(css);
     // Regla 4: una pantalla de espacio al final, para que las últimas secciones puedan subir hasta arriba.
     if (ventana && !doc.getElementById("miiles-espacio")) {

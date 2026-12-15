@@ -24,3 +24,6 @@ Cada sección del lienzo es una **ventana a la página original**, no una copia.
    el relleno del padre si es el primero o el último bloque, y la mitad del hueco con su vecino si no. Así no se corta
    el margen y dos bloques seguidos no repiten el espacio. Si la sección es más alta que una pantalla, está bien: la
    ventana la recorre.
+10. **No romper `position: sticky`.** Lo que el constructor le inyecta a la plantilla nunca usa `overflow: hidden` en
+    `html` o `body` (eso los vuelve contenedores de scroll y los elementos sticky dejan de pegarse, como el círculo que
+    crece de Velvet). Para recortar lo que se sale de lado se usa `overflow-x: clip`.
