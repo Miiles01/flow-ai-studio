@@ -979,16 +979,18 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
         </header>
         <main className="scrollbar-hide relative z-10 min-h-0 flex-1 overflow-y-auto px-6 pb-12">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className="mx-auto max-w-[1040px] pt-6">
-            <h1 className="text-center text-[34px] font-normal leading-[1.1]">Elige una plantilla para empezar</h1>
-            <p className="mt-3 text-center text-sm font-light text-muted-foreground">Después puedes cambiar, quitar o agregar secciones. O empieza con una página en blanco.</p>
-            {/* Primera fila: empezar en blanco, sola. */}
-            <button onClick={() => empezar([])} className="group mt-8 flex w-full items-center gap-5 rounded-2xl border border-dashed border-[#D4D4D8] bg-card p-5 text-left transition-colors hover:bg-miiles-gray-50">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-solid border-[#E5E7EB] bg-white"><Plus className="h-5 w-5" /></span>
-              <span>
-                <span className="block text-[17px] text-foreground">Empezar en blanco</span>
-                <span className="block text-sm font-light text-muted-foreground">Arma tu página sección por sección</span>
-              </span>
-            </button>
+            <h1 className="text-center text-[34px] font-normal leading-[1.1]">Crea una estrategia de portafolio</h1>
+            <p className="mx-auto mt-3 max-w-[520px] text-center text-[15px] text-foreground/80">Crea más que un portafolio: arma la historia de tu marca. Después puedes cambiar, quitar o agregar secciones.</p>
+            {/* Primera fila: empezar en blanco, sola y del mismo tamaño que una tarjeta de plantilla. */}
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <button onClick={() => empezar([])} className="group flex flex-col text-left">
+                <div className="flex aspect-[4/3] w-full items-center justify-center rounded-2xl border border-dashed border-[#D4D4D8] bg-card transition-colors group-hover:bg-miiles-gray-50">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-solid border-[#E5E7EB] bg-white"><Plus className="h-5 w-5" /></span>
+                </div>
+                <p className="mt-3 text-[15px] text-foreground">Empezar en blanco</p>
+                <p className="text-xs font-light text-muted-foreground">Arma tu página sección por sección</p>
+              </button>
+            </div>
             {/* Separador y luego todas las plantillas. */}
             <div className="mt-10 flex items-center gap-4">
               <span className="h-px flex-1 bg-[#E5E7EB]" />

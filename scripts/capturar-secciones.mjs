@@ -45,7 +45,8 @@ const evaluar = async (expr) => (await s("Runtime.evaluate", { expression: expr,
 const DETECTAR = `(() => {
   const alto = (el) => el.getBoundingClientRect().height;
   const visible = (el) => { const cs = getComputedStyle(el); return cs.display !== "none" && cs.visibility !== "hidden" && cs.position !== "fixed"; };
-  let cont = document.body;
+  // Plantillas con ScrollSmoother: el contenido vive en #smooth-content (dentro de un envoltorio fijo).
+  let cont = document.querySelector("#smooth-content") || document.body;
   for (let i = 0; i < 6; i++) {
     const hijos = [...cont.children].filter((c) => visible(c) && alto(c) > 200);
     if (hijos.length === 1) cont = hijos[0]; else break;

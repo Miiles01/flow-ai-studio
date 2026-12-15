@@ -168,5 +168,1415 @@
   "img": "/constructor-demo/secciones/v02-07.jpg",
   "alto": 400,
   "selector": "body > div:nth-child(3) > div:nth-child(1) > footer:nth-child(3)"
+ },
+ {
+  "id": "v5-0",
+  "plantilla": "Stella",
+  "n": 5,
+  "tipo": "Portada",
+  "titulo": "Creadora de contenidoUGC para marcas debelleza, moda y bienestar",
+  "img": "/constructor-demo/secciones/v05-00.jpg",
+  "alto": 900,
+  "selector": "#top"
+ },
+ {
+  "id": "v5-1",
+  "plantilla": "Stella",
+  "n": 5,
+  "tipo": "Marcas",
+  "titulo": "Marcas que confiaron en mí",
+  "img": "/constructor-demo/secciones/v05-01.jpg",
+  "alto": 619,
+  "selector": "#marcas"
+ },
+ {
+  "id": "v5-2",
+  "plantilla": "Stella",
+  "n": 5,
+  "tipo": "Trabajos",
+  "titulo": "Mi trabajo",
+  "img": "/constructor-demo/secciones/v05-02.jpg",
+  "alto": 900,
+  "selector": "#trabajo"
+ },
+ {
+  "id": "v5-3",
+  "plantilla": "Stella",
+  "n": 5,
+  "tipo": "Nichos",
+  "titulo": "Nichos en los que trabajo",
+  "img": "/constructor-demo/secciones/v05-03.jpg",
+  "alto": 900,
+  "selector": "#nichos"
+ },
+ {
+  "id": "v5-4",
+  "plantilla": "Stella",
+  "n": 5,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v05-04.jpg",
+  "alto": 810,
+  "selector": "#app > main:nth-child(4) > figure:nth-child(4)"
+ },
+ {
+  "id": "v5-5",
+  "plantilla": "Stella",
+  "n": 5,
+  "tipo": "Sobre mí",
+  "titulo": "Sobre mí",
+  "img": "/constructor-demo/secciones/v05-05.jpg",
+  "alto": 900,
+  "selector": "#sobre-mi"
+ },
+ {
+  "id": "v5-6",
+  "plantilla": "Stella",
+  "n": 5,
+  "tipo": "Testimonios",
+  "titulo": "Lo que dicen de mí",
+  "img": "/constructor-demo/secciones/v05-06.jpg",
+  "alto": 900,
+  "selector": "#testimonios"
+ },
+ {
+  "id": "v5-7",
+  "plantilla": "Stella",
+  "n": 5,
+  "tipo": "Contacto",
+  "titulo": "Hagamos algo juntas",
+  "img": "/constructor-demo/secciones/v05-07.jpg",
+  "alto": 900,
+  "selector": "#contacto"
+ },
+ {
+  "id": "v6-0",
+  "plantilla": "Cobalt",
+  "n": 6,
+  "tipo": "Portada",
+  "titulo": "Laura, creadora UGC",
+  "img": "/constructor-demo/secciones/v06-00.jpg",
+  "alto": 707,
+  "selector": "#top > section:nth-child(1)"
+ },
+ {
+  "id": "v6-1",
+  "plantilla": "Cobalt",
+  "n": 6,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v06-01.jpg",
+  "alto": 417,
+  "selector": "#top > div:nth-child(3)"
+ },
+ {
+  "id": "v6-2",
+  "plantilla": "Cobalt",
+  "n": 6,
+  "tipo": "Trabajos",
+  "titulo": "Mi trabajo",
+  "img": "/constructor-demo/secciones/v06-02.jpg",
+  "alto": 900,
+  "selector": "#trabajo"
+ },
+ {
+  "id": "v6-3",
+  "plantilla": "Cobalt",
+  "n": 6,
+  "tipo": "Nichos",
+  "titulo": "Nichos en los que trabajo",
+  "img": "/constructor-demo/secciones/v06-03.jpg",
+  "alto": 900,
+  "selector": "#nichos"
+ },
+ {
+  "id": "v6-4",
+  "plantilla": "Cobalt",
+  "n": 6,
+  "tipo": "Sobre mí",
+  "titulo": "Laura",
+  "img": "/constructor-demo/secciones/v06-04.jpg",
+  "alto": 724,
+  "selector": "#sobre-mi"
+ },
+ {
+  "id": "v6-5",
+  "plantilla": "Cobalt",
+  "n": 6,
+  "tipo": "Testimonios",
+  "titulo": "Lo que dicen de mí",
+  "img": "/constructor-demo/secciones/v06-05.jpg",
+  "alto": 900,
+  "selector": "#testimonios"
+ },
+ {
+  "id": "v6-6",
+  "plantilla": "Cobalt",
+  "n": 6,
+  "tipo": "Contacto",
+  "titulo": "Hagamos algo juntas",
+  "img": "/constructor-demo/secciones/v06-06.jpg",
+  "alto": 715,
+  "selector": "#contacto"
+ },
+ {
+  "id": "v6-7",
+  "plantilla": "Cobalt",
+  "n": 6,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v06-07.jpg",
+  "alto": 417,
+  "selector": "#app > footer:nth-child(6)"
+ },
+ {
+  "id": "v7-0",
+  "plantilla": "Manifesto",
+  "n": 7,
+  "tipo": "Portada",
+  "titulo": "Laura, creadora UGC de belleza, moda y bienestar",
+  "img": "/constructor-demo/secciones/v07-00.jpg",
+  "alto": 900,
+  "selector": "#top"
+ },
+ {
+  "id": "v7-1",
+  "plantilla": "Manifesto",
+  "n": 7,
+  "tipo": "Marcas",
+  "titulo": "Marcas",
+  "img": "/constructor-demo/secciones/v07-01.jpg",
+  "alto": 769,
+  "selector": "#marcas"
+ },
+ {
+  "id": "v7-2",
+  "plantilla": "Manifesto",
+  "n": 7,
+  "tipo": "Trabajos",
+  "titulo": "Reels y fotos",
+  "img": "/constructor-demo/secciones/v07-02.jpg",
+  "alto": 900,
+  "selector": "#trabajo"
+ },
+ {
+  "id": "v7-3",
+  "plantilla": "Manifesto",
+  "n": 7,
+  "tipo": "Nichos",
+  "titulo": "Nichos en los que trabajo",
+  "img": "/constructor-demo/secciones/v07-03.jpg",
+  "alto": 900,
+  "selector": "#nichos"
+ },
+ {
+  "id": "v7-4",
+  "plantilla": "Manifesto",
+  "n": 7,
+  "tipo": "Sobre mí",
+  "titulo": "Sobre mí",
+  "img": "/constructor-demo/secciones/v07-04.jpg",
+  "alto": 900,
+  "selector": "#sobre-mi"
+ },
+ {
+  "id": "v7-5",
+  "plantilla": "Manifesto",
+  "n": 7,
+  "tipo": "Llamado",
+  "titulo": "Hagamos algo juntas",
+  "img": "/constructor-demo/secciones/v07-05.jpg",
+  "alto": 392,
+  "selector": "#app > main:nth-child(4) > section:nth-child(5)"
+ },
+ {
+  "id": "v7-6",
+  "plantilla": "Manifesto",
+  "n": 7,
+  "tipo": "Testimonios",
+  "titulo": "Lo que dicen de mí",
+  "img": "/constructor-demo/secciones/v07-06.jpg",
+  "alto": 727,
+  "selector": "#testimonios"
+ },
+ {
+  "id": "v7-7",
+  "plantilla": "Manifesto",
+  "n": 7,
+  "tipo": "Contacto",
+  "titulo": "Hagamos algo juntas",
+  "img": "/constructor-demo/secciones/v07-07.jpg",
+  "alto": 900,
+  "selector": "#contacto"
+ },
+ {
+  "id": "v7-8",
+  "plantilla": "Manifesto",
+  "n": 7,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v07-08.jpg",
+  "alto": 473,
+  "selector": "#app > footer:nth-child(5)"
+ },
+ {
+  "id": "v8-0",
+  "plantilla": "Signature",
+  "n": 8,
+  "tipo": "Portada",
+  "titulo": "Laura, creadora de contenido UGC para marcas de belleza, moda y bienes",
+  "img": "/constructor-demo/secciones/v08-00.jpg",
+  "alto": 900,
+  "selector": "#top > header:nth-child(1)"
+ },
+ {
+  "id": "v8-1",
+  "plantilla": "Signature",
+  "n": 8,
+  "tipo": "Marcas",
+  "titulo": "Marcas que confiaron en mí",
+  "img": "/constructor-demo/secciones/v08-01.jpg",
+  "alto": 900,
+  "selector": "#marcas"
+ },
+ {
+  "id": "v8-2",
+  "plantilla": "Signature",
+  "n": 8,
+  "tipo": "Trabajos",
+  "titulo": "Videos y fotos que se sienten como la recomendación de una amiga.",
+  "img": "/constructor-demo/secciones/v08-02.jpg",
+  "alto": 300,
+  "selector": "#trabajo > div:nth-child(1)"
+ },
+ {
+  "id": "v8-3",
+  "plantilla": "Signature",
+  "n": 8,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v08-03.jpg",
+  "alto": 900,
+  "selector": "#trabajo > div:nth-child(2)"
+ },
+ {
+  "id": "v8-4",
+  "plantilla": "Signature",
+  "n": 8,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v08-04.jpg",
+  "alto": 486,
+  "selector": "#nichos > h2:nth-child(1)"
+ },
+ {
+  "id": "v8-5",
+  "plantilla": "Signature",
+  "n": 8,
+  "tipo": "Trabajos",
+  "titulo": "01Belleza y skincare",
+  "img": "/constructor-demo/secciones/v08-05.jpg",
+  "alto": 595,
+  "selector": "#nichos > article:nth-child(2)"
+ },
+ {
+  "id": "v8-6",
+  "plantilla": "Signature",
+  "n": 8,
+  "tipo": "Trabajos",
+  "titulo": "02Moda",
+  "img": "/constructor-demo/secciones/v08-06.jpg",
+  "alto": 547,
+  "selector": "#nichos > article:nth-child(3)"
+ },
+ {
+  "id": "v8-7",
+  "plantilla": "Signature",
+  "n": 8,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v08-07.jpg",
+  "alto": 900,
+  "selector": "#nichos > div:nth-child(4)"
+ },
+ {
+  "id": "v8-8",
+  "plantilla": "Signature",
+  "n": 8,
+  "tipo": "Trabajos",
+  "titulo": "03Bienestar y fitness",
+  "img": "/constructor-demo/secciones/v08-08.jpg",
+  "alto": 595,
+  "selector": "#nichos > article:nth-child(5)"
+ },
+ {
+  "id": "v8-9",
+  "plantilla": "Signature",
+  "n": 8,
+  "tipo": "Trabajos",
+  "titulo": "04Lifestyle y hogar",
+  "img": "/constructor-demo/secciones/v08-09.jpg",
+  "alto": 547,
+  "selector": "#nichos > article:nth-child(6)"
+ },
+ {
+  "id": "v8-10",
+  "plantilla": "Signature",
+  "n": 8,
+  "tipo": "Trabajos",
+  "titulo": "Qué tipo de contenido hago",
+  "img": "/constructor-demo/secciones/v08-10.jpg",
+  "alto": 900,
+  "selector": "#nichos > div:nth-child(7)"
+ },
+ {
+  "id": "v8-11",
+  "plantilla": "Signature",
+  "n": 8,
+  "tipo": "Testimonios",
+  "titulo": "Lo que dicen de mí",
+  "img": "/constructor-demo/secciones/v08-11.jpg",
+  "alto": 900,
+  "selector": "#testimonios"
+ },
+ {
+  "id": "v8-12",
+  "plantilla": "Signature",
+  "n": 8,
+  "tipo": "Contacto",
+  "titulo": "Hagamos algo juntas",
+  "img": "/constructor-demo/secciones/v08-12.jpg",
+  "alto": 900,
+  "selector": "#contacto"
+ },
+ {
+  "id": "v9-0",
+  "plantilla": "Muse",
+  "n": 9,
+  "tipo": "Portada",
+  "titulo": "Creadora de contenido UGC",
+  "img": "/constructor-demo/secciones/v09-00.jpg",
+  "alto": 900,
+  "selector": "#top > section:nth-child(1)"
+ },
+ {
+  "id": "v9-1",
+  "plantilla": "Muse",
+  "n": 9,
+  "tipo": "Marcas",
+  "titulo": "Marcas que confiaron en mí",
+  "img": "/constructor-demo/secciones/v09-01.jpg",
+  "alto": 601,
+  "selector": "#marcas"
+ },
+ {
+  "id": "v9-2",
+  "plantilla": "Muse",
+  "n": 9,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v09-02.jpg",
+  "alto": 900,
+  "selector": "#top > section:nth-child(3)"
+ },
+ {
+  "id": "v9-3",
+  "plantilla": "Muse",
+  "n": 9,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v09-03.jpg",
+  "alto": 858,
+  "selector": "#trabajo > div:nth-child(3)"
+ },
+ {
+  "id": "v9-4",
+  "plantilla": "Muse",
+  "n": 9,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v09-04.jpg",
+  "alto": 392,
+  "selector": "#trabajo > div:nth-child(4)"
+ },
+ {
+  "id": "v9-5",
+  "plantilla": "Muse",
+  "n": 9,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v09-05.jpg",
+  "alto": 480,
+  "selector": "#top > section:nth-child(5)"
+ },
+ {
+  "id": "v9-6",
+  "plantilla": "Muse",
+  "n": 9,
+  "tipo": "Nichos",
+  "titulo": "Nichos",
+  "img": "/constructor-demo/secciones/v09-06.jpg",
+  "alto": 841,
+  "selector": "#nichos"
+ },
+ {
+  "id": "v9-7",
+  "plantilla": "Muse",
+  "n": 9,
+  "tipo": "Trabajos",
+  "titulo": "Qué tipo de contenido hago",
+  "img": "/constructor-demo/secciones/v09-07.jpg",
+  "alto": 900,
+  "selector": "#top > section:nth-child(7)"
+ },
+ {
+  "id": "v9-8",
+  "plantilla": "Muse",
+  "n": 9,
+  "tipo": "Números",
+  "titulo": "Números",
+  "img": "/constructor-demo/secciones/v09-08.jpg",
+  "alto": 771,
+  "selector": "#sobre-mi"
+ },
+ {
+  "id": "v9-9",
+  "plantilla": "Muse",
+  "n": 9,
+  "tipo": "Trabajos",
+  "titulo": "Me encargo de todo.",
+  "img": "/constructor-demo/secciones/v09-09.jpg",
+  "alto": 900,
+  "selector": "#top > section:nth-child(9)"
+ },
+ {
+  "id": "v9-10",
+  "plantilla": "Muse",
+  "n": 9,
+  "tipo": "Testimonios",
+  "titulo": "Lo que dicen de mí",
+  "img": "/constructor-demo/secciones/v09-10.jpg",
+  "alto": 884,
+  "selector": "#testimonios"
+ },
+ {
+  "id": "v9-11",
+  "plantilla": "Muse",
+  "n": 9,
+  "tipo": "Contacto",
+  "titulo": "Hagamos algojuntas",
+  "img": "/constructor-demo/secciones/v09-11.jpg",
+  "alto": 900,
+  "selector": "#contacto"
+ },
+ {
+  "id": "v14-0",
+  "plantilla": "Eclipse",
+  "n": 14,
+  "tipo": "Portada",
+  "titulo": "Diana",
+  "img": "/constructor-demo/secciones/v14-00.jpg",
+  "alto": 539,
+  "selector": "#inicio"
+ },
+ {
+  "id": "v14-1",
+  "plantilla": "Eclipse",
+  "n": 14,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v14-01.jpg",
+  "alto": 690,
+  "selector": "body > main:nth-child(4) > section:nth-child(2)"
+ },
+ {
+  "id": "v14-2",
+  "plantilla": "Eclipse",
+  "n": 14,
+  "tipo": "Marcas",
+  "titulo": "Contenido que se siente real y hace que tu marca se vea en uso",
+  "img": "/constructor-demo/secciones/v14-02.jpg",
+  "alto": 489,
+  "selector": "body > main:nth-child(4) > section:nth-child(3)"
+ },
+ {
+  "id": "v14-3",
+  "plantilla": "Eclipse",
+  "n": 14,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v14-03.jpg",
+  "alto": 900,
+  "selector": "body > main:nth-child(4) > section:nth-child(4)"
+ },
+ {
+  "id": "v14-4",
+  "plantilla": "Eclipse",
+  "n": 14,
+  "tipo": "Sobre mí",
+  "titulo": "Sobre mí",
+  "img": "/constructor-demo/secciones/v14-04.jpg",
+  "alto": 696,
+  "selector": "#sobre-mi"
+ },
+ {
+  "id": "v14-5",
+  "plantilla": "Eclipse",
+  "n": 14,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v14-05.jpg",
+  "alto": 900,
+  "selector": "body > main:nth-child(4) > section:nth-child(6)"
+ },
+ {
+  "id": "v14-6",
+  "plantilla": "Eclipse",
+  "n": 14,
+  "tipo": "Trabajos",
+  "titulo": "Mi trabajo",
+  "img": "/constructor-demo/secciones/v14-06.jpg",
+  "alto": 326,
+  "selector": "#trabajo > div:nth-child(1)"
+ },
+ {
+  "id": "v14-7",
+  "plantilla": "Eclipse",
+  "n": 14,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v14-07.jpg",
+  "alto": 900,
+  "selector": "#trabajo > div:nth-child(2) > div:nth-child(1)"
+ },
+ {
+  "id": "v14-8",
+  "plantilla": "Eclipse",
+  "n": 14,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v14-08.jpg",
+  "alto": 900,
+  "selector": "#trabajo > div:nth-child(2) > div:nth-child(2)"
+ },
+ {
+  "id": "v14-9",
+  "plantilla": "Eclipse",
+  "n": 14,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v14-09.jpg",
+  "alto": 900,
+  "selector": "#trabajo > div:nth-child(2) > div:nth-child(3)"
+ },
+ {
+  "id": "v14-10",
+  "plantilla": "Eclipse",
+  "n": 14,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v14-10.jpg",
+  "alto": 900,
+  "selector": "#trabajo > div:nth-child(2) > div:nth-child(4)"
+ },
+ {
+  "id": "v14-11",
+  "plantilla": "Eclipse",
+  "n": 14,
+  "tipo": "Nichos",
+  "titulo": "Contenido para belleza, moda y la vida diaria",
+  "img": "/constructor-demo/secciones/v14-11.jpg",
+  "alto": 900,
+  "selector": "#nichos"
+ },
+ {
+  "id": "v14-12",
+  "plantilla": "Eclipse",
+  "n": 14,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v14-12.jpg",
+  "alto": 900,
+  "selector": "body > main:nth-child(4) > section:nth-child(9)"
+ },
+ {
+  "id": "v14-13",
+  "plantilla": "Eclipse",
+  "n": 14,
+  "tipo": "Marcas",
+  "titulo": "Marcas con las que he colaborado",
+  "img": "/constructor-demo/secciones/v14-13.jpg",
+  "alto": 900,
+  "selector": "#marcas"
+ },
+ {
+  "id": "v15-0",
+  "plantilla": "Blush",
+  "n": 15,
+  "tipo": "Portada",
+  "titulo": "Portada",
+  "img": "/constructor-demo/secciones/v15-00.jpg",
+  "alto": 900,
+  "selector": "body > div:nth-child(1)"
+ },
+ {
+  "id": "v15-1",
+  "plantilla": "Blush",
+  "n": 15,
+  "tipo": "Trabajos",
+  "titulo": "Historias",
+  "img": "/constructor-demo/secciones/v15-01.jpg",
+  "alto": 588,
+  "selector": "body > div:nth-child(2) > section:nth-child(2) > div:nth-child(1)"
+ },
+ {
+  "id": "v15-2",
+  "plantilla": "Blush",
+  "n": 15,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v15-02.jpg",
+  "alto": 900,
+  "selector": "body > div:nth-child(2) > section:nth-child(2) > div:nth-child(2)"
+ },
+ {
+  "id": "v15-3",
+  "plantilla": "Blush",
+  "n": 15,
+  "tipo": "Sobre mí",
+  "titulo": "Sobre mí",
+  "img": "/constructor-demo/secciones/v15-03.jpg",
+  "alto": 449,
+  "selector": "#sobre-mi"
+ },
+ {
+  "id": "v15-4",
+  "plantilla": "Blush",
+  "n": 15,
+  "tipo": "Marcas",
+  "titulo": "Marcas con las que he colaborado",
+  "img": "/constructor-demo/secciones/v15-04.jpg",
+  "alto": 646,
+  "selector": "#marcas"
+ },
+ {
+  "id": "v15-5",
+  "plantilla": "Blush",
+  "n": 15,
+  "tipo": "Nichos",
+  "titulo": "Nichos",
+  "img": "/constructor-demo/secciones/v15-05.jpg",
+  "alto": 395,
+  "selector": "#nichos"
+ },
+ {
+  "id": "v15-6",
+  "plantilla": "Blush",
+  "n": 15,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v15-06.jpg",
+  "alto": 900,
+  "selector": "#trabajo > div:nth-child(1)"
+ },
+ {
+  "id": "v15-7",
+  "plantilla": "Blush",
+  "n": 15,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v15-07.jpg",
+  "alto": 900,
+  "selector": "#trabajo > div:nth-child(2)"
+ },
+ {
+  "id": "v15-8",
+  "plantilla": "Blush",
+  "n": 15,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v15-08.jpg",
+  "alto": 900,
+  "selector": "#trabajo > div:nth-child(3)"
+ },
+ {
+  "id": "v15-9",
+  "plantilla": "Blush",
+  "n": 15,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v15-09.jpg",
+  "alto": 900,
+  "selector": "#trabajo > div:nth-child(4)"
+ },
+ {
+  "id": "v15-10",
+  "plantilla": "Blush",
+  "n": 15,
+  "tipo": "Testimonios",
+  "titulo": "Lo que dicen las marcas",
+  "img": "/constructor-demo/secciones/v15-10.jpg",
+  "alto": 747,
+  "selector": "#testimonios"
+ },
+ {
+  "id": "v15-11",
+  "plantilla": "Blush",
+  "n": 15,
+  "tipo": "Marcas",
+  "titulo": "Cuéntame de tu marca y lo que necesitas",
+  "img": "/constructor-demo/secciones/v15-11.jpg",
+  "alto": 900,
+  "selector": "#contacto"
+ },
+ {
+  "id": "v16-0",
+  "plantilla": "Velvet",
+  "n": 16,
+  "tipo": "Portada",
+  "titulo": "Portada",
+  "img": "/constructor-demo/secciones/v16-00.jpg",
+  "alto": 900,
+  "selector": "body > header:nth-child(2)"
+ },
+ {
+  "id": "v16-1",
+  "plantilla": "Velvet",
+  "n": 16,
+  "tipo": "Trabajos",
+  "titulo": "Contenido",
+  "img": "/constructor-demo/secciones/v16-01.jpg",
+  "alto": 708,
+  "selector": "#inicio > div:nth-child(1)"
+ },
+ {
+  "id": "v16-2",
+  "plantilla": "Velvet",
+  "n": 16,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v16-02.jpg",
+  "alto": 900,
+  "selector": "#inicio > div:nth-child(2)"
+ },
+ {
+  "id": "v16-3",
+  "plantilla": "Velvet",
+  "n": 16,
+  "tipo": "Marcas",
+  "titulo": "Lo que hago para tu marca",
+  "img": "/constructor-demo/secciones/v16-03.jpg",
+  "alto": 649,
+  "selector": "#servicios"
+ },
+ {
+  "id": "v16-4",
+  "plantilla": "Velvet",
+  "n": 16,
+  "tipo": "Trabajos",
+  "titulo": "Contenido que sí se ve",
+  "img": "/constructor-demo/secciones/v16-04.jpg",
+  "alto": 900,
+  "selector": "#trabajo"
+ },
+ {
+  "id": "v16-5",
+  "plantilla": "Velvet",
+  "n": 16,
+  "tipo": "Sobre mí",
+  "titulo": "Hago contenido como lo haría una amiga",
+  "img": "/constructor-demo/secciones/v16-05.jpg",
+  "alto": 814,
+  "selector": "#sobre-mi"
+ },
+ {
+  "id": "v16-6",
+  "plantilla": "Velvet",
+  "n": 16,
+  "tipo": "Trabajos",
+  "titulo": "Proyectos recientes",
+  "img": "/constructor-demo/secciones/v16-06.jpg",
+  "alto": 900,
+  "selector": "body > div:nth-child(3) > section:nth-child(6)"
+ },
+ {
+  "id": "v16-7",
+  "plantilla": "Velvet",
+  "n": 16,
+  "tipo": "Marcas",
+  "titulo": "Marcas con las que he colaborado",
+  "img": "/constructor-demo/secciones/v16-07.jpg",
+  "alto": 533,
+  "selector": "#marcas"
+ },
+ {
+  "id": "v16-8",
+  "plantilla": "Velvet",
+  "n": 16,
+  "tipo": "Precios",
+  "titulo": "Elige cómo trabajamos",
+  "img": "/constructor-demo/secciones/v16-08.jpg",
+  "alto": 748,
+  "selector": "#paquetes"
+ },
+ {
+  "id": "v16-9",
+  "plantilla": "Velvet",
+  "n": 16,
+  "tipo": "Testimonios",
+  "titulo": "Lo que dicen las marcas",
+  "img": "/constructor-demo/secciones/v16-09.jpg",
+  "alto": 691,
+  "selector": "#testimonios"
+ },
+ {
+  "id": "v16-10",
+  "plantilla": "Velvet",
+  "n": 16,
+  "tipo": "Contacto",
+  "titulo": "Hagamos algo juntas",
+  "img": "/constructor-demo/secciones/v16-10.jpg",
+  "alto": 900,
+  "selector": "#contacto"
+ },
+ {
+  "id": "v16-11",
+  "plantilla": "Velvet",
+  "n": 16,
+  "tipo": "Contacto",
+  "titulo": "Contacto",
+  "img": "/constructor-demo/secciones/v16-11.jpg",
+  "alto": 321,
+  "selector": "body > div:nth-child(3) > footer:nth-child(11)"
+ },
+ {
+  "id": "v17-0",
+  "plantilla": "Breeze",
+  "n": 17,
+  "tipo": "Portada",
+  "titulo": "Diana UGC",
+  "img": "/constructor-demo/secciones/v17-00.jpg",
+  "alto": 900,
+  "selector": "#inicio"
+ },
+ {
+  "id": "v17-1",
+  "plantilla": "Breeze",
+  "n": 17,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v17-01.jpg",
+  "alto": 663,
+  "selector": "body > main:nth-child(5) > section:nth-child(2)"
+ },
+ {
+  "id": "v17-2",
+  "plantilla": "Breeze",
+  "n": 17,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v17-02.jpg",
+  "alto": 823,
+  "selector": "#trabajo"
+ },
+ {
+  "id": "v17-3",
+  "plantilla": "Breeze",
+  "n": 17,
+  "tipo": "Sobre mí",
+  "titulo": "Sobre mí",
+  "img": "/constructor-demo/secciones/v17-03.jpg",
+  "alto": 642,
+  "selector": "#sobre-mi"
+ },
+ {
+  "id": "v17-4",
+  "plantilla": "Breeze",
+  "n": 17,
+  "tipo": "Marcas",
+  "titulo": "Marcas con las que he colaborado",
+  "img": "/constructor-demo/secciones/v17-04.jpg",
+  "alto": 528,
+  "selector": "#marcas"
+ },
+ {
+  "id": "v17-5",
+  "plantilla": "Breeze",
+  "n": 17,
+  "tipo": "Nichos",
+  "titulo": "Nichos",
+  "img": "/constructor-demo/secciones/v17-05.jpg",
+  "alto": 475,
+  "selector": "#nichos"
+ },
+ {
+  "id": "v17-6",
+  "plantilla": "Breeze",
+  "n": 17,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v17-06.jpg",
+  "alto": 900,
+  "selector": "body > main:nth-child(5) > section:nth-child(7)"
+ },
+ {
+  "id": "v17-7",
+  "plantilla": "Breeze",
+  "n": 17,
+  "tipo": "Testimonios",
+  "titulo": "Lo que dicen las marcas",
+  "img": "/constructor-demo/secciones/v17-07.jpg",
+  "alto": 752,
+  "selector": "#testimonios"
+ },
+ {
+  "id": "v17-8",
+  "plantilla": "Breeze",
+  "n": 17,
+  "tipo": "Contacto",
+  "titulo": "Hagamos algo juntos",
+  "img": "/constructor-demo/secciones/v17-08.jpg",
+  "alto": 900,
+  "selector": "#contacto"
+ },
+ {
+  "id": "v18-0",
+  "plantilla": "Meadow",
+  "n": 18,
+  "tipo": "Portada",
+  "titulo": "Lo grabo como lo vive tu cliente",
+  "img": "/constructor-demo/secciones/v18-00.jpg",
+  "alto": 900,
+  "selector": "#inicio"
+ },
+ {
+  "id": "v18-1",
+  "plantilla": "Meadow",
+  "n": 18,
+  "tipo": "Sobre mí",
+  "titulo": "Hola,soy Carolina",
+  "img": "/constructor-demo/secciones/v18-01.jpg",
+  "alto": 900,
+  "selector": "#sobre-mi > div:nth-child(1)"
+ },
+ {
+  "id": "v18-2",
+  "plantilla": "Meadow",
+  "n": 18,
+  "tipo": "Sobre mí",
+  "titulo": "Sobre mí",
+  "img": "/constructor-demo/secciones/v18-02.jpg",
+  "alto": 900,
+  "selector": "#sobre-mi > div:nth-child(2)"
+ },
+ {
+  "id": "v18-3",
+  "plantilla": "Meadow",
+  "n": 18,
+  "tipo": "Números",
+  "titulo": "Cada",
+  "img": "/constructor-demo/secciones/v18-03.jpg",
+  "alto": 505,
+  "selector": "#sobre-mi > div:nth-child(3)"
+ },
+ {
+  "id": "v18-4",
+  "plantilla": "Meadow",
+  "n": 18,
+  "tipo": "Sobre mí",
+  "titulo": "Sobre mí",
+  "img": "/constructor-demo/secciones/v18-04.jpg",
+  "alto": 631,
+  "selector": "#sobre-mi > div:nth-child(4)"
+ },
+ {
+  "id": "v18-5",
+  "plantilla": "Meadow",
+  "n": 18,
+  "tipo": "Trabajos",
+  "titulo": "Piezas que nadie salta",
+  "img": "/constructor-demo/secciones/v18-05.jpg",
+  "alto": 900,
+  "selector": "#mi-trabajo"
+ },
+ {
+  "id": "v18-6",
+  "plantilla": "Meadow",
+  "n": 18,
+  "tipo": "Marcas",
+  "titulo": "Marcas con las que he colaborado",
+  "img": "/constructor-demo/secciones/v18-06.jpg",
+  "alto": 643,
+  "selector": "#marcas"
+ },
+ {
+  "id": "v18-7",
+  "plantilla": "Meadow",
+  "n": 18,
+  "tipo": "Nichos",
+  "titulo": "Nichos",
+  "img": "/constructor-demo/secciones/v18-07.jpg",
+  "alto": 791,
+  "selector": "#nichos"
+ },
+ {
+  "id": "v18-8",
+  "plantilla": "Meadow",
+  "n": 18,
+  "tipo": "Llamado",
+  "titulo": "Llamado",
+  "img": "/constructor-demo/secciones/v18-08.jpg",
+  "alto": 538,
+  "selector": "body > main:nth-child(6) > section:nth-child(6)"
+ },
+ {
+  "id": "v18-9",
+  "plantilla": "Meadow",
+  "n": 18,
+  "tipo": "Testimonios",
+  "titulo": "Lo que dicen las marcas",
+  "img": "/constructor-demo/secciones/v18-09.jpg",
+  "alto": 871,
+  "selector": "#testimonios"
+ },
+ {
+  "id": "v18-10",
+  "plantilla": "Meadow",
+  "n": 18,
+  "tipo": "Contacto",
+  "titulo": "Cuéntame tu idea",
+  "img": "/constructor-demo/secciones/v18-10.jpg",
+  "alto": 900,
+  "selector": "#contacto"
+ },
+ {
+  "id": "v20-0",
+  "plantilla": "Lavender",
+  "n": 20,
+  "tipo": "Portada",
+  "titulo": "Videos que se quedan",
+  "img": "/constructor-demo/secciones/v20-00.jpg",
+  "alto": 900,
+  "selector": "#inicio"
+ },
+ {
+  "id": "v20-1",
+  "plantilla": "Lavender",
+  "n": 20,
+  "tipo": "Trabajos",
+  "titulo": "Piezas que paran el dedo",
+  "img": "/constructor-demo/secciones/v20-01.jpg",
+  "alto": 900,
+  "selector": "#mi-trabajo"
+ },
+ {
+  "id": "v20-2",
+  "plantilla": "Lavender",
+  "n": 20,
+  "tipo": "Nichos",
+  "titulo": "Donde mejor me muevo",
+  "img": "/constructor-demo/secciones/v20-02.jpg",
+  "alto": 900,
+  "selector": "#nichos"
+ },
+ {
+  "id": "v20-3",
+  "plantilla": "Lavender",
+  "n": 20,
+  "tipo": "Llamado",
+  "titulo": "Tu producto, en mi día a día",
+  "img": "/constructor-demo/secciones/v20-03.jpg",
+  "alto": 509,
+  "selector": "body > div:nth-child(4) > section:nth-child(4)"
+ },
+ {
+  "id": "v20-4",
+  "plantilla": "Lavender",
+  "n": 20,
+  "tipo": "Marcas",
+  "titulo": "Marcas que ya confiaron en mí",
+  "img": "/constructor-demo/secciones/v20-04.jpg",
+  "alto": 900,
+  "selector": "#marcas"
+ },
+ {
+  "id": "v20-5",
+  "plantilla": "Lavender",
+  "n": 20,
+  "tipo": "Sobre mí",
+  "titulo": "Sobre mí",
+  "img": "/constructor-demo/secciones/v20-05.jpg",
+  "alto": 861,
+  "selector": "#sobre-mi"
+ },
+ {
+  "id": "v20-6",
+  "plantilla": "Lavender",
+  "n": 20,
+  "tipo": "Testimonios",
+  "titulo": "Lo que cuentan de mí",
+  "img": "/constructor-demo/secciones/v20-06.jpg",
+  "alto": 735,
+  "selector": "#testimonios"
+ },
+ {
+  "id": "v3-0",
+  "plantilla": "Gallery",
+  "n": 3,
+  "tipo": "Portada",
+  "titulo": "Laura",
+  "img": "/constructor-demo/secciones/v03-00.jpg",
+  "alto": 443,
+  "selector": "#inicio"
+ },
+ {
+  "id": "v3-1",
+  "plantilla": "Gallery",
+  "n": 3,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v03-01.jpg",
+  "alto": 580,
+  "selector": "#smooth-content > main:nth-child(1) > section:nth-child(3)"
+ },
+ {
+  "id": "v3-2",
+  "plantilla": "Gallery",
+  "n": 3,
+  "tipo": "Marcas",
+  "titulo": "Marcas que confiaron en mí",
+  "img": "/constructor-demo/secciones/v03-02.jpg",
+  "alto": 529,
+  "selector": "#marcas"
+ },
+ {
+  "id": "v3-3",
+  "plantilla": "Gallery",
+  "n": 3,
+  "tipo": "Trabajos",
+  "titulo": "Contenido",
+  "img": "/constructor-demo/secciones/v03-03.jpg",
+  "alto": 900,
+  "selector": "#contenido"
+ },
+ {
+  "id": "v3-4",
+  "plantilla": "Gallery",
+  "n": 3,
+  "tipo": "Nichos",
+  "titulo": "Nichos y contenido",
+  "img": "/constructor-demo/secciones/v03-04.jpg",
+  "alto": 702,
+  "selector": "#nichos"
+ },
+ {
+  "id": "v3-5",
+  "plantilla": "Gallery",
+  "n": 3,
+  "tipo": "Sobre mí",
+  "titulo": "Sobre mí",
+  "img": "/constructor-demo/secciones/v03-05.jpg",
+  "alto": 890,
+  "selector": "#sobre-mi"
+ },
+ {
+  "id": "v3-6",
+  "plantilla": "Gallery",
+  "n": 3,
+  "tipo": "Testimonios",
+  "titulo": "Lo que dicen de mí",
+  "img": "/constructor-demo/secciones/v03-06.jpg",
+  "alto": 599,
+  "selector": "#testimonios"
+ },
+ {
+  "id": "v3-7",
+  "plantilla": "Gallery",
+  "n": 3,
+  "tipo": "Marcas",
+  "titulo": "Contenido real que conecta a las marcas con su audiencia.",
+  "img": "/constructor-demo/secciones/v03-07.jpg",
+  "alto": 478,
+  "selector": "#smooth-content > main:nth-child(1) > section:nth-child(9)"
+ },
+ {
+  "id": "v3-8",
+  "plantilla": "Gallery",
+  "n": 3,
+  "tipo": "Contacto",
+  "titulo": "Contacto",
+  "img": "/constructor-demo/secciones/v03-08.jpg",
+  "alto": 855,
+  "selector": "#contacto"
+ },
+ {
+  "id": "v4-0",
+  "plantilla": "Scarlet",
+  "n": 4,
+  "tipo": "Portada",
+  "titulo": "hola@lauracreativa.com",
+  "img": "/constructor-demo/secciones/v04-00.jpg",
+  "alto": 900,
+  "selector": "#inicio"
+ },
+ {
+  "id": "v4-1",
+  "plantilla": "Scarlet",
+  "n": 4,
+  "tipo": "Marcas",
+  "titulo": "Marcas que confiaron en mí",
+  "img": "/constructor-demo/secciones/v04-01.jpg",
+  "alto": 671,
+  "selector": "#marcas"
+ },
+ {
+  "id": "v4-2",
+  "plantilla": "Scarlet",
+  "n": 4,
+  "tipo": "Trabajos",
+  "titulo": "Contenido",
+  "img": "/constructor-demo/secciones/v04-02.jpg",
+  "alto": 879,
+  "selector": "#contenido > div:nth-child(1)"
+ },
+ {
+  "id": "v4-3",
+  "plantilla": "Scarlet",
+  "n": 4,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v04-03.jpg",
+  "alto": 836,
+  "selector": "#contenido > div:nth-child(2)"
+ },
+ {
+  "id": "v4-4",
+  "plantilla": "Scarlet",
+  "n": 4,
+  "tipo": "Sobre mí",
+  "titulo": "Sobre mí",
+  "img": "/constructor-demo/secciones/v04-04.jpg",
+  "alto": 900,
+  "selector": "#contenido > div:nth-child(3)"
+ },
+ {
+  "id": "v4-5",
+  "plantilla": "Scarlet",
+  "n": 4,
+  "tipo": "Nichos",
+  "titulo": "Nichos en los que trabajo",
+  "img": "/constructor-demo/secciones/v04-05.jpg",
+  "alto": 900,
+  "selector": "#nichos"
+ },
+ {
+  "id": "v4-6",
+  "plantilla": "Scarlet",
+  "n": 4,
+  "tipo": "Testimonios",
+  "titulo": "Lo que dicen de mí",
+  "img": "/constructor-demo/secciones/v04-06.jpg",
+  "alto": 900,
+  "selector": "#testimonios"
+ },
+ {
+  "id": "v4-7",
+  "plantilla": "Scarlet",
+  "n": 4,
+  "tipo": "Contacto",
+  "titulo": "hola@lauracreativa.com",
+  "img": "/constructor-demo/secciones/v04-07.jpg",
+  "alto": 587,
+  "selector": "#contacto"
+ },
+ {
+  "id": "v13-0",
+  "plantilla": "Aura",
+  "n": 13,
+  "tipo": "Portada",
+  "titulo": "Laura",
+  "img": "/constructor-demo/secciones/v13-00.jpg",
+  "alto": 900,
+  "selector": "#root > main:nth-child(1) > section:nth-child(4)"
+ },
+ {
+  "id": "v13-1",
+  "plantilla": "Aura",
+  "n": 13,
+  "tipo": "Marcas",
+  "titulo": "Marcas",
+  "img": "/constructor-demo/secciones/v13-01.jpg",
+  "alto": 684,
+  "selector": "#marcas"
+ },
+ {
+  "id": "v13-2",
+  "plantilla": "Aura",
+  "n": 13,
+  "tipo": "Trabajos",
+  "titulo": "Mi trabajo",
+  "img": "/constructor-demo/secciones/v13-02.jpg",
+  "alto": 900,
+  "selector": "#contenido"
+ },
+ {
+  "id": "v13-3",
+  "plantilla": "Aura",
+  "n": 13,
+  "tipo": "Nichos",
+  "titulo": "Nichos en los que trabajo",
+  "img": "/constructor-demo/secciones/v13-03.jpg",
+  "alto": 900,
+  "selector": "#nichos"
+ },
+ {
+  "id": "v13-4",
+  "plantilla": "Aura",
+  "n": 13,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v13-04.jpg",
+  "alto": 488,
+  "selector": "#root > main:nth-child(1) > div:nth-child(8)"
+ },
+ {
+  "id": "v13-5",
+  "plantilla": "Aura",
+  "n": 13,
+  "tipo": "Sobre mí",
+  "titulo": "Me encargo de todo: idea, guion, grabación y edición en formato vertic",
+  "img": "/constructor-demo/secciones/v13-05.jpg",
+  "alto": 862,
+  "selector": "#sobre-mi"
+ },
+ {
+  "id": "v13-6",
+  "plantilla": "Aura",
+  "n": 13,
+  "tipo": "Testimonios",
+  "titulo": "Lo que dicen de mí —",
+  "img": "/constructor-demo/secciones/v13-06.jpg",
+  "alto": 900,
+  "selector": "#testimonios > div:nth-child(1)"
+ },
+ {
+  "id": "v13-7",
+  "plantilla": "Aura",
+  "n": 13,
+  "tipo": "Trabajos",
+  "titulo": "Trabajos",
+  "img": "/constructor-demo/secciones/v13-07.jpg",
+  "alto": 900,
+  "selector": "#testimonios > div:nth-child(2)"
+ },
+ {
+  "id": "v13-8",
+  "plantilla": "Aura",
+  "n": 13,
+  "tipo": "Contacto",
+  "titulo": "Hagamos algo juntas",
+  "img": "/constructor-demo/secciones/v13-08.jpg",
+  "alto": 792,
+  "selector": "#contacto"
  }
 ]

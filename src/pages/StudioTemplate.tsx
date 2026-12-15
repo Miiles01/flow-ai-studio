@@ -35,6 +35,9 @@ const AI_TOOLS: { name: string; logo: string; rounded?: boolean }[] = [
 
 
 
+// Plantillas ya partidas en secciones para el constructor (las de lovable.app, 10 a 12, todavía no).
+const CON_SECCIONES = ["2", "3", "4", "5", "6", "7", "8", "9", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "25", "26"];
+
 export default function StudioTemplate() {
 const FAQ = [
   { q: dt("dashboard.text75"), a: dt("dashboard.text76") },
@@ -195,7 +198,7 @@ const DEVICE_LABEL = { desktop: dt("dashboard.text69"), tablet: dt("dashboard.te
               <div className="flex flex-col gap-3">
                 <Button size="lg" onClick={() => { if (t) trackEvent("template_use", { slug: t.slug, title: t.title }); setUseTemplateOpen(true); }} className="h-12 w-full rounded-full hover:translate-y-0"><MiilesStar className="h-4 w-4" />  {dt("dashboard.text93")}</Button>
                 {/* Personalizar: abre el constructor con esta plantilla (solo las que ya están partidas en secciones). */}
-                {(() => { const num = t.slug.match(/v(\d+)$/)?.[1]; return num && ["19", "21", "23", "25", "26"].includes(num) ? (
+                {(() => { const num = t.slug.match(/v(\d+)$/)?.[1]; return num && CON_SECCIONES.includes(num) ? (
                   <Button variant="outline" size="lg" onClick={() => navigate(`/constructor?plantilla=${num}`)} className="w-full rounded-full hover:translate-y-0"><Palette />  Personalizar</Button>
                 ) : null; })()}
                 {t.preview_url ? (
