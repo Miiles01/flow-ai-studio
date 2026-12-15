@@ -619,6 +619,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   const [editando, setEditando] = useState(false);
   // El panel de secciones/plantillas/texto/marca empieza cerrado; se abre al tocar el riel.
   const [panelAbierto, setPanelAbierto] = useState(false);
+  const [marcaSub, setMarcaSub] = useState<"colores" | "tipografia">("colores");
   const [riel, setRiel] = useState("secciones");
   const [filtro, setFiltro] = useState<Tipo | "Todas">("Todas");
   const [plantilla, setPlantilla] = useState("Todas");
@@ -1632,37 +1633,22 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                 <p className="px-4 py-4 text-[11px] font-light leading-5 text-muted-foreground">En el boceto solo se guarda la elección. Al armar tu página, cada nivel usa su fuente, tamaño y peso.</p>
               </div>
             ) : riel === "colores" ? (
-              <div className="scrollbar-hide min-h-0 flex-1 overflow-y-auto">
-                <div className="space-y-4 border-b border-foreground/10 px-4 pb-4 pt-5">
+              // Marca: como el kit de marca de Canva. Arriba la vista previa animada; a la izquierda, Colores y Tipografía.
+              <div className="flex min-h-0 flex-1 flex-col">
+                <div className="shrink-0 px-4 pb-3 pt-5">
                   <h2 className="text-[28px] font-normal leading-none" style={{ fontFamily: SANS }}>Marca</h2>
-                  <p className="text-xs font-light leading-5 text-muted-foreground">Se aplica a toda la página.</p>
                 </div>
-                <div className="space-y-7 px-4 py-5">
-                  {/* Tipografía elegida en el paso 5: se ve escrita con ella y se puede cambiar aquí. */}
-                  <div className="space-y-2">
-                    <p className="text-xs text-muted-foreground">Tipografía</p>
-                    <div className="flex items-center gap-3 rounded-lg bg-muted px-4 py-3">
-                      <span style={{ fontFamily: fuente || tipografia }} className="text-[34px] leading-none">Aa</span>
-                      <span style={{ fontFamily: fuente || tipografia }} className="truncate text-[17px]">{nombreFuente(fuente || tipografia) ?? "De cada plantilla"}</span>
-                    </div>
-                    <select
-                      value={fuente}
-                      onChange={(e) => { setFuente(e.target.value); if (e.target.value) setTipografia(e.target.value); }}
-                      aria-label="Cambiar tipografía"
-                      className="h-10 w-full appearance-none rounded-md bg-muted px-3 text-sm outline-none"
-                    >
-                      {FUENTES.map(([l, val]) => <option key={l} value={val}>{l}</option>)}
-                      {CATEGORIAS_GOOGLE.map((cg) => (
-                        <optgroup key={cg.id} label={cg.nombre}>
-                          {cg.fuentes.map((f) => <option key={f[0]} value={familiaDe(f)}>{f[0]}</option>)}
-                        </optgroup>
-                      ))}
-                    </select>
+                <div className="flex min-h-0 flex-1 gap-3 px-3 pb-3">
+                  <div className="w-[120px] shrink-0 space-y-1 pt-1">
+                    {([["colores", "Colores"], ["tipografia", "Tipografía"]] as const).map(([id, l]) => (
+                      <button key={id} onClick={() => setMarcaSub(id)} aria-pressed={marcaSub === id} className={`flex h-10 w-full items-center rounded-full px-4 text-sm transition-colors ${marcaSub === id ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"}`}>{l}</button>
+                    ))}
                   </div>
-
-                  {/* Colores elegidos en el paso 6, con su papel. Tocar uno lo vuelve principal; la x lo quita. */}
+                  <div className="scrollbar-hide min-w-0 flex-1 space-y-5 overflow-y-auto pb-4">
+                    <PreviewColores colores={coloresMarca} fuente={fuente || tipografia} ciclo={ciclo} />
+                    {marcaSub === "colores" ? (
+                  // Colores con su papel: tocar uno lo vuelve principal; la x lo quita.
                   <div className="space-y-2">
-                    <p className="text-xs text-muted-foreground">Colores</p>
                     <div className="space-y-1.5">
                       {coloresMarca.map((hex, k) => (
                         <div key={`${hex}-${k}`} className="flex items-center gap-3 rounded-lg bg-muted px-3 py-2">
@@ -1705,6 +1691,31 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                       </div>
                     )}
                     {coloresMarca.length >= 5 && <p className="text-[11px] font-light text-muted-foreground">Con demasiados colores tu marca se dispersa. Quita uno para agregar otro.</p>}
+                  </div>
+                    ) : (
+                      <div className="space-y-3">
+                        <div className="flex items-center gap-3 rounded-lg bg-muted px-4 py-3">
+                          <span style={{ fontFamily: fuente || tipografia }} className="text-[30px] leading-none">Aa</span>
+                          <span style={{ fontFamily: fuente || tipografia }} className="truncate text-[16px]">{nombreFuente(fuente || tipografia) ?? "De cada plantilla"}</span>
+                        </div>
+                        <CarruselChips>
+                          {[["todas", "Todas"], ...CATEGORIAS_GOOGLE.map((c) => [c.id, c.nombre])].map(([id, n]) => (
+                            <button key={id} onClick={() => setCatFuente(id)} className={`h-8 shrink-0 whitespace-nowrap rounded-full px-3.5 text-xs transition-colors hover:bg-muted hover:text-foreground ${catFuente === id ? "text-foreground" : "text-muted-foreground"}`}>{n}</button>
+                          ))}
+                        </CarruselChips>
+                        <div className="grid grid-cols-2 gap-2">
+                          {CATEGORIAS_GOOGLE.filter((c) => catFuente === "todas" || c.id === catFuente).flatMap((c) => c.fuentes).map((f) => {
+                            const fam = familiaDe(f);
+                            const activa = (fuente || tipografia) === fam;
+                            return (
+                              <button key={f[0]} onClick={() => { setFuente(fam); setTipografia(fam); }} aria-pressed={activa} className={`flex min-h-[56px] items-center rounded-lg border border-solid px-3 text-left transition-colors ${activa ? "border-foreground bg-foreground text-background" : "border-[#E5E7EB] hover:bg-muted"}`}>
+                                <span style={{ fontFamily: fam }} className="truncate text-[17px]">{f[0]}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
