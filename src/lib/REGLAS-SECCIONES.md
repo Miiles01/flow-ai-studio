@@ -1,0 +1,26 @@
+# Reglas para pasar secciones de una plantilla al constructor
+
+Cada sección del lienzo es una **ventana a la página original**, no una copia. El código está en
+`src/lib/ventanaSeccion.ts` (lienzo) y `src/components/PlantillaViva.tsx` (iframe).
+
+1. **Página completa, tamaño real.** La plantilla se abre entera en un iframe de 1280 px de ancho (390 px en celular)
+   y del alto del lienzo. Así `vh`, `ScrollTrigger`, Lenis y los breakpoints funcionan igual que en la original.
+2. **La ventana mide lo que mide la sección.** El alto se mide en vivo (no el de la captura) y se recorta lo demás.
+3. **Espejo exacto del scroll.** Cada punto de la sección queda donde estaría en la página original: el iframe sigue al
+   lienzo visible y su scroll = inicio de la sección + lo que el lienzo avanzó dentro de ella (también en negativo,
+   cuando la sección va entrando por abajo). Pines, parallax, carruseles y animaciones ven el mismo scroll que en la
+   original, así que se ven igual (márgenes incluidos).
+4. **Siempre se puede llegar.** Al final del documento se agrega una pantalla de espacio para que las últimas secciones
+   (contacto, pie) puedan subir hasta arriba. Sin esto se ve duplicado lo que hay encima.
+5. **El inicio se mide en vivo.** Imágenes y animaciones de arriba lo mueven al cargar. Si la sección está fijada por
+   GSAP (`pin`) se mide su `.pin-spacer`.
+6. **Lo fijo que no es de la sección se oculta** (menú, loaders, fotos fijas de otras secciones). Lo fijo de la propia
+   sección se vuelve parte de ella; su efecto lo hace la transición «Se revela».
+7. **Sin loaders por ahora** (`.loader`, `.preloader`, `.star-intro`, `.has-intro .intro`): la página entra directo.
+8. **Rutas absolutas.** Si la plantilla pide sus archivos como `/ugc-vN/...` (Next.js, por ejemplo), hace falta
+   `public/ugc-vN` además de `public/constructor-demo/plantillas/ugc-vN`.
+9. **Bloques de adentro llevan su espacio.** Lo ideal es que el selector tome la `section` completa (fondo y relleno).
+   Si toma un bloque de adentro (por ejemplo `#trabajo > div:nth-child(3)`), la ventana incluye el espacio que lo rodea:
+   el relleno del padre si es el primero o el último bloque, y la mitad del hueco con su vecino si no. Así no se corta
+   el margen y dos bloques seguidos no repiten el espacio. Si la sección es más alta que una pantalla, está bien: la
+   ventana la recorre.

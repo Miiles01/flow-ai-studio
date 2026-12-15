@@ -17,6 +17,7 @@ import { STUDIO_TEMPLATES, type StudioTemplate } from "@/lib/studio";
 import { marcarNiveles, NIVELES, NIVELES_ID, type Nivel } from "@/lib/nivelesTexto";
 import { ModoAnimado } from "./constructor-secciones/tipos";
 import { estadoDe, SOLO_PUBLICADAS } from "./constructor-secciones/estado";
+import { colocarVentana } from "@/lib/ventanaSeccion";
 import PlantillaViva from "@/components/PlantillaViva";
 import { SECCIONES_REALES, SELECTORES_GENERADOS } from "./constructorCatalogo";
 
@@ -955,28 +956,15 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   const transiciones = () => {
     const caja = scrollPagina.current;
     if (!caja) return;
-    // Cada sección de plantilla es una ventana a la página original: su scroll de adentro sigue al del lienzo,
-    // así los pines, parallax y animaciones con scroll se ven como en la plantilla.
-    caja.querySelectorAll<HTMLElement>("[data-hoja]").forEach((el) => {
-      const f = el.querySelector<HTMLIFrameElement>("iframe[data-top]");
-      const win = f?.contentWindow;
-      if (!f || !win) return;
-      const escala = Number(f.dataset.escala) || 1;
-      const p = Math.max(0, Math.min(el.offsetHeight - caja.clientHeight, caja.scrollTop - el.offsetTop)) / escala;
-      if (f.dataset.p === String(Math.round(p)) && p > 0) return;
-      f.dataset.p = String(Math.round(p));
-      // Dónde empieza la sección ahora mismo (las imágenes y animaciones de arriba pueden moverla después de cargar).
-      let sec = f.dataset.sel ? win.document.querySelector(f.dataset.sel) : null;
-      // Si la sección está fijada por GSAP (pin), se mide su envoltorio, que sí se queda en su lugar.
-      if (sec?.parentElement?.classList.contains("pin-spacer")) sec = sec.parentElement;
-      const top = sec ? sec.getBoundingClientRect().top + win.scrollY : Number(f.dataset.top);
-      win.scrollTo(0, top + p);
-    });
+    // Cada sección de plantilla es una ventana a la página original (reglas en src/lib/REGLAS-SECCIONES.md).
+    caja.querySelectorAll<HTMLElement>("[data-hoja]").forEach((el) => colocarVentana(caja, el, el.hasAttribute("data-revela")));
     caja.querySelectorAll<HTMLElement>("[data-fijo]").forEach((el) => { el.style.top = `${Math.min(0, caja.clientHeight - el.offsetHeight)}px`; });
     // «Se revela»: el contenido se queda quieto en pantalla mientras su sección pasa (parallax fijo).
     caja.querySelectorAll<HTMLElement>("[data-revela]").forEach((el) => {
       const dentro = el.firstElementChild as HTMLElement | null;
       if (!dentro) return;
+      // Las de plantilla ya lo hacen con su ventana (y se quita lo que se haya puesto antes de que existiera).
+      if (el.querySelector("[data-ventana]")) { dentro.style.transform = ""; return; }
       const y = Math.max(-el.offsetHeight, Math.min(el.offsetHeight, caja.scrollTop - el.offsetTop));
       dentro.style.transform = `translateY(${y}px)`;
     });

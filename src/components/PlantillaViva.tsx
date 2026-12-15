@@ -4,6 +4,7 @@
   índice siguen siendo capturas, así que no pesan.
   Los campos se buscan por reglas comunes (primer título, primer párrafo, primer botón…), no por plantilla.
 */
+import { zonaSeccion } from "@/lib/ventanaSeccion";
 import { useEffect, useRef, useState } from "react";
 import { cssNiveles, marcarNiveles, type Nivel } from "@/lib/nivelesTexto";
 
@@ -185,6 +186,13 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
     const css = doc.createElement("style");
     css.textContent = "nav, .nav, .menu-btn, #panel, .top, .topbar, .cookie, .cursor, .custom-cursor, .loader, .preloader, .star-intro, .has-intro .intro{display:none!important} html{scroll-behavior:auto!important;scrollbar-width:none} ::-webkit-scrollbar{display:none} body{overflow-x:hidden}";
     doc.head.appendChild(css);
+    // Regla 4: una pantalla de espacio al final, para que las últimas secciones puedan subir hasta arriba.
+    if (ventana && !doc.getElementById("miiles-espacio")) {
+      const esp = doc.createElement("div");
+      esp.id = "miiles-espacio";
+      esp.style.cssText = "height:100vh;pointer-events:none";
+      doc.body.appendChild(esp);
+    }
     // Sin loaders por ahora: algunas plantillas esconden el hero hasta que su intro termina; se quita esa marca.
     const sinIntro = () => doc.documentElement.classList.remove("has-intro");
     sinIntro();
@@ -195,14 +203,17 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
       const sec = doc.querySelector(selector);
       if (!sec) { if (++intentos < 40) setTimeout(colocar, 250); return; }
       const colocarScroll = () => {
-        // Con ventana, el lienzo dice cuánto se ha recorrido de la sección (data-p, en px de la plantilla).
-        win.scrollTo(0, sec.getBoundingClientRect().top + win.scrollY + (ventana ? Number(marco.current?.dataset.p ?? 0) : 0));
+        // Con ventana, el lienzo dice cuánto se ha recorrido de la sección (data-p, en px de la plantilla; puede ser negativo).
+        const inicio = ventana ? (zonaSeccion(win, selector)?.top ?? 0) : sec.getBoundingClientRect().top + win.scrollY;
+        win.scrollTo(0, Math.max(0, inicio + (ventana ? Number(marco.current?.dataset.p ?? 0) : 0)));
         win.dispatchEvent(new Event("scroll"));
       };
       const medir = () => {
+        // Con ventana se mide la zona completa (incluye el espacio alrededor de los bloques de adentro).
+        const z = ventana ? zonaSeccion(win, selector) : null;
         const r = (sec as HTMLElement).getBoundingClientRect();
-        if (marco.current) marco.current.dataset.top = String(Math.round(r.top + win.scrollY));
-        const h = Math.round(r.height); if (h > 40) setAltoVivo(h);
+        if (marco.current) marco.current.dataset.top = String(Math.round(z ? z.top : r.top + win.scrollY));
+        const h = Math.round(z ? z.alto : r.height); if (h > 40) setAltoVivo(h);
       };
       // Lo que la plantilla deja fijo en pantalla (fotos que se revelan, fondos): fuera de la sección se esconde para que no
       // se cuele encima; dentro, se vuelve parte de la sección. El efecto «se revela» lo hace el lienzo con la transición.
@@ -280,7 +291,8 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
 
   return (
     <div ref={caja} className="relative w-full bg-white" style={{ aspectRatio: `${ANCHO} / ${altoVivo}`, overflow: "clip" }}>
-      <div className={ventana ? "sticky top-0 overflow-hidden" : "absolute inset-0 overflow-hidden"} style={ventana ? { height: Math.min(altoVivo * escala, ventana) } : undefined}>
+      {/* Con ventana: el vidrio mide lo que el lienzo visible y el lienzo lo mueve (ver src/lib/ventanaSeccion.ts). */}
+      <div data-ventana={ventana ? "" : undefined} className="absolute inset-x-0 top-0 overflow-hidden" style={{ height: ventana ?? "100%" }}>
       <iframe
         ref={marco}
         key={`${carpeta}-${selector}-${movil ? "m" : "d"}`}
