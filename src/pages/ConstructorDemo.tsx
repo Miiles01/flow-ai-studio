@@ -1765,7 +1765,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                 aria-label="Agregar sección"
                 className="group flex aspect-[16/9] w-[min(100%,860px)] flex-col items-center justify-center gap-3 border border-dashed border-[#D4D4D8] bg-white text-center transition-colors hover:bg-miiles-gray-50"
               >
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-black text-white transition-transform group-hover:scale-105"><Plus className="h-6 w-6" /></span>
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F4F4F5] text-black transition-transform group-hover:scale-105"><Plus className="h-6 w-6" /></span>
                 <span className="text-sm text-foreground">Agregar sección</span>
               </button>
             )}
