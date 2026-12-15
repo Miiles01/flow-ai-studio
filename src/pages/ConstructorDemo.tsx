@@ -1577,7 +1577,6 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                 </div>
               </div>
               <div className="scrollbar-hide grid min-h-0 flex-1 grid-cols-3 content-start gap-3 overflow-y-auto p-3">
-                <p className="col-span-3 px-1 text-xs font-light text-muted-foreground">Toca una sección para meterla después de la {sel + 1}. Así marcas el orden de tu página. Las de «Miiles» se adaptan a tu color y tipografía.</p>
                 {lista.map((c) => (
                   <button key={c.id} onClick={() => agregar(c)} className="group block w-full self-start rounded-[16px] border border-border p-1.5 text-left hover:bg-muted/60">
                     <div className="pointer-events-none overflow-hidden rounded-[10px]"><Bloque h={{ uid: c.id, s: c, t: c.titulo, x: c.texto, transicion: "normal" }} color={color} fuente={fuente} movil={false} /></div>
