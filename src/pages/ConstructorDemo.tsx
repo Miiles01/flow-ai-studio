@@ -2421,8 +2421,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                     <div className="w-full max-w-[440px] overflow-hidden rounded-lg border border-solid border-[#E5E7EB] bg-white">
                       {hojas[0] ? <div className="pointer-events-none"><Bloque h={hojas[0]} color={color} fuente={fuente} movil={false} /></div> : <div className="aspect-video bg-muted" />}
                     </div>
-                    <h2 className="mt-8 text-[28px] font-normal leading-tight text-foreground">Tu página está lista para subir</h2>
-                    <p className="mt-2 text-[15px] text-foreground/80">Publícala con ayuda de un agente.</p>
+                    <h2 className="mt-8 text-[28px] font-normal leading-tight text-foreground">Deja que tu agente agregue los detalles finales</h2>
                     <p className="mt-9 text-sm text-foreground">Selecciona a tu agente para publicarla</p>
                     <div className="mt-4 grid w-full grid-cols-3 gap-3">
                       {AGENTES_PUBLICAR.map((x) => (
