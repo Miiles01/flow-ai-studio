@@ -2255,7 +2255,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                         return (
                           <button key={c ?? "sin"} title={c ?? "Sin cambio (como la plantilla)"} aria-label={c ? `Color ${c}` : "Sin cambio"} aria-pressed={elegido}
                             onClick={() => poner(c)} style={c ? { background: c } : undefined}
-                            className={`relative h-7 w-7 shrink-0 rounded-full border border-solid border-[#E5E7EB] ${elegido ? "ring-2 ring-black ring-offset-2" : ""}`}>
+                            className={`relative h-7 w-7 shrink-0 rounded-full border-2 border-solid border-white bg-card shadow-[0_1px_4px_rgba(0,0,0,0.35)] dark:border-black dark:shadow-none ${elegido ? "ring-2 ring-foreground ring-offset-2 ring-offset-card" : ""}`}>
                             {!c && <span className="absolute left-1/2 top-1/2 h-7 w-px -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#9CA3AF]" />}
                           </button>
                         );
