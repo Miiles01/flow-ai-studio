@@ -1831,7 +1831,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
             {/* Solo el ojo; al pasar el mouse se abre y aparece el texto. */}
             <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-300 ease-out group-hover:ml-2 group-hover:max-w-[110px] group-hover:opacity-100 group-focus-visible:ml-2 group-focus-visible:max-w-[110px] group-focus-visible:opacity-100">Vista previa</span>
           </button>}
-          <button onClick={() => setPublicando(true)} className="h-10 rounded-full bg-black px-5 text-sm text-white">Publicar</button>
+          <button onClick={() => setPublicando(true)} className="h-10 rounded-full bg-black px-5 text-sm text-white">Descargar</button>
           {/* Ajustes, igual que en el dashboard: modo oscuro, idioma, cuenta. */}
           <QuickSettings />
         </div>
