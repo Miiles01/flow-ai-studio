@@ -2280,7 +2280,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                     const activa = actual.transicion === x.id;
                     return (
                       <button key={x.id} aria-pressed={activa} onClick={() => { editar({ transicion: x.id }); setDemo({ tipo: x.id, n: Date.now() }); }}
-                        className={`group/tr flex flex-col items-center gap-2 rounded-xl border border-solid px-2 pb-2.5 pt-3 transition-colors ${activa ? "border-foreground bg-muted" : "border-[#E5E7EB] hover:bg-muted dark:border-white/10"}`}>
+                        className={`group/tr flex flex-col items-center gap-2 rounded-[16px] border border-solid px-2 pb-2.5 pt-3 transition-colors ${activa ? "border-foreground bg-muted" : "border-[#E5E7EB] hover:bg-muted dark:border-white/10"}`}>
                         <IconoTransicion tipo={x.id} />
                         <span className={`text-xs ${activa ? "text-foreground" : "text-muted-foreground"}`}>{x.label}</span>
                       </button>
@@ -2289,7 +2289,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                 </div>
               </div>
               {sel === 0 && (
-                <div className="space-y-2 border-t border-solid border-[#E5E7EB] pt-5">
+                <div className="space-y-2 pt-1">
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-sm text-foreground">Smooth scroll</p>
                     <button role="switch" aria-checked={smooth} aria-label="Smooth scroll" onClick={() => setSmooth((v) => !v)}
@@ -2297,7 +2297,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                       <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all ${smooth ? "left-[22px]" : "left-0.5"}`} />
                     </button>
                   </div>
-                  <p className="text-[11px] font-light leading-5 text-muted-foreground">El scroll de toda tu página se siente suave. Viene activado; quítalo si quieres el scroll normal del navegador.</p>
+                  <p className="text-[11px] font-light leading-5 text-muted-foreground">El scroll de toda tu página se siente suave.</p>
                 </div>
               )}
             </aside>
@@ -2891,10 +2891,10 @@ function VistaPrevia({ hojas, smooth, movil: movilInicial, color, fuente, onClos
  * Quieto muestra el momento intermedio; al pasar el cursor sobre la tarjeta (group/tr) reproduce el movimiento.
  */
 function IconoTransicion({ tipo }: { tipo: Transicion }) {
-  const viejo = "absolute inset-0 rounded-[6px] border-[1.5px] border-solid border-foreground/70 bg-card";
-  const nuevo = "absolute inset-0 rounded-[6px] border-[1.5px] border-solid border-[#4059F1] bg-[#4059F1]/15";
+  const viejo = "absolute inset-0 rounded-[3px] border-[1.5px] border-solid border-foreground/70 bg-card";
+  const nuevo = "absolute inset-0 rounded-[3px] border-[1.5px] border-solid border-[#4059F1] bg-[#4059F1]/15";
   return (
-    <span className="relative block h-12 w-12 overflow-hidden rounded-[8px]">
+    <span className="relative block h-12 w-12 overflow-hidden rounded-[4px]">
       <style>{`
         @keyframes miiles-tr-encima { 0%, 15% { transform: translateY(100%) } 60%, 100% { transform: translateY(0) } }
         @keyframes miiles-tr-fade-viejo { 0%, 15% { opacity: 1 } 45%, 100% { opacity: 0 } }
@@ -2902,7 +2902,7 @@ function IconoTransicion({ tipo }: { tipo: Transicion }) {
         @keyframes miiles-tr-revelar { 0%, 15% { transform: translateY(0) } 60%, 100% { transform: translateY(-100%) } }
       `}</style>
       {tipo === "normal" && (
-        <span className="absolute inset-0 rounded-[6px] border-[1.5px] border-solid border-foreground/30">
+        <span className="absolute inset-0 rounded-[3px] border-[1.5px] border-solid border-foreground/30">
           <span className="absolute left-1/2 top-1/2 h-[1.5px] w-[130%] -translate-x-1/2 -translate-y-1/2 -rotate-45 bg-[#EF4444]" />
         </span>
       )}
