@@ -2027,32 +2027,31 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                           <Plus className="h-3.5 w-3.5" /> {masColores ? "Ocultar colores" : "Agregar otros colores"}
                         </button>
                         {masColores && (
-                          // Variantes de cada color, de claro a oscuro. Un toque lo agrega a tu marca.
+                          // Variantes de cada color, de claro a oscuro, sin nombres. Un toque lo agrega a tu marca.
+                          // El selector de color personalizado va al final de la primera fila, en su propia columna.
                           <div className="space-y-1.5">
-                            {VARIANTES.map((f) => (
+                            {VARIANTES.map((f, fi) => (
                               <div key={f.nombre} className="flex items-center gap-2">
-                                <span className="w-16 shrink-0 text-[11px] font-light text-muted-foreground">{f.nombre}</span>
                                 {f.colores.map((h) => {
                                   const ya = coloresMarca.some((x) => x.toUpperCase() === h);
                                   return <button key={h} disabled={ya} onClick={() => setColoresMarca((v) => (v.length < 5 && !v.includes(h) ? [...v, h] : v))} aria-label={`Agregar ${nombreColor(h)} ${h}`} title={`${nombreColor(h)} · ${h}`}
                                     className={`h-6 w-6 shrink-0 rounded-full border border-solid border-black/10 transition-transform hover:scale-110 disabled:cursor-default disabled:opacity-30 disabled:hover:scale-100 dark:border-white/10`} style={{ background: h }} />;
                                 })}
+                                {fi === 0 && (
+                                  <button
+                                    onClick={() => { setColorEditando(coloresMarca.length); setColoresMarca((v) => [...v, "#BEFBB6"]); setPickerPagina(true); }}
+                                    aria-label="Agregar otro color" title="Color personalizado"
+                                    aria-expanded={pickerPagina}
+                                    className="relative ml-3 h-6 w-6 shrink-0 rounded-full"
+                                    style={{ background: "conic-gradient(from 0deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000)" }}
+                                  >
+                                    <span className="absolute inset-[3px] flex items-center justify-center rounded-full bg-card"><Plus className="h-3 w-3" /></span>
+                                  </button>
+                                )}
                               </div>
                             ))}
                           </div>
                         )}
-                        <div className="flex items-center gap-2">
-                        <button
-                          onClick={() => { setColorEditando(coloresMarca.length); setColoresMarca((v) => [...v, "#BEFBB6"]); setPickerPagina(true); }}
-                          aria-label="Agregar otro color"
-                          aria-expanded={pickerPagina}
-                          className="relative h-7 w-7 rounded-full"
-                          style={{ background: "conic-gradient(from 0deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000)" }}
-                        >
-                          <span className="absolute inset-[3px] flex items-center justify-center rounded-full bg-card"><Plus className="h-3.5 w-3.5" /></span>
-                        </button>
-                        <span className="text-[11px] font-light text-muted-foreground">Color personalizado</span>
-                        </div>
                         {pickerPagina && colorEditando !== null && <ColorPicker valor={coloresMarca[colorEditando] ?? "#BEFBB6"} onChange={(c) => setColoresMarca((v) => v.map((x, j) => (j === colorEditando ? c : x)))} onClose={() => { setPickerPagina(false); setColorEditando(null); }} />}
                       </div>
                     )}
