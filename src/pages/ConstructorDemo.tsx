@@ -2101,7 +2101,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                   <button
                     onClick={async () => { if (copiaAbierta) { setCopiaAbierta(false); return; } setEditando(false); setCodigoSeccion("Cargando código…"); setCopiaAbierta(true); setCodigoSeccion(await codigoDe(actual)); }}
                     aria-label="Copiar esta sección para tu IA"
-                    title="Copiar para tu IA"
+                    title="Recrear esta sección"
                     aria-expanded={copiaAbierta}
                     className={`flex h-9 w-9 items-center justify-center rounded-full border border-solid transition-colors ${copiaAbierta ? "border-black bg-black text-white" : "border-[#E5E7EB] bg-white text-black hover:bg-[#F4F4F5]"}`}
                   >
@@ -2205,11 +2205,11 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
           {actual && (
             <aside className={`w-[340px] space-y-4 p-5 ${panel}`}>
               <div className="flex items-start justify-between">
-                <div><span className="text-xs font-light text-muted-foreground">Sección {sel + 1} · {CATEGORIA[actual.s.tipo]}</span><h1 className="mt-2 text-2xl font-normal leading-snug">Copiar para tu IA</h1></div>
+                <div><span className="text-xs font-light text-muted-foreground">Sección {sel + 1} · {CATEGORIA[actual.s.tipo]}</span><h1 className="mt-2 text-2xl font-normal leading-snug">Recrear esta sección</h1></div>
                 <button onClick={() => setCopiaAbierta(false)} className="rounded-full bg-black px-4 py-2 text-xs text-white">Listo</button>
               </div>
-              <div className="flex items-center gap-2">{AGENTES_PUBLICAR.map((a) => <img key={a.id} src={a.logo} alt={a.nombre} title={a.nombre} className="h-5 w-5" />)}</div>
-              <pre className="scrollbar-hide max-h-[260px] overflow-auto whitespace-pre-wrap break-all rounded-lg bg-muted p-3 font-mono text-[10.5px] leading-relaxed text-foreground/80">{codigoSeccion.slice(0, 4000)}{codigoSeccion.length > 4000 ? "\n…" : ""}</pre>
+              <div className="flex items-center gap-2">{AGENTES_PUBLICAR.map((a) => <img key={a.id} src={a.logo} alt={a.nombre} title={a.nombre} className={`h-5 w-5${logoOscuro(a.logo)}`} />)}</div>
+              <CodigoConDesvanecido texto={codigoSeccion.slice(0, 4000) + (codigoSeccion.length > 4000 ? "\n…" : "")} />
               <button
                 onClick={() => { navigator.clipboard?.writeText(promptSeccion(actual) + "\n\nCódigo de la sección:\n" + codigoSeccion); setSeccionCopiada(true); setTimeout(() => setSeccionCopiada(false), 1800); }}
                 className="flex h-10 w-full items-center justify-center gap-2 rounded-full bg-black text-sm text-white"
@@ -2395,7 +2395,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                     <div className="mt-4 grid w-full grid-cols-3 gap-3">
                       {AGENTES_PUBLICAR.map((x) => (
                         <button key={x.id} onClick={() => setAgente(x.id)} className="flex flex-col items-center gap-3 rounded-2xl border border-solid border-[#E5E7EB] bg-card px-4 py-6 transition-colors hover:border-foreground">
-                          <img src={x.logo} alt="" className="h-9 w-9" />
+                          <img src={x.logo} alt="" className={`h-9 w-9${logoOscuro(x.logo)}`} />
                           <span className="text-[15px] text-foreground">{x.nombre}</span>
                         </button>
                       ))}
@@ -2407,7 +2407,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                       <ArrowLeft className="h-4 w-4" /> Cambiar de agente
                     </button>
                     <div className="mt-5 flex items-center gap-3">
-                      <img src={AG.logo} alt="" className="h-8 w-8" />
+                      <img src={AG.logo} alt="" className={`h-8 w-8${logoOscuro(AG.logo)}`} />
                       <h2 className="text-[28px] font-normal leading-tight text-foreground">Publícala con {AG.nombre}</h2>
                     </div>
                     <div className="mt-8 grid gap-4 md:grid-cols-3">
@@ -2427,7 +2427,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                         <p className="text-sm text-foreground"><span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-black text-[11px] text-white">2</span>Súbelo a {AG.nombre}</p>
                         <div className="my-6 flex flex-1 items-center justify-center">
                           <div className="w-[88%] rounded-[18px] border border-solid border-[#E5E7EB] bg-white p-3">
-                            <div className="flex items-center gap-2"><img src={AG.logo} alt="" className="h-4 w-4" /><span className="text-xs text-foreground/60">{AG.nombre}</span></div>
+                            <div className="flex items-center gap-2"><img src={AG.logo} alt="" className={`h-4 w-4${logoOscuro(AG.logo)}`} /><span className="text-xs text-foreground/60">{AG.nombre}</span></div>
                             <div className="mt-3 flex items-center gap-2 rounded-lg bg-muted px-2.5 py-2">
                               <span className="rounded bg-black px-1.5 py-0.5 text-[10px] text-white">.zip</span>
                               <span className="truncate text-xs text-foreground">{nombreArchivo}.zip</span>
@@ -2569,6 +2569,32 @@ function DemoTransicion({ tipo, actual, siguiente, anterior, color, fuente }: { 
   );
 }
 
+/** El logo de ChatGPT es negro: en modo oscuro se invierte para que se vea. */
+const logoOscuro = (src: string) => (src.includes("chatgpt") ? " dark:invert" : "");
+
+/**
+ * Vista previa del código: al hacer scroll, se desvanece arriba y abajo cuando hay más código de ese lado
+ * (la máscara va en el texto, no en la caja, para que el fondo gris quede entero).
+ */
+function CodigoConDesvanecido({ texto }: { texto: string }) {
+  const ref = useRef<HTMLPreElement>(null);
+  const [lados, setLados] = useState({ arriba: false, abajo: false });
+  const medir = () => {
+    const el = ref.current;
+    if (!el) return;
+    setLados({ arriba: el.scrollTop > 2, abajo: el.scrollTop + el.clientHeight < el.scrollHeight - 2 });
+  };
+  useEffect(() => { medir(); }, [texto]);
+  const d = 40;
+  const mascara = `linear-gradient(to bottom, ${lados.arriba ? "transparent" : "#000"} 0, #000 ${lados.arriba ? d : 0}px, #000 calc(100% - ${lados.abajo ? d : 0}px), ${lados.abajo ? "transparent" : "#000"} 100%)`;
+  return (
+    <div className="rounded-lg bg-muted px-3 py-2">
+      <pre ref={ref} onScroll={medir} style={{ WebkitMaskImage: mascara, maskImage: mascara }}
+        className="scrollbar-hide max-h-[260px] overflow-auto whitespace-pre-wrap break-all py-1 font-mono text-[10.5px] leading-relaxed text-foreground/80">{texto}</pre>
+    </div>
+  );
+}
+
 /** Agentes para publicar: el zip se sube a su chat y el prompt le dice qué hacer con Miiles. */
 const AGENTES_PUBLICAR = [
   { id: "claude" as const, nombre: "Claude", logo: "/logos/claude.svg", url: "https://claude.ai/new" },
@@ -2600,7 +2626,7 @@ function PasoAgente() {
             transition={{ type: "spring", stiffness: 260, damping: 22 }}
             className="flex h-12 w-12 items-center justify-center rounded-2xl border border-solid border-[#E5E7EB] bg-white dark:border-white/15 dark:bg-neutral-900"
           >
-            <img src={x.logo} alt={x.nombre} className="h-6 w-6" draggable={false} />
+            <img src={x.logo} alt={x.nombre} className={`h-6 w-6${logoOscuro(x.logo)}`} draggable={false} />
           </motion.span>
         ))}
       </div>
