@@ -2609,7 +2609,8 @@ function colorEnDegradado(ps: { color: string; pos: number }[], pos: number) {
 }
 
 /**
- * Editor de degradado tipo Figma: cada color es un círculo sobre la barra (borde blanco o negro según el color).
+ * Editor de degradado tipo Figma: cada color es un círculo sobre la barra (modo claro: borde blanco con sombra;
+ * modo oscuro: borde negro, sin sombra).
  * Se arrastra para moverlo (se guarda al soltar), un clic en la barra agrega un color y Borrar o Suprimir quita
  * el elegido (siempre quedan al menos 2). Con las flechas se mueve de 1 en 1 %.
  */
@@ -2636,8 +2637,8 @@ function EditorDegradado({ paradas, sel, onSel, onCambio }: { paradas: { color: 
               if (e.key === "Backspace" || e.key === "Delete") { e.preventDefault(); quitar(i); }
               else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); mover(i, Math.max(0, Math.min(100, p.pos + (e.key === "ArrowLeft" ? -1 : 1)))); }
             }}
-            className={`absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none rounded-full border-[3px] border-solid outline-none active:cursor-grabbing ${sel === i ? "ring-2 ring-foreground ring-offset-2 ring-offset-card" : ""}`}
-            style={{ left: `${p.pos}%`, background: p.color, borderColor: contraste(p.color) === "#ffffff" ? "#FFFFFF" : "#111111" }} />
+            className={`absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none rounded-full border-[3px] border-solid border-white shadow-[0_1px_4px_rgba(0,0,0,0.35)] outline-none active:cursor-grabbing dark:border-black dark:shadow-none ${sel === i ? "ring-2 ring-foreground ring-offset-2 ring-offset-card" : ""}`}
+            style={{ left: `${p.pos}%`, background: p.color }} />
         ))}
       </div>
     </div>
