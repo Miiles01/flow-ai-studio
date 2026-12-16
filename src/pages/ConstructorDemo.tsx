@@ -2306,7 +2306,11 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                   <button onClick={() => setEditando(false)} className="h-9 rounded-full bg-black px-4 text-xs text-white">Cerrar</button>
                 </div>
               </div>
-              <div className="!mt-0 pr-28"><span className="text-xs font-light text-muted-foreground">Sección {sel + 1} · {CATEGORIA[actual.s.tipo]} · de {actual.s.plantilla}</span><h1 className="mt-2 text-2xl font-normal leading-snug">{actual.s.tipo}</h1></div>
+              <div className="!mt-0 pr-28">
+                <span className="text-xs font-light text-muted-foreground">{actual.s.plantilla}</span>
+                <h1 className="mt-2 text-2xl font-normal leading-snug">Prueba otras combinaciones</h1>
+                <p className="mt-1 text-sm text-muted-foreground">{actual.s.tipo}</p>
+              </div>
               {/* Colores propios de esta sección: Fondo, Acentos y Botones. Vacío = como venga de la plantilla. */}
               <div className="space-y-5">
                 <p className="text-xs text-muted-foreground">Colores</p>
