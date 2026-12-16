@@ -1996,11 +1996,14 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                             );
                           })}
                         </div>
+                        {/* Las categorías se quedan pegadas arriba al bajar por la lista de fuentes. */}
+                        <div className="sticky top-0 z-10 -mx-1 bg-card px-1 py-2">
                         <CarruselChips>
                           {[["todas", "Todas"], ...CATEGORIAS_GOOGLE.map((c) => [c.id, c.nombre])].map(([id, n]) => (
                             <button key={id} onClick={() => setCatFuente(id)} className={`h-8 shrink-0 whitespace-nowrap rounded-full px-3.5 text-xs transition-colors hover:bg-muted hover:text-foreground ${catFuente === id ? "text-foreground" : "text-muted-foreground"}`}>{n}</button>
                           ))}
                         </CarruselChips>
+                        </div>
                         <div className="grid grid-cols-2 gap-2">
                           {CATEGORIAS_GOOGLE.filter((c) => catFuente === "todas" || c.id === catFuente).flatMap((c) => c.fuentes).map((f) => {
                             const fam = familiaDe(f);
@@ -2008,7 +2011,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                             return (
                               <button key={f[0]} onClick={() => {
                                 setFuentesNivel((v) => ({ ...v, [nivelFuente]: fam }));
-                              }} aria-pressed={activa} className={`flex min-h-[56px] items-center rounded-lg border border-solid px-3 text-left transition-colors ${activa ? "border-foreground bg-foreground text-background" : "border-[#E5E7EB] hover:bg-muted"}`}>
+                              }} aria-pressed={activa} className={`flex min-h-[56px] items-center rounded-[16px] border border-solid px-3 text-left transition-colors ${activa ? "border-foreground bg-muted text-foreground" : "border-[#E5E7EB] hover:bg-muted dark:border-white/10"}`}>
                                 <span style={{ fontFamily: fam }} className="truncate text-[17px]">{f[0]}</span>
                               </button>
                             );
