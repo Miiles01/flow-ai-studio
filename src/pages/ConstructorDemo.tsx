@@ -1843,7 +1843,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
         <div className="flex shrink-0 gap-4 overflow-hidden" style={{ width: editando ? 0 : panelAbierto ? 652 : 76, opacity: editando ? 0 : 1, transition: "width 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease" }}>
           <nav className={`flex h-fit w-[76px] shrink-0 flex-col items-center gap-1 self-start py-3 ${panel}`}>
             {RIEL.map(({ id, icon: I, label }) => (
-              <button key={id} onClick={() => { if (riel === id && panelAbierto) setPanelAbierto(false); else { setRiel(id); setPanelAbierto(true); } }} aria-expanded={panelAbierto && riel === id} className={`flex w-16 flex-col items-center gap-1 rounded-2xl py-2.5 text-[11px] ${riel === id && panelAbierto ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground"}`}><I className="h-5 w-5" strokeWidth={1.5} />{label}</button>
+              <button key={id} onClick={() => { if (riel === id && panelAbierto) setPanelAbierto(false); else { setRiel(id); setPanelAbierto(true); } }} aria-expanded={panelAbierto && riel === id} className={`flex w-16 flex-col items-center gap-1 rounded-2xl py-2.5 text-[11px] ${riel === id && panelAbierto ? "bg-muted text-foreground" : "text-foreground/75 hover:text-foreground"}`}><I className="h-5 w-5" strokeWidth={1.5} />{label}</button>
             ))}
           </nav>
           <aside
