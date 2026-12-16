@@ -175,7 +175,35 @@ const EJEMPLOS_MARCA: { c: string; f: string; nombre: string; texto: string }[] 
   { c: "#1B3A8C", f: GROT, nombre: "Camila", texto: "Portafolio de Camila, arquitecta" },
   { c: "#C4623F", f: SANS, nombre: "Leo", texto: "Portafolio de Leo, chef" },
 ];
-const nombreColor = (hex: string) => PALETA.find(([, h]) => h.toLowerCase() === hex.toLowerCase())?.[0] ?? (hex.toUpperCase() === "#FDF8EC" ? "Crema" : "Personalizado");
+/** HSL → #RRGGBB (para armar las variantes de cada color). */
+const hexDeHsl = (h: number, s: number, l: number) => {
+  const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2;
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return "#" + [r, g, b].map((v) => Math.round((v + m) * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
+};
+/** Familias de color con sus variantes, de claro a oscuro («Agregar otros colores» en Marca). */
+const FAMILIAS: { nombre: string; h: number; s: number }[] = [
+  { nombre: "Rojo", h: 4, s: 0.82 }, { nombre: "Naranja", h: 28, s: 0.92 }, { nombre: "Amarillo", h: 52, s: 0.88 },
+  { nombre: "Verde", h: 142, s: 0.6 }, { nombre: "Turquesa", h: 182, s: 0.62 }, { nombre: "Azul", h: 228, s: 0.8 },
+  { nombre: "Violeta", h: 264, s: 0.7 }, { nombre: "Rosa", h: 334, s: 0.75 }, { nombre: "Neutro", h: 30, s: 0.06 },
+];
+const LUCES = [0.88, 0.76, 0.62, 0.5, 0.38, 0.24];
+const VARIANTES = FAMILIAS.map((f) => ({ nombre: f.nombre, colores: LUCES.map((l) => hexDeHsl(f.h, f.s, f.nombre === "Neutro" ? [0.96, 0.84, 0.68, 0.5, 0.3, 0.1][LUCES.indexOf(l)] : l)) }));
+/** Nombre de un color: el de la paleta si está; si no, su familia con «claro» u «oscuro». */
+const nombreColor = (hex: string) => {
+  const exacto = PALETA.find(([, h]) => h.toLowerCase() === hex.toLowerCase())?.[0];
+  if (exacto) return exacto;
+  if (hex.toUpperCase() === "#FDF8EC") return "Crema";
+  const c = hex.replace("#", "");
+  if (c.length < 6) return "Personalizado";
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16) / 255);
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  const sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+  if (sat < 0.12) return l > 0.9 ? "Blanco" : l < 0.12 ? "Negro" : l > 0.6 ? "Gris claro" : l < 0.35 ? "Gris oscuro" : "Gris";
+  const h = ((mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 + 360) % 360;
+  const fam = h < 15 || h >= 345 ? "Rojo" : h < 40 ? "Naranja" : h < 70 ? "Amarillo" : h < 160 ? "Verde" : h < 200 ? "Turquesa" : h < 250 ? "Azul" : h < 290 ? "Violeta" : "Rosa";
+  return fam + (l > 0.7 ? " claro" : l < 0.35 ? " oscuro" : "");
+};
 const contraste = (hex: string) => {
   const c = (hex.match(/#[0-9a-f]{6}/i)?.[0] ?? "#4059F1").replace("#", "");
   const r = parseInt(c.slice(0, 2), 16), g = parseInt(c.slice(2, 4), 16), b = parseInt(c.slice(4, 6), 16);
@@ -591,6 +619,8 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   // Arrastrar colores de la marca para cambiar su prioridad (el primero es el principal).
   const [arrastraColor, setArrastraColor] = useState<number | null>(null);
   const [sobreColor, setSobreColor] = useState<number | null>(null);
+  // «Agregar otros colores»: abre la paleta con variantes de cada color.
+  const [masColores, setMasColores] = useState(false);
   useEffect(() => {
     if (paso !== "intro") return;
     const t = setTimeout(() => setIntroActivo((v) => (v + 1) % 3), 3600);
@@ -1991,10 +2021,27 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                       ))}
                     </div>
                     {coloresMarca.length < 5 && (
-                      <div className="relative flex flex-wrap items-center gap-2 pt-1">
-                        {PALETA.filter(([, h]) => !coloresMarca.includes(h)).map(([n, h]) => (
-                          <button key={h} onClick={() => setColoresMarca((v) => (v.length < 5 ? [...v, h] : v))} aria-label={`Agregar ${n}`} title={`Agregar ${n}`} className="h-7 w-7 rounded-full" style={{ background: h }} />
-                        ))}
+                      <div className="relative space-y-3 pt-1">
+                        <button onClick={() => setMasColores((v) => !v)} aria-expanded={masColores}
+                          className="flex h-9 items-center gap-2 rounded-full border border-solid border-[#E5E7EB] px-3.5 text-xs text-foreground hover:bg-muted dark:border-white/10">
+                          <Plus className="h-3.5 w-3.5" /> {masColores ? "Ocultar colores" : "Agregar otros colores"}
+                        </button>
+                        {masColores && (
+                          // Variantes de cada color, de claro a oscuro. Un toque lo agrega a tu marca.
+                          <div className="space-y-1.5">
+                            {VARIANTES.map((f) => (
+                              <div key={f.nombre} className="flex items-center gap-2">
+                                <span className="w-16 shrink-0 text-[11px] font-light text-muted-foreground">{f.nombre}</span>
+                                {f.colores.map((h) => {
+                                  const ya = coloresMarca.some((x) => x.toUpperCase() === h);
+                                  return <button key={h} disabled={ya} onClick={() => setColoresMarca((v) => (v.length < 5 && !v.includes(h) ? [...v, h] : v))} aria-label={`Agregar ${nombreColor(h)} ${h}`} title={`${nombreColor(h)} · ${h}`}
+                                    className={`h-6 w-6 shrink-0 rounded-full border border-solid border-black/10 transition-transform hover:scale-110 disabled:cursor-default disabled:opacity-30 disabled:hover:scale-100 dark:border-white/10`} style={{ background: h }} />;
+                                })}
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                        <div className="flex items-center gap-2">
                         <button
                           onClick={() => { setColorEditando(coloresMarca.length); setColoresMarca((v) => [...v, "#BEFBB6"]); setPickerPagina(true); }}
                           aria-label="Agregar otro color"
@@ -2004,6 +2051,8 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                         >
                           <span className="absolute inset-[3px] flex items-center justify-center rounded-full bg-card"><Plus className="h-3.5 w-3.5" /></span>
                         </button>
+                        <span className="text-[11px] font-light text-muted-foreground">Color personalizado</span>
+                        </div>
                         {pickerPagina && colorEditando !== null && <ColorPicker valor={coloresMarca[colorEditando] ?? "#BEFBB6"} onChange={(c) => setColoresMarca((v) => v.map((x, j) => (j === colorEditando ? c : x)))} onClose={() => { setPickerPagina(false); setColorEditando(null); }} />}
                       </div>
                     )}
