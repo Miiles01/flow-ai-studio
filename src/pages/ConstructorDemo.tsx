@@ -1822,7 +1822,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
           )}
           <div className="flex rounded-full bg-card p-1 border border-[#E5E7EB]">
             {([["compu", Monitor], ["celular", Smartphone]] as const).map(([v, I]) => (
-              <button key={v} onClick={() => setVista(v)} aria-label={v} className={`flex h-8 w-9 items-center justify-center rounded-full ${vista === v ? "bg-black text-white" : "text-muted-foreground"}`}><I className="h-4 w-4" /></button>
+              <button key={v} onClick={() => setVista(v)} aria-label={v} aria-pressed={vista === v} className={`flex h-8 w-9 items-center justify-center rounded-full ${vista === v ? "bg-muted text-foreground" : "text-muted-foreground"}`}><I className="h-4 w-4" /></button>
             ))}
           </div>
           {/* Vista previa desactivada por ahora en esta versión. */}
