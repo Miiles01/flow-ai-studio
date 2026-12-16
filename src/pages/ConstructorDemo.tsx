@@ -2020,7 +2020,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                             return (
                               <button key={f[0]} onClick={() => {
                                 setFuentesNivel((v) => ({ ...v, [nivelFuente]: fam }));
-                              }} aria-pressed={activa} className={`flex min-h-[56px] items-center rounded-[16px] border border-solid px-3 text-left transition-colors ${activa ? "border-foreground bg-muted text-foreground" : "border-[#E5E7EB] hover:bg-muted dark:border-white/10"}`}>
+                              }} aria-pressed={activa} className={`flex min-h-[56px] items-center rounded-[16px] border border-solid px-3 text-left transition-colors ${activa ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black" : "border-[#E5E7EB] hover:bg-muted dark:border-white/10"}`}>
                                 <span style={{ fontFamily: fam }} className="truncate text-[17px]">{f[0]}</span>
                               </button>
                             );
@@ -2353,9 +2353,9 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                     const activa = actual.transicion === x.id;
                     return (
                       <button key={x.id} aria-pressed={activa} onClick={() => { editar({ transicion: x.id }); setDemo({ tipo: x.id, n: Date.now() }); }}
-                        className={`group/tr flex flex-col items-center gap-2 rounded-[16px] border border-solid px-2 pb-2.5 pt-3 transition-colors ${activa ? "border-foreground bg-muted" : "border-[#E5E7EB] hover:bg-muted dark:border-white/10"}`}>
-                        <IconoTransicion tipo={x.id} />
-                        <span className={`text-xs ${activa ? "text-foreground" : "text-muted-foreground"}`}>{x.label}</span>
+                        className={`group/tr flex flex-col items-center gap-2 rounded-[16px] border border-solid px-2 pb-2.5 pt-3 transition-colors ${activa ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black" : "border-[#E5E7EB] text-muted-foreground hover:bg-muted dark:border-white/10"}`}>
+                        <IconoTransicion tipo={x.id} activa={activa} />
+                        <span className="text-xs">{x.label}</span>
                       </button>
                     );
                   })}
@@ -2529,10 +2529,8 @@ function paginaCompleta(t: StudioTemplate): Seccion {
 function TarjetaPlantilla({ nombre, detalle, plantilla, alElegir, respaldo, sinTexto = false }: { nombre: string; detalle: string; plantilla: StudioTemplate | null; alElegir: () => void; respaldo?: React.ReactNode; sinTexto?: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
   const [encima, setEncima] = useState(false);
-  // El video solo se muestra cuando ya se está reproduciendo (mientras carga, la tarjeta se veía negra).
-  const [reproduce, setReproduce] = useState(false);
   const entrar = () => { setEncima(true); const v = video.current; if (v) { v.currentTime = 0; v.play().catch(() => undefined); } };
-  const salir = () => { setEncima(false); setReproduce(false); video.current?.pause(); };
+  const salir = () => { setEncima(false); video.current?.pause(); };
   return (
     <button onClick={alElegir} onMouseEnter={entrar} onMouseLeave={salir} onFocus={entrar} onBlur={salir} aria-label={nombre} title={sinTexto ? nombre : undefined} className="group flex w-full flex-col text-left">
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-solid border-[#E5E7EB] bg-white">
@@ -2542,7 +2540,7 @@ function TarjetaPlantilla({ nombre, detalle, plantilla, alElegir, respaldo, sinT
           <div className="pointer-events-none absolute inset-x-0 top-0">{respaldo}</div>
         )}
         {plantilla?.preview_video_url && (
-          <video ref={video} muted loop playsInline preload="none" onPlaying={() => setReproduce(true)} className="absolute inset-0 h-full w-full bg-transparent object-cover object-top transition-opacity duration-300" style={{ opacity: encima && reproduce ? 1 : 0 }}>
+          <video ref={video} muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300" style={{ opacity: encima ? 1 : 0 }}>
             {plantilla.preview_video_webm_url && <source src={plantilla.preview_video_webm_url} type="video/webm" />}
             <source src={plantilla.preview_video_url} type="video/mp4" />
           </video>
@@ -3045,9 +3043,10 @@ function VistaPrevia({ hojas, smooth, movil: movilInicial, color, fuente, onClos
  * Ícono de una transición de entrada: un escenario cuadrado con dos bloques (la sección anterior y la nueva).
  * Quieto muestra el momento intermedio; al pasar el cursor sobre la tarjeta (group/tr) reproduce el movimiento.
  */
-function IconoTransicion({ tipo }: { tipo: Transicion }) {
-  const viejo = "absolute inset-0 rounded-[3px] border-[1.5px] border-solid border-foreground/70 bg-card";
-  const nuevo = "absolute inset-0 rounded-[3px] border-[1.5px] border-solid border-[#4059F1] bg-[#4059F1]/15";
+function IconoTransicion({ tipo, activa = false }: { tipo: Transicion; activa?: boolean }) {
+  // Elegida: la tarjeta va en negro (blanco en modo oscuro), así que el ícono se dibuja con el color contrario.
+  const viejo = `absolute inset-0 rounded-[3px] border-[1.5px] border-solid ${activa ? "border-white/70 bg-black dark:border-black/70 dark:bg-white" : "border-foreground/70 bg-card"}`;
+  const nuevo = `absolute inset-0 rounded-[3px] border-[1.5px] border-solid ${activa ? "border-white bg-white/25 dark:border-black dark:bg-black/20" : "border-[#4059F1] bg-[#4059F1]/15"}`;
   return (
     <span className="relative block h-12 w-12 overflow-hidden rounded-[4px]">
       <style>{`
@@ -3057,7 +3056,7 @@ function IconoTransicion({ tipo }: { tipo: Transicion }) {
         @keyframes miiles-tr-revelar { 0%, 15% { transform: translateY(0) } 60%, 100% { transform: translateY(-100%) } }
       `}</style>
       {tipo === "normal" && (
-        <span className="absolute inset-0 rounded-[3px] border-[1.5px] border-solid border-foreground/30">
+        <span className={`absolute inset-0 rounded-[3px] border-[1.5px] border-solid ${activa ? "border-white/50 dark:border-black/40" : "border-foreground/30"}`}>
           <span className="absolute left-1/2 top-1/2 h-[1.5px] w-[130%] -translate-x-1/2 -translate-y-1/2 -rotate-45 bg-[#EF4444]" />
         </span>
       )}
