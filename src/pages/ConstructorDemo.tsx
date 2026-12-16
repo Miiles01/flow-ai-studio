@@ -468,7 +468,7 @@ const ESTILOS_TEXTO: { id: NivelTexto; label: string; ayuda: string; tamanos: nu
   { id: "etiqueta", label: "Etiquetas", ayuda: "Menú y botones", tamanos: [11, 12, 13, 14] },
 ];
 const PESOS: [number, string][] = [[400, "Ligera"], [500, "Normal"], [600, "Media"], [700, "Fuerte"]];
-const TRANSICIONES: { id: Transicion; label: string }[] = [{ id: "normal", label: "Normal" }, { id: "encima", label: "Se encima" }, { id: "desvanecer", label: "Desvanecer" }, { id: "revelar", label: "Se revela" }];
+const TRANSICIONES: { id: Transicion; label: string }[] = [{ id: "normal", label: "Ninguna" }, { id: "encima", label: "Superponer" }, { id: "desvanecer", label: "Desvanecer" }, { id: "revelar", label: "Revelar" }];
 /** Transición que la sección trae en su plantilla original (p. ej. la foto que se revela en Sunny). */
 /** Loader «Armando tu portafolio con…» al elegir plantilla. Apagado por ahora; se prende en otra actualización. */
 const LOADER_ARMANDO = false;
@@ -657,7 +657,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
       `Mis colores (en orden de importancia): ${coloresMarca.join(", ")}.`,
       lineaColores,
       `Mi tipografía: títulos ${nombreFuente(fuentesNivel.h1 || fuente || tipografia) ?? "la de la plantilla"}, subtítulos ${nombreFuente(fuentesNivel.h2 || fuente || tipografia) ?? "la de la plantilla"}, descripciones ${nombreFuente(fuentesNivel.p || fuente || tipografia) ?? "la de la plantilla"}, botones ${nombreFuente(fuentesNivel.boton || fuente || tipografia) ?? "la de la plantilla"}.`,
-      `Cómo entra al hacer scroll: ${h.transicion === "encima" ? "se encima sobre la anterior" : h.transicion === "desvanecer" ? "la anterior se desvanece y aparece esta" : h.transicion === "revelar" ? "se revela: queda fija en pantalla (parallax fijo) mientras la anterior sube y la descubre; la siguiente sube encima" : "scroll normal"}.`,
+      `Transición de entrada: ${h.transicion === "encima" ? "superponer (la sección anterior queda fija y esta sube por encima)" : h.transicion === "desvanecer" ? "desvanecer (la sección anterior se desvanece y aparece esta)" : h.transicion === "revelar" ? "revelar (esta sección queda fija en pantalla, como parallax fijo, mientras la anterior sube y la descubre; la siguiente sube por encima)" : "ninguna (scroll normal)"}.`,
       "Sin loader ni pantalla de carga: si la plantilla trae uno, no lo copies.",
       "Hazla igual de bien que el original, adaptada a mis colores, tipografía y textos, y que se vea bien en celular.",
     ].filter(Boolean).join("\n\n");
@@ -2220,7 +2220,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
               <div className="flex items-start justify-between">
                 <div><span className="text-xs font-light text-muted-foreground">Sección {sel + 1} · {CATEGORIA[actual.s.tipo]} · de {actual.s.plantilla}</span><h1 className="mt-2 text-2xl font-normal leading-snug">{actual.s.tipo}</h1></div>
                 <div className="flex items-center gap-2">
-                  <button onClick={async () => { setEditando(false); setCodigoSeccion("Cargando código…"); setCopiaAbierta(true); setCodigoSeccion(await codigoDe(actual)); }} aria-label="Copiar" title="Copiar" className="flex h-9 w-9 items-center justify-center rounded-full border border-solid border-[#E5E7EB] bg-white text-foreground hover:bg-muted"><Copy className="h-4 w-4" /></button>
+                  <button onClick={async () => { setEditando(false); setCodigoSeccion("Cargando código…"); setCopiaAbierta(true); setCodigoSeccion(await codigoDe(actual)); }} aria-label="Copiar" title="Copiar" className="flex h-9 w-9 items-center justify-center rounded-full border border-solid border-[#E5E7EB] bg-white text-black hover:bg-[#F4F4F5]"><Copy className="h-4 w-4" /></button>
                   <button onClick={() => setEditando(false)} className="rounded-full bg-black px-4 py-2 text-xs text-white">Listo</button>
                 </div>
               </div>
@@ -2273,9 +2273,19 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                 })()}
               </div>
               <div className="space-y-2">
-                <p className="text-xs text-muted-foreground">Cómo entra esta sección</p>
-                <div className="grid grid-cols-2 gap-1 rounded-[20px] bg-muted p-1">
-                  {TRANSICIONES.map((x) => <button key={x.id} onClick={() => { editar({ transicion: x.id }); setDemo({ tipo: x.id, n: Date.now() }); }} className={`h-8 rounded-full text-xs ${actual.transicion === x.id ? "bg-black text-white" : "text-muted-foreground"}`}>{x.label}</button>)}
+                <p className="text-xs text-muted-foreground">Transición de entrada</p>
+                {/* Tarjetas cuadradas: el ícono muestra el movimiento al pasar el cursor. */}
+                <div className="grid grid-cols-2 gap-2">
+                  {TRANSICIONES.map((x) => {
+                    const activa = actual.transicion === x.id;
+                    return (
+                      <button key={x.id} aria-pressed={activa} onClick={() => { editar({ transicion: x.id }); setDemo({ tipo: x.id, n: Date.now() }); }}
+                        className={`group/tr flex flex-col items-center gap-2 rounded-xl border border-solid px-2 pb-2.5 pt-3 transition-colors ${activa ? "border-foreground bg-muted" : "border-[#E5E7EB] hover:bg-muted dark:border-white/10"}`}>
+                        <IconoTransicion tipo={x.id} />
+                        <span className={`text-xs ${activa ? "text-foreground" : "text-muted-foreground"}`}>{x.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
               {sel === 0 && (
@@ -2873,5 +2883,47 @@ function VistaPrevia({ hojas, smooth, movil: movilInicial, color, fuente, onClos
         })}
       </div>
     </motion.div>
+  );
+}
+
+/**
+ * Ícono de una transición de entrada: un escenario cuadrado con dos bloques (la sección anterior y la nueva).
+ * Quieto muestra el momento intermedio; al pasar el cursor sobre la tarjeta (group/tr) reproduce el movimiento.
+ */
+function IconoTransicion({ tipo }: { tipo: Transicion }) {
+  const viejo = "absolute inset-0 rounded-[6px] border-[1.5px] border-solid border-foreground/70 bg-card";
+  const nuevo = "absolute inset-0 rounded-[6px] border-[1.5px] border-solid border-[#4059F1] bg-[#4059F1]/15";
+  return (
+    <span className="relative block h-12 w-12 overflow-hidden rounded-[8px]">
+      <style>{`
+        @keyframes miiles-tr-encima { 0%, 15% { transform: translateY(100%) } 60%, 100% { transform: translateY(0) } }
+        @keyframes miiles-tr-fade-viejo { 0%, 15% { opacity: 1 } 45%, 100% { opacity: 0 } }
+        @keyframes miiles-tr-fade-nuevo { 0%, 45% { opacity: 0 } 80%, 100% { opacity: 1 } }
+        @keyframes miiles-tr-revelar { 0%, 15% { transform: translateY(0) } 60%, 100% { transform: translateY(-100%) } }
+      `}</style>
+      {tipo === "normal" && (
+        <span className="absolute inset-0 rounded-[6px] border-[1.5px] border-solid border-foreground/30">
+          <span className="absolute left-1/2 top-1/2 h-[1.5px] w-[130%] -translate-x-1/2 -translate-y-1/2 -rotate-45 bg-[#EF4444]" />
+        </span>
+      )}
+      {tipo === "encima" && (
+        <>
+          <span className={viejo} />
+          <span className={`${nuevo} translate-y-[45%] group-hover/tr:[animation:miiles-tr-encima_1.8s_cubic-bezier(.65,0,.35,1)_infinite]`} />
+        </>
+      )}
+      {tipo === "desvanecer" && (
+        <>
+          <span className={`${viejo} opacity-40 group-hover/tr:[animation:miiles-tr-fade-viejo_1.8s_ease-in-out_infinite]`} />
+          <span className={`${nuevo} opacity-60 group-hover/tr:[animation:miiles-tr-fade-nuevo_1.8s_ease-in-out_infinite]`} />
+        </>
+      )}
+      {tipo === "revelar" && (
+        <>
+          <span className={nuevo} />
+          <span className={`${viejo} -translate-y-[45%] group-hover/tr:[animation:miiles-tr-revelar_1.8s_cubic-bezier(.65,0,.35,1)_infinite]`} />
+        </>
+      )}
+    </span>
   );
 }
