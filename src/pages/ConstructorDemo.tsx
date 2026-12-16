@@ -2211,7 +2211,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
             <aside className={`w-[340px] space-y-4 p-5 ${panel}`}>
               <div className="flex items-start justify-between">
                 <div><span className="text-xs font-light text-muted-foreground">Sección {sel + 1} · {CATEGORIA[actual.s.tipo]}</span><h1 className="mt-2 text-2xl font-normal leading-snug">Recrear esta sección</h1></div>
-                <button onClick={() => setCopiaAbierta(false)} className="rounded-full bg-black px-4 py-2 text-xs text-white">Listo</button>
+                <button onClick={() => setCopiaAbierta(false)} className="rounded-full bg-black px-4 py-2 text-xs text-white">Cerrar</button>
               </div>
               <div className="flex items-center gap-2">{AGENTES_PUBLICAR.map((a) => <img key={a.id} src={a.logo} alt={a.nombre} title={a.nombre} className={`h-5 w-5${logoOscuro(a.logo)}`} />)}</div>
               <CodigoConDesvanecido texto={codigoSeccion.slice(0, 4000) + (codigoSeccion.length > 4000 ? "\n…" : "")} />
@@ -2229,13 +2229,14 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
         <div className="shrink-0 overflow-hidden transition-all duration-500 ease-out" style={{ width: editando ? 340 : 0, opacity: editando ? 1 : 0 }}>
           {actual && (
             <aside className={`scrollbar-hide h-full w-[340px] space-y-6 overflow-y-auto p-5 ${panel}`}>
-              <div className="flex items-start justify-between">
-                <div><span className="text-xs font-light text-muted-foreground">Sección {sel + 1} · {CATEGORIA[actual.s.tipo]} · de {actual.s.plantilla}</span><h1 className="mt-2 text-2xl font-normal leading-snug">{actual.s.tipo}</h1></div>
-                <div className="flex items-center gap-2">
-                  <button onClick={async () => { setEditando(false); setCodigoSeccion("Cargando código…"); setCopiaAbierta(true); setCodigoSeccion(await codigoDe(actual)); }} aria-label="Copiar" title="Copiar" className="flex h-9 w-9 items-center justify-center rounded-full border border-solid border-[#E5E7EB] bg-white text-black hover:bg-[#F4F4F5]"><Copy className="h-4 w-4" /></button>
-                  <button onClick={() => setEditando(false)} className="rounded-full bg-black px-4 py-2 text-xs text-white">Listo</button>
+              {/* Copiar y Cerrar flotan fijos arriba a la derecha mientras se baja por el panel. */}
+              <div className="sticky top-3 z-20 h-0">
+                <div className="absolute right-0 top-0 flex items-center gap-2">
+                  <button onClick={async () => { setEditando(false); setCodigoSeccion("Cargando código…"); setCopiaAbierta(true); setCodigoSeccion(await codigoDe(actual)); }} aria-label="Copiar" title="Recrear esta sección" className="flex h-9 w-9 items-center justify-center rounded-full border border-solid border-[#E5E7EB] bg-white text-black hover:bg-[#F4F4F5]"><Copy className="h-4 w-4" /></button>
+                  <button onClick={() => setEditando(false)} className="h-9 rounded-full bg-black px-4 text-xs text-white">Cerrar</button>
                 </div>
               </div>
+              <div className="!mt-0 pr-28"><span className="text-xs font-light text-muted-foreground">Sección {sel + 1} · {CATEGORIA[actual.s.tipo]} · de {actual.s.plantilla}</span><h1 className="mt-2 text-2xl font-normal leading-snug">{actual.s.tipo}</h1></div>
               {/* Colores propios de esta sección: Fondo, Acentos y Botones. Vacío = como venga de la plantilla. */}
               <div className="space-y-5">
                 <p className="text-xs text-muted-foreground">Colores</p>
