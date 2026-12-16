@@ -48,3 +48,13 @@ Cada sección del lienzo es una **ventana a la página original**, no una copia.
     adentro y sin estar dentro de otro botón. El botón individual usa `[data-miiles-boton="i"]` y va después del color
     de todos, para ganar. El texto del botón cambia a `#111` o `#fff` según la luminancia (`contraste`).
     En las secciones de Miiles (`Bloque`, sin iframe) solo se cambia el fondo.
+14. **Los colores parten de lo que la sección tiene** (`analizarSeccion` en `PlantillaViva.tsx`). Al cargar (y otra vez
+    cuando la sección se mueve, con pausa, porque muchas cosas entran con animación) se analiza la sección como se ve:
+    - **Fondo**: la capa que pinta el fondo visible es la más de adentro que cubre casi toda la sección (no siempre la
+      sección: en Sunny es `section.pf` dentro del `.pin-spacer`). Se marcan con `data-miiles-fondo` y se pintan ellas.
+      Si es degradado se guarda el original (`data-miiles-grad`) y al cambiar colores se conservan ángulo y posiciones.
+    - **Texto**: el color con más letras visibles. **Acentos**: textos saturados en otro color (mínimo 4 letras, solo lo
+      visible en reposo); se marcan con `data-miiles-acento` y no los toca el color de texto.
+    - **Botones**: botones de 28–90 px o tarjetas-botón de hasta 140 × 600 px (contacto de Sunny), aunque estén en
+      opacidad 0 por su animación de entrada. Nombre: `aria-label`, o la etiqueta de la tarjeta.
+    El panel solo muestra las filas que la sección tiene (Fondo sólido/degradado, Texto, Acentos, Botones).

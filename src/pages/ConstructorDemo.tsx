@@ -18,7 +18,7 @@ import { marcarNiveles, NIVELES, NIVELES_ID, type Nivel } from "@/lib/nivelesTex
 import { ModoAnimado } from "./constructor-secciones/tipos";
 import { estadoDe, SOLO_PUBLICADAS } from "./constructor-secciones/estado";
 import { colocarVentana } from "@/lib/ventanaSeccion";
-import PlantillaViva, { type ColoresHoja, type BotonSeccion, tieneAcento, cssColores, botonesDe, ponerComentariosEditar, SEL_BOTON } from "@/components/PlantillaViva";
+import PlantillaViva, { type ColoresHoja, type BotonSeccion, type AnalisisSeccion, fondoCss, cssColores, botonesDe, ponerComentariosEditar, SEL_BOTON } from "@/components/PlantillaViva";
 import { SECCIONES_REALES, SELECTORES_GENERADOS } from "./constructorCatalogo";
 
 // Secciones reales que se muestran VIVAS (iframe de la plantilla) en el centro, para que lo editado se vea al instante.
@@ -59,7 +59,9 @@ const INSTRUCCION_EDITAR = "Antes de armar esta sección, pregúntale a la perso
 const coloresEnTexto = (c: ColoresHoja | undefined, nombresBotones: BotonSeccion[]): string => {
   if (!c) return "";
   const partes: string[] = [];
-  if (c.fondo) partes.push(`fondo ${c.fondo.toUpperCase()}`);
+  if (c.degradado?.length) partes.push(`fondo en degradado ${c.degradado.map((x) => x.toUpperCase()).join(" → ")}`);
+  else if (c.fondo) partes.push(`fondo ${c.fondo.toUpperCase()}`);
+  if (c.texto) partes.push(`texto ${c.texto.toUpperCase()}`);
   if (c.acento) partes.push(`acentos ${c.acento.toUpperCase()}`);
   if (c.botones) partes.push(`botones ${c.botones.toUpperCase()}`);
   for (const [i, col] of Object.entries(c.boton ?? {})) if (col) partes.push(`botón «${nombresBotones.find((x) => String(x.i) === i)?.nombre ?? "#" + i}» ${col.toUpperCase()}`);
@@ -549,7 +551,7 @@ function Bloque({ h, color, fuente, movil }: { h: Hoja; color: string; fuente: s
       if (fam) x.style.fontFamily = fam;
     });
   });
-  return <div ref={caja} style={{ containerType: "inline-size", ...(h.colores?.fondo ? { background: h.colores.fondo } : {}) }}>{h.s.render({ c: color, f: m?.fuentes?.h1 || fuente || h.s.fuente, t: h.t, x: h.x, movil, marcas: h.marcas, m, campos: h.campos })}</div>;
+  return <div ref={caja} style={{ containerType: "inline-size", ...(fondoCss(h.colores) ? { background: fondoCss(h.colores) } : {}) }}>{h.s.render({ c: color, f: m?.fuentes?.h1 || fuente || h.s.fuente, t: h.t, x: h.x, movil, marcas: h.marcas, m, campos: h.campos })}</div>;
 }
 
 /**
@@ -580,6 +582,8 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   const [disp, setDisp] = useState<Record<string, string[]>>({});
   // Botones reales de cada sección (los marca PlantillaViva dentro del iframe), para el panel Editar.
   const [botones, setBotones] = useState<Record<string, BotonSeccion[]>>({});
+  // Lo que tiene cada sección (fondo sólido o degradado, texto, acento): arma las filas del panel de colores.
+  const [analisis, setAnalisis] = useState<Record<string, AnalisisSeccion>>({});
   useEffect(() => {
     if (paso !== "intro") return;
     const t = setTimeout(() => setIntroActivo((v) => (v + 1) % 3), 3600);
@@ -2115,7 +2119,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                       <div key={h.uid} data-hoja={k} data-fijo={hojas[k + 1]?.transicion === "encima" ? "" : undefined} data-fade={k > 0 && h.transicion === "desvanecer" ? "" : undefined} data-revela={h.transicion === "revelar" ? "" : undefined}
                         className={`pointer-events-none w-full bg-white ${hojas[k + 1]?.transicion === "encima" ? "sticky" : "relative"} ${h.transicion === "revelar" ? "overflow-hidden" : ""}`} style={{ zIndex: k + 1 }}>
                         {viva
-                          ? <PlantillaViva key={clave} ventana={altoVista || undefined} movil={movil} carpeta={viva.carpeta} selector={viva.selector} alto={viva.alto} inicial={{ titulo: viva.titulo, texto: "" }} omitir={viva.omitir} tituloSel={viva.tituloSel} onDisponibles={(ids) => setDisp((d) => (d[h.s.id]?.join() === ids.join() ? d : { ...d, [h.s.id]: ids }))} colores={h.colores} onBotones={(bs) => setBotones((b) => (b[h.s.id]?.length === bs.length && b[h.s.id].every((x, j) => x.nombre === bs[j].nombre) ? b : { ...b, [h.s.id]: bs }))} color={color.match(/#[0-9a-f]{6}/i)?.[0]} secundarios={coloresMarca.slice(1)} fuente={fuente} fuenteGoogle={FUENTES_GOOGLE.find((g) => g[1] === fuente && SOLO_GOOGLE.includes(g[0]))?.[0]} googles={Object.values(marcaElegida.fuentes ?? {}).map((fam) => FUENTES_GOOGLE.find((g) => g[1] === fam && SOLO_GOOGLE.includes(g[0]))?.[0]).filter(Boolean) as string[]} fuentes={marcaElegida.fuentes} hoja={{ t: h.t, x: h.x, campos: h.campos }} />
+                          ? <PlantillaViva key={clave} ventana={altoVista || undefined} movil={movil} carpeta={viva.carpeta} selector={viva.selector} alto={viva.alto} inicial={{ titulo: viva.titulo, texto: "" }} omitir={viva.omitir} tituloSel={viva.tituloSel} onDisponibles={(ids) => setDisp((d) => (d[h.s.id]?.join() === ids.join() ? d : { ...d, [h.s.id]: ids }))} colores={h.colores} onAnalisis={(a) => setAnalisis((x) => (JSON.stringify(x[h.s.id]) === JSON.stringify(a) ? x : { ...x, [h.s.id]: a }))} onBotones={(bs) => setBotones((b) => (b[h.s.id]?.length === bs.length && b[h.s.id].every((x, j) => x.nombre === bs[j].nombre) ? b : { ...b, [h.s.id]: bs }))} color={color.match(/#[0-9a-f]{6}/i)?.[0]} secundarios={coloresMarca.slice(1)} fuente={fuente} fuenteGoogle={FUENTES_GOOGLE.find((g) => g[1] === fuente && SOLO_GOOGLE.includes(g[0]))?.[0]} googles={Object.values(marcaElegida.fuentes ?? {}).map((fam) => FUENTES_GOOGLE.find((g) => g[1] === fam && SOLO_GOOGLE.includes(g[0]))?.[0]).filter(Boolean) as string[]} fuentes={marcaElegida.fuentes} hoja={{ t: h.t, x: h.x, campos: h.campos }} />
                           : <ModoAnimado.Provider key={clave} value="scroll"><Bloque h={h} color={color} fuente={fuente} movil={movil} /></ModoAnimado.Provider>}
                       </div>
                     );
@@ -2251,7 +2255,21 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                   const fila = (etiqueta: string, valor: string | undefined, poner: (v: string | undefined) => void) => (
                     <div><p className="text-xs font-light text-muted-foreground">{etiqueta}</p>{paleta(valor, poner)}</div>
                   );
-                  const pon = (k: "fondo" | "acento" | "botones", v: string | undefined) => editar({ colores: { ...col, [k]: v } });
+                  const pon = (k: "fondo" | "texto" | "acento" | "botones", v: string | undefined) => editar({ colores: { ...col, [k]: v } });
+                  const an = analisis[actual.s.id];
+                  // Fondo: sólido o degradado. Sin cambios manda lo que trae la sección.
+                  const modoFondo = col.degradado?.length ? "degradado" : col.fondo ? "solido" : (an?.fondo.tipo ?? "solido");
+                  const base = an?.fondo.tipo === "degradado" ? an.fondo.colores : [an?.fondo.colores[0] ?? "#FFFFFF", coloresMarca[0] ?? "#000000"];
+                  const paradas = col.degradado?.length ? col.degradado : base;
+                  const ponModo = (m: "solido" | "degradado") => {
+                    if (m === "solido") editar({ colores: { ...col, degradado: undefined, fondo: an?.fondo.tipo === "solido" ? undefined : base[0] } });
+                    else editar({ colores: { ...col, fondo: undefined, degradado: an?.fondo.tipo === "degradado" ? undefined : base } });
+                  };
+                  const ponParada = (k: number, v: string | undefined) => {
+                    const g = [...paradas];
+                    g[k] = v ?? base[k] ?? g[k];
+                    editar({ colores: { ...col, fondo: undefined, degradado: g.join() === base.join() && an?.fondo.tipo === "degradado" ? undefined : g } });
+                  };
                   const ponBoton = (i: number, v: string | undefined) => {
                     const boton = { ...(col.boton ?? {}) };
                     if (v) boton[i] = v; else delete boton[i];
@@ -2259,11 +2277,37 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                   };
                   return (
                     <>
-                      {fila("Fondo", col.fondo, (v) => pon("fondo", v))}
-                      {viva && tieneAcento(viva.carpeta) && fila("Acentos", col.acento, (v) => pon("acento", v))}
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="text-xs font-light text-muted-foreground">Fondo</p>
+                          {viva && (
+                            <div className="flex rounded-full border border-solid border-[#E5E7EB] p-0.5 dark:border-white/10">
+                              {(["solido", "degradado"] as const).map((m) => (
+                                <button key={m} onClick={() => ponModo(m)} aria-pressed={modoFondo === m}
+                                  className={`h-6 rounded-full px-2.5 text-[11px] transition-colors ${modoFondo === m ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground"}`}>
+                                  {m === "solido" ? "Sólido" : "Degradado"}
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                        {modoFondo === "solido" || !viva ? paleta(col.fondo, (v) => editar({ colores: { ...col, degradado: undefined, fondo: v } })) : (
+                          <div className="mt-2 space-y-2">
+                            <div className="h-3 rounded-[4px] border border-solid border-[#E5E7EB] dark:border-white/10" style={{ background: `linear-gradient(90deg, ${paradas.join(", ")})` }} />
+                            {paradas.map((_, k) => (
+                              <div key={k} className="flex items-center gap-3">
+                                <span className="w-14 shrink-0 text-[11px] font-light text-muted-foreground">Color {k + 1}</span>
+                                {paleta(col.degradado?.[k], (v) => ponParada(k, v))}
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                      {viva && an?.texto && fila("Texto", col.texto, (v) => pon("texto", v))}
+                      {viva && an?.acento && fila("Acentos", col.acento, (v) => pon("acento", v))}
                       {viva && bs.length > 0 && fila("Botones", col.botones, (v) => pon("botones", v))}
                       {viva && bs.length > 1 && (
-                        <div className="space-y-3 border-t border-solid border-[#E5E7EB] pt-4">
+                        <div className="space-y-3 pt-1">
                           <p className="text-xs text-muted-foreground">Botones de esta sección</p>
                           {bs.map((b) => (
                             <div key={b.i}><p className="text-xs font-light text-muted-foreground">«{b.nombre}»</p>{paleta(col.boton?.[b.i], (v) => ponBoton(b.i, v))}</div>

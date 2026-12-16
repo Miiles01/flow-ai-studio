@@ -46,7 +46,12 @@ const VARIABLES: Record<string, (c: string, s: string[]) => Record<string, strin
   "ugc-v20": (c) => ({ "--lav": c }),
   "ugc-v22": (c, s) => ({ "--yellow": c, ...(s[0] ? { "--olive": s[0] } : {}) }),
 };
-export type ColoresHoja = { fondo?: string; acento?: string; botones?: string; boton?: Record<number, string> };
+/**
+ * Colores propios de una sección (vacío = como venga de la plantilla).
+ * fondo = sólido; degradado = colores del degradado en orden (si viene, manda sobre fondo); texto = color del texto;
+ * acento = color de los textos de acento (palabras resaltadas); botones / boton[i] = todos o uno.
+ */
+export type ColoresHoja = { fondo?: string; degradado?: string[]; texto?: string; acento?: string; botones?: string; boton?: Record<number, string> };
 // Regla 13: los colores de una sección se aplican con su selector como alcance y las variables se declaran en ella.
 export type BotonSeccion = { i: number; nombre: string };
 /** ¿La plantilla tiene acentos con color de marca? (Minimalist 2, 3 y 13 son en blanco y negro: no.) */
@@ -62,7 +67,9 @@ export const contraste = (hex: string) => (lum(hex) > 0.4 ? "#111111" : "#ffffff
 
 // Botones reales de una sección: enlaces cortos con caja (no tarjetas, no redes, no el menú).
 export const SEL_BOTON = "button, [role=button], .btn, .button, a";
-const comoBoton = (info: { texto: string; alto: number; caja: boolean }) => info.texto.length >= 1 && info.texto.length <= 40 && info.alto >= 28 && info.alto <= 90 && info.caja;
+// Botón normal (28–90 px) o tarjeta-botón de contacto (hasta 140 px de alto y 600 de ancho, como las de Sunny).
+const comoBoton = (info: { texto: string; alto: number; ancho: number; caja: boolean }) =>
+  info.caja && info.texto.length >= 1 && info.texto.length <= 60 && info.alto >= 28 && (info.alto <= 90 || (info.alto <= 140 && info.ancho <= 600));
 const textoBoton = (el: Element) => (el.textContent ?? "").replace(/\s+/g, " ").trim();
 /** Nombre legible del botón: aria-label, el primer hijo o la mitad si el texto está repetido por la animación. */
 export function nombreBoton(el: Element): string {
@@ -70,6 +77,8 @@ export function nombreBoton(el: Element): string {
   if (aria) return aria;
   const txt = textoBoton(el);
   const hijo = el.firstElementChild ? textoBoton(el.firstElementChild) : "";
+  // Tarjeta-botón con etiqueta y dato (WhatsApp / +52 55…): el nombre es la etiqueta.
+  if (hijo && el.children.length >= 2 && hijo.length < txt.length && !txt.startsWith(hijo.repeat(2))) return hijo.slice(0, 60);
   const mitad = txt.length >= 2 && txt.length % 2 === 0 && txt.slice(0, txt.length / 2) === txt.slice(txt.length / 2) ? txt.slice(0, txt.length / 2) : "";
   const repetido = hijo && hijo.length < txt.length && txt === hijo.repeat(Math.max(1, Math.round(txt.length / hijo.length)));
   return (mitad || (repetido ? hijo : "") || txt).slice(0, 60);
@@ -87,31 +96,139 @@ export function botonesDe(doc: Document, selector: string): BotonSeccion[] {
     if (el.parentElement?.closest(SEL_BOTON)) return; // dentro de otro botón: no es un botón propio
     if (el.querySelector("img, video")) return;
     const cs = win.getComputedStyle(el);
-    if (cs.display === "none" || cs.visibility === "hidden" || Number(cs.opacity) === 0) return;
+    // La opacidad no cuenta: muchos botones entran con una animación y al cargar están en 0.
+    if (cs.display === "none" || cs.visibility === "hidden") return;
     const r = el.getBoundingClientRect();
     if (r.width < 1) return;
     const bg = cs.backgroundColor && !/^rgba?\(0, 0, 0, 0\)$/.test(cs.backgroundColor) && cs.backgroundColor !== "transparent";
     const borde = ["Top", "Right", "Bottom", "Left"].some((k) => parseFloat(cs[`border${k}Width` as "borderTopWidth"]) > 0);
-    if (!comoBoton({ texto: textoBoton(el), alto: r.height, caja: !!bg || borde })) return;
+    if (!comoBoton({ texto: textoBoton(el), alto: r.height, ancho: r.width, caja: !!bg || borde })) return;
     const i = out.length;
     el.setAttribute("data-miiles-boton", String(i));
     out.push({ i, nombre: nombreBoton(el) });
   });
   return out;
 }
+/** Lo que la sección tiene de verdad, para armar el panel de colores: fondo (sólido o degradado), texto, acento y botones. */
+export type AnalisisSeccion = { fondo: { tipo: "solido" | "degradado"; colores: string[] }; texto: string | null; acento: string | null; botones: BotonSeccion[] };
+const transparente = (c: string) => !c || c === "transparent" || /^rgba\([^)]*[,/]\s*0\)$/.test(c);
+/** rgb()/rgba()/#hex → #RRGGBB (null si es transparente). */
+export const aHex = (c: string): string | null => {
+  if (/^#[0-9a-f]{6}$/i.test(c)) return c.toUpperCase();
+  const m = c.match(/rgba?\(([^)]+)\)/);
+  if (!m) return null;
+  const [r, g, b, al] = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+  if (al === 0) return null;
+  return "#" + [r, g, b].map((x) => Math.round(x).toString(16).padStart(2, "0")).join("").toUpperCase();
+};
+const COLOR_CSS = /rgba?\([^)]+\)|#[0-9a-f]{3,8}\b/gi;
+const rgb = (hex: string) => [0, 2, 4].map((i) => parseInt(hex.slice(1 + i, 3 + i), 16));
+const saturacion = (hex: string) => { const [r, g, b] = rgb(hex).map((x) => x / 255); const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; return mx === mn ? 0 : (mx - mn) / (1 - Math.abs(2 * l - 1)); };
+const distancia = (a: string, b: string) => { const x = rgb(a), y = rgb(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
+/** Cambia los colores de un degradado CSS por los nuevos, en orden, conservando ángulo y posiciones. */
+export const recolorearDegradado = (grad: string, nuevos: string[]) => { let k = 0; return grad.replace(COLOR_CSS, (m) => nuevos[k++] ?? m); };
+
+/**
+ * Regla 14: analiza la sección como se ve. Marca en el iframe:
+ *  - data-miiles-fondo="i": las capas que pintan el fondo visible (la sección o capas de adentro que la cubren casi
+ *    entera; si ninguna pinta, la sección misma) y data-miiles-grad con su degradado original.
+ *  - data-miiles-acento: textos en un color de acento (saturado y distinto del texto principal).
+ *  - data-miiles-boton (botonesDe).
+ */
+export function analizarSeccion(doc: Document, selector: string): AnalisisSeccion | null {
+  const sec = doc.querySelector(selector);
+  const win = doc.defaultView;
+  if (!sec || !win) return null;
+  [sec, ...Array.from(sec.querySelectorAll("[data-miiles-fondo],[data-miiles-acento]"))].forEach((x) => {
+    x.removeAttribute("data-miiles-fondo"); x.removeAttribute("data-miiles-grad"); x.removeAttribute("data-miiles-acento");
+  });
+  const botones = botonesDe(doc, selector);
+  const sr = sec.getBoundingClientRect();
+  const pinta = (el: Element) => { const cs = win.getComputedStyle(el); return /gradient/.test(cs.backgroundImage) || !transparente(cs.backgroundColor); };
+  const altoMin = Math.min(sr.height * 0.6, win.innerHeight * 0.8);
+  const capas = [sec, ...Array.from(sec.querySelectorAll("*"))].filter((el) => {
+    if (el !== sec && el.closest("button, a, img, picture, video, svg, [data-miiles-boton]")) return false;
+    const r = el.getBoundingClientRect();
+    return r.width >= sr.width * 0.9 && r.height >= altoMin && pinta(el);
+  });
+  // El fondo que se ve es el de la capa más de adentro; si la sección no pinta, el que hereda de afuera.
+  let origen: Element | null = capas[capas.length - 1] ?? null;
+  if (!origen) { let x = sec.parentElement; while (x && !pinta(x)) x = x.parentElement; origen = x ?? doc.body; }
+  let fondo: AnalisisSeccion["fondo"] = { tipo: "solido", colores: ["#FFFFFF"] };
+  const cso = win.getComputedStyle(origen);
+  if (/gradient/.test(cso.backgroundImage)) {
+    const cols = (cso.backgroundImage.match(COLOR_CSS) ?? []).map(aHex).filter(Boolean) as string[];
+    if (cols.length >= 2) fondo = { tipo: "degradado", colores: cols.slice(0, 4) };
+  } else { const h = aHex(cso.backgroundColor); if (h) fondo = { tipo: "solido", colores: [h] }; }
+  (capas.length ? capas : [sec]).forEach((el, i) => {
+    el.setAttribute("data-miiles-fondo", String(i));
+    const img = win.getComputedStyle(el).backgroundImage;
+    if (/gradient/.test(img)) el.setAttribute("data-miiles-grad", img);
+  });
+  // Texto: el color con más letras; acentos: textos saturados en otro color (como «se queda» en amarillo).
+  const items: { el: Element; hex: string; n: number }[] = [];
+  const pesos = new Map<string, number>();
+  sec.querySelectorAll("*").forEach((el) => {
+    if (el.closest("[data-miiles-boton], nav, .nav, svg, script, style, noscript")) return;
+    const propio = Array.from(el.childNodes).filter((n) => n.nodeType === 3).map((n) => n.textContent ?? "").join("").trim();
+    if (!propio) return;
+    const cs = win.getComputedStyle(el);
+    if (cs.display === "none" || cs.visibility === "hidden" || el.getBoundingClientRect().width < 1) return;
+    // Solo lo que se ve en reposo (no los detalles que aparecen con una animación).
+    let op = 1;
+    for (let x: Element | null = el; x && x !== sec.parentElement; x = x.parentElement) op *= Number(win.getComputedStyle(x).opacity);
+    if (op < 0.1) return;
+    const hex = aHex(cs.color);
+    if (!hex) return;
+    items.push({ el, hex, n: propio.length });
+    pesos.set(hex, (pesos.get(hex) ?? 0) + propio.length);
+  });
+  const texto = [...pesos].sort((x, y) => y[1] - x[1])[0]?.[0] ?? null;
+  const acentos = texto ? items.filter((x) => x.hex !== texto && saturacion(x.hex) > 0.3 && distancia(x.hex, texto) > 60) : [];
+  const pa = new Map<string, number>();
+  acentos.forEach((x) => { x.el.setAttribute("data-miiles-acento", ""); pa.set(x.hex, (pa.get(x.hex) ?? 0) + x.n); });
+  // Un acento cuenta si suma al menos 4 letras (un número suelto de una tarjeta no es un acento de la sección).
+  const mejor = [...pa].sort((x, y) => y[1] - x[1])[0];
+  const acento = mejor && mejor[1] >= 4 ? mejor[0] : null;
+  if (!acento) acentos.forEach((x) => x.el.removeAttribute("data-miiles-acento"));
+  return { fondo, texto, acento, botones };
+}
+
+/** El fondo elegido como valor CSS (sólido o degradado genérico de arriba hacia abajo). */
+export const fondoCss = (c: ColoresHoja | undefined) => {
+  const g = c?.degradado?.filter(Boolean) ?? [];
+  return g.length >= 2 ? `linear-gradient(180deg, ${g.join(", ")})` : c?.fondo;
+};
+
 /**
  * CSS de los colores propios de una sección. Todo va con el selector de la sección como alcance, así no toca a las demás.
  * `zona`: cuánto sobresale la ventana por arriba y por abajo de un bloque de adentro; el fondo pinta también ese espacio.
+ * `capas`: las capas de fondo marcadas por analizarSeccion (con su degradado original, para conservar ángulo y posiciones).
+ * Sin capas (código copiado) se pinta la sección misma.
  */
-export function cssColores(carpeta: string, selector: string, c: ColoresHoja | undefined, zona?: { arriba: number; abajo: number } | null, conMarca = true): string {
+export function cssColores(carpeta: string, selector: string, c: ColoresHoja | undefined, zona?: { arriba: number; abajo: number } | null, conMarca = true, capas?: { i: string; grad: string | null }[]): string {
   if (!c) return "";
   let css = "";
-  const reglas: string[] = [];
-  if (c.fondo) reglas.push(`background:${c.fondo}!important`);
-  if (c.acento && conMarca) for (const [k, v] of Object.entries(VARIABLES[carpeta]?.(c.acento, []) ?? {})) reglas.push(`${k}:${v}`);
-  if (reglas.length) css += `${selector}{${reglas.join(";")}}\n`;
-  if (c.fondo && zona && (zona.arriba > 0.5 || zona.abajo > 0.5)) {
-    css += `${selector}{position:relative;isolation:isolate}\n${selector}::before{content:"";position:absolute;left:0;right:0;top:-${Math.round(zona.arriba)}px;bottom:-${Math.round(zona.abajo)}px;background:${c.fondo};z-index:-1;pointer-events:none}\n`;
+  const grad = c.degradado?.filter(Boolean) ?? [];
+  const general = fondoCss(c);
+  if (general) {
+    if (capas?.length) {
+      for (const k of capas) {
+        const v = grad.length >= 2 && k.grad ? recolorearDegradado(k.grad, grad) : general;
+        css += `${selector}[data-miiles-fondo="${k.i}"],${selector} [data-miiles-fondo="${k.i}"]{background:${v}!important}\n`;
+      }
+    } else css += `${selector}{background:${general}!important}\n`;
+    if (zona && (zona.arriba > 0.5 || zona.abajo > 0.5)) {
+      css += `${selector}{position:relative;isolation:isolate}\n${selector}::before{content:"";position:absolute;left:0;right:0;top:-${Math.round(zona.arriba)}px;bottom:-${Math.round(zona.abajo)}px;background:${general};z-index:-1;pointer-events:none}\n`;
+    }
+  }
+  if (c.texto) {
+    const no = ":not([data-miiles-boton]):not([data-miiles-boton] *):not([data-miiles-acento]):not([data-miiles-acento] *)";
+    css += `${selector}{color:${c.texto}!important}\n${selector} :is(h1,h2,h3,h4,h5,h6,p,li,span,em,strong,b,i,small,blockquote,figcaption,dt,dd,label,div,time,cite)${no}{color:${c.texto}!important}\n`;
+  }
+  if (c.acento) {
+    css += `${selector} [data-miiles-acento]{color:${c.acento}!important}\n`;
+    if (conMarca) { const v = Object.entries(VARIABLES[carpeta]?.(c.acento, []) ?? {}); if (v.length) css += `${selector}{${v.map(([k, x]) => `${k}:${x}`).join(";")}}\n`; }
   }
   const boton = (col: string, extra = "") =>
     `${selector} [data-miiles-boton${extra}]{background:${col}!important;border-color:${col}!important;color:${contraste(col)}!important}\n${selector} [data-miiles-boton${extra}] *{color:inherit!important}\n`;
@@ -253,7 +370,7 @@ export function aplicar(sec: Element, id: string, valor: string) {
   else el.textContent = valor;
 }
 
-export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, omitir = [], color, secundarios = [], fuente, fuenteGoogle, fuentes, googles = [], tituloSel, onDisponibles, colores, onBotones, movil = false, ventana }: {
+export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, omitir = [], color, secundarios = [], fuente, fuenteGoogle, fuentes, googles = [], tituloSel, onDisponibles, colores, onBotones, onAnalisis, movil = false, ventana }: {
   carpeta: string; selector: string; alto: number; inicial: { titulo: string; texto: string }; hoja: CamposHoja; omitir?: string[]; color?: string;
   /** Los demás colores de la marca, en orden. */ secundarios?: string[];
   /** Familia CSS elegida («» = la de la plantilla) y, si es de Google, su nombre para cargarla dentro del iframe. */ fuente?: string; fuenteGoogle?: string;
@@ -263,6 +380,8 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
   colores?: ColoresHoja;
   /** Lista de botones reales de la sección, para el panel Editar. */
   onBotones?: (b: BotonSeccion[]) => void;
+  /** Lo que la sección tiene (fondo, texto, acento, botones), para armar el panel de colores. */
+  onAnalisis?: (a: AnalisisSeccion) => void;
   /** Celular: la plantilla se abre a 390 px y se ve su diseño responsivo de verdad. */ movil?: boolean;
   /**
    * Alto (px de pantalla) del lienzo que hace scroll. Si viene, la sección es una ventana a la página original:
@@ -359,9 +478,10 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
     const doc = marco.current?.contentDocument;
     if (!doc || !win || !listo) return;
     const aplicar = () => {
-      const lista = botonesDe(doc, selector);
-      onBotones?.(lista);
+      // Se analiza sin los colores propios puestos, para leer los de la plantilla.
       doc.getElementById("miiles-colores")?.remove();
+      const an = analizarSeccion(doc, selector);
+      if (an) { onBotones?.(an.botones); onAnalisis?.(an); }
       const sec = doc.querySelector(selector);
       let zona: { arriba: number; abajo: number } | null = null;
       if (sec) {
@@ -372,7 +492,8 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
           zona = { arriba: Math.max(0, arriba), abajo: Math.max(0, z.top + z.alto - (r.top + win.scrollY + r.height)) };
         }
       }
-      const css = cssColores(carpeta, selector, colores, zona);
+      const capas = Array.from(doc.querySelectorAll(`${selector}[data-miiles-fondo], ${selector} [data-miiles-fondo]`)).map((el) => ({ i: el.getAttribute("data-miiles-fondo")!, grad: el.getAttribute("data-miiles-grad") }));
+      const css = cssColores(carpeta, selector, colores, zona, true, capas);
       if (!css) return;
       const st = doc.createElement("style");
       st.id = "miiles-colores";
@@ -381,7 +502,11 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
     };
     aplicar();
     const ts = [900, 2200].map((ms) => setTimeout(aplicar, ms));
-    return () => ts.forEach(clearTimeout);
+    // Lo que aparece con animaciones al hacer scroll se vuelve a analizar cuando la sección se mueve (con pausa).
+    let espera = 0;
+    const alMover = () => { clearTimeout(espera); espera = window.setTimeout(aplicar, 600); };
+    win.addEventListener("scroll", alMover, { passive: true });
+    return () => { ts.forEach(clearTimeout); clearTimeout(espera); win.removeEventListener("scroll", alMover); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [JSON.stringify(colores ?? {}), listo, selector, carpeta]);
 
