@@ -58,3 +58,9 @@ Cada sección del lienzo es una **ventana a la página original**, no una copia.
     - **Botones**: botones de 28–90 px o tarjetas-botón de hasta 140 × 600 px (contacto de Sunny), aunque estén en
       opacidad 0 por su animación de entrada. Nombre: `aria-label`, o la etiqueta de la tarjeta.
     El panel solo muestra las filas que la sección tiene (Fondo sólido/degradado, Texto, Acentos, Botones).
+15. **Los objetos de la sección toman los colores de la marca** (`tintarConMarca` en `PlantillaViva.tsx`): ilustraciones,
+    gráficas, íconos, etiquetas, figuras y tarjetas, no solo fondos y textos. Fotos, videos, grises, blancos y negros no
+    se tocan. Los colores con saturación se agrupan por tono (el más usado primero) y cada grupo toma un color de la marca
+    en orden (si ya se parece a uno, se queda con ese). Tonos medios → el color exacto; claros y oscuros conservan su luz.
+    Va en estilo en línea sin `!important`, así lo que la persona elige en Colores del editor gana. Se repite a 1.2 s y
+    3 s porque varias plantillas pintan sus objetos con animaciones.

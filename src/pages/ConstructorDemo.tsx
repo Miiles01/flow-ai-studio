@@ -663,6 +663,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
       `Quiero esta sección en mi página: «${h.s.nombre}» (${CATEGORIA[h.s.tipo]}, plantilla ${h.s.plantilla}).`,
       `Código de referencia: ${origen}.`,
       `Mis colores (en orden de importancia): ${coloresMarca.join(", ")}.`,
+      "Los objetos de la sección (ilustraciones, gráficas, íconos, etiquetas y figuras) también van con mis colores, no con los de la plantilla.",
       lineaColores,
       `Mi tipografía: títulos ${nombreFuente(fuentesNivel.h1 || fuente || tipografia) ?? "la de la plantilla"}, subtítulos ${nombreFuente(fuentesNivel.h2 || fuente || tipografia) ?? "la de la plantilla"}, descripciones ${nombreFuente(fuentesNivel.p || fuente || tipografia) ?? "la de la plantilla"}, botones ${nombreFuente(fuentesNivel.boton || fuente || tipografia) ?? "la de la plantilla"}.`,
       `Transición de entrada: ${h.transicion === "encima" ? "superponer (la sección anterior queda fija y esta sube por encima)" : h.transicion === "desvanecer" ? "desvanecer (la sección anterior se desvanece y aparece esta)" : h.transicion === "revelar" ? "revelar (esta sección queda fija en pantalla, como parallax fijo, mientras la anterior sube y la descubre; la siguiente sube por encima)" : "ninguna (scroll normal)"}.`,

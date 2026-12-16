@@ -210,6 +210,87 @@ export function analizarSeccion(doc: Document, selector: string): AnalisisSeccio
   return { fondo, texto, acento, botones };
 }
 
+/** #RRGGBB → [tono 0–360, saturación 0–1, luz 0–1]. */
+const hslDe = (hex: string): [number, number, number] => {
+  const [r, g, b] = rgb(hex).map((x) => x / 255);
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  if (!d) return [0, 0, l];
+  const s = d / (1 - Math.abs(2 * l - 1));
+  const h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [(h * 60 + 360) % 360, s, l];
+};
+const hexDeHsl = (h: number, s: number, l: number) => {
+  const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2;
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return "#" + [r, g, b].map((v) => Math.round((v + m) * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
+};
+const difTono = (a: number, b: number) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
+const PROPS_TINTA: [keyof CSSStyleDeclaration, string][] = [["backgroundColor", "background-color"], ["color", "color"], ["fill", "fill"], ["stroke", "stroke"], ["borderTopColor", "border-color"]];
+
+/**
+ * Regla 15: los objetos de la sección (ilustraciones, gráficas, íconos, etiquetas, figuras, tarjetas) toman los colores
+ * de la marca, no solo fondos y textos. Fotos y videos no se tocan; tampoco grises, blancos ni negros.
+ * Los colores con saturación se agrupan por tono (los más usados primero) y cada grupo toma un color de la marca
+ * (si ya se parece a uno, se queda con ese). Los tonos medios toman el color exacto; los claros y oscuros conservan su luz
+ * (una lila clara pasa a un tono claro de la marca). Va en estilo en línea sin !important: lo que la persona cambia a
+ * mano en la sección (Colores del editor, con !important) gana.
+ */
+export function tintarConMarca(doc: Document, selector: string, marca: string[]) {
+  const sec = doc.querySelector(selector);
+  const win = doc.defaultView;
+  if (!sec || !win) return;
+  const els = [sec, ...Array.from(sec.querySelectorAll("*"))].filter((el) => !el.closest("img, video, picture, canvas, iframe")) as (HTMLElement | SVGElement)[];
+  // Se deshace lo teñido antes (por si cambió la marca) y se lee lo original.
+  els.forEach((el) => {
+    const previo = el.getAttribute("data-miiles-tinta");
+    if (!previo) return;
+    for (const [css, v] of Object.entries(JSON.parse(previo) as Record<string, string>)) el.style.setProperty(css, v);
+    el.removeAttribute("data-miiles-tinta");
+  });
+  const pal = marca.map((x) => aHex(x)).filter(Boolean) as string[];
+  if (!pal.length) return;
+  type Uso = { el: HTMLElement | SVGElement; css: string; alfa: number; h: number; s: number; l: number; peso: number };
+  const usos: Uso[] = [];
+  els.forEach((el) => {
+    const cs = win.getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    const texto = Array.from(el.childNodes).filter((n) => n.nodeType === 3).map((n) => n.textContent ?? "").join("").trim().length;
+    for (const [prop, css] of PROPS_TINTA) {
+      const v = String(cs[prop] ?? "");
+      if (css === "border-color" && !(parseFloat(cs.borderTopWidth) > 0)) continue;
+      if (css === "color" && !texto && !(el instanceof SVGElement)) continue;
+      if ((css === "fill" || css === "stroke") && !(el instanceof SVGElement)) continue;
+      const hex = aHex(v);
+      if (!hex) continue;
+      const [h, sa, l] = hslDe(hex);
+      if (sa < 0.25 || l < 0.12 || l > 0.93) continue;
+      const alfa = Number(v.match(/rgba\([^)]*,\s*([\d.]+)\)/)?.[1] ?? 1);
+      usos.push({ el, css, alfa, h, s: sa, l, peso: css === "color" ? texto : Math.max(1, (r.width * r.height) / 1000) });
+    }
+  });
+  if (!usos.length) return;
+  // Grupos por tono, del más usado al menos usado.
+  const grupos: { h: number; peso: number; usos: Uso[] }[] = [];
+  usos.forEach((u) => { const g = grupos.find((x) => difTono(x.h, u.h) < 22); if (g) { g.peso += u.peso; g.usos.push(u); } else grupos.push({ h: u.h, peso: u.peso, usos: [u] }); });
+  grupos.sort((a, b) => b.peso - a.peso);
+  const marcaHsl = pal.map(hslDe);
+  let siguiente = 0;
+  grupos.forEach((g) => {
+    const igual = marcaHsl.findIndex((m) => m[1] > 0.2 && difTono(m[0], g.h) < 15);
+    const k = igual >= 0 ? igual : siguiente++ % pal.length;
+    const [mh, ms] = marcaHsl[k];
+    g.usos.forEach((u) => {
+      const base = u.l >= 0.3 && u.l <= 0.72 ? pal[k] : hexDeHsl(mh, Math.max(ms, 0.35), u.l);
+      const [r, gg, b] = rgb(base);
+      const nuevo = u.alfa < 1 ? `rgba(${r}, ${gg}, ${b}, ${u.alfa})` : base;
+      const previo = JSON.parse(u.el.getAttribute("data-miiles-tinta") ?? "{}") as Record<string, string>;
+      if (!(u.css in previo)) previo[u.css] = u.el.style.getPropertyValue(u.css);
+      u.el.setAttribute("data-miiles-tinta", JSON.stringify(previo));
+      u.el.style.setProperty(u.css, nuevo);
+    });
+  });
+}
+
 /** El fondo elegido como valor CSS (sólido o degradado genérico de arriba hacia abajo). */
 export const fondoCss = (c: ColoresHoja | undefined) => {
   const g = c?.degradado?.filter(Boolean) ?? [];
@@ -531,8 +612,14 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
     const doc = marco.current?.contentDocument;
     if (!doc || !color || !listo) return;
     Object.entries(VARIABLES[carpeta]?.(color, secundarios) ?? {}).forEach(([k, v]) => doc.documentElement.style.setProperty(k, v));
+    // Regla 15: ilustraciones, gráficas, íconos y figuras de la sección también toman los colores de la marca.
+    // Se repite un poco después porque varias plantillas pintan sus objetos con animaciones al cargar.
+    const tintar = () => tintarConMarca(doc, selector, [color, ...secundarios]);
+    const raf = requestAnimationFrame(tintar);
+    const ts = [1200, 3000].map((ms) => setTimeout(tintar, ms));
+    return () => { cancelAnimationFrame(raf); ts.forEach(clearTimeout); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [color, secundarios.join(), listo, carpeta]);
+  }, [color, secundarios.join(), listo, carpeta, selector]);
 
   // Tipografía de la marca, por nivel: cada texto se marca como h1/h2/h3/p (por etiqueta o tamaño) y toma su fuente.
   const clave = JSON.stringify(fuentes ?? {}) + (fuente ?? "") + googles.join() + (fuenteGoogle ?? "");
