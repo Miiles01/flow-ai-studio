@@ -1943,7 +1943,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                       <button key={id} onClick={() => setMarcaSub(id)} aria-pressed={marcaSub === id} className={`flex h-10 w-full items-center rounded-full px-4 text-sm transition-colors ${marcaSub === id ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"}`}>{l}</button>
                     ))}
                   </div>
-                  <div className="scrollbar-hide min-w-0 flex-1 space-y-5 overflow-y-auto pb-4">
+                  <div className="scrollbar-hide min-w-0 flex-1 space-y-5 overflow-y-auto overflow-x-hidden pb-4">
                     <PreviewColores colores={coloresMarca} fuente={fuente || tipografia} ciclo={ciclo} />
                     {marcaSub === "colores" ? (
                   // Colores con su papel: tocar uno lo vuelve principal; la x lo quita.
@@ -2006,7 +2006,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                           })}
                         </div>
                         {/* Las categorías se quedan pegadas arriba al bajar por la lista de fuentes. */}
-                        <div className="sticky top-0 z-10 -mx-1 bg-card px-1 py-2">
+                        <div className="sticky top-0 z-10 bg-card py-2">
                         <CarruselChips>
                           {[["todas", "Todas"], ...CATEGORIAS_GOOGLE.map((c) => [c.id, c.nombre])].map(([id, n]) => (
                             <button key={id} onClick={() => setCatFuente(id)} className={`h-8 shrink-0 whitespace-nowrap rounded-full px-3.5 text-xs transition-colors hover:bg-muted hover:text-foreground ${catFuente === id ? "text-foreground" : "text-muted-foreground"}`}>{n}</button>
@@ -2065,7 +2065,11 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                                   () => { const i = hojas.length; setHojas((h) => [...h, ...secs.map((x) => nueva(x))]); ir(i); }],
                                 [Replace, "Reemplazar todo",
                                   () => { setHojas(secs.map((x) => nueva(x))); setEditando(false); setCopiaAbierta(false); ir(0); }],
-                                [Eye, "Ver la página", () => setPlantillaAbierta(nombre)],
+                                [Eye, "Ver la página", () => {
+                                  // Abre la plantilla original publicada en wearemiiles.com (si no tiene, la vista de aquí).
+                                  const num = (secs[0] && vivaDe(secs[0].id)?.carpeta.match(/ugc-v(\d+)/)?.[1]) ?? t?.slug.match(/v(\d+)$/)?.[1];
+                                  if (num) window.open(`https://wearemiiles.com/ugc-v${num}/`, "_blank", "noopener"); else setPlantillaAbierta(nombre);
+                                }],
                               ] as [typeof Eye, string, () => void][]).map(([Icon, titulo, fn]) => (
                                 <button key={titulo} onClick={() => { fn(); setPaginaMenu(null); }} className="flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-sm text-foreground hover:bg-muted">
                                   <Icon className="h-4 w-4 shrink-0" /> {titulo}
@@ -2255,7 +2259,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                         return (
                           <button key={c ?? "sin"} title={c ?? "Sin cambio (como la plantilla)"} aria-label={c ? `Color ${c}` : "Sin cambio"} aria-pressed={elegido}
                             onClick={() => poner(c)} style={c ? { background: c } : undefined}
-                            className={`relative h-7 w-7 shrink-0 rounded-full border-2 border-solid border-white bg-card shadow-[0_1px_4px_rgba(0,0,0,0.35)] dark:border-black dark:shadow-none ${elegido ? "ring-2 ring-foreground ring-offset-2 ring-offset-card" : ""}`}>
+                            className={`relative h-7 w-7 shrink-0 rounded-full border-solid bg-card ${elegido ? "border-[3px] border-white shadow-[0_1px_4px_rgba(0,0,0,0.35)] dark:border-black dark:shadow-none" : "border border-[#E5E7EB] dark:border-white/10"}`}>
                             {!c && <span className="absolute left-1/2 top-1/2 h-7 w-px -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#9CA3AF]" />}
                           </button>
                         );
@@ -2525,8 +2529,10 @@ function paginaCompleta(t: StudioTemplate): Seccion {
 function TarjetaPlantilla({ nombre, detalle, plantilla, alElegir, respaldo, sinTexto = false }: { nombre: string; detalle: string; plantilla: StudioTemplate | null; alElegir: () => void; respaldo?: React.ReactNode; sinTexto?: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
   const [encima, setEncima] = useState(false);
+  // El video solo se muestra cuando ya se está reproduciendo (mientras carga, la tarjeta se veía negra).
+  const [reproduce, setReproduce] = useState(false);
   const entrar = () => { setEncima(true); const v = video.current; if (v) { v.currentTime = 0; v.play().catch(() => undefined); } };
-  const salir = () => { setEncima(false); video.current?.pause(); };
+  const salir = () => { setEncima(false); setReproduce(false); video.current?.pause(); };
   return (
     <button onClick={alElegir} onMouseEnter={entrar} onMouseLeave={salir} onFocus={entrar} onBlur={salir} aria-label={nombre} title={sinTexto ? nombre : undefined} className="group flex w-full flex-col text-left">
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-solid border-[#E5E7EB] bg-white">
@@ -2536,7 +2542,7 @@ function TarjetaPlantilla({ nombre, detalle, plantilla, alElegir, respaldo, sinT
           <div className="pointer-events-none absolute inset-x-0 top-0">{respaldo}</div>
         )}
         {plantilla?.preview_video_url && (
-          <video ref={video} muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300" style={{ opacity: encima ? 1 : 0 }}>
+          <video ref={video} muted loop playsInline preload="none" onPlaying={() => setReproduce(true)} className="absolute inset-0 h-full w-full bg-transparent object-cover object-top transition-opacity duration-300" style={{ opacity: encima && reproduce ? 1 : 0 }}>
             {plantilla.preview_video_webm_url && <source src={plantilla.preview_video_webm_url} type="video/webm" />}
             <source src={plantilla.preview_video_url} type="video/mp4" />
           </video>
