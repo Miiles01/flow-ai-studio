@@ -41,7 +41,7 @@ const vivaDe = (id: string) => {
   return m && selector && real ? { carpeta: `ugc-v${m[1]}`, selector, alto: real.alto as number, titulo: real.titulo as string, omitir: OMITIR[id] ?? [], tituloSel: TITULO_SEL[id] } : null;
 };
 import {
-  ArrowDown, ArrowLeft, ArrowUp, Blocks, Bot, Check, ChevronDown, ClipboardPaste, Copy, CopyPlus, Download, RotateCw, Undo2, Redo2, ArrowUpDown, ListPlus, Replace, MoreHorizontal, Eye, Image as ImageIcon, LayoutTemplate, Maximize2, Monitor,
+  ArrowDown, ArrowLeft, ArrowUp, Blocks, Bot, Check, ChevronDown, ClipboardPaste, Copy, CopyPlus, Download, RotateCw, Undo2, Redo2, ArrowUpDown, GripVertical, ListPlus, Replace, MoreHorizontal, Eye, Image as ImageIcon, LayoutTemplate, Maximize2, Monitor,
   PanelLeftClose, Palette, Pencil, Plus, Search, Smartphone, Sparkles, Trash2, Type, X,
 } from "lucide-react";
 
@@ -588,6 +588,9 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   const [selectorLibre, setSelectorLibre] = useState<{ valor: string; poner: (v: string) => void } | null>(null);
   // Parada elegida en el editor de degradado (la que cambia de color o se quita con Borrar).
   const [paradaSel, setParadaSel] = useState(0);
+  // Arrastrar colores de la marca para cambiar su prioridad (el primero es el principal).
+  const [arrastraColor, setArrastraColor] = useState<number | null>(null);
+  const [sobreColor, setSobreColor] = useState<number | null>(null);
   useEffect(() => {
     if (paso !== "intro") return;
     const t = setTimeout(() => setIntroActivo((v) => (v + 1) % 3), 3600);
@@ -1947,29 +1950,42 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                   <div className="scrollbar-hide min-w-0 flex-1 space-y-5 overflow-y-auto overflow-x-hidden pb-4">
                     <PreviewColores colores={coloresMarca} fuente={fuente || tipografia} ciclo={ciclo} />
                     {marcaSub === "colores" ? (
-                  // Colores con su papel: tocar uno lo vuelve principal; la x lo quita.
+                  // Como en Tipografía: «Color principal» arriba y «Otros colores» abajo. Se arrastran para cambiar la prioridad;
+                  // el que queda arriba siempre es el principal. La x lo quita.
                   <div className="space-y-2">
-                    <div className="space-y-1.5">
-                      {coloresMarca.map((hex, k) => (
-                        <div key={`${hex}-${k}`} className="flex items-center gap-3 px-1 py-1.5">
-                          <button
-                            onClick={() => { const v = [coloresMarca[k], ...coloresMarca.filter((_, j) => j !== k)]; setColoresMarca(v); setColor(v[0]); }}
-                            title={k === 0 ? "Color principal" : "Hacer principal"}
-                            className="flex flex-1 items-center gap-3 text-left"
-                          >
-                            <span className="h-7 w-7 shrink-0 rounded-full border border-solid border-black/10" style={{ background: hex }} />
-                            <span className="min-w-0">
-                              <span className="block text-[13px]">{nombreColor(hex)}</span>
-                              <span className="block text-[11px] font-light text-muted-foreground">{["Principal", "Secundario", "Terciario", "Cuarto", "Quinto"][k]} · {hex.toUpperCase()}</span>
-                            </span>
-                          </button>
-                          {coloresMarca.length > 1 && (
-                            <button
-                              onClick={() => { const v = coloresMarca.filter((_, j) => j !== k); setColoresMarca(v); setColor(v[0]); }}
-                              aria-label={`Quitar ${nombreColor(hex)}`}
-                              className="flex h-6 w-6 items-center justify-center rounded-full text-muted-foreground hover:bg-background hover:text-foreground"
-                            ><X className="h-3.5 w-3.5" /></button>
-                          )}
+                    <div className="space-y-4">
+                      {([0, 1] as const).filter((g) => g === 0 || coloresMarca.length > 1).map((g) => (
+                        <div key={g}>
+                          <p className="px-1 text-[11px] text-muted-foreground">{g === 0 ? "Color principal" : "Otros colores"}</p>
+                          <div className="mt-1 space-y-0.5">
+                            {coloresMarca.map((hex, k) => ({ hex, k })).filter((x) => (g === 0 ? x.k === 0 : x.k > 0)).map(({ hex, k }) => (
+                              <div key={`${hex}-${k}`} draggable
+                                onDragStart={(e) => { setArrastraColor(k); e.dataTransfer.effectAllowed = "move"; }}
+                                onDragOver={(e) => { e.preventDefault(); if (sobreColor !== k) setSobreColor(k); }}
+                                onDrop={(e) => {
+                                  e.preventDefault();
+                                  if (arrastraColor !== null && arrastraColor !== k) { const v = [...coloresMarca]; const [x] = v.splice(arrastraColor, 1); v.splice(k, 0, x); setColoresMarca(v); setColor(v[0]); }
+                                  setArrastraColor(null); setSobreColor(null);
+                                }}
+                                onDragEnd={() => { setArrastraColor(null); setSobreColor(null); }}
+                                title="Arrastra para cambiar la prioridad"
+                                className={`flex cursor-grab items-center gap-3 rounded-lg px-1 py-1.5 transition-colors active:cursor-grabbing ${arrastraColor === k ? "opacity-40" : ""} ${sobreColor === k && arrastraColor !== null && arrastraColor !== k ? "bg-muted" : ""}`}>
+                                <GripVertical className="h-4 w-4 shrink-0 text-muted-foreground" />
+                                <span className="h-7 w-7 shrink-0 rounded-full border border-solid border-black/10" style={{ background: hex }} />
+                                <span className="min-w-0 flex-1">
+                                  <span className="block text-[15px] leading-tight">{nombreColor(hex)}</span>
+                                  <span className="block text-[11px] font-light text-muted-foreground">{hex.toUpperCase()}</span>
+                                </span>
+                                {coloresMarca.length > 1 && (
+                                  <button
+                                    onClick={() => { const v = coloresMarca.filter((_, j) => j !== k); setColoresMarca(v); setColor(v[0]); }}
+                                    aria-label={`Quitar ${nombreColor(hex)}`}
+                                    className="flex h-6 w-6 items-center justify-center rounded-full text-muted-foreground hover:bg-background hover:text-foreground"
+                                  ><X className="h-3.5 w-3.5" /></button>
+                                )}
+                              </div>
+                            ))}
+                          </div>
                         </div>
                       ))}
                     </div>
