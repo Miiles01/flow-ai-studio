@@ -39,9 +39,11 @@ interface ColorPickerProps {
   valor: string;
   onChange: (v: string) => void;
   onClose: () => void;
+  /** Solo color sólido: sin pestañas y sin aplicar nada al abrir (se aplica cuando se elige un color). */
+  soloSolido?: boolean;
 }
 
-export default function ColorPicker({ valor, onChange, onClose }: ColorPickerProps) {
+export default function ColorPicker({ valor, onChange, onClose, soloSolido = false }: ColorPickerProps) {
   const esGradiente = valor.startsWith("linear-gradient");
   const [modo, setModo] = useState<"solid" | "gradient">(esGradiente ? "gradient" : "solid");
   const [a, setA] = useState(esGradiente ? paradaDe(valor, 0) : primerHex(valor));
@@ -63,9 +65,11 @@ export default function ColorPicker({ valor, onChange, onClose }: ColorPickerPro
     setTexto(limpio);
   };
 
+  const primera = useRef(true);
   useEffect(() => {
+    if (primera.current) { primera.current = false; if (soloSolido) return; }
     onChangeRef.current(modo === "solid" ? a : `linear-gradient(${angulo}deg, ${a}, ${b})`);
-  }, [modo, a, b, angulo]);
+  }, [modo, a, b, angulo, soloSolido]);
 
   useEffect(() => setTexto(activo), [activo]);
 
@@ -90,7 +94,7 @@ export default function ColorPicker({ valor, onChange, onClose }: ColorPickerPro
     <>
       <div className="fixed inset-0 z-40 bg-black/20" onClick={onClose} />
       <div className="fixed left-1/2 top-1/2 z-50 w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-lg border border-[#E5E7EB] bg-card p-4">
-        <div className="flex gap-6 border-b border-[#E5E7EB] pb-2">
+        {!soloSolido && <div className="flex gap-6 border-b border-[#E5E7EB] pb-2">
           {(["solid", "gradient"] as const).map((m) => (
             <button
               key={m}
@@ -101,7 +105,7 @@ export default function ColorPicker({ valor, onChange, onClose }: ColorPickerPro
               {modo === m && <span className="absolute inset-x-0 -bottom-[9px] h-[2px] bg-foreground" />}
             </button>
           ))}
-        </div>
+        </div>}
 
         {modo === "gradient" && (
           <div className="mt-4 space-y-3">

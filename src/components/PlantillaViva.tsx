@@ -51,7 +51,7 @@ const VARIABLES: Record<string, (c: string, s: string[]) => Record<string, strin
  * fondo = sólido; degradado = colores del degradado en orden (si viene, manda sobre fondo); texto = color del texto;
  * acento = color de los textos de acento (palabras resaltadas); botones / boton[i] = todos o uno.
  */
-export type ColoresHoja = { fondo?: string; degradado?: string[]; texto?: string; acento?: string; botones?: string; boton?: Record<number, string> };
+export type ColoresHoja = { fondo?: string; degradado?: string[]; posiciones?: number[]; texto?: string; acento?: string; botones?: string; boton?: Record<number, string> };
 // Regla 13: los colores de una sección se aplican con su selector como alcance y las variables se declaran en ella.
 export type BotonSeccion = { i: number; nombre: string };
 /** ¿La plantilla tiene acentos con color de marca? (Minimalist 2, 3 y 13 son en blanco y negro: no.) */
@@ -110,7 +110,7 @@ export function botonesDe(doc: Document, selector: string): BotonSeccion[] {
   return out;
 }
 /** Lo que la sección tiene de verdad, para armar el panel de colores: fondo (sólido o degradado), texto, acento y botones. */
-export type AnalisisSeccion = { fondo: { tipo: "solido" | "degradado"; colores: string[] }; texto: string | null; acento: string | null; botones: BotonSeccion[] };
+export type AnalisisSeccion = { fondo: { tipo: "solido" | "degradado"; colores: string[]; posiciones?: number[] }; texto: string | null; acento: string | null; botones: BotonSeccion[] };
 const transparente = (c: string) => !c || c === "transparent" || /^rgba\([^)]*[,/]\s*0\)$/.test(c);
 /** rgb()/rgba()/#hex → #RRGGBB (null si es transparente). */
 export const aHex = (c: string): string | null => {
@@ -127,6 +127,22 @@ const saturacion = (hex: string) => { const [r, g, b] = rgb(hex).map((x) => x / 
 const distancia = (a: string, b: string) => { const x = rgb(a), y = rgb(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
 /** Cambia los colores de un degradado CSS por los nuevos, en orden, conservando ángulo y posiciones. */
 export const recolorearDegradado = (grad: string, nuevos: string[]) => { let k = 0; return grad.replace(COLOR_CSS, (m) => nuevos[k++] ?? m); };
+/** Colores y posiciones (%) de un degradado CSS; si una parada no trae posición, se reparten parejo. */
+export const paradasDe = (grad: string) => {
+  const out: { color: string; pos?: number }[] = [];
+  for (const m of grad.matchAll(/(rgba?\([^)]+\)|#[0-9a-f]{3,8}\b)\s*(-?[\d.]+%)?/gi)) { const c = aHex(m[1]); if (c) out.push({ color: c, pos: m[2] ? parseFloat(m[2]) : undefined }); }
+  return out.map((x, i) => ({ color: x.color, pos: x.pos ?? (out.length > 1 ? (i / (out.length - 1)) * 100 : 0) }));
+};
+/**
+ * Arma el degradado elegido. Si solo cambiaron colores (misma cantidad, sin posiciones), se recolorea el original;
+ * si se movieron, agregaron o quitaron paradas, se arma de nuevo con el ángulo (o forma) del original.
+ */
+export const armarDegradado = (cols: string[], pos?: number[], original?: string | null) => {
+  if (original && !pos && (original.match(COLOR_CSS) ?? []).length === cols.length) return recolorearDegradado(original, cols);
+  const ang = original?.match(/^(?:repeating-)?linear-gradient\(\s*((?:-?[\d.]+(?:deg|turn|rad|grad))|to [a-z ]+)\s*,/i)?.[1] ?? "180deg";
+  const forma = original && /radial-gradient/.test(original) ? "radial-gradient(circle" : `linear-gradient(${ang}`;
+  return `${forma}, ${cols.map((c, i) => `${c}${pos?.[i] !== undefined ? ` ${Math.round(pos[i])}%` : ""}`).join(", ")})`;
+};
 
 /**
  * Regla 14: analiza la sección como se ve. Marca en el iframe:
@@ -157,8 +173,8 @@ export function analizarSeccion(doc: Document, selector: string): AnalisisSeccio
   let fondo: AnalisisSeccion["fondo"] = { tipo: "solido", colores: ["#FFFFFF"] };
   const cso = win.getComputedStyle(origen);
   if (/gradient/.test(cso.backgroundImage)) {
-    const cols = (cso.backgroundImage.match(COLOR_CSS) ?? []).map(aHex).filter(Boolean) as string[];
-    if (cols.length >= 2) fondo = { tipo: "degradado", colores: cols.slice(0, 4) };
+    const ps = paradasDe(cso.backgroundImage).slice(0, 6);
+    if (ps.length >= 2) fondo = { tipo: "degradado", colores: ps.map((x) => x.color), posiciones: ps.map((x) => x.pos) };
   } else { const h = aHex(cso.backgroundColor); if (h) fondo = { tipo: "solido", colores: [h] }; }
   (capas.length ? capas : [sec]).forEach((el, i) => {
     el.setAttribute("data-miiles-fondo", String(i));
@@ -197,7 +213,7 @@ export function analizarSeccion(doc: Document, selector: string): AnalisisSeccio
 /** El fondo elegido como valor CSS (sólido o degradado genérico de arriba hacia abajo). */
 export const fondoCss = (c: ColoresHoja | undefined) => {
   const g = c?.degradado?.filter(Boolean) ?? [];
-  return g.length >= 2 ? `linear-gradient(180deg, ${g.join(", ")})` : c?.fondo;
+  return g.length >= 2 ? armarDegradado(g, c?.posiciones) : c?.fondo;
 };
 
 /**
@@ -214,7 +230,7 @@ export function cssColores(carpeta: string, selector: string, c: ColoresHoja | u
   if (general) {
     if (capas?.length) {
       for (const k of capas) {
-        const v = grad.length >= 2 && k.grad ? recolorearDegradado(k.grad, grad) : general;
+        const v = grad.length >= 2 && k.grad ? armarDegradado(grad, c.posiciones, k.grad) : general;
         css += `${selector}[data-miiles-fondo="${k.i}"],${selector} [data-miiles-fondo="${k.i}"]{background:${v}!important}\n`;
       }
     } else css += `${selector}{background:${general}!important}\n`;

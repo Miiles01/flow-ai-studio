@@ -18,7 +18,7 @@ import { marcarNiveles, NIVELES, NIVELES_ID, type Nivel } from "@/lib/nivelesTex
 import { ModoAnimado } from "./constructor-secciones/tipos";
 import { estadoDe, SOLO_PUBLICADAS } from "./constructor-secciones/estado";
 import { colocarVentana } from "@/lib/ventanaSeccion";
-import PlantillaViva, { type ColoresHoja, type BotonSeccion, type AnalisisSeccion, fondoCss, cssColores, botonesDe, ponerComentariosEditar, SEL_BOTON } from "@/components/PlantillaViva";
+import PlantillaViva, { type ColoresHoja, type BotonSeccion, type AnalisisSeccion, fondoCss, cssColores, contraste, botonesDe, ponerComentariosEditar, SEL_BOTON } from "@/components/PlantillaViva";
 import { SECCIONES_REALES, SELECTORES_GENERADOS } from "./constructorCatalogo";
 
 // Secciones reales que se muestran VIVAS (iframe de la plantilla) en el centro, para que lo editado se vea al instante.
@@ -41,7 +41,7 @@ const vivaDe = (id: string) => {
   return m && selector && real ? { carpeta: `ugc-v${m[1]}`, selector, alto: real.alto as number, titulo: real.titulo as string, omitir: OMITIR[id] ?? [], tituloSel: TITULO_SEL[id] } : null;
 };
 import {
-  ArrowDown, ArrowLeft, ArrowUp, Blocks, Bot, Check, ChevronDown, ClipboardPaste, Copy, CopyPlus, Download, RotateCw, Undo2, Redo2, ListPlus, Replace, MoreHorizontal, Eye, Image as ImageIcon, LayoutTemplate, Maximize2, Monitor,
+  ArrowDown, ArrowLeft, ArrowUp, Blocks, Bot, Check, ChevronDown, ClipboardPaste, Copy, CopyPlus, Download, RotateCw, Undo2, Redo2, ArrowUpDown, ListPlus, Replace, MoreHorizontal, Eye, Image as ImageIcon, LayoutTemplate, Maximize2, Monitor,
   PanelLeftClose, Palette, Pencil, Plus, Search, Smartphone, Sparkles, Trash2, Type, X,
 } from "lucide-react";
 
@@ -59,7 +59,7 @@ const INSTRUCCION_EDITAR = "Antes de armar esta sección, pregúntale a la perso
 const coloresEnTexto = (c: ColoresHoja | undefined, nombresBotones: BotonSeccion[]): string => {
   if (!c) return "";
   const partes: string[] = [];
-  if (c.degradado?.length) partes.push(`fondo en degradado ${c.degradado.map((x) => x.toUpperCase()).join(" → ")}`);
+  if (c.degradado?.length) partes.push(`fondo en degradado ${c.degradado.map((x, i) => `${x.toUpperCase()}${c.posiciones?.[i] !== undefined ? ` ${c.posiciones[i]}%` : ""}`).join(" → ")}`);
   else if (c.fondo) partes.push(`fondo ${c.fondo.toUpperCase()}`);
   if (c.texto) partes.push(`texto ${c.texto.toUpperCase()}`);
   if (c.acento) partes.push(`acentos ${c.acento.toUpperCase()}`);
@@ -584,6 +584,10 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   const [botones, setBotones] = useState<Record<string, BotonSeccion[]>>({});
   // Lo que tiene cada sección (fondo sólido o degradado, texto, acento): arma las filas del panel de colores.
   const [analisis, setAnalisis] = useState<Record<string, AnalisisSeccion>>({});
+  // Selector de color libre del editor de la sección: cualquier color, aunque no sea de la marca.
+  const [selectorLibre, setSelectorLibre] = useState<{ valor: string; poner: (v: string) => void } | null>(null);
+  // Parada elegida en el editor de degradado (la que cambia de color o se quita con Borrar).
+  const [paradaSel, setParadaSel] = useState(0);
   useEffect(() => {
     if (paso !== "intro") return;
     const t = setTimeout(() => setIntroActivo((v) => (v + 1) % 3), 3600);
@@ -912,6 +916,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
     return () => { window.removeEventListener("click", cerrar); window.removeEventListener("keydown", tecla); };
   }, [menu]);
   const actual = hojas[sel];
+  useEffect(() => setParadaSel(0), [sel]);
   // Con el panel de copiar abierto, al cambiar de sección (scroll o dock) se carga el código de la nueva.
   useEffect(() => {
     if (!copiaAbierta || !actual) return;
@@ -2238,9 +2243,13 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                   const viva = vivaDe(actual.s.id);
                   const col = actual.colores ?? {};
                   const bs = botones[actual.s.id] ?? [];
-                  const paleta = (valor: string | undefined, poner: (v: string | undefined) => void) => (
+                  const paleta = (valor: string | undefined, poner: (v: string | undefined) => void, op?: { sinOriginal?: boolean; defecto?: string | null }) => {
+                    const fijos = [...coloresMarca, "#FFFFFF", "#000000"].map((x) => x.toUpperCase());
+                    // Si eligió un color fuera de la marca, se muestra como un círculo más (y queda marcado).
+                    const propio = valor && !fijos.includes(valor.toUpperCase()) ? [valor] : [];
+                    return (
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-2 py-1">
-                      {([undefined, ...coloresMarca, "#FFFFFF", "#000000"] as (string | undefined)[]).map((c) => {
+                      {([...(op?.sinOriginal ? [] : [undefined]), ...coloresMarca, "#FFFFFF", "#000000", ...propio] as (string | undefined)[]).map((c) => {
                         const elegido = (valor ?? "").toUpperCase() === (c ?? "").toUpperCase();
                         return (
                           <button key={c ?? "sin"} title={c ?? "Sin cambio (como la plantilla)"} aria-label={c ? `Color ${c}` : "Sin cambio"} aria-pressed={elegido}
@@ -2250,26 +2259,36 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                           </button>
                         );
                       })}
+                      <button title="Otro color" aria-label="Elegir otro color" onClick={() => setSelectorLibre({ valor: valor ?? op?.defecto ?? coloresMarca[0] ?? "#4059F1", poner: (v) => poner(v) })}
+                        className="relative h-7 w-7 shrink-0 rounded-full" style={{ background: "conic-gradient(from 0deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000)" }}>
+                        <span className="absolute inset-[3px] flex items-center justify-center rounded-full bg-card"><Plus className="h-3.5 w-3.5" /></span>
+                      </button>
                     </div>
-                  );
-                  const fila = (etiqueta: string, valor: string | undefined, poner: (v: string | undefined) => void) => (
-                    <div><p className="text-xs font-light text-muted-foreground">{etiqueta}</p>{paleta(valor, poner)}</div>
+                    );
+                  };
+                  const fila = (etiqueta: string, valor: string | undefined, poner: (v: string | undefined) => void, defecto?: string | null) => (
+                    <div><p className="text-xs font-light text-muted-foreground">{etiqueta}</p>{paleta(valor, poner, { defecto })}</div>
                   );
                   const pon = (k: "fondo" | "texto" | "acento" | "botones", v: string | undefined) => editar({ colores: { ...col, [k]: v } });
                   const an = analisis[actual.s.id];
                   // Fondo: sólido o degradado. Sin cambios manda lo que trae la sección.
                   const modoFondo = col.degradado?.length ? "degradado" : col.fondo ? "solido" : (an?.fondo.tipo ?? "solido");
                   const base = an?.fondo.tipo === "degradado" ? an.fondo.colores : [an?.fondo.colores[0] ?? "#FFFFFF", coloresMarca[0] ?? "#000000"];
-                  const paradas = col.degradado?.length ? col.degradado : base;
+                  const reparto = (i: number, n: number) => (n > 1 ? (i / (n - 1)) * 100 : 0);
+                  const baseParadas = base.map((c, i) => ({ color: c, pos: an?.fondo.tipo === "degradado" ? (an.fondo.posiciones?.[i] ?? reparto(i, base.length)) : reparto(i, base.length) }));
+                  const paradas = col.degradado?.length ? col.degradado.map((c, i) => ({ color: c, pos: col.posiciones?.[i] ?? reparto(i, col.degradado!.length) })) : baseParadas;
+                  // Guarda las paradas ordenadas por posición y deja elegida la que se tocó.
+                  const ponParadas = (ps: { color: string; pos: number }[], elegida?: { color: string; pos: number }) => {
+                    const o = [...ps].sort((a, b) => a.pos - b.pos);
+                    editar({ colores: { ...col, fondo: undefined, degradado: o.map((x) => x.color), posiciones: o.map((x) => Math.round(x.pos)) } });
+                    if (elegida) setParadaSel(Math.max(0, o.indexOf(elegida)));
+                  };
+                  const iSel = Math.min(paradaSel, paradas.length - 1);
                   const ponModo = (m: "solido" | "degradado") => {
-                    if (m === "solido") editar({ colores: { ...col, degradado: undefined, fondo: an?.fondo.tipo === "solido" ? undefined : base[0] } });
-                    else editar({ colores: { ...col, fondo: undefined, degradado: an?.fondo.tipo === "degradado" ? undefined : base } });
+                    if (m === "solido") editar({ colores: { ...col, degradado: undefined, posiciones: undefined, fondo: an?.fondo.tipo === "solido" ? undefined : base[0] } });
+                    else editar({ colores: { ...col, fondo: undefined, degradado: an?.fondo.tipo === "degradado" ? undefined : base, posiciones: undefined } });
                   };
-                  const ponParada = (k: number, v: string | undefined) => {
-                    const g = [...paradas];
-                    g[k] = v ?? base[k] ?? g[k];
-                    editar({ colores: { ...col, fondo: undefined, degradado: g.join() === base.join() && an?.fondo.tipo === "degradado" ? undefined : g } });
-                  };
+
                   const ponBoton = (i: number, v: string | undefined) => {
                     const boton = { ...(col.boton ?? {}) };
                     if (v) boton[i] = v; else delete boton[i];
@@ -2291,20 +2310,22 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                             </div>
                           )}
                         </div>
-                        {modoFondo === "solido" || !viva ? paleta(col.fondo, (v) => editar({ colores: { ...col, degradado: undefined, fondo: v } })) : (
+                        {modoFondo === "solido" || !viva ? paleta(col.fondo, (v) => editar({ colores: { ...col, degradado: undefined, posiciones: undefined, fondo: v } }), { defecto: an?.fondo.colores[0] }) : (
                           <div className="mt-2 space-y-2">
-                            <div className="h-3 rounded-[4px] border border-solid border-[#E5E7EB] dark:border-white/10" style={{ background: `linear-gradient(90deg, ${paradas.join(", ")})` }} />
-                            {paradas.map((_, k) => (
-                              <div key={k} className="flex items-center gap-3">
-                                <span className="w-14 shrink-0 text-[11px] font-light text-muted-foreground">Color {k + 1}</span>
-                                {paleta(col.degradado?.[k], (v) => ponParada(k, v))}
-                              </div>
-                            ))}
+                            {/* Editor tipo Figma: bolitas que se arrastran; clic en la barra agrega un color; Borrar quita el elegido. */}
+                            <div className="flex items-center gap-2">
+                              <EditorDegradado paradas={paradas} sel={iSel} onSel={setParadaSel} onCambio={ponParadas} />
+                              <button title="Invertir el orden" aria-label="Invertir el orden del degradado" onClick={() => ponParadas(paradas.map((x) => ({ ...x, pos: 100 - x.pos })))}
+                                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-solid border-[#E5E7EB] text-foreground hover:bg-muted dark:border-white/10"><ArrowUpDown className="h-3.5 w-3.5" /></button>
+                            </div>
+                            <p className="text-[11px] font-light text-muted-foreground">Color {iSel + 1} · {Math.round(paradas[iSel]?.pos ?? 0)}%</p>
+                            {paleta(paradas[iSel]?.color, (v) => { if (v) ponParadas(paradas.map((x, j) => (j === iSel ? { ...x, color: v } : x))); }, { sinOriginal: true })}
+                            <p className="text-[11px] font-light leading-4 text-muted-foreground">Toca la barra para agregar un color, arrastra los círculos para moverlos y usa Borrar para quitar el elegido.</p>
                           </div>
                         )}
                       </div>
-                      {viva && an?.texto && fila("Texto", col.texto, (v) => pon("texto", v))}
-                      {viva && an?.acento && fila("Acentos", col.acento, (v) => pon("acento", v))}
+                      {viva && an?.texto && fila("Texto", col.texto, (v) => pon("texto", v), an.texto)}
+                      {viva && an?.acento && fila("Acentos", col.acento, (v) => pon("acento", v), an.acento)}
                       {viva && bs.length > 0 && fila("Botones", col.botones, (v) => pon("botones", v))}
                       {viva && bs.length > 1 && (
                         <div className="space-y-3 pt-1">
@@ -2353,6 +2374,12 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
       </main>
 
       {preview && <VistaPrevia hojas={hojas} smooth={smooth} movil={movil} color={color} fuente={fuente} onClose={() => setPreview(false)} />}
+
+      {selectorLibre && (
+        <ColorPicker soloSolido valor={selectorLibre.valor}
+          onChange={(c) => { const hex = c.match(/#[0-9a-f]{6}/i)?.[0]; if (hex) selectorLibre.poner(hex.toUpperCase()); }}
+          onClose={() => setSelectorLibre(null)} />
+      )}
 
       {/* Ampliar plantilla: la página de ejemplo completa, como está en la app. */}
       {plantillaAbierta && (
@@ -2566,6 +2593,53 @@ function DemoTransicion({ tipo, actual, siguiente, anterior, color, fuente }: { 
       )}
       <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/70 px-3 py-1 text-[11px] text-white">{TRANSICIONES.find((x) => x.id === tipo)?.label}</span>
     </motion.div>
+  );
+}
+
+/** Color de un degradado en una posición (para la parada nueva que se agrega con un clic). */
+function colorEnDegradado(ps: { color: string; pos: number }[], pos: number) {
+  const o = [...ps].sort((a, b) => a.pos - b.pos);
+  const d = o.findIndex((x) => x.pos >= pos);
+  if (d <= 0) return (d === 0 ? o[0] : o[o.length - 1]).color;
+  const a = o[d - 1], b = o[d], t = (pos - a.pos) / Math.max(1, b.pos - a.pos);
+  const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const x = rgb(a.color), y = rgb(b.color);
+  return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+
+/**
+ * Editor de degradado tipo Figma: cada color es un círculo sobre la barra (borde blanco o negro según el color).
+ * Se arrastra para moverlo (se guarda al soltar), un clic en la barra agrega un color y Borrar o Suprimir quita
+ * el elegido (siempre quedan al menos 2). Con las flechas se mueve de 1 en 1 %.
+ */
+function EditorDegradado({ paradas, sel, onSel, onCambio }: { paradas: { color: string; pos: number }[]; sel: number; onSel: (i: number) => void; onCambio: (ps: { color: string; pos: number }[], elegida?: { color: string; pos: number }) => void }) {
+  const barra = useRef<HTMLDivElement>(null);
+  const [vivo, setVivo] = useState<{ color: string; pos: number }[] | null>(null);
+  const arrastre = useRef<number | null>(null);
+  const ps = vivo ?? paradas;
+  const posDe = (x: number) => { const r = barra.current!.getBoundingClientRect(); return Math.max(0, Math.min(100, ((x - r.left) / r.width) * 100)); };
+  const fondo = `linear-gradient(90deg, ${[...ps].sort((a, b) => a.pos - b.pos).map((p) => `${p.color} ${p.pos}%`).join(", ")})`;
+  const quitar = (i: number) => { if (ps.length <= 2) return; onCambio(ps.filter((_, j) => j !== i)); onSel(Math.max(0, i - 1)); };
+  const mover = (i: number, pos: number) => { const n = ps.map((x, j) => (j === i ? { ...x, pos } : x)); onCambio(n, n[i]); };
+  return (
+    <div className="flex-1 px-2.5">
+      <div ref={barra}
+        onPointerDown={(e) => { if (e.target !== e.currentTarget) return; const pos = posDe(e.clientX); const nueva = { color: colorEnDegradado(ps, pos), pos }; onCambio([...ps, nueva], nueva); }}
+        className="relative h-6 cursor-copy rounded-[4px] border border-solid border-[#E5E7EB] dark:border-white/10" style={{ background: fondo }}>
+        {ps.map((p, i) => (
+          <button key={i} aria-label={`Color ${i + 1} en ${Math.round(p.pos)}%`} aria-pressed={sel === i}
+            onPointerDown={(e) => { e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId); e.currentTarget.focus(); arrastre.current = i; onSel(i); setVivo(ps); }}
+            onPointerMove={(e) => { if (arrastre.current !== i || !vivo) return; const pos = posDe(e.clientX); setVivo(vivo.map((x, j) => (j === i ? { ...x, pos } : x))); }}
+            onPointerUp={() => { if (arrastre.current === i && vivo) onCambio(vivo, vivo[i]); arrastre.current = null; setVivo(null); }}
+            onKeyDown={(e) => {
+              if (e.key === "Backspace" || e.key === "Delete") { e.preventDefault(); quitar(i); }
+              else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); mover(i, Math.max(0, Math.min(100, p.pos + (e.key === "ArrowLeft" ? -1 : 1)))); }
+            }}
+            className={`absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none rounded-full border-[3px] border-solid outline-none active:cursor-grabbing ${sel === i ? "ring-2 ring-foreground ring-offset-2 ring-offset-card" : ""}`}
+            style={{ left: `${p.pos}%`, background: p.color, borderColor: contraste(p.color) === "#ffffff" ? "#FFFFFF" : "#111111" }} />
+        ))}
+      </div>
+    </div>
   );
 }
 
