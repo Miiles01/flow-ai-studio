@@ -1964,7 +1964,8 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                                 onDragOver={(e) => { e.preventDefault(); if (sobreColor !== k) setSobreColor(k); }}
                                 onDrop={(e) => {
                                   e.preventDefault();
-                                  if (arrastraColor !== null && arrastraColor !== k) { const v = [...coloresMarca]; const [x] = v.splice(arrastraColor, 1); v.splice(k, 0, x); setColoresMarca(v); setColor(v[0]); }
+                                  // Se intercambian: el que arrastras toma el lugar del que está abajo, y ese pasa al lugar del que arrastraste.
+                                  if (arrastraColor !== null && arrastraColor !== k) { const v = [...coloresMarca]; [v[arrastraColor], v[k]] = [v[k], v[arrastraColor]]; setColoresMarca(v); setColor(v[0]); }
                                   setArrastraColor(null); setSobreColor(null);
                                 }}
                                 onDragEnd={() => { setArrastraColor(null); setSobreColor(null); }}
