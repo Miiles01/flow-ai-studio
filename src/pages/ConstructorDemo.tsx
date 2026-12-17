@@ -53,8 +53,26 @@ const NICHOS = ["Moda", "Skincare", "Lifestyle", "Belleza", "Tecnología", "Fitn
 const CANALES = ["Instagram", "TikTok", "Twitter / X", "YouTube", "LinkedIn", "Pinterest", "Web"];
 type Tipo = "Portada" | "Sobre mí" | "Números" | "Marcas" | "Trabajos" | "Nichos" | "Precios" | "Testimonios" | "Llamado" | "Preguntas" | "Contacto";
 type Transicion = "normal" | "encima" | "desvanecer" | "revelar";
-// Instrucción que va al inicio de lo que se copia y del LEEME del zip: la IA le pregunta a la persona, no inventa.
-const INSTRUCCION_EDITAR = "Antes de armar esta sección, pregúntale a la persona qué poner en cada parte marcada con EDITAR (textos, fotos, videos, logos y enlaces). No inventes datos ni uses las fotos de ejemplo. Respeta los colores, el diseño y las animaciones.";
+/** Pasos para el agente cuando copias UNA sección (Recrear esta sección): primero vista previa, luego preguntas. */
+const PASOS_SECCION = [
+  "Sigue estos pasos en orden:",
+  "1. Vista previa primero: muéstrame esta sección tal como viene, con mis colores y mi tipografía, antes de cambiar nada.",
+  "2. Pregúntame qué cambiar: en el código hay partes marcadas con EDITAR (textos, fotos, videos, logos y enlaces). Hazme las preguntas juntas, en una lista corta, y espera mis respuestas. No inventes datos ni uses las fotos de ejemplo.",
+  "3. Aplica mis cambios y muéstrame cómo quedó. Repite hasta que esté conforme.",
+  "4. Cuando te diga que está lista, dame el código final para pegarlo en mi página. Si tienes el conector de Miiles, pregúntame si quiero agregarla a mi página de Miiles.",
+].join("\n");
+/** Pasos para el agente con el zip de toda la página (prompt de Descargar y LEEME.txt). */
+const PASOS_PAGINA = [
+  "Sigue estos pasos en orden:",
+  "1. Revisa el conector. Confirma que el conector de Miiles está conectado en este chat (sus herramientas se llaman save_page_files, publish_page y list_my_pages). Si no aparece, no sigas: dime que lo conecte desde miiles.app/conecta-tu-ia y espera a que te avise.",
+  "2. Lee todo el zip: primero LEEME.txt y luego miiles.json. Ahí vienen las secciones en orden, el código de referencia de cada una, mis colores (el primero es el principal), mi tipografía por nivel, la transición de cada sección y los colores propios de cada sección.",
+  "3. Vista previa primero: arma la página tal como viene (con los textos y fotos de ejemplo), con mis colores y mi tipografía, y muéstramela antes de cambiar nada.",
+  "4. Pregúntame qué cambiar. Ve sección por sección por lo marcado con EDITAR: mi nombre, a qué me dedico, mis textos, mis fotos y videos, las marcas con las que he trabajado, testimonios, datos de contacto y redes. Haz preguntas cortas, agrupadas por sección, y espera mis respuestas. No inventes datos ni dejes las fotos de ejemplo en la versión final; si algo no lo tengo, déjalo marcado y avísame.",
+  "5. Aplica mis cambios y muéstrame la vista previa actualizada. Respeta el orden de las secciones, el diseño, las animaciones, mis colores (también en ilustraciones, gráficas, íconos y figuras) y mi tipografía. Sin loader ni pantalla de carga. Revisa que se vea bien en celular. Repite hasta que esté conforme.",
+  "6. Pregúntame: «¿Listo para publicar?». No publiques hasta que te diga «publicar».",
+  "7. Publica: guárdala con save_page_files, confirma con list_my_pages que de verdad quedó guardada, publícala con publish_page y dame el enlace final.",
+  "Si algo falla (el conector no responde, un archivo no se sube o hay un error al guardar o publicar), no me digas que ya quedó: dime en qué paso fue, el error exacto que te dio y qué intentaste. Inténtalo una vez más; si sigue fallando, dime qué hacer.",
+].join("\n\n");
 /** Colores propios de una sección en palabras y HEX, para el texto que se copia y el LEEME. */
 const coloresEnTexto = (c: ColoresHoja | undefined, nombresBotones: BotonSeccion[]): string => {
   if (!c) return "";
@@ -692,7 +710,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
     const origen = viva ? `https://wearemiiles.com/${viva.carpeta}/ (sección: ${viva.selector})` : "sección de Miiles";
     const lineaColores = coloresEnTexto(h.colores, botones[h.s.id] ?? []);
     return [
-      INSTRUCCION_EDITAR,
+      PASOS_SECCION,
       `Quiero esta sección en mi página: «${h.s.nombre}» (${CATEGORIA[h.s.tipo]}, plantilla ${h.s.plantilla}).`,
       `Código de referencia: ${origen}.`,
       `Mis colores (en orden de importancia): ${coloresMarca.join(", ")}.`,
@@ -700,8 +718,10 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
       lineaColores,
       `Mi tipografía: títulos ${nombreFuente(fuentesNivel.h1 || fuente || tipografia) ?? "la de la plantilla"}, subtítulos ${nombreFuente(fuentesNivel.h2 || fuente || tipografia) ?? "la de la plantilla"}, descripciones ${nombreFuente(fuentesNivel.p || fuente || tipografia) ?? "la de la plantilla"}, botones ${nombreFuente(fuentesNivel.boton || fuente || tipografia) ?? "la de la plantilla"}.`,
       `Transición de entrada: ${h.transicion === "encima" ? "superponer (la sección anterior queda fija y esta sube por encima)" : h.transicion === "desvanecer" ? "desvanecer (la sección anterior se desvanece y aparece esta)" : h.transicion === "revelar" ? "revelar (esta sección queda fija en pantalla, como parallax fijo, mientras la anterior sube y la descubre; la siguiente sube por encima)" : "ninguna (scroll normal)"}.`,
+      "En celular va sin transición de entrada (scroll normal): la transición solo corre en pantallas de 768 px o más.",
       "Sin loader ni pantalla de carga: si la plantilla trae uno, no lo copies.",
-      "Hazla igual de bien que el original, adaptada a mis colores, tipografía y textos, y que se vea bien en celular.",
+      "Hazla igual de bien que el original (mismo diseño y animaciones), adaptada a mis colores y tipografía, con mis textos y fotos, y que se vea bien en celular.",
+      "Abajo va el código de la sección, con las partes a personalizar marcadas con EDITAR.",
     ].filter(Boolean).join("\n\n");
   };
   const contactoTexto = medio === "telefono" ? telefono : medio === "correo" ? correo : [telefono, correo].filter((v) => v.trim()).join(" · ");
@@ -1096,6 +1116,8 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
           seccion: h.s.id,
           categoria: CATEGORIA[h.s.tipo],
           plantilla: h.s.plantilla,
+          // Dónde está el código original de esta sección (página publicada + selector CSS de la sección).
+          codigo_referencia: (() => { const v = vivaDe(h.s.id); return v ? { pagina: `https://wearemiiles.com/${v.carpeta}/`, selector: v.selector } : "Sección de Miiles (diseño propio, sin página de referencia)"; })(),
           titulo: h.t,
           texto: h.x || undefined,
           campos: h.campos && Object.values(h.campos).some((v) => v.trim()) ? h.campos : undefined,
@@ -1110,10 +1132,12 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
     metodo: {
       queEs: "Esto es una estrategia de portafolio, no la maquetación final: define qué se muestra, con qué textos y en qué orden.",
       comoArmarla: [
-        "Respeta el orden de pagina.secciones y sus transiciones.",
-        "Por ahora la página va sin loader ni pantalla de carga: si la plantilla trae uno (.loader, .preloader), no lo incluyas.",
-        "Usa marca.color, marca.tipografia y marca.estilos para el diseño.",
-        "Usa el titulo y el texto editados de cada sección.",
+        "Respeta el orden de pagina.secciones. Toma el diseño y las animaciones de cada sección de su codigo_referencia (abre la página y usa el selector).",
+        "Colores: marca.colores en orden (el primero es el principal). También van en ilustraciones, gráficas, íconos y figuras, no solo en fondos y textos. Si una sección trae colores propios (colores / colores_texto), esos mandan en esa sección.",
+        "Tipografía: marca.tipografia_por_nivel (h1 títulos, h2 subtítulos, h3 encabezados, p descripciones, boton botones).",
+        "Transiciones: la de cada sección (transicion), solo en pantallas de 768 px o más; en celular, scroll normal. pagina.smoothScroll dice si va con scroll suave.",
+        "Los textos, fotos y videos de las plantillas son de ejemplo: pregúntale a la persona qué poner (sus datos están en perfil y testimonios). No inventes datos.",
+        "Sin loader ni pantalla de carga por ahora: si la plantilla trae uno (.loader, .preloader), no lo incluyas.",
         "En las secciones de clientes, busca el logotipo de cada marca por su nombre (Brandfetch, p. ej. https://brandfetch.com/sheingroup.com) y colócalo en ese espacio.",
       ],
     },
@@ -1127,16 +1151,16 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
     zip.file("miiles.json", codigoExport);
     const marcasPagina = hojas.flatMap((h) => h.marcas?.filter((m) => m.trim()) ?? []);
     zip.file("LEEME.txt", [
-      "Sube este zip a tu agente (Claude o ChatGPT) y pídele que arme y publique la página en Miiles.",
+      "Sube este zip a tu agente (Claude, ChatGPT o Gemini) con el conector de Miiles y pídele que arme y publique la página en Miiles.",
       "",
-      INSTRUCCION_EDITAR,
+      PASOS_PAGINA,
       "",
       ...hojas.map((h, k) => { const t = coloresEnTexto(h.colores, botones[h.s.id] ?? []); return t ? `Sección ${k + 1} («${h.s.nombre}»): ${t}` : ""; }).filter(Boolean),
       ...(hojas.some((h) => h.colores && Object.values(h.colores).some(Boolean)) ? [""] : []),
-      "Esto es una estrategia, no la maquetación final: el orden, los textos y los datos mandan.",
-      "El archivo miiles.json tiene todo lo editado: perfil, nichos, contacto, redes, color,",
-      "tipografía, estilos de texto, orden de secciones y testimonios.",
-      "Cada sección trae su transición al hacer scroll («transicion»): normal = scroll de siempre; encima = la sección anterior se queda fija y esta sube encima; desvanecer = la anterior se desvanece y aparece esta; revelar = la sección queda fija en pantalla (parallax fijo, como una ventana: position fixed dentro de una sección con clip-path) y la anterior sube descubriéndola. Agrégalas al armar la página. Por ahora no incluyas el loader (pantalla de carga) de la plantilla.",
+      "Esto es una estrategia, no la maquetación final: el orden de las secciones y los datos de la persona mandan; los textos y fotos de las plantillas son de ejemplo.",
+      "El archivo miiles.json tiene todo: perfil, nichos, contacto, redes, colores (en orden), tipografía por nivel,",
+      "orden de secciones con el código de referencia de cada una (página y selector), colores por sección y testimonios.",
+      "Cada sección trae su transición al hacer scroll («transicion»): normal = scroll de siempre; encima = la sección anterior se queda fija y esta sube encima; desvanecer = la anterior se desvanece y aparece esta; revelar = la sección queda fija en pantalla (parallax fijo, como una ventana: position fixed dentro de una sección con clip-path) y la anterior sube descubriéndola. Agrégalas solo en pantallas de 768 px o más; en celular, scroll normal. Por ahora no incluyas el loader (pantalla de carga) de la plantilla.",
       "",
       marcasPagina.length ? `Marcas para buscar sus logos (por ejemplo en Brandfetch): ${marcasPagina.join(", ")}.` : "",
       // Secciones animadas con scroll: el agente decide el alto de pantalla al integrarlas.
@@ -2541,7 +2565,7 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                       {/* 3 · Pega este prompt */}
                       <div className="flex flex-col rounded-2xl border border-solid border-[#E5E7EB] bg-card p-5">
                         <p className="text-sm text-foreground"><span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-black text-[11px] text-white">3</span>Pega este prompt</p>
-                        <div className="scrollbar-hide my-6 max-h-[150px] flex-1 overflow-y-auto rounded-xl bg-muted p-3 text-[12px] leading-relaxed text-foreground">{prompt}</div>
+                        <div className="my-6 flex-1"><CodigoConDesvanecido texto={prompt} mono={false} altoMax={150} /></div>
                         <button
                           onClick={() => { navigator.clipboard?.writeText(prompt); setPromptCopiado(true); setTimeout(() => setPromptCopiado(false), 2000); }}
                           className="flex h-11 items-center justify-center gap-2 rounded-full bg-black text-sm text-white"
@@ -2725,7 +2749,7 @@ const logoOscuro = (src: string) => (src.includes("chatgpt") ? " dark:invert" : 
  * Vista previa del código: al hacer scroll, se desvanece arriba y abajo cuando hay más código de ese lado
  * (la máscara va en el texto, no en la caja, para que el fondo gris quede entero).
  */
-function CodigoConDesvanecido({ texto }: { texto: string }) {
+function CodigoConDesvanecido({ texto, mono = true, altoMax = 260 }: { texto: string; mono?: boolean; altoMax?: number }) {
   const ref = useRef<HTMLPreElement>(null);
   const [lados, setLados] = useState({ arriba: false, abajo: false });
   const medir = () => {
@@ -2738,8 +2762,8 @@ function CodigoConDesvanecido({ texto }: { texto: string }) {
   const mascara = `linear-gradient(to bottom, ${lados.arriba ? "transparent" : "#000"} 0, #000 ${lados.arriba ? d : 0}px, #000 calc(100% - ${lados.abajo ? d : 0}px), ${lados.abajo ? "transparent" : "#000"} 100%)`;
   return (
     <div className="rounded-lg bg-muted px-3 py-2">
-      <pre ref={ref} onScroll={medir} style={{ WebkitMaskImage: mascara, maskImage: mascara }}
-        className="scrollbar-hide max-h-[260px] overflow-auto whitespace-pre-wrap break-all py-1 font-mono text-[10.5px] leading-relaxed text-foreground/80">{texto}</pre>
+      <pre ref={ref} onScroll={medir} style={{ WebkitMaskImage: mascara, maskImage: mascara, maxHeight: altoMax }}
+        className={`scrollbar-hide overflow-auto whitespace-pre-wrap py-1 leading-relaxed ${mono ? "break-all font-mono text-[10.5px] text-foreground/80" : "break-words font-sans text-[12px] text-foreground"}`}>{texto}</pre>
     </div>
   );
 }
@@ -2750,8 +2774,13 @@ const AGENTES_PUBLICAR = [
   { id: "chatgpt" as const, nombre: "ChatGPT", logo: "/logos/chatgpt.svg", url: "https://chatgpt.com/" },
   { id: "gemini" as const, nombre: "Gemini", logo: "/logos/gemini.svg", url: "https://gemini.google.com/app" },
 ];
+/**
+ * Prompt para que el agente publique en Miiles. Va paso por paso y a prueba de fallas: revisar el conector, leer el zip,
+ * preguntar lo marcado con EDITAR, armar, guardar y confirmar que se guardó, y publicar solo con el visto bueno.
+ * Si algo falla, que diga el paso y el error exacto (no que «ya quedó»).
+ */
 const promptPublicar = (agente: string, archivo: string) =>
-  `Te adjunto ${archivo}.zip, el portafolio que armé en Miiles. Usa el conector de Miiles para crear mi página con lo que trae el zip (miiles.json y LEEME.txt): respeta mis colores, mi tipografía, mis textos y el orden de las secciones. Guárdala, muéstrame cómo quedó y, cuando te diga que está bien, publícala y dame el enlace.`;
+  `Te adjunto ${archivo}.zip con el portafolio que armé en Miiles. Quiero que me ayudes a terminarlo y publicarlo en Miiles con el conector de Miiles, aquí en ${agente}.\n\n${PASOS_PAGINA}`;
 
 /** Paso 3 de la intro: el input de Miiles; arriba los logotipos y se escribe a la IA de turno. */
 const IAS_INTRO = [
