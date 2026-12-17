@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laura · Creadora de contenido UGC</title>
+  <meta name="description" content="Laura, creadora de contenido UGC para marcas de belleza, moda y bienestar. Videos y fotos que se sienten como la recomendación de una amiga.">
+  <meta name="theme-color" content="#f8f5fc">
+  <meta property="og:title" content="Laura · Creadora de contenido UGC">
+  <meta property="og:description" content="Videos y fotos que se sienten como la recomendación de una amiga.">
+  <meta property="og:image" content="https://wearemiiles.com/ugc-v5/media/hero.jpg">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1l2.2 12.8L31 16l-12.8 2.2L16 31l-2.2-12.8L1 16l12.8-2.2z' fill='%237b4fc4'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="media/hero.jpg" fetchpriority="high">
+  <script>document.documentElement.classList.add('hero-wait');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Hanken+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+  <!-- Entrada: la estrella morada cubre la pantalla y se encoge girando para revelar la página -->
+  <div class="star-intro" aria-hidden="true"><svg viewBox="0 0 344 344"><path d="M343.85 172.269C299.24 175.007 257.17 193.963 225.566 225.566C193.963 257.17 175.007 299.24 172.269 343.85H171.581C168.848 299.238 149.893 257.166 118.289 225.561C86.6842 193.957 44.612 175.002 0 172.269L0 171.581C44.612 168.848 86.6842 149.893 118.289 118.289C149.893 86.6842 168.848 44.612 171.581 0L172.269 0C175.007 44.6104 193.963 86.68 225.566 118.284C257.17 149.887 299.24 168.843 343.85 171.581V172.269Z"/></svg><span class="star-word">Portafolio</span></div>
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- Todo el contenido sale de data.js y lo arma render.js -->
+  <div id="app"></div>
+
+  <script src="data.js?v=2"></script>
+  <script src="render.js?v=2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="script.js?v=5"></script>
+</body>
+</html>

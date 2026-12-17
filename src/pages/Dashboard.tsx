@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { CONSTRUCTOR_ACTIVO } from "@/lib/constructor";
 import dashboardI18n from "@/i18n";
 const dt = (key: string, options?: Record<string, unknown>): string => dashboardI18n.t(key, options) as string;
 import { DashboardSkeleton } from "@/components/PageSkeletons";
@@ -222,7 +223,7 @@ export default function Dashboard() {
       <motion.div variants={sectionVariants} className="grid grid-cols-2 gap-5 md:grid-cols-3">
         {[
           { key: "componentes", icon: <Blocks size={16} className={isDark ? "text-white" : "text-black"} />, label: dt("dashboard.statComponents"), go: () => navigate("/studio#escenas") },
-          { key: "portafolio", icon: <LayoutTemplate size={16} className={isDark ? "text-white" : "text-black"} />, label: dt("dashboard.statPortfolio"), go: () => navigate("/constructor") },
+          { key: "portafolio", icon: <LayoutTemplate size={16} className={isDark ? "text-white" : "text-black"} />, label: dt("dashboard.statPortfolio"), go: () => navigate(CONSTRUCTOR_ACTIVO ? "/constructor" : "/studio#portafolio") },
         ].map((c) => (
           <motion.button
             key={c.key}
