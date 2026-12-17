@@ -747,17 +747,17 @@
   "titulo": "Trabajos",
   "img": "/constructor-demo/secciones/v14-07.jpg",
   "alto": 900,
-  "selector": "#trabajo > div:nth-child(2) > div:nth-child(1)"
+  "selector": "#trabajo > div:nth-child(2)"
  },
  {
   "id": "v14-8",
   "plantilla": "Eclipse",
   "n": 14,
-  "tipo": "Trabajos",
-  "titulo": "Trabajos",
+  "tipo": "Nichos",
+  "titulo": "Contenido para belleza, moda y la vida diaria",
   "img": "/constructor-demo/secciones/v14-08.jpg",
   "alto": 900,
-  "selector": "#trabajo > div:nth-child(2) > div:nth-child(2)"
+  "selector": "#nichos"
  },
  {
   "id": "v14-9",
@@ -767,47 +767,37 @@
   "titulo": "Trabajos",
   "img": "/constructor-demo/secciones/v14-09.jpg",
   "alto": 900,
-  "selector": "#trabajo > div:nth-child(2) > div:nth-child(3)"
+  "selector": "body > main:nth-child(4) > section:nth-child(9)"
  },
  {
   "id": "v14-10",
   "plantilla": "Eclipse",
   "n": 14,
-  "tipo": "Trabajos",
-  "titulo": "Trabajos",
+  "tipo": "Marcas",
+  "titulo": "Marcas con las que he colaborado",
   "img": "/constructor-demo/secciones/v14-10.jpg",
   "alto": 900,
-  "selector": "#trabajo > div:nth-child(2) > div:nth-child(4)"
+  "selector": "#marcas"
  },
  {
   "id": "v14-11",
   "plantilla": "Eclipse",
   "n": 14,
-  "tipo": "Nichos",
-  "titulo": "Contenido para belleza, moda y la vida diaria",
+  "tipo": "Testimonios",
+  "titulo": "Lo que dicen de mi trabajo",
   "img": "/constructor-demo/secciones/v14-11.jpg",
-  "alto": 900,
-  "selector": "#nichos"
+  "alto": 816,
+  "selector": "body > main:nth-child(4) > section:nth-child(11)"
  },
  {
   "id": "v14-12",
   "plantilla": "Eclipse",
   "n": 14,
-  "tipo": "Trabajos",
-  "titulo": "Trabajos",
+  "tipo": "Contacto",
+  "titulo": "Cuéntame de tu marca y lo que necesitas",
   "img": "/constructor-demo/secciones/v14-12.jpg",
   "alto": 900,
-  "selector": "body > main:nth-child(4) > section:nth-child(9)"
- },
- {
-  "id": "v14-13",
-  "plantilla": "Eclipse",
-  "n": 14,
-  "tipo": "Marcas",
-  "titulo": "Marcas con las que he colaborado",
-  "img": "/constructor-demo/secciones/v14-13.jpg",
-  "alto": 900,
-  "selector": "#marcas"
+  "selector": "#contacto"
  },
  {
   "id": "v15-0",
@@ -877,55 +867,25 @@
   "titulo": "Trabajos",
   "img": "/constructor-demo/secciones/v15-06.jpg",
   "alto": 900,
-  "selector": "#trabajo > div:nth-child(1)"
+  "selector": "#trabajo"
  },
  {
   "id": "v15-7",
   "plantilla": "Blush",
   "n": 15,
-  "tipo": "Trabajos",
-  "titulo": "Trabajos",
+  "tipo": "Testimonios",
+  "titulo": "Lo que dicen las marcas",
   "img": "/constructor-demo/secciones/v15-07.jpg",
-  "alto": 900,
-  "selector": "#trabajo > div:nth-child(2)"
+  "alto": 747,
+  "selector": "#testimonios"
  },
  {
   "id": "v15-8",
   "plantilla": "Blush",
   "n": 15,
-  "tipo": "Trabajos",
-  "titulo": "Trabajos",
-  "img": "/constructor-demo/secciones/v15-08.jpg",
-  "alto": 900,
-  "selector": "#trabajo > div:nth-child(3)"
- },
- {
-  "id": "v15-9",
-  "plantilla": "Blush",
-  "n": 15,
-  "tipo": "Trabajos",
-  "titulo": "Trabajos",
-  "img": "/constructor-demo/secciones/v15-09.jpg",
-  "alto": 900,
-  "selector": "#trabajo > div:nth-child(4)"
- },
- {
-  "id": "v15-10",
-  "plantilla": "Blush",
-  "n": 15,
-  "tipo": "Testimonios",
-  "titulo": "Lo que dicen las marcas",
-  "img": "/constructor-demo/secciones/v15-10.jpg",
-  "alto": 747,
-  "selector": "#testimonios"
- },
- {
-  "id": "v15-11",
-  "plantilla": "Blush",
-  "n": 15,
-  "tipo": "Marcas",
+  "tipo": "Contacto",
   "titulo": "Cuéntame de tu marca y lo que necesitas",
-  "img": "/constructor-demo/secciones/v15-11.jpg",
+  "img": "/constructor-demo/secciones/v15-08.jpg",
   "alto": 900,
   "selector": "#contacto"
  },
@@ -1557,25 +1517,15 @@
   "titulo": "Lo que dicen de mí —",
   "img": "/constructor-demo/secciones/v13-06.jpg",
   "alto": 900,
-  "selector": "#testimonios > div:nth-child(1)"
+  "selector": "#testimonios"
  },
  {
   "id": "v13-7",
   "plantilla": "Aura",
   "n": 13,
-  "tipo": "Trabajos",
-  "titulo": "Trabajos",
-  "img": "/constructor-demo/secciones/v13-07.jpg",
-  "alto": 900,
-  "selector": "#testimonios > div:nth-child(2)"
- },
- {
-  "id": "v13-8",
-  "plantilla": "Aura",
-  "n": 13,
   "tipo": "Contacto",
   "titulo": "Hagamos algo juntas",
-  "img": "/constructor-demo/secciones/v13-08.jpg",
+  "img": "/constructor-demo/secciones/v13-07.jpg",
   "alto": 792,
   "selector": "#contacto"
  }

@@ -66,12 +66,23 @@ const DETECTAR = `(() => {
     const t = ((el.id || "") + " " + (el.className?.baseVal ?? el.className ?? "") + " " + (el.querySelector("h1,h2,h3")?.textContent || "")).toLowerCase();
     const reglas = [["Preguntas", /faq|pregunta/], ["Testimonios", /testimon|review|rese|opini|dicen|cuentan/], ["Precios", /precio|pauta|price|paquete|tarifa/], ["Marcas", /marca|brand|logo|confia/],
       ["Nichos", /nicho|niche|mundo/], ["Números", /stat|numer|cifra/], ["Contacto", /contact|escrib|footer|hablemos/], ["Sobre mí", /sobre|about|soy |hola/], ["Llamado", /cta|llamado|trabajemos/], ["Trabajos", /trabaj|work|reel|video|galer|proyect|conten/]];
+    // Primero el id de la sección (#contacto, #marcas…): manda sobre el texto («Cuéntame de tu marca» es contacto).
+    const id = (el.id || "").toLowerCase();
+    for (const [nombre, re] of reglas) if (id && re.test(id)) return nombre;
     for (const [nombre, re] of reglas) if (re.test(t)) return nombre;
     return "Trabajos";
   };
   // Un bloque muy largo con varios hijos grandes (por ejemplo un <main> con todas las secciones) se abre en sus hijos.
   const grandes = (el) => [...el.children].filter((c) => visible(c) && alto(c) >= 220 && !/^(script|style|nav)$/i.test(c.tagName));
-  const abrir = (lista, nivel) => lista.flatMap((el) => (nivel < 3 && alto(el) > 1800 && grandes(el).length >= 2 ? abrir(grandes(el), nivel + 1) : [el]));
+  // Solo se abre si sus hijos van uno debajo de otro, sin encimarse y sin partes fijas (sticky). Si van lado a lado
+  // (columnas de una cuadrícula) o forman una escena (una parte fija y otra que pasa encima), es una sola sección.
+  const apilados = (hijos) => hijos.every((c, i) => {
+    if (getComputedStyle(c).position === "sticky") return false;
+    if (i === 0) return true;
+    const a = hijos[i - 1].getBoundingClientRect(), b = c.getBoundingClientRect();
+    return b.top >= a.bottom - 40;
+  });
+  const abrir = (lista, nivel) => lista.flatMap((el) => (nivel < 3 && alto(el) > 1800 && grandes(el).length >= 2 && apilados(grandes(el)) ? abrir(grandes(el), nivel + 1) : [el]));
   return abrir(grandes(cont), 0)
     .map((el, k) => ({ selector: ruta(el), alto: Math.round(alto(el)), top: Math.round(el.getBoundingClientRect().top + scrollY), titulo: (el.querySelector("h1,h2,h3")?.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 70), tipo: tipo(el, k) }));
 })()`;
