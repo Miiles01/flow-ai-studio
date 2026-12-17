@@ -18,7 +18,7 @@ import { marcarNiveles, NIVELES, NIVELES_ID, type Nivel } from "@/lib/nivelesTex
 import { ModoAnimado } from "./constructor-secciones/tipos";
 import { estadoDe, SOLO_PUBLICADAS } from "./constructor-secciones/estado";
 import { colocarVentana } from "@/lib/ventanaSeccion";
-import PlantillaViva, { type ColoresHoja, type BotonSeccion, type AnalisisSeccion, fondoCss, cssColores, contraste, botonesDe, ponerComentariosEditar, SEL_BOTON } from "@/components/PlantillaViva";
+import PlantillaViva, { type ColoresHoja, type BotonSeccion, type AnalisisSeccion, fondoCss, cssColores, botonesDe, ponerComentariosEditar, SEL_BOTON } from "@/components/PlantillaViva";
 import { SECCIONES_REALES, SELECTORES_GENERADOS } from "./constructorCatalogo";
 
 // Secciones reales que se muestran VIVAS (iframe de la plantilla) en el centro, para que lo editado se vea al instante.
