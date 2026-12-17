@@ -992,6 +992,26 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
   const scrollManual = useRef(0);
   const ir = (i: number) => { setSel(i); irPendiente.current = i; };
   const hayLienzo = !!hojas.length && paso === "constructor";
+  // Rueda que viene de adentro de una sección: la toma el lienzo (con su smooth scroll si está prendido).
+  const rueda = (dy: number) => {
+    const el = scrollPagina.current;
+    if (!el) return;
+    const ev = new WheelEvent("wheel", { deltaY: dy, bubbles: true, cancelable: true });
+    el.dispatchEvent(ev);
+    if (!ev.defaultPrevented) el.scrollTop += dy;
+  };
+  // Carga optimizada: cada sección carga su plantilla cuando está a 1.5 pantallas o menos, y ya no se descarga.
+  const [cargadas, setCargadas] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    const caja = scrollPagina.current;
+    if (!caja) return;
+    const io = new IntersectionObserver((es) => {
+      const nuevos = es.filter((e) => e.isIntersecting).map((e) => (e.target as HTMLElement).dataset.uid).filter(Boolean) as string[];
+      if (nuevos.length) setCargadas((v) => (nuevos.every((u) => v.has(u)) ? v : new Set([...v, ...nuevos])));
+    }, { root: caja, rootMargin: "150% 0px" });
+    caja.querySelectorAll("[data-hoja]").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [hojas, hayLienzo, movil]);
   // Alto del lienzo que hace scroll: cada sección de plantilla lo usa como su ventana.
   const [altoVista, setAltoVista] = useState(0);
   useEffect(() => {
@@ -2216,9 +2236,12 @@ export default function ConstructorDemo({ modo = "boceto" }: { modo?: "boceto" |
                     const clave = h.uid + "-" + (recargas[h.uid] ?? 0);
                     return (
                       <div key={h.uid} data-hoja={k} data-fijo={hojas[k + 1]?.transicion === "encima" ? "" : undefined} data-fade={k > 0 && h.transicion === "desvanecer" ? "" : undefined} data-revela={h.transicion === "revelar" ? "" : undefined}
-                        className={`pointer-events-none w-full bg-white ${hojas[k + 1]?.transicion === "encima" ? "sticky" : "relative"} ${h.transicion === "revelar" ? "overflow-hidden" : ""}`} style={{ zIndex: k + 1 }}>
-                        {viva
-                          ? <PlantillaViva key={clave} ventana={altoVista || undefined} movil={movil} carpeta={viva.carpeta} selector={viva.selector} alto={viva.alto} inicial={{ titulo: viva.titulo, texto: "" }} omitir={viva.omitir} tituloSel={viva.tituloSel} onDisponibles={(ids) => setDisp((d) => (d[h.s.id]?.join() === ids.join() ? d : { ...d, [h.s.id]: ids }))} colores={h.colores} onAnalisis={(a) => setAnalisis((x) => (JSON.stringify(x[h.s.id]) === JSON.stringify(a) ? x : { ...x, [h.s.id]: a }))} onBotones={(bs) => setBotones((b) => (b[h.s.id]?.length === bs.length && b[h.s.id].every((x, j) => x.nombre === bs[j].nombre) ? b : { ...b, [h.s.id]: bs }))} color={color.match(/#[0-9a-f]{6}/i)?.[0]} secundarios={coloresMarca.slice(1)} fuente={fuente} fuenteGoogle={FUENTES_GOOGLE.find((g) => g[1] === fuente && SOLO_GOOGLE.includes(g[0]))?.[0]} googles={Object.values(marcaElegida.fuentes ?? {}).map((fam) => FUENTES_GOOGLE.find((g) => g[1] === fam && SOLO_GOOGLE.includes(g[0]))?.[0]).filter(Boolean) as string[]} fuentes={marcaElegida.fuentes} hoja={{ t: h.t, x: h.x, campos: h.campos }} />
+                        data-uid={h.uid} className={`w-full bg-white ${hojas[k + 1]?.transicion === "encima" ? "sticky" : "relative"} ${h.transicion === "revelar" ? "overflow-hidden" : ""}`} style={{ zIndex: k + 1 }}>
+                        {viva && !cargadas.has(h.uid)
+                          // Carga optimizada: hasta que la sección está cerca, se muestra su captura (mismo tamaño).
+                          ? <div className="w-full bg-white" style={{ aspectRatio: movil ? "390 / 844" : `1280 / ${viva.alto}` }}>{h.s.img && !movil && <img src={h.s.img} alt="" className="h-full w-full object-cover object-top" draggable={false} />}</div>
+                          : viva
+                          ? <PlantillaViva key={clave} onRueda={rueda} onMovidaPropia={() => { const caja = scrollPagina.current; const el = caja?.querySelector<HTMLElement>(`[data-hoja="${k}"]`); if (caja && el) colocarVentana(caja, el, el.hasAttribute("data-revela")); }} ventana={altoVista || undefined} movil={movil} carpeta={viva.carpeta} selector={viva.selector} alto={viva.alto} inicial={{ titulo: viva.titulo, texto: "" }} omitir={viva.omitir} tituloSel={viva.tituloSel} onDisponibles={(ids) => setDisp((d) => (d[h.s.id]?.join() === ids.join() ? d : { ...d, [h.s.id]: ids }))} colores={h.colores} onAnalisis={(a) => setAnalisis((x) => (JSON.stringify(x[h.s.id]) === JSON.stringify(a) ? x : { ...x, [h.s.id]: a }))} onBotones={(bs) => setBotones((b) => (b[h.s.id]?.length === bs.length && b[h.s.id].every((x, j) => x.nombre === bs[j].nombre) ? b : { ...b, [h.s.id]: bs }))} color={color.match(/#[0-9a-f]{6}/i)?.[0]} secundarios={coloresMarca.slice(1)} fuente={fuente} fuenteGoogle={FUENTES_GOOGLE.find((g) => g[1] === fuente && SOLO_GOOGLE.includes(g[0]))?.[0]} googles={Object.values(marcaElegida.fuentes ?? {}).map((fam) => FUENTES_GOOGLE.find((g) => g[1] === fam && SOLO_GOOGLE.includes(g[0]))?.[0]).filter(Boolean) as string[]} fuentes={marcaElegida.fuentes} hoja={{ t: h.t, x: h.x, campos: h.campos }} />
                           : <ModoAnimado.Provider key={clave} value="scroll"><Bloque h={h} color={color} fuente={fuente} movil={movil} /></ModoAnimado.Provider>}
                       </div>
                     );

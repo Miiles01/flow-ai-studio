@@ -467,7 +467,7 @@ export function aplicar(sec: Element, id: string, valor: string) {
   else el.textContent = valor;
 }
 
-export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, omitir = [], color, secundarios = [], fuente, fuenteGoogle, fuentes, googles = [], tituloSel, onDisponibles, colores, onBotones, onAnalisis, movil = false, ventana }: {
+export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, omitir = [], color, secundarios = [], fuente, fuenteGoogle, fuentes, googles = [], tituloSel, onDisponibles, colores, onBotones, onAnalisis, onRueda, onMovidaPropia, movil = false, ventana }: {
   carpeta: string; selector: string; alto: number; inicial: { titulo: string; texto: string }; hoja: CamposHoja; omitir?: string[]; color?: string;
   /** Los demás colores de la marca, en orden. */ secundarios?: string[];
   /** Familia CSS elegida («» = la de la plantilla) y, si es de Google, su nombre para cargarla dentro del iframe. */ fuente?: string; fuenteGoogle?: string;
@@ -477,6 +477,10 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
   colores?: ColoresHoja;
   /** Lista de botones reales de la sección, para el panel Editar. */
   onBotones?: (b: BotonSeccion[]) => void;
+  /** Rueda vertical dentro de la sección: se pasa al lienzo (la horizontal se queda para los carruseles). */
+  onRueda?: (dy: number) => void;
+  /** La plantilla movió su propio scroll (foco, ancla…): el lienzo vuelve a acomodar la ventana. */
+  onMovidaPropia?: () => void;
   /** Lo que la sección tiene (fondo, texto, acento, botones), para armar el panel de colores. */
   onAnalisis?: (a: AnalisisSeccion) => void;
   /** Celular: la plantilla se abre a 390 px y se ve su diseño responsivo de verdad. */ movil?: boolean;
@@ -490,6 +494,8 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
   const marco = useRef<HTMLIFrameElement>(null);
   const [escala, setEscala] = useState(0.7);
   const [listo, setListo] = useState(false);
+  const onRuedaRef = useRef(onRueda); onRuedaRef.current = onRueda;
+  const onMovidaRef = useRef(onMovidaPropia); onMovidaRef.current = onMovidaPropia;
   const ANCHO = movil ? 390 : 1280;
   // Alto real de la sección a ese ancho (en celular cambia); arranca con el de la captura o el de un teléfono.
   const [altoVivo, setAltoVivo] = useState(movil ? 844 : alto);
@@ -512,6 +518,26 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
     const css = doc.createElement("style");
     css.textContent = "nav, .nav, .menu-btn, #panel, .top, .topbar, .cookie, .cursor, .custom-cursor, .loader, .preloader, .star-intro, .has-intro .intro{display:none!important} html{scroll-behavior:auto!important;scrollbar-width:none} ::-webkit-scrollbar{display:none} body{overflow-x:clip}";
     doc.head.appendChild(css);
+    // Regla 18: la sección es interactiva (carruseles, botones, gráficas, esquemas) sin romper la ventana espejo:
+    // la rueda vertical se pasa al lienzo (la horizontal se queda para carruseles), los enlaces y formularios no navegan
+    // (las acciones propias de los botones sí corren), las teclas de scroll no mueven la plantilla y, si algo la mueve
+    // por dentro, el lienzo la vuelve a acomodar.
+    if (ventana && !doc.documentElement.hasAttribute("data-miiles-interactiva")) {
+      doc.documentElement.setAttribute("data-miiles-interactiva", "");
+      doc.addEventListener("wheel", (e) => {
+        if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+        e.preventDefault(); e.stopPropagation();
+        onRuedaRef.current?.(e.deltaY);
+      }, { passive: false, capture: true });
+      doc.addEventListener("click", (e) => { if ((e.target as Element | null)?.closest?.("a[href]")) e.preventDefault(); }, true);
+      doc.addEventListener("submit", (e) => e.preventDefault(), true);
+      doc.addEventListener("keydown", (e) => {
+        if ((e.target as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable]")) return;
+        if ([" ", "PageDown", "PageUp", "Home", "End", "ArrowDown", "ArrowUp"].includes(e.key)) e.preventDefault();
+      }, true);
+      let cuadro = 0;
+      win.addEventListener("scroll", () => { cancelAnimationFrame(cuadro); cuadro = requestAnimationFrame(() => onMovidaRef.current?.()); }, { passive: true });
+    }
     // Regla 4: una pantalla de espacio al final, para que las últimas secciones puedan subir hasta arriba.
     if (ventana && !doc.getElementById("miiles-espacio")) {
       const esp = doc.createElement("div");

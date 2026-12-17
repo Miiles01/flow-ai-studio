@@ -16,13 +16,13 @@ await (async () => {
   const hs = [...document.querySelectorAll("[data-hoja]")];
   const problemas = [];
   let pruebas = 0;
-  const opEfectiva = (win, el, hasta) => { let o = 1; for (let x = el; x && x !== hasta; x = x.parentElement) { const cs = win.getComputedStyle(x); if (cs.visibility === "hidden" || cs.display === "none") return 0; o *= parseFloat(cs.opacity); } return o; };
+  const vivaEsperada = (h) => !!h.querySelector("img") || !!h.querySelector("iframe"); const opEfectiva = (win, el, hasta) => { let o = 1; for (let x = el; x && x !== hasta; x = x.parentElement) { const cs = win.getComputedStyle(x); if (cs.visibility === "hidden" || cs.display === "none") return 0; o *= parseFloat(cs.opacity); } return o; };
   for (const h of hs) {
     const k = h.dataset.hoja;
     if (h.offsetHeight < 60) problemas.push(`hoja ${k}: mide ${h.offsetHeight}px`);
     for (const [paso, extra] of [-Math.round(c.clientHeight * 0.4), 0, Math.max(0, h.offsetHeight - c.clientHeight)].entries()) {
       c.scrollTop = Math.max(0, h.offsetTop + extra);
-      await w(900);
+      await w(900); for (let i = 0; i < 16 && !h.querySelector("iframe[data-top]") && vivaEsperada(h); i++) await w(500);
       const f = h.querySelector("iframe");
       if (!f) continue;
       const win = f.contentWindow, d = f.contentDocument;

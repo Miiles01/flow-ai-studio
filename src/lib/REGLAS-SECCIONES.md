@@ -71,3 +71,11 @@ Cada sección del lienzo es una **ventana a la página original**, no una copia.
 17. **No partir escenas ni columnas** (`scripts/capturar-secciones.mjs`): un bloque alto solo se parte en sus hijos si van uno
     debajo de otro, sin encimarse y sin partes fijas (sticky). Columnas lado a lado (Eclipse 14) o una parte fija con otra
     que pasa encima (Aura 13, Blush 15) son una sola sección. El tipo se decide primero por el id (`#contacto`).
+18. **Secciones interactivas** (`PlantillaViva.tsx`): carruseles, botones, gráficas y esquemas funcionan dentro del lienzo.
+    Para no romper la ventana espejo: la rueda vertical se pasa al lienzo (la horizontal se queda para carruseles), los
+    enlaces y formularios no navegan (las acciones propias de los botones sí corren), las teclas de scroll no mueven la
+    plantilla y, si algo la mueve por dentro (un foco, un ancla), el lienzo vuelve a acomodar esa ventana.
+19. **Carga optimizada** (`ConstructorDemo.tsx`): cada sección carga su plantilla cuando está a 1.5 pantallas o menos del
+    lienzo visible; mientras, se ve su captura con el mismo tamaño. Una vez cargada no se descarga (no se recarga al volver).
+    Al abrir Sunny cargan 4 de 9 secciones. Lienzos 3D fijos de la plantilla (como la cuadrícula de Eclipse) no se ocultan:
+    dibujan el contenido de su sección.
