@@ -35,7 +35,7 @@ await (async () => {
       const vid = f.closest("[data-ventana]").getBoundingClientRect().top - cr.top;
       // 1) desfase (solo secciones completas y sin «Se revela»)
       const interna = !(/^(SECTION|HEADER|FOOTER|MAIN)$/.test(s.tagName) || /^(MAIN|BODY)$/.test(s.parentElement.tagName));
-      if (!interna && !h.hasAttribute("data-revela")) {
+      if (!interna && !h.hasAttribute("data-revela") && win.getComputedStyle(s).position !== "fixed") {
         const err = Math.abs(vid + s.getBoundingClientRect().top * esc - (hr.top - cr.top));
         if (err > 25) problemas.push(`hoja ${k}: desfase ${Math.round(err)}px (scroll ${c.scrollTop})`);
       }

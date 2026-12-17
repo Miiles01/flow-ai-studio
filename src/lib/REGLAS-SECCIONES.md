@@ -64,3 +64,10 @@ Cada sección del lienzo es una **ventana a la página original**, no una copia.
     en orden (si ya se parece a uno, se queda con ese). Tonos medios → el color exacto; claros y oscuros conservan su luz.
     Va en estilo en línea sin `!important`, así lo que la persona elige en Colores del editor gana. Se repite a 1.2 s y
     3 s porque varias plantillas pintan sus objetos con animaciones.
+16. **Sin ScrollSmoother dentro del constructor.** ScrollSmoother (GSAP) suaviza el scroll con retraso; al moverlo desde el
+    lienzo se queda trabado lejos de la sección (en Bloom 25 la ventana de Marcas mostraba «Mi trabajo»). Se apaga al cargar
+    (`ScrollSmoother.get().kill()` + `ScrollTrigger.refresh()`): la plantilla queda con scroll normal y sus animaciones con
+    ScrollTrigger siguen funcionando. El smooth scroll lo da el lienzo.
+17. **No partir escenas ni columnas** (`scripts/capturar-secciones.mjs`): un bloque alto solo se parte en sus hijos si van uno
+    debajo de otro, sin encimarse y sin partes fijas (sticky). Columnas lado a lado (Eclipse 14) o una parte fija con otra
+    que pasa encima (Aura 13, Blush 15) son una sola sección. El tipo se decide primero por el id (`#contacto`).

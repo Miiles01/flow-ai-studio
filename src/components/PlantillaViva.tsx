@@ -520,6 +520,16 @@ export default function PlantillaViva({ carpeta, selector, alto, inicial, hoja, 
       doc.body.appendChild(esp);
     }
     // Sin loaders por ahora: algunas plantillas esconden el hero hasta que su intro termina; se quita esa marca.
+    // Regla 16: ScrollSmoother (GSAP) suaviza el scroll con retraso y, al moverlo desde el lienzo, se queda trabado lejos
+    // de la sección (Bloom 25 mostraba «Mi trabajo» en la ventana de Marcas). El lienzo ya tiene su smooth scroll:
+    // dentro del constructor se apaga y la plantilla queda con scroll normal (sus ScrollTrigger siguen funcionando).
+    const sinSmoother = () => {
+      const w = win as unknown as { ScrollSmoother?: { get?: () => { kill: () => void } | undefined }; ScrollTrigger?: { refresh: () => void } };
+      const sm = w.ScrollSmoother?.get?.();
+      if (sm) { sm.kill(); w.ScrollTrigger?.refresh(); }
+    };
+    sinSmoother();
+    [300, 1000, 2500].forEach((ms) => setTimeout(sinSmoother, ms));
     const sinIntro = () => doc.documentElement.classList.remove("has-intro");
     sinIntro();
     [300, 1000].forEach((ms) => setTimeout(sinIntro, ms));
