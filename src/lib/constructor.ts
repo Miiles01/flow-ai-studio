@@ -3,4 +3,4 @@
  * («Crea una página» del Dashboard va a Estudio y no aparece «Personalizar» en las plantillas). La ruta /constructor
  * sigue funcionando si se escribe a mano, para probarla. Para lanzarlo a los usuarios: cambiar a true.
  */
-export const CONSTRUCTOR_ACTIVO = true;
+export const CONSTRUCTOR_ACTIVO = false;
